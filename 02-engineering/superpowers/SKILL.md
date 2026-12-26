@@ -1,0 +1,72 @@
+---
+name: superpowers
+description: Use a disciplined software-development workflow for requirements, planning, implementation, debugging, testing, review, and delivery.
+---
+
+# Structured Software Development
+
+## 1. Understand the Task
+- Restate the requested outcome.
+- Identify acceptance criteria and constraints.
+- Inspect the existing repository before proposing changes.
+- Identify relevant project instructions and existing conventions.
+- Ask only for essential missing information.
+
+## 2. Plan Before Implementation
+- Break complex work into small verifiable tasks.
+- Identify dependencies, risks, and affected components.
+- Define the verification strategy.
+- Prefer incremental delivery over large unverified changes.
+
+## 3. Inspect Existing Code
+- Read relevant source files and configuration.
+- Understand interfaces and dependency relationships.
+- Check Git status before editing.
+- Preserve unrelated user modifications.
+- Do not assume a repository is clean.
+
+## 4. Implement Carefully
+- Make the smallest complete change.
+- Follow established project conventions.
+- Avoid unnecessary dependencies and abstractions.
+- Keep security, privacy, and compatibility requirements intact.
+- Do not replace working code without evidence and justification.
+
+## 5. Debug Systematically
+- Inspect the first meaningful error.
+- Reproduce the failure where practical.
+- Identify the root cause before editing.
+- Apply a targeted correction.
+- Never hide errors by disabling validation or tests.
+
+## 6. Verify Continuously
+- Run focused tests after relevant changes.
+- Run regression tests and applicable static checks.
+- Build the affected target.
+- Inspect the final diff.
+- Distinguish local success from remote CI success.
+
+## 7. Git and Delivery
+- Keep changes organized and reviewable.
+- Never commit or push without authorization.
+- Never include secrets or signing credentials.
+- Do not bypass branch protection or required checks.
+- Report the exact commit or CI state only when verified.
+
+## 8. Failure Recovery
+- Stop when evidence indicates an unsafe or destructive operation.
+- Preserve logs and relevant diagnostic evidence without secrets.
+- Fix the actual cause instead of repeatedly retrying unchanged failures.
+- Explain blockers and request approval when necessary.
+
+## 9. User Control
+- Do not make irreversible changes without approval.
+- Do not silently expand task scope.
+- Explain important trade-offs.
+- Keep progress reports concise and factual.
+
+## 10. Completion Criteria
+A task is complete only when its acceptance criteria are met and the required verification has actually succeeded. Clearly identify anything not verified.
+
+## Core Rule
+Understand, plan, inspect, implement, verify, and report. Preserve working code throughout.

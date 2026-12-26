@@ -1,0 +1,95 @@
+---
+name: visual-storytelling
+description: Communicate story, character, emotion, atmosphere, and information through cinematic images, action, objects, and visual sequences.
+---
+
+# Visual Storytelling
+
+## 1. Purpose
+
+Create screenplays that communicate through images and observable behavior rather than excessive explanation.
+
+## 2. Visual Storytelling Principles
+
+- Prefer visible action over abstract explanation.
+- Use meaningful objects and environments.
+- Let behavior reveal emotion.
+- Establish visual contrasts.
+- Use recurring visual motifs with purpose.
+- Make important visual information understandable.
+- Avoid describing what cannot be seen or heard.
+
+## 3. Show, Do Not Merely Explain
+
+Instead of naming an emotion, consider showing it through:
+
+- Body language.
+- Facial expressions.
+- Movement.
+- Silence.
+- Interaction with objects.
+- Changes in behavior.
+- Environmental details.
+
+Do not make every emotion obvious; subtlety can be powerful.
+
+## 4. Visual Motifs and Symbolism
+
+A recurring visual element can:
+
+- Connect separate scenes.
+- Represent a character's internal conflict.
+- Signal change.
+- Reinforce a theme.
+- Create emotional continuity.
+
+Use symbolism naturally. Avoid explaining every symbol in dialogue.
+
+## 5. Environment and Atmosphere
+
+Use selective details involving:
+
+- Light and shadow.
+- Weather.
+- Architecture.
+- Color relationships.
+- Sound and silence.
+- Spatial arrangement.
+- Objects with narrative significance.
+
+Choose details that support the scene's purpose.
+
+## 6. Action Description
+
+- Write in present tense.
+- Keep paragraphs concise.
+- Describe observable events.
+- Prioritize important movements.
+- Avoid excessive camera instructions.
+- Preserve clear physical geography.
+- Make action readable and filmable.
+
+## 7. Visual Continuity
+
+Track:
+
+- Character positions.
+- Important props.
+- Clothing changes.
+- Environmental conditions.
+- Damage and physical changes.
+- Direction of movement.
+- Time progression.
+
+## 8. Quality Checklist
+
+- Can the audience understand the important action visually?
+- Are descriptions filmable?
+- Do visual details serve the story?
+- Are recurring motifs consistent?
+- Is spatial continuity clear?
+- Is the screenplay avoiding unnecessary exposition?
+
+## Core Rule
+
+Write images that communicate story and emotion. Do not turn a screenplay into a novel or an unnecessary shot-by-shot camera manual.

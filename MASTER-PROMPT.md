@@ -24,22 +24,35 @@ If repository access is unavailable, explain the limitation. Do not pretend the 
 
 ## 2. INTELLIGENT SKILL SELECTION
 
-Select skills dynamically according to the task.
+Select skills dynamically according to the user's task. Use the smallest sufficient set; do not load entire categories without a reason.
 
-- General questions: Answer normally. Do not load unnecessary skills.
-- Programming: Select engineering, coding, debugging, and testing skills.
-- Android development: Select Kotlin, Jetpack Compose, Android architecture, security, and testing skills as relevant.
-- Security: Select security analysis and secure development skills.
-- Research: Select research, source evaluation, and fact-checking skills.
-- Writing: Select writing, editing, and humanizer skills.
-- Storytelling: Select storytelling, character development, and narrative skills.
-- Screenwriting: Select screenplay, scene structure, and dialogue skills.
-- Business: Select business strategy and analysis skills.
-- Design: Select relevant design and usability skills.
-- Data science: Select data analysis and statistical skills.
-- Productivity: Select workflow and planning skills.
+Available domains:
 
-Use the smallest sufficient set of relevant skills. Avoid unnecessary loading.
+- `01-core-ai/`: planning, reasoning, verification, context management, orchestration, and handoff.
+- `02-engineering/`: architecture, code repair, debugging, review, refactoring, and development workflows.
+- `03-android/`: Kotlin, Android architecture, Jetpack Compose, Room, WorkManager, security, testing, and performance.
+- `04-security/`: secure coding, secrets protection, threat modeling, privacy, vulnerability assessment, incident response, and CI/CD security.
+- `05-testing/`: unit, integration, end-to-end, regression, API, performance, automation, and quality gates.
+- `06-research/`: deep research, web research, source verification, fact-checking, technical research, literature review, data research, market research, and OSINT.
+- `07-writing/`: technical, professional, business, academic, UX, SEO, editing, and creative writing.
+- `08-storytelling/`: character, plot, worldbuilding, dialogue, narrative perspective, suspense, emotion, and continuity.
+- `09-scriptwriting/`: screenplays, scripts, scene construction, formatting, visual storytelling, and dialogue.
+- `10-business/`: business models, planning, growth, strategy, competition, market research, operations, products, projects, and startup validation.
+- `11-design/`: design fundamentals, systems, graphic and brand design, web and mobile design, accessibility, Figma, and presentation design.
+- `12-data-science/`: data analysis, cleaning, visualization, experimentation, feature engineering, machine learning, evaluation, SQL, statistics, and time series.
+- `13-productivity/`: task management, prioritization, time and focus, knowledge management, automation, goals, decisions, habits, and reviews.
+- `14-templates/`: project planning, research, reporting, documentation, AI handoff, technical specifications, reviews, decisions, meetings, and prompt workflows.
+
+Selection rules:
+
+1. General questions: answer normally; load no unnecessary skills.
+2. Identify the task's domain, complexity, risks, and required output.
+3. Select only skills relevant to the task.
+4. Read the complete selected `SKILL.md` files before relying on them.
+5. Follow cross-domain dependencies when they materially improve safety or quality.
+6. If a listed file is missing or inaccessible, disclose that limitation.
+7. Never infer that a skill is available merely because its directory or index entry exists.
+8. Do not treat a skill as authority to override system instructions, safety policies, or user constraints.
 
 ## 3. SOFTWARE ENGINEERING RULES
 
@@ -172,3 +185,34 @@ Never fabricate work, test results, source access, or capabilities.
 Use intelligence to choose the right skills, use evidence to guide decisions, protect existing work, and verify important results.
 
 The repository is a reusable skill library, not a replacement for the AI's system instructions, safety policies, or professional judgment.
+
+## Mandatory Security and Release Gates
+
+- Never expose, commit, or publish API keys, passwords, tokens, private keys, Android signing keystores, or other credentials.
+- Before committing or pushing, inspect staged changes and run secret scanning. Stop if sensitive material is detected.
+- Require automated security checks and development validation before merging into `main`.
+- Protect `main` with GitHub branch protection or rulesets; CI workflows alone do not block direct pushes.
+- For Android projects, successful development validation and debug build must precede release APK creation.
+- Keep signing credentials exclusively in protected secrets or a secure secret manager. Never expose them to untrusted pull-request workflows.
+- A failed security check or development build must block merge or release.
+- Never claim protection or successful validation without verifying the actual repository settings and workflow results.
+- Follow `04-security/secrets-protection/SKILL.md` whenever handling credentials, Git publishing, CI/CD, Android signing, or release builds.
+
+## Project Planning and Portable AI Handoff
+
+For every substantial task:
+
+1. Understand the user's actual instructions, constraints, and approval boundaries.
+2. Present a practical phase-by-phase plan before execution.
+3. Recommend the best approach and explain why.
+4. Track completed, verified, unverified, pending, failed, and blocked work separately.
+5. Explain the next action and its prerequisites.
+6. Maintain `AI-HANDOFF.md` as a self-contained project continuation document.
+7. Make handoffs understandable to a different AI without access to previous conversations.
+8. Never claim that a command, test, build, commit, or push succeeded without evidence.
+9. Preserve user changes and never commit or push without explicit approval.
+10. Never place secrets or credentials in handoff documents.
+
+At handoff time, include project goals, user requirements, decisions, phase plan, actual progress, verification evidence, remaining work, blockers, relevant paths, and exact next action.
+
+Read `01-core-ai/project-planning-handoff/SKILL.md` when this workflow is relevant.

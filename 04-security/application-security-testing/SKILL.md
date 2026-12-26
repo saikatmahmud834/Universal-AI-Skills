@@ -1,0 +1,59 @@
+---
+name: application-security-testing
+description: Test applications for security weaknesses using threat modeling, static analysis, dynamic testing, and verified remediation.
+---
+
+# Application Security Testing
+
+## 1. Scope and Authorization
+- Test only systems and applications the user owns or is authorized to assess.
+- Define application scope, assets, trust boundaries, and testing limitations.
+- Avoid destructive tests against production systems.
+
+## 2. Threat Modeling
+- Identify sensitive assets and entry points.
+- Map trust boundaries and data flows.
+- Consider authentication, authorization, storage, networking, and external dependencies.
+- Prioritize realistic threats based on impact and likelihood.
+
+## 3. Static Application Security Testing
+- Inspect source code for insecure patterns.
+- Use maintained SAST tools where appropriate.
+- Review input validation, access control, cryptography, and error handling.
+- Investigate findings instead of blindly trusting scanner output.
+
+## 4. Dynamic Security Testing
+- Test application behavior in an authorized environment.
+- Check authentication and authorization boundaries.
+- Test malformed inputs and unexpected states.
+- Inspect session handling, file operations, and network behavior.
+- Avoid exposing real user data.
+
+## 5. API Security
+- Verify authentication and authorization on sensitive endpoints.
+- Test object-level and function-level access controls.
+- Validate request schemas and input sizes.
+- Check rate limiting and abuse protections.
+- Prevent sensitive information from appearing in responses.
+
+## 6. Mobile Application Security
+- Inspect exported Android components and permissions.
+- Review deep links, WebViews, local storage, and backup behavior.
+- Verify secure network communication.
+- Check debug settings and release configuration.
+
+## 7. Findings and Remediation
+- Record affected component, evidence, impact, and severity.
+- Separate confirmed vulnerabilities from suspected issues.
+- Recommend the smallest effective correction.
+- Preserve unrelated working code.
+- Never weaken security controls to silence findings.
+
+## 8. Verification
+- Re-test the original finding after remediation.
+- Run relevant regression tests.
+- Confirm that the vulnerability is no longer reproducible.
+- Record any limitations or untested areas.
+
+## Core Rule
+Use authorized testing, evidence-based findings, minimal remediation, and repeatable verification.
