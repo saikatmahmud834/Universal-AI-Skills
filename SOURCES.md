@@ -100,3 +100,28 @@ Before publishing:
 3. Check for copied secrets, unsafe scripts, and untrusted instructions.
 4. Recheck upstream terms when substantial third-party content changes.
 5. Record unresolved licensing or security concerns explicitly.
+
+## Repository License Scope
+
+The root MIT License applies to original project materials that this
+repository has the right to license.
+
+It does not automatically replace, override, or relicense third-party
+materials. Imported or adapted works remain subject to their applicable
+original licenses, copyright notices, attribution requirements, and other
+terms. Review the relevant entries below before redistributing those
+materials separately.
+
+In particular:
+
+- UI/UX Pro Max retains its own MIT license file in
+  `11-design/ui-ux-pro-max/LICENSE`.
+- The Caveman source repository declares MIT, but the imported source
+  revision is not pinned. Its provenance should be reviewed before making
+  stronger redistribution claims.
+- The Karpathy Guidelines source repository declares MIT, but a standalone
+  upstream license file was not independently verified. Do not treat this
+  as independently confirmed licensing evidence.
+
+When in doubt, preserve third-party notices and verify the upstream license
+and source revision before redistribution.

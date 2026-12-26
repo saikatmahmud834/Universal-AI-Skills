@@ -1,0 +1,154 @@
+name: Repository Quality and Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Skill and Index Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install YAML parser
+        run: python -m pip install PyYAML
+
+      - name: Validate skills and index
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+          import yaml
+
+          root = Path(".")
+          domains = sorted(
+              p for p in root.iterdir()
+              if p.is_dir() and re.match(r"^\d{2}-", p.name)
+          )
+
+          skills = sorted(
+              p for domain in domains
+              for p in domain.rglob("SKILL.md")
+          )
+
+          errors = []
+          names = {}
+
+          if len(domains) != 14:
+              errors.append(f"Expected 14 domains, found {len(domains)}")
+
+          if not skills:
+              errors.append("No SKILL.md files found")
+
+          for path in skills:
+              try:
+                  content = path.read_text(encoding="utf-8")
+                  if not content.startswith("---\n"):
+                      raise ValueError("Missing YAML frontmatter")
+
+                  parts = content.split("---", 2)
+                  if len(parts) < 3:
+                      raise ValueError("Unclosed YAML frontmatter")
+
+                  metadata = yaml.safe_load(parts[1])
+                  if not isinstance(metadata, dict):
+                      raise ValueError("Frontmatter must be a YAML mapping")
+
+                  name = metadata.get("name")
+                  description = metadata.get("description")
+
+                  if not isinstance(name, str) or not name.strip():
+                      raise ValueError("Missing or invalid name")
+
+                  if not isinstance(description, str) or not description.strip():
+                      raise ValueError("Missing or invalid description")
+
+                  normalized = re.sub(
+                      r"[^a-z0-9]+", "-", name.strip().lower()
+                  ).strip("-")
+
+                  if normalized in names:
+                      raise ValueError(
+                          f"Duplicate skill name: {names[normalized]}"
+                      )
+
+                  names[normalized] = str(path)
+
+                  if not parts[2].strip():
+                      raise ValueError("Skill body is empty")
+
+              except Exception as exc:
+                  errors.append(f"{path}: {exc}")
+
+          index_path = root / "SKILL-INDEX.md"
+
+          if not index_path.is_file():
+              errors.append("SKILL-INDEX.md is missing")
+          else:
+              index = index_path.read_text(encoding="utf-8")
+              references = set(
+                  re.findall(r"\b\d{2}-[^`\s|]+/SKILL\.md\b", index)
+              )
+
+              actual = {p.as_posix() for p in skills}
+
+              missing = actual - references
+              nonexistent = {
+                  ref for ref in references
+                  if not Path(ref).is_file()
+              }
+
+              if missing:
+                  errors.append(
+                      f"Skills missing from index: {sorted(missing)}"
+                  )
+
+              if nonexistent:
+                  errors.append(
+                      f"Invalid index paths: {sorted(nonexistent)}"
+                  )
+
+              print(f"Index references: {len(references)}")
+              print(f"Unique actual skills: {len(actual)}")
+
+          print(f"Domains: {len(domains)}")
+          print(f"Skills checked: {len(skills)}")
+          print(f"Unique skill names: {len(names)}")
+
+          if errors:
+              print("\nVALIDATION FAILED:")
+              for error in errors:
+                  print(f"- {error}")
+              sys.exit(1)
+
+          print("\nVALIDATION PASSED")
+          PY
+
+      - name: Scan for exposed secrets
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
