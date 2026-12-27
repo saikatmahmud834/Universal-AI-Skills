@@ -29,14 +29,28 @@ jobs:
       - name: Build copyright-safe bundles & llms.txt
         run: python scripts/build_bundles.py
 
-      - name: Commit updated bundles if changed
+      - name: Point bundle links in llms.txt to the dedicated bundles branch
         run: |
+          sed -i \
+            -e "s|/main/bundles/|/bundles/bundles/|g" \
+            -e "s|/main/NOTICE-BUNDLES.md|/bundles/NOTICE-BUNDLES.md|g" \
+            -e "s|/main/BUNDLE-AUDIT.md|/bundles/BUNDLE-AUDIT.md|g" \
+            llms.txt
+
+      - name: Publish generated output to dedicated 'bundles' branch
+        run: |
+          rm -rf /tmp/ai-bundles-out
+          mkdir -p /tmp/ai-bundles-out/bundles
+          cp -r bundles/. /tmp/ai-bundles-out/bundles/
+          cp llms.txt NOTICE-BUNDLES.md BUNDLE-AUDIT.md /tmp/ai-bundles-out/
+          rm -rf bundles llms.txt NOTICE-BUNDLES.md BUNDLE-AUDIT.md
+
+          git checkout --orphan bundles-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r /tmp/ai-bundles-out/. .
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bundles/ llms.txt NOTICE-BUNDLES.md BUNDLE-AUDIT.md
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore: rebuild AI skill bundles and audit report [skip ci]"
-            git push
-          fi
+          git add -A
+          git commit -m "chore: update AI skill bundles [skip ci]"
+          git push --force origin HEAD:bundles
