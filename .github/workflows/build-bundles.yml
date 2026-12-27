@@ -35,15 +35,15 @@ jobs:
             -e "s|/main/bundles/|/bundles/bundles/|g" \
             -e "s|/main/NOTICE-BUNDLES.md|/bundles/NOTICE-BUNDLES.md|g" \
             -e "s|/main/BUNDLE-AUDIT.md|/bundles/BUNDLE-AUDIT.md|g" \
-            llms.txt
+            llms.txt WEB-AI-PROMPT.md
 
       - name: Publish generated output to dedicated 'bundles' branch
         run: |
           rm -rf /tmp/ai-bundles-out
           mkdir -p /tmp/ai-bundles-out/bundles
           cp -r bundles/. /tmp/ai-bundles-out/bundles/
-          cp llms.txt NOTICE-BUNDLES.md BUNDLE-AUDIT.md /tmp/ai-bundles-out/
-          rm -rf bundles llms.txt NOTICE-BUNDLES.md BUNDLE-AUDIT.md
+          cp llms.txt WEB-AI-PROMPT.md NOTICE-BUNDLES.md BUNDLE-AUDIT.md /tmp/ai-bundles-out/
+          rm -rf bundles llms.txt WEB-AI-PROMPT.md NOTICE-BUNDLES.md BUNDLE-AUDIT.md
 
           git checkout --orphan bundles-tmp
           git rm -rf . >/dev/null 2>&1 || true

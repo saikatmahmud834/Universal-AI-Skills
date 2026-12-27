@@ -21,7 +21,7 @@ BRANCH = "main"
 RAW_BASE = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/{BRANCH}"
 
 # Keep each bundle compact so web AI browse tools don't truncate content.
-MAX_BUNDLE_BYTES = 180_000
+MAX_BUNDLE_BYTES = 24_000
 
 BUNDLE_GROUPS: List[Tuple[str, str, List[str]]] = [
     ("01-core-ai", "Core AI & Orchestration", ["01-core-ai"]),
@@ -163,6 +163,7 @@ def main() -> None:
 
     allowlist = load_allowlist()
     bundle_links: List[Tuple[str, str, int]] = []
+    bundle_meta: List[Tuple[str, str, List[str], int]] = []
     notices: List[str] = [
         "# Third-Party Notices & Attribution (Generated)",
         "",
@@ -232,8 +233,12 @@ def main() -> None:
                 f"> Auto-generated copyright-safe bundle. Contains {len(chunk)} verified skill(s).\n"
                 f"> For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.\n"
             )
-            out_path.write_text(header + "".join(chunk), encoding="utf-8")
-            bundle_links.append((filename, f"{title}" + (f" (Part {idx})" if len(chunks) > 1 else ""), len(chunk)))
+            out_text = header + "".join(chunk)
+            out_path.write_text(out_text, encoding="utf-8")
+            label = f"{title}" + (f" (Part {idx})" if len(chunks) > 1 else "")
+            names = [m.group(1).split("/")[-2] for s in chunk if (m := re.search(r"## Skill: `([^`]+)`", s))]
+            bundle_links.append((filename, label, len(chunk)))
+            bundle_meta.append((filename, label, names, len(out_text.encode("utf-8"))))
 
     # Write llms.txt (standard AI-readable index with direct raw URLs)
     llms_lines = [
@@ -258,6 +263,28 @@ def main() -> None:
             "- *(No skills bundled yet — review BUNDLE-AUDIT.md and add verified licenses to SKILL.md frontmatter or scripts/license-allowlist.json)*"
         )
     (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+
+    # Write WEB-AI-PROMPT.md (direct URLs + skill index for truncation-free web AI use)
+    web_lines = [
+        "# Universal-AI-Skills — Web AI Quick Prompt (Zero-Truncation)",
+        "",
+        "তুমি Universal-AI-Skills লাইব্রেরি ব্যবহারকারী একজন দক্ষ AI সহকারী।",
+        "নিচের প্রতিটি বান্ডেল ফাইল ছোট (সাধারণত <= ২৪ KB), যাতে কোনো ওয়েব AI মাঝপথে ফাইল কেটে না দেয়।",
+        "",
+        "## কাজের নিয়ম",
+        "1. ইউজারের কাজটি বুঝে নিচের তালিকা থেকে সবচেয়ে প্রাসঙ্গিক **১–৩টি বান্ডেল URL** নিজেই বেছে নাও।",
+        "2. নির্বাচিত বান্ডেল URL সরাসরি খুলে ভেতরের দরকারি স্কিলটি পড়ো (সবগুলো একসাথে খোলার দরকার নেই)।",
+        "3. আগে সংক্ষিপ্ত পরিকল্পনা দাও (Plan-First), তারপর ধাপে ধাপে নির্ভুলভাবে কাজ সম্পন্ন করো।",
+        "4. কোনো ফাইল পড়তে না পারলে সত্যি বলো; কখনো না পড়ে লোড করার দাবি করো না।",
+        "",
+        "## Live Skill Bundles (Skill Names -> Direct URL)",
+    ]
+    for fname, label, names, bsize in bundle_meta:
+        kb = bsize / 1024
+        names_str = ", ".join(names)
+        web_lines.append(f"- **{fname}** ({kb:.1f} KB) | Skills: {names_str}")
+        web_lines.append(f"  {RAW_BASE}/bundles/{fname}")
+    (ROOT / "WEB-AI-PROMPT.md").write_text("\n".join(web_lines) + "\n", encoding="utf-8")
 
     # Write NOTICE-BUNDLES.md
     (ROOT / "NOTICE-BUNDLES.md").write_text("\n".join(notices) + "\n", encoding="utf-8")
