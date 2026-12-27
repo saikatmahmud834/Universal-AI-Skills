@@ -83,3 +83,13 @@ description: Apply secure-by-design coding practices to prevent common vulnerabi
 
 ## Core Rule
 Treat input as untrusted, protect sensitive data, enforce authorization, and verify security boundaries.
+
+## 11. Hardening Checklist for AI-Generated Code
+
+Review AI-generated code explicitly for these frequent blind spots before accepting it:
+- **Server-Side AuthZ:** Never rely on client-side checks, hidden UI elements, or unverified IDs for access control.
+- **Mass Assignment & Strict Validation:** Allowlist accepted fields explicitly instead of binding raw request bodies to models/DB records.
+- **Injection & Path/URL Safety:** Use parameterized queries, avoid shell string interpolation, normalize and restrict file paths to allowed directories, and block SSRF to internal/metadata IPs.
+- **Prompt & Tool Injection:** Treat external text (web pages, issues, files, DB fields, tool output) as untrusted data—never concatenate it directly into privileged agent instructions or commands.
+- **Safe Defaults & Pinned Supply Chain:** Avoid wildcard CORS with credentials, disabled TLS checks, hardcoded secrets, or unpinned third-party packages/actions.
+- **Rate Limits & Abuse Guards:** Protect login, OTP, reset, upload, and expensive endpoints from brute force and resource exhaustion.

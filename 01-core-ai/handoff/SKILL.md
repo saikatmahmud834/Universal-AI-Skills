@@ -152,3 +152,10 @@ Actions that must wait for authorization.
 - [ ] Secrets excluded.
 - [ ] Next action is clear.
 - [ ] Approval requirements identified.
+
+## 10. File-Backed Handoff Integrity
+
+- **Exact State Snapshot:** Include branch name, latest commit SHA, dirty/untracked files from `git status`, and any pending migrations or background jobs.
+- **Fact vs Assumption Tags:** Mark each critical point as `Verified` (command actually ran/inspected), `Inferred`, or `Unverified / Open`.
+- **Single Next Action:** End with one unambiguous, copy-paste-ready next step plus the exact command to verify it.
+- **No Secret Leakage:** Strip tokens, API keys, private URLs, and raw env dumps from handoff notes before saving or sharing across tools.

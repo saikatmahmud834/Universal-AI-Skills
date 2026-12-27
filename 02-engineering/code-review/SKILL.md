@@ -144,3 +144,13 @@ If no meaningful defects are found, say so without inventing issues.
 - [ ] Tests and CI evidence reviewed.
 - [ ] Findings prioritized.
 - [ ] Minimal fixes recommended.
+
+## 10. Signal-First Review Calibration
+
+- **Strict Severity Labels:** Tag each finding as:
+  - **Blocker:** Must fix (security flaw, data loss, broken contract, crash, failing requirement).
+  - **Should:** Strong defect or maintainability risk worth addressing before merge/release.
+  - **Nit:** Optional polish; never block delivery on style preferences alone.
+- **Actual Over Hypothetical:** Prioritize defects reachable under real inputs and usage. Avoid inventing speculative edge cases or flagging alternative designs as bugs unless they violate repo conventions or requirements.
+- **Diff-Growth Check:** If a suggested fix adds more complexity than the problem warrants, prefer the simpler fix or note the trade-off explicitly.
+- **Valid `NO FINDINGS` Outcome:** If a change is genuinely clean, verified, and minimal, report `NO FINDINGS` plainly—never manufacture filler critiques.

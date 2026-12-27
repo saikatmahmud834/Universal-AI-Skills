@@ -243,3 +243,15 @@ Then synthesize the design system + detailed searches and implement.
 ## Before Delivering App UI
 
 Read `references/pro-rules.md` and run through its canonical Pre-Delivery Checklist (icon/visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility — scoped to native/mobile app UI such as iOS, Android, React Native, and Flutter). Also read `references/quick-reference.md` directly for the §1–§3 (CRITICAL + HIGH) final pass, or for full stack-agnostic rules on web and desktop UI.
+
+## Design Taste and Frontend Quality Guardrails
+
+*(Pure Markdown design rules; conceptual direction informed by `Leonxlnx/taste-skill`, MIT, commit `033b4aa63209` — no upstream scripts, fonts, images, or vendor libraries imported.)*
+
+Before finalizing any frontend or UI design, apply these quality checks:
+- **Intentional Aesthetic Direction:** Match visual tone, density, and contrast to the actual product audience and use case (readability vs conversion vs operational dashboard)—avoid generic default card-grid templates.
+- **Hierarchy & Restraint:** Establish one clear focal point per view, limit competing accent colors, use generous intentional whitespace, and keep typography scale disciplined.
+- **Cohesive Surface System:** Keep spacing, radii, borders, elevation, and icon weights consistent via design tokens/CSS variables instead of ad-hoc values.
+- **Realistic Copy & Data:** Test layouts with realistic text lengths, edge-case names, empty states, loading states, and error states—avoid sterile filler text.
+- **Responsive & Accessible Craft:** Verify mobile-first readability (small viewports and touch targets), keyboard focus visibility, semantic HTML, and sufficient text/background contrast.
+- **Purposeful Motion:** Use subtle, fast transitions only where they clarify state or spatial change; ensure content remains usable without scripts/animation and respect `prefers-reduced-motion`.

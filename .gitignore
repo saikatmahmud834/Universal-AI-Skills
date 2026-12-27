@@ -8,3 +8,14 @@ Thumbs.db
 *.swp
 *.bak
 *.tmp
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*.pfx
+google-services.json
+service-account*.json
+credentials*.json
+id_rsa*
+id_ed25519*

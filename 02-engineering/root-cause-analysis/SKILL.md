@@ -71,3 +71,10 @@ Report:
 
 ## Core Rule
 Follow evidence from symptom to cause. Verify the cause before changing code. Fix only what is necessary and preserve what works.
+
+## 9. Symptom, Trigger, and Blast-Radius Check
+
+- **Distinguish Three Layers:** Clearly separate the *symptom* (what broke visually/in logs), the *trigger* (the input/sequence that activated it), and the *root cause* (the flawed invariant or assumption that allowed it).
+- **Regression Proof First:** Capture a failing test or minimal deterministic reproduction before applying the fix whenever feasible.
+- **Blast-Radius Sweep:** After finding the root cause, search for sibling locations sharing the same flawed pattern, helper, or assumption.
+- **Preserve Falsified Hypotheses:** Note ruled-out causes briefly in the report so future engineers do not re-investigate dead ends.

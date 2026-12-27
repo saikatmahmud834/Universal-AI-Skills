@@ -247,3 +247,16 @@ The user works through Android and Termux. Do not assume access to a desktop env
 Phase 16 local checks are substantially complete, but hosted GitHub
 verification and branch protection remain pending. Do not mark the phase
 fully complete until hosted checks pass.
+## Update (2026-12-27): 10 New Clean-Room Skills + 20 Upgrades
+
+- **Baseline Commit:** `595d2a9` (`origin/main`)
+- **Inventory:** 158 indexed and verified `SKILL.md` files (`0` duplicates, `0` broken links, `0` unindexed)
+- **New Skills (10, each with `SOURCE.md`):**
+  - `01-core-ai/`: `claude-code-master-workflow`, `mcp-server-integration`, `hooks-and-automation`, `ai-coding-project-setup`
+  - `02-engineering/`: `codebase-exploration-mapping`, `multi-file-code-editing`, `domain-modeling`, `performance-optimization`, `documentation-and-adrs`
+  - `06-research/`: `multi-source-research-agent`
+- **Upgrades (20 items across 18 existing files):** Applied to `01-core-ai/` (6 files), `02-engineering/` (7 files), `04-security/` (3 files), and `11-design/` (2 files), preserving all prior content.
+- **License & Security Gate (7 audited repos):** Exact pinned SHAs recorded in `SOURCES.md`. `garrytan/gstack` (`34db7fa2473e`) excluded from copying (mixed Apache-2.0 notices in `NOTICE.md` and bundled scripts); `mksglu/context-mode` rejected (ELv2). Zero upstream scripts, hooks, fonts, images, or binaries imported.
+- **Verification:** Frontmatter, sidecar `SOURCE.md`, index parity, risky-file check, and secret scan all returned `0` issues.
+- **Security Hardening:** `.gitignore` expanded with `*.jks`, `*.keystore`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `google-services.json`, `service-account*.json`, `credentials*.json`, `id_rsa*`, `id_ed25519*`.
+- **Open Notes:** `04-security/cicd-pipeline-security` and `04-security/cicd-security` overlap slightly and remain preserved intact pending any future consolidation decision. Hosted CI checks / branch protection remain separate follow-ups.

@@ -59,3 +59,10 @@ Describe the behavior tested, tests added, implementation changed, commands exec
 
 ## Core Rule
 Test the behavior, implement the smallest solution, and refactor only while preserving verified results.
+
+## 10. Agent-Assisted TDD Safeguards
+
+- **Confirm Failure Reason:** In the Red step, inspect the actual failure message to prove the test fails for the *missing behavior*—not because of a typo, missing import, or broken fixture.
+- **Do Not Mock Away the Unit:** Avoid over-mocking internal logic until tests merely assert mock wiring. Test observable contracts and real invariants.
+- **Bug-Fix Lock-In:** When fixing a bug, keep the new regression test proving it fails before the patch and passes after.
+- **Deterministic & Fast Tests:** Eliminate wall-clock sleeps, live network calls, random ordering, and shared mutable global state from unit tests so AI loops can re-run them reliably.

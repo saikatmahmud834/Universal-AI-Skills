@@ -147,3 +147,17 @@ When another AI takes over:
 
 ## Core Rule
 Plan before substantial execution, recommend the best justified approach, track reality rather than assumptions, and leave a handoff that allows another AI to continue safely without starting over.
+
+## 11. Durable File-Based Planning Pattern
+
+*(Conceptual pattern informed by `OthmanAdi/planning-with-files`, MIT, commit `b8dcac4a502c` — pure Markdown, no scripts or hooks required.)*
+
+For complex, multi-session tasks, maintain a compact three-file workspace (e.g., inside a project notes directory):
+- **`task_plan.md`:** Goal, phases/checklist, current status, acceptance criteria, and key constraints.
+- **`findings.md`:** Verified discoveries, dead ends, source references, and error evidence (append rather than silently erasing past lessons).
+- **`progress.md`:** Chronological log of completed steps, commands verified, remaining risks, and the exact next action.
+
+Operating rules:
+- Re-read `task_plan.md` before starting a new phase or making major architectural choices.
+- Record failures and dead ends briefly so the next session or agent does not repeat them.
+- Decide explicitly whether these planning files belong in git history or `.gitignore` (never commit sensitive outputs or tokens).

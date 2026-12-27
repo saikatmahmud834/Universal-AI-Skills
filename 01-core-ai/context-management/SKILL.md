@@ -148,3 +148,11 @@ Exclude secrets and irrelevant personal information.
 - [ ] Privacy and secrets protected.
 - [ ] Current project state recorded.
 - [ ] Next action preserved.
+
+## 10. Context Engineering and Memory Hygiene
+
+- **Progressive Disclosure Tiers:** Keep always-loaded instructions tiny (repo map, rules, verify commands). Load specific skills on demand, and open deep reference docs only when directly needed.
+- **Signal-to-Token Discipline:** Summarize large logs and search results to the exact failing lines, counts, or decisions before carrying them forward—avoid flooding context with noise.
+- **Durable vs Ephemeral Memory:** Store lasting decisions, invariants, and conventions in version-controlled repo docs (`AGENTS.md`, ADRs, plans). Keep one-off scratch notes ephemeral and purge them after completion.
+- **Prevent Instruction Drift:** When a requirement or decision changes, update the single source of truth immediately and drop conflicting old summaries from active context.
+- **Milestone Reset:** After completing and verifying a major phase, write a short handoff state and start the next phase with fresh, minimal context.

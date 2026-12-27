@@ -70,3 +70,11 @@ A task is complete only when its acceptance criteria are met and the required ve
 
 ## Core Rule
 Understand, plan, inspect, implement, verify, and report. Preserve working code throughout.
+
+## 11. Spec-Driven and Incremental Agentic Delivery
+
+- **Spec -> Acceptance Criteria First:** Before coding from a spec or feature prompt, extract explicit acceptance criteria, edge cases, and non-goals (pair with `14-templates/technical-spec-template`). Call out contradictions or missing constraints before writing code.
+- **Incremental Vertical Delivery:** Implement one small, testable slice at a time instead of generating large unverified batches across many files.
+- **Per-Slice Verification:** Compile/lint/test each slice before starting the next. Keep working tree diffs small enough to inspect line by line.
+- **Checkpoint Discipline:** Summarize completed slices cleanly with verified evidence so progress survives session resets or handoffs.
+- **Spec Sync:** If implementation uncovers a necessary change to the original spec, pause, flag the trade-off, and update the spec/plan rather than diverging silently.

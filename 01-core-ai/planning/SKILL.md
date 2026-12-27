@@ -114,3 +114,10 @@ At the end, report:
 - [ ] Verification planned.
 - [ ] Approval requirements identified.
 - [ ] Completion report planned.
+
+## 10. Task Breakdown and Vertical Slices
+
+- **Vertical Slices over Layers:** Prefer thin end-to-end slices that deliver and verify real behavior early (instead of finishing all schemas, then all APIs, then all UI before testing anything).
+- **Explicit Out-of-Scope:** List what will *not* be changed in this task to prevent scope creep during implementation.
+- **Dependency Ordering:** Sequence tasks so blocking contracts, schemas, or safety checks land first, and independent tasks are clearly marked.
+- **Checkpoint Sizing:** Break work into small, commit-ready steps where each step has one concrete verification check and a clean rollback point.

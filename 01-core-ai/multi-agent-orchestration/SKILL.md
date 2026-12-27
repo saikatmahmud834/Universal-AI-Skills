@@ -166,3 +166,11 @@ Do not claim parallel execution if agents were not actually available or used.
 - [ ] Conflicts resolved with evidence.
 - [ ] Integration verified.
 - [ ] Final status reported accurately.
+
+## 10. AI Coding Agent Orchestration Protocols
+
+- **Budget & Stop Caps:** Set explicit limits on parallel agents, tool calls, and retry rounds before launching multi-agent work.
+- **Isolation for Writes:** Never let two agents edit the same files concurrently. Use separate branches/worktrees or strict file-ownership partitions; keep explorers and reviewers read-only.
+- **Independent Verification:** Pair an implementation agent with a fresh-context reviewer/verifier role when stakes are high (security, migrations, public APIs) to reduce blind spots.
+- **Structured Handoff Contracts:** Require sub-agents to return concise findings with exact file paths, line references, commands run, and verified vs inferred status—not raw transcripts.
+- **Single-Agent Fallback:** On constrained environments (e.g., Termux/mobile or small quotas), run the same roles sequentially (`Explore -> Plan -> Build -> Verify -> Review`) in one session.

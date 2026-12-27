@@ -125,3 +125,19 @@ In particular:
 
 When in doubt, preserve third-party notices and verify the upstream license
 and source revision before redistribution.
+## 2026-12-27 External Repository License and Security Audit
+
+All new and upgraded skill additions from this cycle are **original clean-room pure Markdown** (`zero` upstream scripts, hooks, packages, fonts, images, or binaries imported). Sidecar `SOURCE.md` files sit inside each of the 10 new skill directories.
+
+| Repository | Pinned Commit SHA | License & Copyright | Gate Verdict | Usage |
+|---|---|---|---|---|
+| `mattpocock/skills` | `688f28b1fffc` | MIT (`2026 Matt Pocock`) | PASS (Markdown concepts only) | Conceptual reference; `scripts/` excluded |
+| `addyosmani/agent-skills` | `702dac3bb228` | MIT (`2025 Addy Osmani`) | PASS (Markdown concepts only) | Conceptual reference; `scripts/`, `hooks/` excluded |
+| `cloudflare/security-audit-skill` | `ff8913ca9000` | MIT (`2025-2026 Cloudflare, Inc.`) | PASS (Markdown concepts only) | 6-phase audit methodology reference; Node scripts excluded |
+| `OthmanAdi/planning-with-files` | `b8dcac4a502c` | MIT (`2026 Ahmad Adi`) | PASS (Markdown pattern only) | 3-file planning pattern reference; scripts/hooks/packages excluded |
+| `Leonxlnx/taste-skill` | `033b4aa63209` | MIT (`2026 Leonxlnx`) + vendored `three.js` MIT | PASS (Markdown rules only) | Design taste guardrails reference; 716 scripts & 1,775 assets excluded |
+| `garrytan/gstack` | `34db7fa2473e` | MIT + `NOTICE.md` (Apache-2.0 derived files) | EXCLUDED from copying | Audited only; no files/scripts/text copied (mixed Apache-2.0 & tooling risks) |
+| `mksglu/context-mode` | N/A | Elastic License 2.0 (ELv2) | REJECTED | Incompatible with MIT library redistribution |
+
+### Bonus Overlap Note (Preserved)
+- `04-security/cicd-pipeline-security/SKILL.md` (GitHub Actions/PR safety focus) and `04-security/cicd-security/SKILL.md` (general pipeline gates) overlap slightly; both are preserved intact pending any future consolidation decision.

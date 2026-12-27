@@ -118,3 +118,10 @@ Never fabricate test results, logs, screenshots, build success, or external conf
 - [ ] Security and data integrity considered.
 - [ ] Failures investigated rather than hidden.
 - [ ] Completion claims match the evidence.
+
+## 10. Autonomous Testing and Verification Loops
+
+- **Machine-Checkable Exit Criteria:** Whenever possible, express "done" as concrete checks (test suite exit code 0, schema/link checker passing, clean diff, zero secret hits) rather than vague prose.
+- **Narrow-to-Broad Order:** Run the fastest, most targeted test first while iterating, then broaden to integration/lint/build checks before final sign-off.
+- **Anti-Hallucination Rule:** Report exact command results and counts from the latest run. If a check could not be run (e.g., missing tool on Termux), state that clearly as **Not Run**.
+- **Retry Circuit Breaker:** If an automated fix-and-verify loop fails twice on the same root error, halt patching and switch to structured root-cause analysis (`02-engineering/root-cause-analysis`) or ask the user.

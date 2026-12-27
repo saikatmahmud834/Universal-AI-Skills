@@ -319,3 +319,18 @@ Never claim that a skill is installed or loaded unless its actual files have bee
 | Short Film Writing | 09-scriptwriting/short-film-writing/SKILL.md | Available |
 | TV and Web Series Writing | 09-scriptwriting/tv-web-series-writing/SKILL.md | Available |
 | Visual Storytelling | 09-scriptwriting/visual-storytelling/SKILL.md | Available |
+
+## Newly Added Verified Skills (2026-12-27)
+
+| Skill | Path | Status |
+|---|---|---|
+| Claude Code Master Workflow | 01-core-ai/claude-code-master-workflow/SKILL.md | Available |
+| MCP Server Integration | 01-core-ai/mcp-server-integration/SKILL.md | Available |
+| Hooks and Automation | 01-core-ai/hooks-and-automation/SKILL.md | Available |
+| AI Coding Project Setup | 01-core-ai/ai-coding-project-setup/SKILL.md | Available |
+| Codebase Exploration and Mapping | 02-engineering/codebase-exploration-mapping/SKILL.md | Available |
+| Multi-File Code Editing | 02-engineering/multi-file-code-editing/SKILL.md | Available |
+| Domain Modeling | 02-engineering/domain-modeling/SKILL.md | Available |
+| General Performance Optimization | 02-engineering/performance-optimization/SKILL.md | Available |
+| Documentation and ADRs | 02-engineering/documentation-and-adrs/SKILL.md | Available |
+| Multi-Source Research Agent | 06-research/multi-source-research-agent/SKILL.md | Available |

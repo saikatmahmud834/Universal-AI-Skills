@@ -76,3 +76,11 @@ Report:
 
 ## Core Rule
 Diagnose first. Change the smallest possible surface. Verify the actual result. Preserve everything that already works.
+
+## 9. AI Agent Debugging Protocol
+
+- **Resist Shotgun Editing:** Never change multiple unrelated lines hoping the error disappears. Keep edits reversible and single-hypothesis.
+- **Hypothesis Log:** Maintain a brief list of candidate causes (`Hypothesis | Evidence For/Against | Next Check`) and eliminate the cheapest ones first.
+- **Binary-Search Isolation:** Narrow failing inputs, commit ranges (`git bisect`), or code paths in half until the smallest reproducible trigger is isolated.
+- **Two-Strike Escalation:** If two targeted fixes fail to resolve the same symptom, stop editing and execute a full causal trace (`02-engineering/root-cause-analysis`).
+- **Clean Up Instrumentation:** Remove temporary debug prints, mock overrides, and scratch files before finalizing the diff.

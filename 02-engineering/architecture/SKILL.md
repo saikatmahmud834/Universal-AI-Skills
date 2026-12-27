@@ -142,3 +142,10 @@ Keep diagrams consistent with the actual implementation.
 - [ ] Tradeoffs documented.
 - [ ] Testing strategy defined.
 - [ ] Architecture matches implementation.
+
+## 10. Codebase Design and Changeability
+
+- **Deep Modules, Narrow Interfaces:** Hide complexity behind small, clear module interfaces rather than scattering thin pass-through layers across many files.
+- **Design for Deletion & Replacement:** Keep external vendors, frameworks, and AI-tool-specific adapters isolated behind thin boundaries so they can be swapped without rewriting core logic.
+- **Avoid Speculative Generalization:** Build for confirmed requirements and clear extension seams—not hypothetical future scale.
+- **Second-Option Check:** For costly architectural choices, briefly compare at least one simpler alternative and record the final trade-off as an ADR (`02-engineering/documentation-and-adrs`).

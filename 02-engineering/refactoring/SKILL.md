@@ -76,3 +76,10 @@ Report:
 
 ## Core Rule
 Improve structure without unnecessary behavior changes. Make the smallest maintainable refactor and verify that existing functionality still works.
+
+## 10. Code Simplification and Complexity Reduction
+
+- **Subtract Before Adding:** Look for dead code, unused flags, duplicate helpers, and redundant wrappers to remove before introducing new abstractions.
+- **Flatten Complexity:** Replace deep nesting with early returns, clear guard clauses, and cohesive named steps—only extract a helper when it genuinely improves clarity or removes real duplication.
+- **Strict Behavior Parity:** Keep refactoring separate from feature or bug-fix edits whenever possible so diffs stay easy to verify and revert.
+- **Readability Over Cleverness:** Favor explicit, boring code that future humans and AI agents can trace accurately over terse one-liners or premature generic frameworks.

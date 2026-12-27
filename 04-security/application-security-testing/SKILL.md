@@ -57,3 +57,10 @@ description: Test applications for security weaknesses using threat modeling, st
 
 ## Core Rule
 Use authorized testing, evidence-based findings, minimal remediation, and repeatable verification.
+
+## 9. Evidence-Based Finding Validation
+
+- **Proof of Reachability:** Record the exact entry point, data flow, precondition, and affected boundary for every reported vulnerability.
+- **Filter False Positives:** Distinguish safe defaults, test-only fixtures, and dead code from production-reachable flaws before raising blocker findings.
+- **Isolated Testing Only:** Never run untrusted exploit payloads or third-party scanners directly against production systems or host machines containing real secrets.
+- **Boundary & Negative Cases:** Explicitly test unauthenticated access, cross-tenant IDs (IDOR), malformed payloads, missing headers, expired tokens, and oversized inputs.

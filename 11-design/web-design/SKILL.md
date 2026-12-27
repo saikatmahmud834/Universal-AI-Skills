@@ -94,3 +94,12 @@ Avoid desktop-only thinking, unclear navigation, generic placeholder content, un
 
 ## Quality Gate
 Users must be able to understand the website's purpose, find essential information, complete core tasks, and access content across supported devices and input methods.
+
+## 9. Independent Design Review (EGM)
+
+Run a detached, **Evidence-Grounded** design critique as a separate pass after building (never while actively coding the layout):
+1. **First-Impression Clarity:** Within 3 seconds, is it clear what the page is, who it serves, and what the primary action is?
+2. **State & Viewport Audit:** Check mobile, tablet, and desktop widths plus empty, loading, error, long-text, and keyboard-focus states.
+3. **Visual Consistency & Anti-Slop Check:** Flag inconsistent spacing, weak contrast, redundant boxes/borders, cluttered copy, overcrowded hero sections, or distracting decoration.
+4. **Accessibility & Performance Check:** Confirm readable font sizes, tap target spacing, alt/ARIA essentials, and no heavy blocking media that slows mobile users.
+5. **Severity-Ranked Output:** Label each finding as `Blocker` (broken/unusable/inaccessible), `Should` (clear UX or visual craft defect), or `Nit` (minor polish). Report exact element/state evidence and concrete fixes—or state `NO FINDINGS` if the design genuinely passes.

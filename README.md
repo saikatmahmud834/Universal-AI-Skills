@@ -73,3 +73,10 @@ Before using or redistributing it:
 ## Project Status
 
 The repository contains 14 skill domains. The exact number of valid, indexed, and fully verified skills must be established by the library-wide audit. See `AI-HANDOFF.md` for phase history and remaining work.
+## Current Library Status (2026-12-27)
+
+- **Total Verified Skills:** 158 (148 preserved + 10 new clean-room skills)
+- **Upgrades Applied:** 20 planned improvements integrated across 18 existing `SKILL.md` files
+- **Rejected / Excluded Proposals:** 6 (including `mksglu/context-mode` due to ELv2)
+- **Format & Safety:** Pure Markdown additions, zero upstream scripts/hooks/fonts/images imported, mobile/Termux-compatible
+- **Provenance & Licensing:** See `SOURCES.md` and per-skill `SOURCE.md` sidecars inside each newly added skill directory
