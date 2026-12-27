@@ -1,0 +1,792 @@
+{
+  "01-core-ai/ai-coding-project-setup/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/caveman/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/JuliusBrussee/skills/tree/main/skills/caveman",
+    "copyright": "Julius Brussee (community-inspired adaptation; source repo declares MIT)"
+  },
+  "01-core-ai/claude-code-master-workflow/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/context-management/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/handoff/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/hooks-and-automation/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/humanizer/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/karpathy-guidelines/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/multica-ai/andrej-karpathy-skills",
+    "copyright": "Forrest Chang and contributors (independently written adaptation; standalone LICENSE file not verified)"
+  },
+  "01-core-ai/mcp-server-integration/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/multi-agent-orchestration/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/planning/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/project-planning-handoff/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/reasoning/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "01-core-ai/verification/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/architecture/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/code-review/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/codebase-exploration-mapping/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/debugging/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/documentation-and-adrs/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/domain-modeling/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/multi-file-code-editing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/performance-optimization/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/refactoring/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/root-cause-analysis/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/superpowers/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/surgical-code-repair/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "02-engineering/tdd/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "03-android/android-performance/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "03-android/android-security/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "03-android/android-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "03-android/jetpack-compose/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "03-android/kotlin/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "03-android/room-database/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "03-android/workmanager/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/application-security-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/authentication-authorization/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/cicd-pipeline-security/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/cicd-security/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/dependency-supply-chain/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/git-repository-security/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/incident-response/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/privacy-data-protection/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/secrets-protection/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/secure-coding/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/security-audit-compliance/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/threat-modeling/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/vulnerability-assessment/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/api-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/end-to-end-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/integration-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/performance-load-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/regression-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/test-automation/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/test-coverage-quality-gates/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "05-testing/unit-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/academic-research/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/competitive-analysis/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/data-research/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/deep-research/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/evidence-based-decision-making/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/fact-checking/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/market-research/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/multi-source-research-agent/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/osint-research/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/scientific-literature-review/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/source-verification/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/technical-research/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "06-research/web-research/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/academic-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/business-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/copywriting/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/creative-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/documentation-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/editing-proofreading/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/newsletter-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/professional-email-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/proposal-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/report-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/resume-cover-letter/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/seo-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/social-media-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/technical-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "07-writing/ux-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/character-development/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/continuity-canon-management/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/dialogue-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/emotional-storytelling/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/narrative-point-of-view/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/plot-development/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/scene-setting-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/storytelling-fundamentals/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/suspense-and-tension/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "08-storytelling/worldbuilding/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/action-thriller-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/animation-scriptwriting/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/comedy-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/documentary-scriptwriting/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/game-narrative-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/podcast-audio-drama/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/scene-construction/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/screen-character-dialogue/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/screenplay-adaptation/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/screenplay-formatting/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/screenwriting-fundamentals/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/script-treatment-pitch/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/short-film-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/tv-web-series-writing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "09-scriptwriting/visual-storytelling/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/business-growth-scaling/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/business-model-design/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/business-planning/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/business-strategy/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/competitive-strategy/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/market-research-analysis/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/operations-management/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/product-management/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/project-management/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "10-business/startup-validation/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/accessibility-design/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/brand-identity/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/design-fundamentals/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/design-systems/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/figma-workflow/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/graphic-design/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/mobile-app-design/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/presentation-design/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/ui-ux-pro-max/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "11-design/web-design/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/data-analysis-fundamentals/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/data-cleaning-wrangling/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/data-visualization/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/experimentation-ab-testing/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/feature-engineering/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/machine-learning-workflows/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/model-evaluation-monitoring/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/sql-data-workflows/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/statistics-inference/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "12-data-science/time-series-forecasting/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/decision-making-frameworks/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/goal-setting-execution/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/habit-energy-systems/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/meeting-communication-efficiency/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/personal-knowledge-management/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/prioritization-planning/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/task-management/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/time-management-focus/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/weekly-review-reflection/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "13-productivity/workflow-automation/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/ai-handoff-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/decision-record-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/documentation-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/meeting-notes-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/project-planning-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/prompt-workflow-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/report-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/research-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/review-checklist-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "14-templates/technical-spec-template/SKILL.md": {
+    "license": "MIT",
+    "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
+    "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  }
+}
