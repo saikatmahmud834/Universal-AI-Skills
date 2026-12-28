@@ -83,5 +83,13 @@ Avoid too many fonts, inconsistent alignment, low-resolution images, weak contra
 ## Deliverables
 Provide creative direction, composition rationale, palette, typography, asset licensing notes, final dimensions, export settings, and editable source format when requested.
 
+## Anti-Patterns & Common Mistakes
+- Cramming full paragraphs onto a small card.
+- Busy gradients/shadows killing text contrast.
+- Missing safe margins or print bleed.
+
+## Worked Example
+Thumbnail layout: 1 focal subject + <=4 high-contrast words + clean breathing room; verify legibility at 120px wide.
+
 ## Quality Gate
 Confirm that the graphic communicates the intended message, remains legible at its actual size, uses appropriately licensed assets, and satisfies its digital or print production requirements.

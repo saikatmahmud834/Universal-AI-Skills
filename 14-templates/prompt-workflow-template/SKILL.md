@@ -65,6 +65,11 @@ Output Format:
 - **Failure Mode:** [e.g., Hallucinated citations] -> **Guardrail:** [Require source verification or `Unverified` tag]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Model-locked syntax:** Relying on undocumented vendor tags when a plain prompt works everywhere.
+- **Undefined missing-data rule:** Failing to say "mark `TBD` or ask" (triggers hallucinations).
+- **Subjective rubric:** Using "make it great" instead of testable pass/fail criteria.
+
 ## Quality Checklist
 - [ ] Prompt works cleanly without model-specific tricks.
 - [ ] Inputs, constraints, and output format are unambiguous.

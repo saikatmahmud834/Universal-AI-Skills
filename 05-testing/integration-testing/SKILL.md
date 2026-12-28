@@ -5,6 +5,9 @@ description: Verify that connected modules, databases, services, queues, and ext
 
 # Integration Testing
 
+## When to Use
+When verifying real boundaries across services, repositories, queues, migrations, and DB constraints.
+
 ## 1. Objective
 Find defects at boundaries between components that isolated unit tests cannot detect.
 
@@ -54,6 +57,13 @@ Test:
 - Inspect request, response, and state transitions.
 - Separate configuration failures from application defects.
 - Apply minimal corrections.
+
+## Anti-Patterns & Common Mistakes
+- Mocking the very database/adapter you claim to integrate.
+- Shared mutable test DB state leaking order-dependent flakes.
+
+## Worked Example
+Test `OrderRepo.create()` against real temp Postgres/SQLite container verifying unique constraint rollback & transaction atomicity.
 
 ## 9. Verification
 - Run focused integration tests.

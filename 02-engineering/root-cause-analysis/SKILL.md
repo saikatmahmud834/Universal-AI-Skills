@@ -41,6 +41,13 @@ description: Identify and verify the underlying causes of technical failures ins
 - Do not suppress errors, weaken tests, or disable safeguards.
 - Request approval before destructive or irreversible remediation.
 
+## Anti-Patterns & Common Mistakes
+- Blaming individuals instead of fixing missing guardrails.
+- Stopping at the first symptom ('restarted pod, closed').
+
+## Worked Example
+5-Whys: Job failed -> OOM -> loaded full CSV -> no stream limit -> missing batch test; Fix: streaming + memory alert.
+
 ## 6. Verify Causality
 - Confirm the proposed cause explains the original failure.
 - Apply the minimal correction.

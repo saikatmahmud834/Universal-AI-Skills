@@ -5,6 +5,9 @@ description: Manage long-running conversations, project context, memory, decisio
 
 # Context Management
 
+## When to Use
+When trimming, summarizing, or checkpointing long sessions so key constraints and files stay sharp.
+
 ## Purpose
 
 Preserve the information necessary to continue work accurately across long conversations, context limits, sessions, and agent handoffs.
@@ -138,6 +141,13 @@ Exclude secrets and irrelevant personal information.
 8. Never invent memories or previous actions.
 9. System instructions and safety requirements take priority.
 
+## Anti-Patterns & Common Mistakes
+- Stuffing whole huge logs until constraints fall out of context.
+- Losing negations, file paths, or exact error messages in summaries.
+
+## Worked Example
+Checkpoint: keep active goal, modified paths, test results, decisions, and next step; drop raw repetitive logs.
+
 ## Quick Checklist
 
 - [ ] Important requirements captured.
@@ -149,7 +159,7 @@ Exclude secrets and irrelevant personal information.
 - [ ] Current project state recorded.
 - [ ] Next action preserved.
 
-## 10. Context Engineering and Memory Hygiene
+## 11. Context Engineering and Memory Hygiene
 
 - **Progressive Disclosure Tiers:** Keep always-loaded instructions tiny (repo map, rules, verify commands). Load specific skills on demand, and open deep reference docs only when directly needed.
 - **Signal-to-Token Discipline:** Summarize large logs and search results to the exact failing lines, counts, or decisions before carrying them forward—avoid flooding context with noise.

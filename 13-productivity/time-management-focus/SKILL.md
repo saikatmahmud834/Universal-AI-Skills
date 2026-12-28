@@ -5,6 +5,9 @@ description: "Protect deep focus and realistic execution using time blocking, en
 
 # Time Management and Focus
 
+## When to Use
+When protecting deep-work blocks, cutting context switching, and realistic time-boxing. **When not to use:** Automating repetitive tool steps (`workflow-automation`).
+
 Use this skill when designing a daily/weekly schedule, struggling with distractions or constant interruptions, estimating how long tasks take, or balancing deep analytical/creative work with routine admin.
 
 ## Core Principles
@@ -59,6 +62,9 @@ Combat the planning fallacy:
 - Scheduling 8 hours of uninterrupted deep work (unrealistic for most humans).
 - Spending break time on high-stimulation feeds that worsen fatigue instead of restoring focus.
 - Using tight rigid blocks with zero buffer so one 10-minute delay ruins the rest of the day.
+
+## Worked Example
+09:00–10:30 Deep Block (notifications off): draft spec. 10:30–11:00 Batch: email/chat. 11:00+ Review/meetings.
 
 ## Completion Checklist
 

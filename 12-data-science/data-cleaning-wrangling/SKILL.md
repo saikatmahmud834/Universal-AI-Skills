@@ -5,6 +5,9 @@ description: "Reproducible data cleaning, schema validation, missing-value handl
 
 # Data Cleaning and Wrangling
 
+## When to Use
+When fixing missing values, duplicates, schema mismatches, outliers, encoding, and timezone issues before analysis or modeling. **When not to use:** Selecting final chart types (`data-visualization`).
+
 Use this skill when preparing messy raw datasets for analysis, reporting, SQL modeling, or machine learning, or when building repeatable validation and transformation steps.
 
 ## Core Principles
@@ -72,6 +75,9 @@ Summarize:
 - Filling missing numeric measurements with `0` when `0` means a real measurement.
 - Mixing currencies, timezones, or decimal separators without explicit conversion.
 - Using non-reproducible manual spreadsheet edits with no audit trail.
+
+## Worked Example
+**Illustrative Example — Clean Audit Log:** Raw rows: 50,000 -> drop exact dupes (49,210) -> flag 140 negative prices for review (never silently zero them) -> coerce UTC timestamps -> save cleaned table separately from raw source.
 
 ## Completion Checklist
 

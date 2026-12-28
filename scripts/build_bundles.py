@@ -21,7 +21,7 @@ BRANCH = "main"
 RAW_BASE = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/{BRANCH}"
 
 # Keep each bundle compact so web AI browse tools don't truncate content.
-MAX_BUNDLE_BYTES = 24_000
+MAX_BUNDLE_BYTES = 23_000
 
 BUNDLE_GROUPS: List[Tuple[str, str, List[str]]] = [
     ("01-core-ai", "Core AI & Orchestration", ["01-core-ai"]),

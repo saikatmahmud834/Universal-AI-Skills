@@ -5,6 +5,9 @@ description: Secure software dependencies, build inputs, package sources, and re
 
 # Dependency and Supply Chain Security
 
+## When to Use
+When auditing lockfiles, CVEs, typosquatting, transitive packages, licenses, and upgrade safety.
+
 ## 1. Dependency Inventory
 - Identify direct and transitive dependencies.
 - Inspect package manifests, lockfiles, repositories, and versions.
@@ -55,3 +58,15 @@ Report affected packages, versions, advisory references, severity, remediation, 
 
 ## Core Rule
 Trust dependencies only after reviewing their source, integrity, maintenance, and security impact.
+
+## Anti-Patterns & Common Mistakes
+- Blindly installing unmaintained or typo-named packages.
+- Deleting lockfiles or skipping hash verification in CI.
+
+## Worked Example
+Upgrade check: pin exact lockfile -> inspect changelog/diff -> run `npm audit`/OSV check -> verify CI & smoke tests.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

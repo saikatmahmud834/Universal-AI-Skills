@@ -5,11 +5,21 @@ description: Design and review secure identity verification, session management,
 
 # Secure Authentication and Authorization
 
+## When to Use
+When implementing or reviewing login, sessions, JWT/OAuth, MFA, RBAC, and object-level access checks.
+
 ## 1. Separate Authentication and Authorization
 - Authentication establishes who or what is making a request.
 - Authorization determines which actions that identity may perform.
 - Never treat successful authentication as automatic permission for every action.
 - Enforce authorization at the trusted service or data boundary.
+
+## Anti-Patterns & Common Mistakes
+- Relying on client-side hidden buttons for authz.
+- Accepting `alg: none`, hardcoded JWT secrets, or missing expiry.
+
+## Worked Example
+Server rule: check `order.owner_id == req.user.id || role=='admin'` on every read/write—never trust client `role` flags.
 
 ## 2. Identity Verification
 - Use established identity protocols and maintained libraries.

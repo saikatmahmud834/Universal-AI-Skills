@@ -40,3 +40,15 @@ Represent business rules accurately in software so invalid states are hard to ex
 
 - Write focused tests for invalid states, boundary values, duplicate operations (idempotency), and illegal state transitions.
 - Walk through 2–3 real-world edge scenarios (refund after partial shipment, concurrent update, timezone rollover) to stress-test the model.
+
+## Anti-Patterns & Common Mistakes
+- Primitive obsession (bare strings/ints everywhere).
+- Allowing impossible states via loose independent booleans.
+
+## Worked Example
+Invariant: `OrderStatus` allows `Draft -> Paid -> Shipped` only; `Money(amount, currency)` blocks adding USD + BDT.
+
+## Verification Checklist
+- [ ] Scope, assumptions, and constraints are stated clearly.
+- [ ] Changes or recommendations stay minimal, safe, and reversible.
+- [ ] Verification reports exact evidence and labels unverified checks honestly.

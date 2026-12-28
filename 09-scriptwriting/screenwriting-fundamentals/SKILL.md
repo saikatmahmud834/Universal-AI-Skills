@@ -5,6 +5,9 @@ description: Develop original film, television, and short-film screenplays using
 
 # Screenwriting Fundamentals
 
+## When to Use
+When shaping loglines, act structure, character wants, and visual-first film/series stories.
+
 ## 1. Purpose
 
 Help writers develop compelling screenplays from initial concepts through complete drafts.
@@ -66,6 +69,13 @@ Every important scene should accomplish at least one meaningful task:
 7. Review structure and character motivation.
 8. Revise dialogue and action.
 9. Perform a continuity and formatting review.
+
+## Anti-Patterns & Common Mistakes
+- Passive protagonist reacting only until Act 3.
+- Plot driven by speeches instead of visible choices.
+
+## Worked Example
+Logline: 'When a fired ferry mechanic spots a smuggling rig, she must hijack her own boat before dawn to clear her crew.'
 
 ## 7. Quality Checklist
 

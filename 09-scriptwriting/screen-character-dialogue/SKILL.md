@@ -5,6 +5,9 @@ description: Create distinctive screen characters and natural, purposeful dialog
 
 # Screen Character and Dialogue
 
+## When to Use
+When sharpening character-specific spoken lines, subtext, rhythm, and playable action beats.
+
 ## 1. Purpose
 
 Develop believable characters with distinct voices, clear motivations, meaningful relationships, and dialogue that serves dramatic action.
@@ -93,6 +96,13 @@ Track:
 - Important promises and decisions.
 
 Characters must not suddenly know information they have not learned.
+
+## Anti-Patterns & Common Mistakes
+- Characters stating their trauma directly on-the-nose.
+- Long essay speeches nobody could say in one breath.
+
+## Worked Example
+`TARIQ`: (staring at the cold plate) 'I didn't miss the train. I let it leave.' (subtext beats 'I feel guilty').
 
 ## 8. Quality Checklist
 

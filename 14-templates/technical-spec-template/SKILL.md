@@ -79,6 +79,11 @@ description: "Technical specification and RFC template for designing features, A
 - [Question — Owner — Target resolution date]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **No non-goals:** Omitting explicit exclusions and letting architecture balloon mid-build.
+- **Happy-path only:** Leaving timeouts, partial failures, and fail-closed defaults unspecified.
+- **No rollback plan:** Shipping destructive migrations with zero safe reversal path.
+
 ## Quality Checklist
 - [ ] Goals and non-goals are clearly bounded.
 - [ ] Error handling and edge cases are specified (including fail-closed defaults where security applies).

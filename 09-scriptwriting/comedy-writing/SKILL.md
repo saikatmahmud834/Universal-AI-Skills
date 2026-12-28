@@ -5,6 +5,9 @@ description: Write comedic screenplays, scenes, characters, dialogue, visual gag
 
 # Comedy Writing
 
+## When to Use
+When scripting jokes, setups/payoffs, comic escalations, banter, or comedic scenes.
+
 ## 1. Purpose
 
 Create original comedy that emerges naturally from characters, situations, conflict, and timing.
@@ -75,6 +78,13 @@ Maintain consistency in:
 - Audience expectations.
 
 Avoid stereotypes and humor that relies on demeaning protected groups.
+
+## Anti-Patterns & Common Mistakes
+- Explaining the joke after the punchline.
+- Forced random quips disconnected from character flaw.
+
+## Worked Example
+Rule of 3: He packs 'flashlight, spare boots, and his lawyer's divorce brochure—just in case we survive.'
 
 ## 8. Quality Checklist
 

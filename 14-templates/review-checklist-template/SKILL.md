@@ -59,6 +59,11 @@ description: "Reusable review and checklist template for code reviews, pull requ
 - [Command run + concise actual result]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Rubber-stamp ticking:** Marking `[x]` without actually inspecting the file or command output.
+- **Flat severity:** Mixing style nits and security blockers with equal priority.
+- **Hiding skipped checks:** Leaving unrun tests unmarked instead of labeling `UNVERIFIED`.
+
 ## Quality Checklist
 - [ ] Every checked item is backed by real inspection or command output.
 - [ ] Severity levels clearly separate blockers from minor style suggestions.

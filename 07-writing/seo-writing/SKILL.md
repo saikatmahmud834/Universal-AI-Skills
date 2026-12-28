@@ -5,6 +5,9 @@ description: Create useful, search-focused content that satisfies user intent, d
 
 # SEO Writing
 
+## When to Use
+When writing search-intent-matched articles with clean headings, helpful answers, and natural keywords.
+
 ## 1. Understand Search Intent
 - Identify the target audience and search query.
 - Determine whether intent is informational, navigational, commercial, or transactional.
@@ -39,6 +42,13 @@ description: Create useful, search-focused content that satisfies user intent, d
 - Add useful internal links.
 - Write descriptive image alternative text.
 - Use structured data only when accurate and supported.
+
+## Anti-Patterns & Common Mistakes
+- Robotic keyword stuffing hurting human readability.
+- Thin AI fluff rewording SERPs with zero original depth.
+
+## Worked Example
+Direct answer in first 2 lines -> H2s matching real user sub-questions -> internal links -> concise FAQ.
 
 ## 6. Content Quality
 - Provide original value.

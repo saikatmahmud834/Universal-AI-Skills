@@ -125,6 +125,9 @@ Select methods according to project complexity and organizational needs.
 9. Status reports.
 10. Acceptance and closure report.
 
+## Worked Example
+**Illustrative Example — RAID Risk Row:** Risk: Payment sandbox keys delayed. Impact: High (blocks QA). Owner: Ops Lead. Mitigation: Mock adapter for dev tests; escalate if unissued by Day 5.
+
 ## Quality Checklist
 - [ ] Project objectives are measurable.
 - [ ] Scope and exclusions are clear.

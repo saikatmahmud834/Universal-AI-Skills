@@ -5,6 +5,9 @@ description: "Run a structured 30-to-45-minute weekly review to clear open loops
 
 # Weekly Review and Reflection
 
+## When to Use
+When closing the week by clearing open loops, measuring real progress, and setting next week's top 3. **When not to use:** Mid-day urgent task triage (`prioritization-planning`).
+
 Use this skill when closing out a week or work sprint, feeling scattered or behind across many projects, clearing accumulated messages/notes/tasks, or preparing a calm, focused plan for the upcoming week.
 
 ## Core Principles

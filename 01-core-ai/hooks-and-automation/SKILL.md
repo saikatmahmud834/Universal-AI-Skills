@@ -5,6 +5,9 @@ description: Design safe, idempotent AI agent lifecycle hooks and repo automatio
 
 # Hooks and Automation
 
+## When to Use
+When configuring deterministic pre/post hooks (lint, format, test, secret-scan) to enforce guardrails automatically.
+
 ## Purpose
 
 Use lightweight lifecycle hooks and deterministic automation to catch predictable mistakes (secret leaks, broken indexes, formatting drift, destructive commands) while keeping core repository policy independent of any single AI tool.
@@ -42,3 +45,15 @@ Use lightweight lifecycle hooks and deterministic automation to catch predictabl
 - **Claude Code hooks:** Wrap existing repo scripts inside thin `PreToolUse`, `PostToolUse`, or `Stop` hook entries; keep config reviewed in version control.
 - **Git hooks / CI:** Reuse the same check script in `.githooks/` or CI workflows so human and agent edits pass identical gates.
 - **Agents without hook support:** Run the documented verification checklist explicitly at session start and before finishing.
+
+## Anti-Patterns & Common Mistakes
+- Putting 5-minute full builds in pre-commit (devs bypass it).
+- Silent `|| true` hooks hiding real security failures.
+
+## Worked Example
+Hook: `pre-commit` runs fast secret scan + staged lint; fails closed on block; slow E2E stays in CI.
+
+## Verification Checklist
+- [ ] Scope, assumptions, and constraints are stated clearly.
+- [ ] Changes or recommendations stay minimal, safe, and reversible.
+- [ ] Verification reports exact evidence and labels unverified checks honestly.

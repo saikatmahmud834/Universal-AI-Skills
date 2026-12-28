@@ -5,6 +5,9 @@ description: "Run leaner meetings and clearer async updates using written agenda
 
 # Meeting and Communication Efficiency
 
+## When to Use
+When preparing agendas, running crisp meetings, or converting chats into async updates with owners/dates. **When not to use:** Long formal reports (`07-writing/report-writing`).
+
 Use this skill when deciding whether a meeting is necessary, preparing a tight agenda, summarizing outcomes and action items, writing concise async status updates, or trimming bloated calendars.
 
 ## Core Principles
@@ -64,6 +67,9 @@ Audit calendars regularly:
 - Recording action items without a single named owner or deadline ("team will look into it").
 - Burying a decision ask at the bottom of a 5-paragraph message.
 - Inviting 10 people when only 3 are needed to decide.
+
+## Worked Example
+Async replace: 'Need decision on API timeout (5s vs 10s) by Thu 14:00. Rec: 5s + retry. Reply only if blocked.'
 
 ## Completion Checklist
 

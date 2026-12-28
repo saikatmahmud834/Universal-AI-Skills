@@ -5,6 +5,10 @@ description: "Reusable technical and project documentation template covering REA
 
 # Documentation Template
 
+## Scope & Disambiguation
+- **Use this skill for:** Copying a clean fill-in-the-blank documentation template structure.
+- **Do not confuse with / See also:** `07-writing/documentation-writing` (clarity/editing craft) or `02-engineering/documentation-and-adrs` (engineering ADRs).
+
 ## When to Use
 - Creating or updating a `README.md`, user guide, setup guide, or operational runbook.
 - Documenting architecture, configuration, or repeatable procedures.
@@ -71,6 +75,11 @@ description: "Reusable technical and project documentation template covering REA
 ## Contributing & Maintenance
 - [How to validate changes, run tests, and submit updates]
 ```
+
+## Anti-Patterns & Common Mistakes
+- **Placeholder drift:** Publishing unverified paths, invented CLI flags, or commands never run cleanly.
+- **Real credentials in examples:** Leaving real keys or emails instead of `YOUR_API_KEY` placeholders.
+- **Skipping troubleshooting:** Omitting the top 2–3 real failure symptoms and exact fixes.
 
 ## Quality Checklist
 - [ ] All paths, names, and commands match real files.

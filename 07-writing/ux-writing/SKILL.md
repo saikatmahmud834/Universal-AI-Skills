@@ -5,6 +5,9 @@ description: Write concise, accessible, consistent interface text that helps use
 
 # UX Writing
 
+## When to Use
+When writing microcopy—buttons, labels, empty states, onboarding, tooltips, and recovery-focused errors.
+
 ## 1. Understand the User Journey
 - Identify the user, task, and interface context.
 - Understand what the user needs at each step.
@@ -63,3 +66,15 @@ Check readability, accessibility, localization, and behavior consistency.
 
 ## Core Rule
 Every interface message should help users understand what is happening and what they can do next.
+
+## Anti-Patterns & Common Mistakes
+- Blaming the user ('Invalid input!') with no fix path.
+- Ambiguous buttons ('Submit'/'OK') instead of clear verbs ('Delete project').
+
+## Worked Example
+Before: 'Error 409.' After: 'That email already has an account. Sign in or reset your password.'
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

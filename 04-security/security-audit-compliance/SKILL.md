@@ -5,6 +5,9 @@ description: Assess security controls, policies, technical evidence, and complia
 
 # Security Audit and Compliance
 
+## When to Use
+When executing structured control reviews, mapping evidence to requirements, and tracking remediation owners.
+
 ## 1. Define Audit Scope
 - Identify systems, repositories, applications, and environments.
 - Establish the applicable policies and requirements.
@@ -88,3 +91,10 @@ For deep repository security audits, track work explicitly across six phases:
 **Environment Safety:**
 - Run dynamic inspection or untrusted-repository tooling only inside an isolated container or VM—never directly on a host holding personal keys or credentials.
 - On single-agent or constrained environments (e.g., Termux), execute the six phases sequentially instead of spawning large parallel sub-agent fleets.
+
+## Anti-Patterns & Common Mistakes
+- Marking controls 'Compliant' without inspected evidence.
+- Hiding unresolved Critical items behind summary scores.
+
+## Worked Example
+Finding row: `ID | Severity | Control | Evidence (file:line) | Owner | Due | Status (Open/Verified/Accepted Risk)`.

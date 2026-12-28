@@ -5,6 +5,9 @@ description: Build maintainable automated test workflows with deterministic exec
 
 # Test Automation
 
+## When to Use
+When building reliable, deterministic CI test runners, fixtures, retries policy, and artifact reporting.
+
 ## 1. Automation Strategy
 - Identify repetitive and high-value test scenarios.
 - Choose suitable tools for the application and test layer.
@@ -62,3 +65,15 @@ Report automated scenarios, environment, execution status, failures, flaky behav
 
 ## Core Rule
 Automate valuable checks without sacrificing determinism, security, or diagnostic quality.
+
+## Anti-Patterns & Common Mistakes
+- Masking real failures with blanket `retry: 5`.
+- Hardcoded wall-clock dates, live API calls, or shared ports.
+
+## Worked Example
+CI job: isolated seed -> parallel shards -> upload screenshot/trace on failure -> quarantine flaky tests with tracked issue.
+
+## Verification Checklist
+- [ ] Scope, inputs, and pass/fail criteria are explicit.
+- [ ] Edge cases and failure paths are verified.
+- [ ] Output/test evidence is reported honestly (never claim unrun checks passed).

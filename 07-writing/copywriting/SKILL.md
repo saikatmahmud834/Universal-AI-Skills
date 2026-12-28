@@ -5,6 +5,9 @@ description: Write persuasive, audience-focused marketing and product copy using
 
 # Copywriting
 
+## When to Use
+When writing landing pages, ads, product pages, or CTAs aimed at honest conversion.
+
 ## 1. Understand the Offer
 Identify:
 - Product or service.
@@ -79,3 +82,15 @@ Preserve factual consistency across channels.
 
 ## Core Rule
 Persuasion should make genuine value easier to understand, not make unsupported claims more convincing.
+
+## Anti-Patterns & Common Mistakes
+- Fake urgency, fabricated testimonials, or unverifiable ROI claims.
+- Feature-dumping with zero reader benefit or clear CTA.
+
+## Worked Example
+Before: 'Best software solution.' After: 'Cut invoice follow-ups by half with automatic reminders. Start 14-day free trial.'
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

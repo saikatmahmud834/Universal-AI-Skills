@@ -5,6 +5,13 @@ description: Investigate customer needs, market size, demand, pricing, industry 
 
 # Market Research
 
+## When to Use
+When collecting market signals, industry sources, buyer pain quotes, trends, and pricing benchmarks.
+
+## Scope & Disambiguation
+- **Use this skill for:** Collecting market evidence, industry reports, customer quotes, TAM/SAM source inputs, and trend verification.
+- **Do not confuse with:** Strategic market sizing synthesis, segmentation models, and business go/no-go recommendations — instead use `10-business/market-research-analysis`.
+
 ## 1. Define the Market
 - Identify the product or service category.
 - Specify geography and target customer groups.
@@ -65,3 +72,15 @@ Present market definition, customer evidence, sizing method, demand, pricing, co
 
 ## Core Rule
 Separate measured demand from estimates and assumptions.
+
+## Anti-Patterns & Common Mistakes
+- Treating vendor-sponsored hype reports as neutral truth.
+- Extrapolating one country's survey globally.
+
+## Worked Example
+Log: `Signal | Source type (primary/secondary) | Date | Geography | Limitation` (separate quote vs inference).
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

@@ -64,6 +64,9 @@ Review automations periodically to remove dead flows and rotate expiring credent
 - Building brittle UI click-macros when a clean CLI, API, or file-based trigger exists.
 - Creating undocumented "mystery scripts" nobody remembers how to pause or fix.
 
+## Worked Example
+Trigger: weekly CSV drop -> Validate headers -> Dedup -> Slack alert on failure (manual fallback documented).
+
 ## Completion Checklist
 
 - [ ] ROI justifies building and maintaining the automation.

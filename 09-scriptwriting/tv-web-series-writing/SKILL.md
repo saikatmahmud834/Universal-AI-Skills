@@ -5,6 +5,9 @@ description: Develop episodic television and web series with season arcs, episod
 
 # TV and Web Series Writing
 
+## When to Use
+When planning series pilots, season engines, episode A/B/C plots, cold opens, and act outs.
+
 ## 1. Purpose
 
 Develop coherent episodic stories that maintain audience interest across episodes and seasons.
@@ -61,6 +64,13 @@ Provide meaningful progress without revealing every mystery too early.
 Track character knowledge, relationships, chronology, unresolved plot threads, promises, injuries, locations, and established world rules.
 
 Never contradict established canon without a deliberate story reason.
+
+## Anti-Patterns & Common Mistakes
+- Pilot resolving every conflict with zero repeatable engine.
+- Flat act breaks missing curiosity or status reversals.
+
+## Worked Example
+Cold open hook -> Title -> A-plot (case of week) + B-plot (season trust fracture) -> Act-out cliffhanger driving next click.
 
 ## 7. Quality Checklist
 

@@ -5,6 +5,10 @@ description: Manage technical documentation and Architecture Decision Records (A
 
 # Documentation and ADRs
 
+## Scope & Disambiguation
+- **Use this skill for:** Engineering Architecture Decision Records (ADRs), system design trade-offs, and technical debt/constraint records.
+- **Do not confuse with / See also:** `07-writing/documentation-writing` (reader-friendly user guides/API prose) or `14-templates/documentation-template` (blank fill-in skeleton).
+
 ## Purpose
 
 Keep engineering decisions and technical docs accurate, searchable, and tied directly to code changes so future humans and AI agents understand **why** the system works the way it does. Pair prose craft with `07-writing/documentation-writing` and reuse `14-templates/decision-record-template` for formatting.
@@ -39,6 +43,13 @@ Keep documentation lean and navigable:
 - `AGENTS.md` — Concise AI agent rules & repo map (if using coding agents).
 - `docs/adr/` — Key architectural decisions.
 - Operational runbooks — Only for failure recovery, release, or rollback procedures that actually occur.
+
+## Anti-Patterns & Common Mistakes
+- Rewriting old accepted ADRs silently instead of superseding.
+- Recording only the winner without rejected alternatives.
+
+## Worked Example
+ADR-004: `Accepted | Context: sync webhook timeouts -> Choice: queue + retry -> Rejected: long HTTP poll -> Cost: eventual consistency.`
 
 ## 5. Review Checklist
 

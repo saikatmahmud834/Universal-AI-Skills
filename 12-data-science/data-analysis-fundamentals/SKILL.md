@@ -5,6 +5,9 @@ description: "Structured exploratory data analysis (EDA), metric framing, segmen
 
 # Data Analysis Fundamentals
 
+## When to Use
+When framing analytical questions, exploring datasets (EDA), checking data quality, and summarizing findings. **When not to use:** Causal A/B tests (`experimentation-ab-testing`) or predictive ML (`machine-learning-workflows`).
+
 Use this skill when exploring an unfamiliar dataset, answering an open-ended analytical question, investigating a metric drop or spike, or turning raw numbers into decision-ready insights.
 
 ## Core Principles
@@ -58,6 +61,9 @@ Structure the final output as:
 - Mistaking correlation or post-hoc patterns for causation.
 - Filtering out failed/churned records and accidentally analyzing only survivors.
 - Optimizing a vanity metric while ignoring guardrail metrics.
+
+## Worked Example
+**Illustrative Example — Metric Slice Check:** Overall conversion rose 12%, but segmenting by device shows mobile dropped 4% while desktop jumped 22% after checkout redesign—always check Simpson's paradox before reporting headline totals.
 
 ## Completion Checklist
 

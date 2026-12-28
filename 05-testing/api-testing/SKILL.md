@@ -5,6 +5,9 @@ description: Validate API contracts, authentication, authorization, input handli
 
 # API Testing
 
+## When to Use
+When testing REST/GraphQL endpoints for status codes, schemas, authz, edge inputs, and error contracts.
+
 ## 1. Understand the Contract
 - Inspect API documentation and schemas.
 - Identify methods, paths, parameters, headers, and response formats.
@@ -69,3 +72,15 @@ Record endpoint, scenario, expected response, actual response, evidence, securit
 
 ## Core Rule
 Test API contracts, access boundaries, errors, and compatibility with repeatable requests and evidence.
+
+## Anti-Patterns & Common Mistakes
+- Testing only HTTP 200 happy paths.
+- Skipping negative authz, pagination, and rate-limit cases.
+
+## Worked Example
+Assert `POST /orders` without auth -> `401`; with user A token on user B ID -> `403/404`; invalid qty `-1` -> `400` + schema check.
+
+## Verification Checklist
+- [ ] Scope, inputs, and pass/fail criteria are explicit.
+- [ ] Edge cases and failure paths are verified.
+- [ ] Output/test evidence is reported honestly (never claim unrun checks passed).

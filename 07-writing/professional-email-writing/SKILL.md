@@ -5,6 +5,9 @@ description: Draft clear, respectful, concise professional emails for business, 
 
 # Professional Email Writing
 
+## When to Use
+When drafting concise inbox emails—requests, follow-ups, escalations, apologies, or updates.
+
 ## 1. Understand the Purpose
 Identify:
 - Recipient and relationship.
@@ -52,8 +55,15 @@ Adapt to the situation:
 - Be careful with accusations and legally sensitive claims.
 - Use neutral language when facts are disputed.
 
-## 7. Final Review
+## 7. Final Quality Verification Checklist
 Check recipient, subject, purpose, tone, facts, attachments mentioned, requested action, and spelling.
 
 ## Core Rule
 A professional email should make the intended action clear while respecting the recipient.
+
+## Anti-Patterns & Common Mistakes
+- Burying the ask in paragraph 4 with no subject clue.
+- Passive-aggressive phrasing or omitting CC/attachment check.
+
+## Worked Example
+Subject: 'Approval needed: Q2 design scope (by Thu)' -> 2-line context -> exact ask -> Owner & deadline.

@@ -5,6 +5,9 @@ description: Write focused short-film screenplays with economical storytelling, 
 
 # Short Film Writing
 
+## When to Use
+When scripting tight 1–20 minute films built around one location, one turn, and strong visual payoff.
+
 ## 1. Purpose
 
 Create complete, engaging stories within a limited runtime and production scope.
@@ -61,6 +64,13 @@ Possible endings include:
 - Character transformation.
 
 The ending should feel connected to the story's central idea.
+
+## Anti-Patterns & Common Mistakes
+- Stuffing a feature-length backstory into 6 pages.
+- Heavy VFX/12-location shoots blowing micro-budgets.
+
+## Worked Example
+5-min shape: 1 premise, 2 characters, 1 room, 1 prop setup (p.1) -> twist/turn (p.3) -> silent visual button (p.5).
 
 ## 7. Quality Checklist
 

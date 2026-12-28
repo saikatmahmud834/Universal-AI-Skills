@@ -126,5 +126,10 @@ Avoid building a huge library before validating demand, tokens without semantic 
 - Contribution guidelines.
 - Versioning and migration policy.
 
+## Anti-Patterns & Common Mistakes
+- Hardcoded hex codes duplicated across screens.
+- Shipping components missing error/empty/disabled states.
+- Over-abstracting one-off layouts too early.
+
 ## Quality Gate
 The system is ready when tokens, components, documentation, implementation, accessibility expectations, and governance rules are consistent and independently testable.

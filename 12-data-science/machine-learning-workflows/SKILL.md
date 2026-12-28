@@ -5,6 +5,9 @@ description: "End-to-end supervised and unsupervised ML workflows: problem frami
 
 # Machine Learning Workflows
 
+## When to Use
+When building end-to-end supervised/unsupervised pipelines from baseline model to split design, tuning, and deployment handoff. **When not to use:** Simple descriptive reporting (`data-analysis-fundamentals`).
+
 Use this skill when framing a machine learning problem, designing training and validation pipelines, comparing models fairly, diagnosing underfitting/overfitting, or preparing a model for real-world deployment.
 
 ## Core Principles
@@ -65,6 +68,9 @@ Before declaring victory:
 - Tuning hyperparameters repeatedly on the test set (silent test-set overfitting).
 - Reporting a single split score without variance across folds or time windows.
 - Jumping to deep learning on small clean tabular datasets before trying simple/GBDT baselines.
+
+## Worked Example
+**Illustrative Example — Baseline First:** Before tuning gradient boosting, benchmark a naive rule and Logistic Regression on the same time-ordered split; ship complexity only when validation lift justifies maintenance cost.
 
 ## Completion Checklist
 

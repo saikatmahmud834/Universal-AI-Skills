@@ -5,6 +5,10 @@ description: Secure CI/CD workflows, automation permissions, build environments,
 
 # CI/CD Pipeline Security
 
+## Scope & Disambiguation
+- **Use this skill for:** CI/CD workflow YAML hardening, GitHub Actions safety (`pull_request_target`, untrusted input injection), third-party Action SHA pinning, least-privilege `GITHUB_TOKEN`, and secret-exposure prevention.
+- **Do not confuse with / See also:** `04-security/cicd-security` (use that for release-gate promotion policy, commit provenance, APK/package signature verification, and SHA-256 artifact checksums).
+
 ## 1. Workflow Inspection
 - Identify triggers, jobs, dependencies, and permissions.
 - Review every action and external script.
@@ -37,6 +41,13 @@ description: Secure CI/CD workflows, automation permissions, build environments,
 - Avoid privileged pull_request_target patterns that execute untrusted code.
 - Separate untrusted validation from trusted deployment.
 - Require review for sensitive workflow modifications.
+
+## Anti-Patterns & Common Mistakes
+- Using `pull_request_target` with untrusted PR checkout.
+- Floating `@main` Action tags or printing secrets in logs.
+
+## Worked Example
+Pin `uses: actions/checkout@<full-40-char-sha>` + top-level `permissions: { contents: read }` + never pass PR title raw to `run:`.
 
 ## 6. Development Validation Gate
 Required development checks should include applicable:
@@ -75,3 +86,8 @@ Report workflow permissions, checks, secret handling, release dependencies, arti
 
 ## Core Rule
 Untrusted code must not gain privileged access. Development validation must succeed before release is permitted.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

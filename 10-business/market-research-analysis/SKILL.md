@@ -5,6 +5,13 @@ description: Conduct structured market research to understand customers, demand,
 
 # Market Research Analysis
 
+## When to Use
+When sizing segments, evaluating demand drivers, and turning validated inputs into go/no-go recommendations. **When not to use:** Gathering primary/secondary citations (`06-research/market-research`).
+
+## Scope & Disambiguation
+- **Use this skill for:** Analyzing market attractiveness, customer segments, demand drivers, and turning validated evidence into business decisions.
+- **Do not confuse with:** Primary/secondary web evidence collection and citation checks — instead use `06-research/market-research`.
+
 ## Purpose
 Help businesses make informed decisions using reliable market evidence. Research should clarify customer needs, market opportunities, competitive conditions, and commercial risks.
 
@@ -133,6 +140,9 @@ Select methods according to the research question, available resources, and requ
 8. Competitor comparison.
 9. Market trends and opportunities.
 10. Findings, limitations, and recommendations.
+
+## Worked Example
+**Illustrative Example — Bottom-Up Sizing (Illustrative):** 12,000 target clinics x 8% reachable annually x $1,200/yr ACV = $1.15M realistic SAM slice (assumptions labeled; verify conversion from pilot).
 
 ## Quality Checklist
 - [ ] Research questions are clearly defined.

@@ -5,11 +5,21 @@ description: Verify the authenticity, authority, accuracy, provenance, and relev
 
 # Source Verification
 
+## When to Use
+When checking publisher authority, authorship, date, funding/bias, original origin, and link integrity.
+
 ## 1. Identify the Original Source
 - Trace claims to their earliest available publication.
 - Prefer original documents over summaries.
 - Identify the actual author, organization, and publisher.
 - Distinguish primary sources from commentary and reposts.
+
+## Anti-Patterns & Common Mistakes
+- Accepting AI-generated or dead URLs without opening them.
+- Skipping sponsorship/vendor bias checks.
+
+## Worked Example
+5-point gate: Primary origin? Author credentials? Publish/update date? Conflict of interest? Corroborated?
 
 ## 2. Verify Authenticity
 - Confirm the domain and publisher identity.

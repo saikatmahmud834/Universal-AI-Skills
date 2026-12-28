@@ -170,6 +170,14 @@ Avoid vague layer names, detached components, duplicated tokens, overcomplicated
 
 Provide an organized Figma file, reusable components, variables, representative prototypes, review notes, export assets, and implementation handoff documentation.
 
+## Anti-Patterns & Common Mistakes
+- Absolute-positioned cards that break on resize.
+- Unlabeled `Frame 482` layers blocking dev handoff.
+- Detaching shared components instead of adding a variant.
+
+## Worked Example
+Page order: `00_Cover -> 01_Components -> 02_Flows -> 03_Archive`; frames use Auto Layout + named tokens.
+
 ## Quality Gate
 
 A Figma project is ready for handoff when its approved designs are organized, reusable patterns are clear, important flows are demonstrated, responsive cases are represented, and developers have the information needed beyond static appearance.

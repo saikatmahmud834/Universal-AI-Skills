@@ -5,6 +5,9 @@ description: Improve writing quality through structural editing, clarity improve
 
 # Editing and Proofreading
 
+## When to Use
+When tightening grammar, clarity, consistency, tone, and factual coherence without overwriting voice.
+
 ## 1. Preserve the Author's Intent
 - Identify the original purpose and audience.
 - Preserve factual meaning and important nuance.
@@ -65,3 +68,12 @@ When useful, provide:
 
 ## Core Rule
 Improve the writing without changing what the author actually means.
+
+## Anti-Patterns & Common Mistakes
+- Silently changing numbers, citations, or author stance.
+- Flattening distinct voice into sterile corporate tone.
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

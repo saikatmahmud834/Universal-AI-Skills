@@ -81,5 +81,13 @@ Avoid designing a logo before understanding the brand, copying competitors, depe
 - Brand guideline document.
 - Asset and licensing register.
 
+## Anti-Patterns & Common Mistakes
+- Five competing accent colors with no hierarchy.
+- Stretching logos or mixing clashing font moods.
+- Unusable color contrast on brand cards.
+
+## Worked Example
+Palette roles: primary `#1D4ED8` (CTAs), neutral `#0F172A` (text), surface `#F8FAFC`, accent only for alerts.
+
 ## Quality Gate
 The strategy, visual language, assets, usage rules, and real-world applications must be coherent, reproducible, and appropriately documented.

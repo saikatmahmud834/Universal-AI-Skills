@@ -5,6 +5,9 @@ description: Manage products from discovery through delivery using customer rese
 
 # Product Management
 
+## When to Use
+When defining user problems, PRDs, roadmap prioritization, metrics, and release scope. **When not to use:** Low-level technical system design (`02-engineering/architecture`).
+
 ## Purpose
 Help product teams identify meaningful customer problems, define product direction, prioritize improvements, coordinate delivery, and measure outcomes throughout the product lifecycle.
 
@@ -117,6 +120,9 @@ Use guardrail metrics to detect negative effects on privacy, accessibility, reli
 8. Acceptance criteria.
 9. Product metrics and dashboards specification.
 10. Post-release evaluation.
+
+## Worked Example
+**Illustrative Example — Prioritization Brief:** Problem: 40% drop-off at invoice tax setup. Hypothesis: auto-default tax by country cuts abandonment. Success metric: +12% completed invoices; Guardrail: support error tickets <= baseline.
 
 ## Quality Checklist
 - [ ] Product direction supports business goals.

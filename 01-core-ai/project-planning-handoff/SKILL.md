@@ -5,6 +5,13 @@ description: Plan user-directed projects, recommend the best approach, track com
 
 # Project Planning and Portable Handoff
 
+## When to Use
+When turning a raw idea/PRD into a file-backed, phased implementation blueprint ready for a coding agent.
+
+## Scope & Disambiguation
+- **Use this skill for:** Turning a raw idea or PRD into a verified, file-backed project plan and handing off structured implementation phases to an AI coding agent.
+- **Do not confuse with:** Mid-task session resume/context transfer — instead use `01-core-ai/handoff`.
+
 ## 1. Understand the User's Instructions
 Before planning:
 - Identify the user's actual objective.
@@ -148,7 +155,7 @@ When another AI takes over:
 ## Core Rule
 Plan before substantial execution, recommend the best justified approach, track reality rather than assumptions, and leave a handoff that allows another AI to continue safely without starting over.
 
-## 11. Durable File-Based Planning Pattern
+## 12. Durable File-Based Planning Pattern
 
 *(Conceptual pattern informed by `OthmanAdi/planning-with-files`, MIT, commit `b8dcac4a502c` — pure Markdown, no scripts or hooks required.)*
 
@@ -161,3 +168,12 @@ Operating rules:
 - Re-read `task_plan.md` before starting a new phase or making major architectural choices.
 - Record failures and dead ends briefly so the next session or agent does not repeat them.
 - Decide explicitly whether these planning files belong in git history or `.gitignore` (never commit sensitive outputs or tokens).
+
+## Anti-Patterns & Common Mistakes
+- Handing off vague wishes without acceptance criteria.
+- Baking unverified framework guesses as locked requirements.
+
+## Verification Checklist
+- [ ] Scope, assumptions, and constraints are stated clearly.
+- [ ] Changes or recommendations stay minimal, safe, and reversible.
+- [ ] Verification reports exact evidence and labels unverified checks honestly.

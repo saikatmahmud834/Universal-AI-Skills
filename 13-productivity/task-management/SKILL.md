@@ -5,6 +5,9 @@ description: "Capture, clarify, break down, organize, and complete tasks reliabl
 
 # Task Management
 
+## When to Use
+When breaking projects into clear next actions with owner, due date, status, and done criteria. **When not to use:** Long-term habit building (`habit-energy-systems`).
+
 Use this skill when turning messy to-do lists, messages, or ideas into an organized, actionable task system, breaking down overwhelming work, or clearing a stale backlog.
 
 ## Core Principles

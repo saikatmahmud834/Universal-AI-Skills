@@ -5,6 +5,9 @@ description: Design, implement, migrate, and test reliable local Android databas
 
 # Room Database
 
+## When to Use
+When modeling Room entities, DAOs, Flow queries, transactions, indexes, and tested schema migrations.
+
 ## 1. Inspect Existing Database
 - Inspect Room and SQLite versions.
 - Review entities, DAOs, database configuration, and migrations.
@@ -74,3 +77,15 @@ description: Design, implement, migrate, and test reliable local Android databas
 
 ## Core Rule
 Treat local databases as durable user data. Protect schema compatibility, preserve existing records, and test migrations.
+
+## Anti-Patterns & Common Mistakes
+- Enabling `fallbackToDestructiveMigration()` on production user data.
+- Running queries without indexes or blocking main thread.
+
+## Worked Example
+Migration: export schema JSON -> write `Migration(1, 2)` SQL -> verify upgrade path with `MigrationTestHelper` before release.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

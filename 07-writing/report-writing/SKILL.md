@@ -5,6 +5,9 @@ description: Create structured, evidence-based reports with clear objectives, me
 
 # Report Writing
 
+## When to Use
+When structuring formal analytical, audit, status, or research reports with exec summary and findings.
+
 ## 1. Define the Report
 - Identify the report's purpose and audience.
 - Define scope and reporting period.
@@ -50,6 +53,13 @@ Adapt the structure to the report type.
 - Explain benefits, costs, and risks.
 - Identify prerequisites and dependencies.
 - Distinguish required actions from optional improvements.
+
+## Anti-Patterns & Common Mistakes
+- Mixing unverified guesses inside confirmed findings.
+- Dumping raw tables with zero synthesis or recommendation.
+
+## Worked Example
+Exec block: headline verdict -> 3 ranked findings with evidence -> priority recs -> explicit limitations.
 
 ## 7. Quality Review
 Verify calculations, citations, references, dates, terminology, and consistency between summary and detailed findings.

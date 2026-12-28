@@ -5,6 +5,9 @@ description: "Turn broad ambitions into concrete outcomes, measurable milestones
 
 # Goal Setting and Execution
 
+## When to Use
+When turning vague ambitions into measurable outcomes, milestones, and review cadence. **When not to use:** Daily to-do triage (`task-management`).
+
 Use this skill when defining quarterly/yearly/project goals, converting vague ambitions into concrete milestones, designing tracking indicators, or getting stalled goals moving again.
 
 ## Core Principles

@@ -5,6 +5,9 @@ description: Apply secure-by-design coding practices to prevent common vulnerabi
 
 # Secure Coding Practices
 
+## When to Use
+When writing or reviewing code against injection, XSS, SSRF, path traversal, weak crypto, and unsafe deserialization.
+
 ## 1. Security by Design
 - Identify trust boundaries and sensitive assets.
 - Apply least privilege.
@@ -67,6 +70,13 @@ description: Apply secure-by-design coding practices to prevent common vulnerabi
 - Avoid untrusted packages and copied binaries.
 - Update vulnerable components with compatibility testing.
 
+## Anti-Patterns & Common Mistakes
+- Trusting client validation or regex blacklists for injection defense.
+- Using MD5/SHA1 for passwords instead of Argon2/bcrypt.
+
+## Worked Example
+SQL fix: replace string concat with parameterized query `WHERE id = ?`; normalize & allowlist file paths inside base dir.
+
 ## 10. Security Verification
 - Review the threat model and trust boundaries.
 - Test hostile and malformed inputs.
@@ -84,7 +94,7 @@ description: Apply secure-by-design coding practices to prevent common vulnerabi
 ## Core Rule
 Treat input as untrusted, protect sensitive data, enforce authorization, and verify security boundaries.
 
-## 11. Hardening Checklist for AI-Generated Code
+## 12. Hardening Checklist for AI-Generated Code
 
 Review AI-generated code explicitly for these frequent blind spots before accepting it:
 - **Server-Side AuthZ:** Never rely on client-side checks, hidden UI elements, or unverified IDs for access control.

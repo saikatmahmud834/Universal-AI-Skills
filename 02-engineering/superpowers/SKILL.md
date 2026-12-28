@@ -5,6 +5,9 @@ description: Use a disciplined software-development workflow for requirements, p
 
 # Structured Software Development
 
+## When to Use
+When running disciplined spec -> plan -> TDD -> verification engineering workflows on complex tasks.
+
 ## 1. Understand the Task
 - Restate the requested outcome.
 - Identify acceptance criteria and constraints.
@@ -38,6 +41,10 @@ description: Use a disciplined software-development workflow for requirements, p
 - Identify the root cause before editing.
 - Apply a targeted correction.
 - Never hide errors by disabling validation or tests.
+
+## Anti-Patterns & Common Mistakes
+- Jumping straight to big edits skipping plan/verification.
+- Reporting 'done' before running checks on the final diff.
 
 ## 6. Verify Continuously
 - Run focused tests after relevant changes.

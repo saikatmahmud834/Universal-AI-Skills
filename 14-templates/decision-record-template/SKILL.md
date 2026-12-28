@@ -52,6 +52,11 @@ description: "Architecture and Project Decision Record (ADR) template for docume
 [What evidence or future change would justify revisiting this decision?]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Single-option rubber stamp:** Listing only the chosen path without real alternatives or status quo.
+- **Hiding trade-offs:** Writing only pros and omitting maintenance cost, latency, or migration risks.
+- **Silent rewrites:** Editing an old Accepted ADR instead of creating a new record that supersedes it.
+
 ## Quality Checklist
 - [ ] Decision statement is unambiguous.
 - [ ] Alternatives include fair pros and cons.

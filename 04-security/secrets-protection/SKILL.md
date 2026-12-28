@@ -5,6 +5,9 @@ description: Prevent secret leakage, protect Git repositories and signing creden
 
 # Secrets Protection and Release Gates
 
+## When to Use
+When managing API keys, signing keystores, env vars, secret managers, and rotation workflows.
+
 ## 1. Non-Negotiable Security Rule
 
 Never commit, publish, expose, or embed:
@@ -122,3 +125,12 @@ Never claim that a repository is protected unless the actual protection rules ha
 ## Core Principle
 
 No exposed credentials. No unverified main integration. No release before successful development validation.
+
+## Anti-Patterns & Common Mistakes
+- Hardcoding keys in client APK/JS bundles (always extractable!).
+- Pasting real credentials into issues, prompts, or handoffs.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

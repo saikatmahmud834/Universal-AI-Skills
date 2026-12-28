@@ -1,78 +1,56 @@
 ---
 name: plot-development
-description: Construct coherent and engaging plots with causal events, escalating stakes, turning points, subplots, and earned resolutions.
+description: Design coherent, engaging story plots driven by cause-and-effect, escalating stakes, character choices, meaningful subplots, turning points, and earned resolutions. Use when outlining or fixing sagging acts.
 ---
 
 # Plot Development
 
-## 1. Define the Central Story
-Identify:
-- Protagonist.
-- Goal.
-- Opposition.
-- Stakes.
-- Central dramatic question.
-- Genre expectations.
-- Ending direction.
+## When to Use
+- Outlining novels, novellas, or serial arcs from premise to ending.
+- Fixing sagging middles, disconnected episodes, random coincidences, or unsatisfying endings.
 
-## 2. Build Causality
-Prefer events connected by cause and effect.
-Ask:
-- Why does this event happen?
-- How does it change the situation?
-- What decision follows?
-- What new consequence emerges?
+**When Not to Use:** Writing single-scene sensory blocking (use `scene-setting-writing`), building world lore systems (use `worldbuilding`), or tracking canon details (use `continuity-canon-management`).
 
-Avoid a sequence of unrelated incidents.
+## 1. Lock the Dramatic Core
+State the engine before building chapters:
+- **Premise + Central Dramatic Question:** what single question keeps readers turning pages?
+- **Protagonist Goal & Active Choice:** why *this* character cannot walk away.
+- **Antagonistic Force:** rival, system, environment, or flaw pushing back intelligently.
 
-## 3. Establish Stakes
-Stakes may be:
-- Personal.
-- Relational.
-- Professional.
-- Social.
-- Political.
-- Physical.
-- Moral.
+## 2. Connect Beats With Cause-and-Effect
+Test every scene pair using **"Therefore / But"** instead of **"And then"**:
+- Bad: "He loses his job, *and then* finds a map, *and then* meets a stranger."
+- Good: "He loses his job, **therefore** takes a risky courier gig, **but** the package opens early and exposes a murder."
 
-Increase consequences meaningfully rather than relying only on larger spectacle.
+## 3. Engineer Escalation & Turning Points
+Use structure as a compass, not a cage:
+- **Inciting Disruption:** breaks the status quo and forces a question.
+- **Progressive Complications:** raise cost, shrink options, and force harder trade-offs.
+- **Midpoint Shift:** new truth flips the character from reactive to proactive (or reverses stakes).
+- **Crisis & Climax:** force an irreversible choice that proves or breaks the protagonist's core flaw.
+- **Resolution:** deliver proportional aftermath tied directly to earlier setups.
 
-## 4. Turning Points
-Important turning points should:
-- Change the protagonist's understanding.
-- Alter available choices.
-- Increase pressure.
-- Reveal important information.
-- Force a consequential decision.
+## 4. Weave Subplots With Purpose
+Every subplot should mirror the main theme, raise pressure on the main plot, or force growth in a key relationship—cut side quests that solve nothing and change nothing.
 
-## 5. Subplots
-- Give each subplot a purpose.
-- Connect it to the main theme or character arc.
-- Avoid unnecessary complexity.
-- Resolve important subplot questions.
+## Example: Before vs. After (Plot Outline Beat)
+- **Before (episodic "and then" chain):**
+  "Ch 5: Sara searches the library. Ch 6: Sara argues with her mentor. Ch 7: Sara gets captured by bandits."
+- **After (causal escalation):**
+  "Ch 5: Sara finds the forged treaty **but** triggers the archive seal. Ch 6: **Therefore** she begs her mentor to hide the proof—he refuses and burns her pass. Ch 7: **But** fleeing without safe papers forces her straight onto the bandit toll road."
 
-## 6. Suspense and Mystery
-- Control what the audience knows.
-- Provide fair clues when appropriate.
-- Distinguish suspense from confusion.
-- Make revelations consistent with established facts.
+## Anti-Patterns & Common Mistakes
+- **"And then" plotting:** Strings of events that don't cause, complicate, or pay off each other.
+- **Passive protagonist:** Hero merely dragged along by coincidences until the final act.
+- **Sagging middle:** Repeating the same obstacle or chase twice without raising cost or revelation.
+- **Convenience ending:** Solving the climax with a brand-new weapon, ally, or coincidence (deus ex machina).
 
-## 7. Plot Twists
-A strong twist should be surprising but retrospectively believable.
-Do not hide information unfairly or contradict established continuity.
-
-## 8. Endings
-Possible endings:
-- Resolution.
-- Tragedy.
-- Ambiguous conclusion.
-- Circular ending.
-- Open-ended continuation.
-
-Resolve the central dramatic question to the degree promised by the story.
-
-## 9. Plot Audit
-Check chronology, causality, character agency, stakes, unresolved threads, continuity, and payoff.
+## Verification Checklist
+- [ ] A clear central dramatic question drives every act from opening to climax.
+- [ ] Major plot beats connect via *therefore/but* causality rather than *and then* sequence.
+- [ ] Midpoint and climax force costly, character-defining decisions—not passive luck.
+- [ ] Every subplot reinforces the theme, stakes, or primary character arc.
+- [ ] The resolution pays off seeded promises and consequences proportionally.
 
 ## Core Rule
-Every major plot event should change something that matters.
+Plot is not a list of events that happen to characters—it is the chain of escalating consequences forced by their choices.

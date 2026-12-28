@@ -5,6 +5,9 @@ description: Measure meaningful test coverage and enforce reliable quality gates
 
 # Test Coverage and Quality Gates
 
+## When to Use
+When setting meaningful coverage thresholds, mutation/branch checks, and fail-closed merge gates.
+
 ## 1. Coverage Purpose
 - Use coverage to identify untested code.
 - Treat coverage as a diagnostic measure, not proof of correctness.
@@ -24,6 +27,13 @@ description: Measure meaningful test coverage and enforce reliable quality gates
 - Test security-sensitive decisions.
 - Verify regression scenarios.
 - Avoid tests written solely to increase coverage.
+
+## Anti-Patterns & Common Mistakes
+- Chasing 100% line coverage with assertion-free smoke tests.
+- Allowing CI to pass green when test commands silently fail.
+
+## Worked Example
+Gate: changed-file branch coverage >= 80%, 100% critical auth/payment tests pass, zero unreviewed skipped tests.
 
 ## 4. Quality Gates
 Define clear rules for:

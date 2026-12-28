@@ -5,6 +5,9 @@ description: Write podcast scripts, audio dramas, narrated stories, interview fo
 
 # Podcast and Audio Drama Writing
 
+## When to Use
+When scripting audio-only narratives using voice distinction, SFX, room tone, and silence.
+
 ## 1. Purpose
 
 Create scripts that communicate clearly and emotionally through spoken words, sound, music, and silence.
@@ -74,6 +77,13 @@ Label cues consistently, such as:
 - VOICEOVER:
 
 Do not claim that proposed recordings or licensed music have already been obtained.
+
+## Anti-Patterns & Common Mistakes
+- Describing purely visual clues with no sound cue.
+- Giving 4 speakers identical pitch and cadence.
+
+## Worked Example
+`[SFX: Kettle whistle cuts off]` `NINA (close mic): You left the porch key under the mat again.` `[BEAT: Rain taps glass]`
 
 ## 8. Quality Checklist
 

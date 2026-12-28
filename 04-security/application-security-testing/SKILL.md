@@ -5,6 +5,9 @@ description: Test applications for security weaknesses using threat modeling, st
 
 # Application Security Testing
 
+## When to Use
+When planning or running authorized SAST/DAST/manual security checks across inputs, authz, sessions, and APIs.
+
 ## 1. Scope and Authorization
 - Test only systems and applications the user owns or is authorized to assess.
 - Define application scope, assets, trust boundaries, and testing limitations.
@@ -48,6 +51,13 @@ description: Test applications for security weaknesses using threat modeling, st
 - Recommend the smallest effective correction.
 - Preserve unrelated working code.
 - Never weaken security controls to silence findings.
+
+## Anti-Patterns & Common Mistakes
+- Testing unauthorized targets without written scope.
+- Reporting scanner noise without verifying exploitability.
+
+## Worked Example
+IDOR test: swap `order_id=101` with user B's `102` using user A JWT -> expect `403/404`, zero leaked fields.
 
 ## 8. Verification
 - Re-test the original finding after remediation.

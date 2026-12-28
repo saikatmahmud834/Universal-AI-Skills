@@ -5,6 +5,9 @@ description: Write suspenseful action and thriller screenplays with escalating s
 
 # Action and Thriller Writing
 
+## When to Use
+When scripting action set-pieces, chases, heists, or escalating thriller beats.
+
 ## 1. Purpose
 
 Create engaging action and thriller stories built on tension, character decisions, clear stakes, and coherent cause and effect.
@@ -70,6 +73,13 @@ Mystery should create curiosity without making the story incoherent.
 Action should reveal character. Track physical, emotional, social, and narrative consequences across subsequent scenes.
 
 Avoid giving characters unexplained abilities or immunity to consequences.
+
+## Anti-Patterns & Common Mistakes
+- Endless punches with no geography or stakes.
+- Heroes dodging bullets effortlessly with zero cost.
+
+## Worked Example
+`INT. STAIRWELL - NIGHT`: Smoke creeps under the door. Rina jams a fire wedge under the bar—locks hold—then glass shatters one floor up.
 
 ## 8. Quality Checklist
 

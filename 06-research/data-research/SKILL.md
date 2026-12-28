@@ -5,6 +5,9 @@ description: Find, evaluate, collect, analyze, and interpret datasets while main
 
 # Data Research
 
+## When to Use
+When finding authoritative public datasets, definitions, units, collection dates, and licensing terms.
+
 ## 1. Define the Research Objective
 - Translate the question into measurable data requirements.
 - Identify the population, variables, time period, and geographic scope.
@@ -21,6 +24,13 @@ Prioritize:
 - Documented public APIs.
 
 Record dataset ownership, publication date, update frequency, license, and access conditions.
+
+## Anti-Patterns & Common Mistakes
+- Blending incompatible units or survey definitions.
+- Treating scraped unsourced spreadsheets as primary data.
+
+## Worked Example
+Metadata check: source org, coverage period, denominator/units, update cadence, license, missing-data caveat.
 
 ## 3. Evaluate Data Quality
 Check:

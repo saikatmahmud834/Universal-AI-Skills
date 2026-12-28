@@ -1,61 +1,49 @@
 ---
 name: scene-setting-writing
-description: Create vivid, purposeful scenes and settings using sensory detail, atmosphere, spatial clarity, and dramatic action.
+description: Ground narrative scenes in vivid, story-serving setting, spatial clarity, concrete sensory detail, and mood using selective precision. Use when scenes feel like blank white rooms or bloated description dumps.
 ---
 
-# Scene and Setting Writing
+# Scene-Setting Writing
 
-## 1. Define the Scene
-Before drafting, identify:
-- Viewpoint character.
-- Location and time.
-- Character objective.
-- Immediate obstacle.
-- Emotional condition.
-- What changes by the end.
+## When to Use
+- Opening or anchoring scenes so readers immediately feel place, mood, weather, and physical layout.
+- Fixing "white-room syndrome" (floating dialogue with no space) or slow, static scenery paragraphs.
 
-## 2. Establish the Setting
-Use relevant sensory details:
-- Sight.
-- Sound.
-- Smell.
-- Touch.
-- Taste.
+**When Not to Use:** Inventing systemic lore/economy rules (use `worldbuilding`) or checking timeline/location continuity across chapters (use `continuity-canon-management`).
 
-Select details that influence mood, action, or understanding.
+## 1. Ground Fast With Selective Anchors
+Within the first few beats of a scene, deliver **3 orienting cues**:
+- **Where & When:** recognizable space, light, time of day, weather.
+- **Physical Scale / Blocking:** exits, distance, obstacles, props characters can actually touch.
+- **Mood Filter:** reflect the POV character's emotional lens through what they notice first.
 
-## 3. Spatial Clarity
-- Establish where important characters and objects are.
-- Maintain consistent movement.
-- Make action understandable.
-- Avoid confusing geography.
+## 2. Layer Beyond Sight
+Pick 2–3 sharp, unexpected details across different senses rather than cataloging every chair:
+- Sound (humming fluorescent tube, wet sandals on tile).
+- Smell / taste / air (rusty rain, stale cardamom tea, cold diesel).
+- Texture / temperature (sticky vinyl booth, grit between teeth).
 
-## 4. Atmosphere
-Use setting, weather, lighting, sound, and environmental details to reinforce the scene's emotional tone.
+## 3. Keep Setting Active Inside Motion
+Weave space into action and dialogue—never pause the story for a real-estate brochure tour. Use setting to create **friction** (narrow hall slows escape, loud train swallows confession, flickering bulb hides a face).
 
-Avoid relying on clichés.
+## Example: Before vs. After (White Room vs. Active Setting)
+- **Before (flat checklist description):**
+  "The kitchen was small and old. It had a table, two chairs, a stove, and a window. It was raining outside. They sat and argued about money."
+- **After (filtered senses + blocking + friction):**
+  "Rain tapped sideways against the warped shutter, dripping steadily onto the chipped linoleum beside the gas burner. Kabir pushed the overdue utility slip past the cold tea stain, leaving barely an inch of table between it and Maya's elbow."
 
-## 5. Scene Structure
-A useful scene often includes:
-- Entry condition.
-- Objective.
-- Conflict.
-- Escalation.
-- Turning point.
-- Exit condition.
+## Anti-Patterns & Common Mistakes
+- **White-room syndrome:** Pages of dialogue where characters float in blank space with no light, props, or layout.
+- **Catalog dumping:** Exhaustive top-to-bottom inventories of wallpaper, curtains, and furniture unrelated to conflict.
+- **Static opening pauses:** Freezing character urgency for three paragraphs of weather before anything moves.
+- **Broken blocking:** Characters grabbing objects across the room or magically teleporting from door to window mid-line.
 
-Not every scene needs the same structure.
-
-## 6. Show and Tell
-Use dramatization for important moments.
-Use concise narration or summary for routine transitions.
-Choose the method that best serves the story.
-
-## 7. Scene Transitions
-Maintain clarity when changing location, time, viewpoint, or dramatic focus.
-
-## 8. Revision
-Remove irrelevant description, clarify action, strengthen sensory specificity, and ensure the scene changes something.
+## Verification Checklist
+- [ ] Readers can picture time, place, light, and physical layout within the opening beats.
+- [ ] Details mix at least two non-visual senses (sound, smell, touch, temperature) selectively.
+- [ ] Setting details reflect the POV character's mood and stakes—not neutral camera inventory.
+- [ ] Physical blocking stays coherent: props, doors, and distances support every action beat.
+- [ ] Description integrates into motion and conflict instead of stalling the scene.
 
 ## Core Rule
-A setting becomes memorable when it shapes what characters experience and do.
+Never describe everything in a room—describe the three details that shape mood, constrain action, and make the place breathe.

@@ -5,9 +5,19 @@ description: Adapt novels, short stories, articles, plays, real events, and othe
 
 # Screenplay Adaptation
 
+## When to Use
+When adapting novels, articles, or true stories into dramatizable visual scripts.
+
 ## 1. Purpose
 
 Transform source material into effective cinematic storytelling while preserving its essential meaning and dramatic identity.
+
+## Anti-Patterns & Common Mistakes
+- Keeping unfilmable inner monologue as lazy VO.
+- Trying to squeeze every subplot chapter into 90 minutes.
+
+## Worked Example
+Internal novel line 'She doubted him for years' -> Visual cut: she swaps the lock cylinder right after waving goodbye.
 
 ## 2. Rights and Source Verification
 

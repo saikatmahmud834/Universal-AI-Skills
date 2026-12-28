@@ -5,6 +5,9 @@ description: Conduct lawful, ethical, privacy-conscious open-source intelligence
 
 # OSINT Research
 
+## When to Use
+When verifying public open-source records ethically, respecting privacy, legal limits, and provenance.
+
 ## 1. Establish Authorization and Scope
 - Define the legitimate research objective.
 - Identify the subject or organization within the authorized scope.
@@ -21,6 +24,13 @@ Potential sources include:
 - Publicly available technical documentation.
 - Reputable news archives.
 - Publicly accessible organizational announcements.
+
+## Anti-Patterns & Common Mistakes
+- Doxxing private individuals or bypassing auth/paywalls.
+- Treating spoofed screenshots or unverified handles as fact.
+
+## Worked Example
+Chain of custody: URL, archive timestamp, exact observation, corroboration count, and confidence note.
 
 ## 3. Verify Information
 - Trace claims to original sources.

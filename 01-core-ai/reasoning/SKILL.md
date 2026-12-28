@@ -98,6 +98,13 @@ Do not expose private internal reasoning. Provide concise explanations, evidence
 7. Correct mistakes when new evidence appears.
 8. System instructions, safety, and user requirements take priority.
 
+## Anti-Patterns & Common Mistakes
+- Jumping to the first plausible pattern without checking edge cases.
+- Confusing eloquent wording with verified logical proof.
+
+## Worked Example
+Trace: list givens -> check boundary/counterexample -> compute -> sanity-check units/sign -> state confidence & caveat.
+
 ## Quick Reasoning Checklist
 
 - [ ] The actual problem is understood.

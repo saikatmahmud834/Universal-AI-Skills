@@ -71,6 +71,9 @@ Document:
 - Having zero fallback or rollback mechanism when upstream schema changes unexpectedly.
 - Retraining blindly on corrupted or biased post-incident data.
 
+## Worked Example
+**Illustrative Example — Imbalanced Metric Check:** On 1% fraud data, dummy model hits 99% accuracy with 0% recall. Track PR-AUC, recall@fixed-precision, and slice false-positive rates across regions.
+
 ## Completion Checklist
 
 - [ ] Metrics match task imbalance, business cost, and baseline comparisons.

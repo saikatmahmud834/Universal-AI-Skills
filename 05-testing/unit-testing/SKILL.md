@@ -5,6 +5,9 @@ description: Design reliable unit tests for isolated functions, classes, and bus
 
 # Unit Testing
 
+## When to Use
+When writing fast, isolated tests for pure logic, edge cases, errors, and state transitions.
+
 ## 1. Objective
 Verify individual units of behavior independently and detect defects early.
 
@@ -33,6 +36,13 @@ Verify individual units of behavior independently and detect defects early.
 - Control clocks, random values, and external responses when needed.
 - Avoid dependence on network services or production data.
 - Ensure test order does not affect results.
+
+## Anti-Patterns & Common Mistakes
+- Testing private implementation details instead of behavior.
+- Over-mocking pure helpers so tests pass even when broken.
+
+## Worked Example
+`test('discount caps at 100%')`: Arrange price=50, pct=120 -> Act `applyDiscount(50,120)` -> Assert `0` (not `-10`).
 
 ## 6. Test Quality
 - Prefer meaningful assertions over superficial coverage.

@@ -1,63 +1,53 @@
 ---
 name: continuity-canon-management
-description: Maintain consistent fictional facts, timelines, character details, world rules, terminology, and established canon across long stories and series.
+description: Track and audit story canon, timelines, character knowledge, locations, injuries, inventory, and world rules to eliminate contradictions across chapters or installments. Use when managing multi-chapter or series drafts.
 ---
 
-# Continuity and Canon Management
+# Continuity & Canon Management
 
-## 1. Establish Canon
-Maintain a reference record for:
-- Characters.
-- Locations.
-- Timeline.
-- Relationships.
-- Events.
-- World rules.
-- Technology or magic.
-- Important objects.
-- Terminology.
+## When to Use
+- Auditing drafts, outlines, or multi-book series for timeline, location, knowledge, or rule contradictions.
+- Building or updating a living Story Bible after major revisions or worldbuilding changes.
 
-## 2. Source of Truth
-Distinguish:
-- Confirmed canon.
-- Deliberately unresolved information.
-- Draft ideas.
-- Superseded details.
-- Contradictions requiring decisions.
+**When Not to Use:** Inventing new world systems from scratch (use `worldbuilding`) or shaping character psychology/arcs (use `character-development`).
 
-Do not silently turn speculation into canon.
+## 1. Establish a Single Source of Truth
+Maintain a concise **Canon Ledger** with only facts that affect scenes:
+- **Timeline:** day/date, elapsed travel time, season, moon/weather if relevant.
+- **Character State:** age, location, injuries, stamina, relationships, active goals.
+- **Knowledge Matrix:** *who knows what, and in which scene did they learn it?*
+- **World Rules & Inventory:** magic/tech limits, costs, weapons, currency, key objects.
 
-## 3. Timeline Management
-Track dates, ages, durations, travel time, character availability, and event order.
+## 2. Enforce Canon Tiers
+Separate confirmed truth from working ideas so revisions don't pollute facts:
+- **Locked Canon:** published or approved chapters (changing requires an explicit ripple audit).
+- **Working Draft:** changeable scene details pending edit lock.
+- **Cut / Retconned:** archived notes marked deprecated so they never sneak back in.
 
-Check whether all events can coexist chronologically.
+## 3. Run Ripple-Impact Checks on Every Edit
+Whenever you move a scene, kill a character, or tweak a rule, check downstream dependencies:
+1. Who now hears the news too early—or never hears it?
+2. Do travel durations, daylight, and healing times still fit?
+3. Does an established prop or scar vanish or switch hands?
 
-## 4. Character Continuity
-Maintain consistent names, appearance, history, abilities, knowledge, motivations, and relationships.
+## Example: Before vs. After (Canon Ledger Entry)
+- **Before (vague memory note):** "Tariq got hurt in Act 1 and later goes to the port."
+- **After (auditable ledger row):**
+  - `Ch 4 (Day 2, night)`: Tariq fractures **left** wrist at the warehouse; loses brass cipher key (taken by Nila).
+  - `Ch 6 (Day 3, dawn)`: **Conflict check** — draft had Tariq scaling the dock rope two-handed and unlocking the crate. **Fix:** use rigged hoist; force him to bargain with Nila for the key.
 
-Character development is allowed, but should be explained by events.
+## Anti-Patterns & Common Mistakes
+- **Instant healing:** Grievous wounds, exhaustion, or shattered ribs forgotten two scenes later.
+- **Telepathic knowledge leak:** Characters acting on secrets revealed only in another character's private scene.
+- **Teleporting travel:** Crossing two days of mountain road between breakfast and lunch without explanation.
+- **Silent retcons:** Overwriting earlier locked rules without logging or updating downstream references.
 
-## 5. World Rule Consistency
-Track established limitations and consequences.
-Do not introduce exceptions without a clear explanation.
-
-## 6. Series Continuity
-For multiple installments:
-- Preserve unresolved plot threads.
-- Record major developments.
-- Track changes between installments.
-- Avoid accidental repetition.
-- Respect previously established outcomes.
-
-## 7. Change Management
-When changing canon:
-- Identify affected scenes and references.
-- Update dependent facts.
-- Record the reason for the change.
-- Check for contradictions.
-
-## 8. Continuity Audit
-Review names, dates, locations, character knowledge, objects, rules, and event consequences.
+## Verification Checklist
+- [ ] Timeline dates, elapsed travel times, and injury recovery durations match across chapters.
+- [ ] Every character acts strictly on facts they personally observed or were told on-page.
+- [ ] Key objects, clothing, scars, and inventories stay physically consistent from scene to scene.
+- [ ] World rules, costs, and limits obey previously locked canon (or log an explicit retcon).
+- [ ] Revised scenes were checked for downstream ripple contradictions.
 
 ## Core Rule
-Creative freedom and continuity can coexist when established facts are tracked and changes are deliberate.
+Readers forgive almost any invented rule—they rarely forgive a story breaking its own established facts.

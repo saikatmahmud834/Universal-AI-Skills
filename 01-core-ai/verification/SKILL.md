@@ -5,9 +5,16 @@ description: Systematic verification of code, tests, builds, research, outputs, 
 
 # Verification
 
+## When to Use
+When proving changes actually work using real commands, fresh outputs, edge-case checks, and honest status.
+
 ## Purpose
 
 Ensure that work is correct, complete, safe, and supported by observable evidence. Never confuse an attempted action with a verified result.
+
+## Anti-Patterns & Common Mistakes
+- Claiming 'should work' or reusing stale test runs after edits.
+- Hiding skipped checks or warnings behind 'all green'.
 
 ## 1. Define What Must Be Verified
 

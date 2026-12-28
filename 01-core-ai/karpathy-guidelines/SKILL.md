@@ -52,3 +52,12 @@ Inspired by the community project by Forrest Chang and contributors:
 https://github.com/multica-ai/andrej-karpathy-skills
 
 The underlying ideas are attributed by that project to Andrej Karpathy's public observations. This skill is an adaptation and is not an official Andrej Karpathy publication.
+
+## Anti-Patterns & Common Mistakes
+- Silently inventing unasked abstractions or extra config flags.
+- Overwriting unrelated code while fixing one task.
+
+## Verification Checklist
+- [ ] Scope, assumptions, and constraints are stated clearly.
+- [ ] Changes or recommendations stay minimal, safe, and reversible.
+- [ ] Verification reports exact evidence and labels unverified checks honestly.

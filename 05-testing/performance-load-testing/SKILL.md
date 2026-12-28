@@ -5,6 +5,9 @@ description: Evaluate application performance, scalability, throughput, latency,
 
 # Performance and Load Testing
 
+## When to Use
+When measuring latency percentiles (p50/p95/p99), throughput, saturation, and bottlenecks under realistic load.
+
 ## 1. Define Performance Objectives
 - Identify critical user operations and system endpoints.
 - Establish measurable latency, throughput, and resource targets.
@@ -55,6 +58,13 @@ Do not rely on averages alone.
 - Make one measurable optimization at a time.
 - Compare results against the baseline.
 - Avoid speculative micro-optimizations.
+
+## Anti-Patterns & Common Mistakes
+- Looking only at average latency while p99 times out.
+- Running load tests against prod without permission or caps.
+
+## Worked Example
+Baseline 50 RPS -> ramp 200 RPS 5m -> soak; pass gate: p95 < 250ms, error rate < 0.5%, zero steady memory climb.
 
 ## 8. Verification
 - Repeat the same workload after changes.

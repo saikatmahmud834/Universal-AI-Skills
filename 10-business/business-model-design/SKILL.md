@@ -5,6 +5,9 @@ description: Design, evaluate, and improve business models, revenue streams, val
 
 # Business Model Design
 
+## When to Use
+When designing or stress-testing revenue streams, pricing, cost structure, and unit economics. **When not to use:** Multi-year strategic moat trade-offs (`business-strategy`).
+
 ## Purpose
 Create practical business models that explain how an organization creates, delivers, and captures value. Ensure the model is customer-focused, financially plausible, operationally feasible, and adaptable.
 
@@ -99,6 +102,9 @@ Use only frameworks that clarify decisions.
 8. Key risks and mitigations.
 9. Validation experiments.
 10. Business model improvement roadmap.
+
+## Worked Example
+**Illustrative Example — Unit Economics Snapshot (Hypothetical):** B2B SaaS at $50/mo, 80% gross margin ($40/mo contribution), $200 CAC -> 5-month payback. Key lever: raising annual prepay lowers cash crunch without raising CAC.
 
 ## Quality Checklist
 - [ ] Target customers are specific.

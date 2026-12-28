@@ -5,6 +5,9 @@ description: "Analytical SQL writing, CTE structuring, window functions, safe jo
 
 # SQL and Data Workflows
 
+## When to Use
+When writing, debugging, optimizing, and validating analytical SQL queries, joins, CTEs, and window functions. **When not to use:** Statistical hypothesis testing (`statistics-inference`).
+
 Use this skill when writing, debugging, reviewing, or optimizing analytical SQL queries (PostgreSQL, BigQuery, Snowflake, DuckDB, SQLite, MySQL) and building maintainable transformation layers.
 
 ## Core Principles

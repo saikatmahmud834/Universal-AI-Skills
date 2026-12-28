@@ -5,6 +5,9 @@ description: Develop evidence-based business strategies, competitive positioning
 
 # Business Strategy
 
+## When to Use
+When choosing where to play, how to win, resource trade-offs, and explicit non-goals. **When not to use:** Tactical sprint execution (`project-management`) or competitor data scraping (`06-research/competitive-analysis`).
+
 ## Purpose
 Help organizations define where to compete, how to create value, and how to achieve sustainable advantages. Strategies must be evidence-based, practical, measurable, and aligned with available resources.
 
@@ -72,6 +75,9 @@ Use frameworks only when they improve decision quality.
 8. Financial assumptions.
 9. Execution roadmap.
 10. Risk register and KPIs.
+
+## Worked Example
+**Illustrative Example — Strategic Trade-Off:** A regional courier chooses *same-day B2B pharmacy drops* (high reliability SLA, scheduled routes) and explicitly declines *consumer food delivery* (low margin, peak volatility).
 
 ## Quality Checklist
 - [ ] Strategic choices are explicit.

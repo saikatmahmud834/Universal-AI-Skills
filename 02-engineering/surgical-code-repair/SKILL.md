@@ -5,6 +5,9 @@ description: Diagnose and repair software bugs, CI failures, GitHub Actions fail
 
 # Surgical Code Repair & Minimal-Diff Engineering
 
+## When to Use
+When fixing a specific bug with the smallest, safest diff—zero collateral rewrites or unrelated edits.
+
 ## Purpose
 
 Fix the actual cause of a problem with the smallest safe and maintainable change. Minimize unnecessary code modifications, token consumption, execution time, regressions, and disruption to working functionality.
@@ -75,6 +78,10 @@ If the correct patch cannot be identified safely, inspect more context instead o
 - Do not mark failing checks as successful artificially.
 - If the failure is intermittent, investigate reproducibility and environmental conditions.
 - If multiple failures share one cause, prefer correcting that common cause.
+
+## Anti-Patterns & Common Mistakes
+- Rewriting an entire 400-line module to fix a 1-line bug.
+- Leaving stray debug logs or dead fallback hacks behind.
 
 ## 7. Verify Every Repair
 

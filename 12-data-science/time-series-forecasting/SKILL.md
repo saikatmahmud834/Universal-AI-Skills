@@ -70,6 +70,9 @@ Highlight:
 - Building lag features from the validation horizon accidentally (`shift` direction bug).
 - Presenting point forecasts with no uncertainty bands to budget/capacity planners.
 
+## Worked Example
+**Illustrative Example — Walk-Forward Split (No Shuffle):** Train Months 1–12 -> Val Month 13; Train 1–13 -> Val Month 14. Benchmark against seasonal naive (`y[t-7]` weekly) using MAE/WAPE and report 80%/95% intervals.
+
 ## Completion Checklist
 
 - [ ] Frequency, missing periods, outages, and seasonality were audited.

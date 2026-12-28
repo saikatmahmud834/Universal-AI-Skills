@@ -62,6 +62,11 @@ description: "Reusable project planning template for defining scope, goals, mile
 - **[YYYY-MM-DD]:** [Completed / Next / Blocked]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Missing out-of-scope list:** Leaving boundaries unstated so scope quietly doubles mid-phase.
+- **Fake precision:** Inventing target dates or budgets instead of marking unknowns `TBD`.
+- **Unverifiable tasks:** Writing "work on backend" without an objective "Done when" condition.
+
 ## Quality Checklist
 - [ ] Objective has measurable or verifiable success criteria.
 - [ ] In-scope and out-of-scope items are both listed.

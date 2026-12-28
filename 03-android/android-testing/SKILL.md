@@ -5,6 +5,9 @@ description: Plan and execute Android unit, instrumented, UI, lifecycle, compati
 
 # Android Testing
 
+## When to Use
+When writing JVM unit, Coroutines/Flow, Room, Compose UI, and instrumented tests on Android.
+
 ## 1. Understand the Test Target
 - Identify the affected feature and expected behavior.
 - Inspect existing test structure and Gradle configuration.
@@ -55,6 +58,13 @@ description: Plan and execute Android unit, instrumented, UI, lifecycle, compati
 - Run lint and build checks.
 - Record exact commands and results.
 - Separate failed tests from tests that could not run due to environment limitations.
+
+## Anti-Patterns & Common Mistakes
+- Relying on `Thread.sleep` inside flaky UI tests.
+- Testing everything on slow emulators instead of fast JVM unit tests.
+
+## Worked Example
+ViewModel test: inject `StandardTestDispatcher` + fake repo -> assert `UiState.Loading -> UiState.Success` via Turbine/assertions.
 
 ## 9. Test Quality
 - Do not delete tests to make a build pass.

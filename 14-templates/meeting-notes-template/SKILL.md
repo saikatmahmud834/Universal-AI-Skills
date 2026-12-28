@@ -50,6 +50,11 @@ description: "Structured meeting agenda, notes, decisions, and action-item templ
 - **Carry-over items:** [List]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Mixing ideas with decisions:** Logging casual brainstorm comments inside the Decisions table.
+- **Invented owners/dates:** Guessing a teammate's name or due date instead of writing `TBD`.
+- **Transcript dumping:** Copying raw rambling chatter instead of crisp conclusions and action verbs.
+
 ## Quality Checklist
 - [ ] Decisions are explicitly separated from opinions or brainstorm ideas.
 - [ ] Every action item starts with a verb and lists an owner (or `TBD`).

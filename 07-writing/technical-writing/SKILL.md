@@ -1,53 +1,47 @@
 ---
 name: technical-writing
-description: Create accurate, structured, audience-focused technical content including explanations, specifications, guides, and engineering reports.
+description: Explain complex systems, APIs, architectures, and executable procedures clearly without sacrificing technical precision. Use when writing technical guides, specs, runbooks, tutorials, or engineering explainers.
 ---
 
 # Technical Writing
 
-## 1. Understand the Audience
-- Identify the reader's technical background.
-- Define the purpose and expected outcome.
-- Determine whether the content is instructional, explanatory, or analytical.
-- Use terminology appropriate to the audience.
+## When to Use
+- Writing runbooks, engineering explainers, concept guides, configuration specs, or multi-step technical procedures.
+- Simplifying dense technical material while keeping commands, versions, units, and warnings exact.
 
-## 2. Establish Accuracy
-- Verify technical claims against authoritative sources.
-- Distinguish facts, assumptions, and recommendations.
-- Preserve exact technical names, versions, commands, and units.
-- Never invent specifications, benchmarks, or compatibility claims.
+**When Not to Use:** Writing repo-verified READMEs/user docs directly from source inspection (pair with `documentation-writing`) or creating blank doc skeletons (use `14-templates/documentation-template`).
 
-## 3. Structure the Content
-Use an appropriate structure:
-- Title and purpose.
-- Scope and prerequisites.
-- Main explanation.
-- Procedures or examples.
-- Limitations and warnings.
-- References and next steps.
+## 1. Understand Audience & Accuracy First
+- Match vocabulary to the reader's background; classify the piece (instructional, explanatory, or analytical).
+- Verify claims against authoritative docs/code; preserve exact names, versions, commands, and units.
+- Never invent benchmarks, specs, or compatibility promises; separate facts from assumptions.
 
-## 4. Explain Complex Concepts
-- Introduce concepts before relying on them.
-- Break complex processes into smaller steps.
-- Use examples where they improve understanding.
-- Explain acronyms on first use.
-- Avoid unnecessary jargon.
+## 2. Structure Clearly
+Use: **Title & Purpose -> Scope & Prerequisites -> Main Explanation -> Procedures / Examples -> Limitations & Warnings -> References & Next Steps.**
+- Introduce concepts before depending on them; define acronyms on first use.
+- Use diagrams for flows/relationships and tables for real comparisons (labeling units and conditions).
 
-## 5. Technical Instructions
-- Present commands in executable order.
-- Identify the required environment.
-- Explain expected results.
-- Warn about destructive or irreversible operations.
-- Distinguish example values from real credentials.
+## 3. Write Executable Instructions
+- Order steps chronologically and name the required environment/shell.
+- Show expected output so readers can verify success immediately.
+- Warn explicitly before destructive or irreversible commands; mark placeholders vs. real credentials.
 
-## 6. Diagrams and Tables
-- Use diagrams for relationships and workflows.
-- Use tables for genuine comparisons.
-- Label units, assumptions, and conditions.
-- Ensure visual elements do not contradict the text.
+## Example: Before vs. After (Technical Procedure)
+- **Before (vague):** "Configure the database migration properly and restart the service."
+- **After (reproducible + verifiable):** Staging PostgreSQL 16. *Warning: brief lock on `orders`; run during maintenance window.* Run `cp .env.example .env` (fill `DB_URL` placeholder; never commit real credentials), then `npm run migrate:up`. Expected output: `Applied 20260105_add_order_idx in <2s`.
 
-## 7. Review
-Check correctness, completeness, consistency, readability, and reproducibility.
+## Anti-Patterns & Common Mistakes
+- **Curse of knowledge:** Skipping prerequisites, environment assumptions, or acronym definitions.
+- **Unverifiable steps:** Giving commands without expected output or failure clues.
+- **Invented specs/placeholders:** Passing guessed flags or version numbers off as verified behavior.
+- **Buried destructive warnings:** Placing a data-loss caveat *after* the dangerous command block.
+
+## Verification Checklist
+- [ ] Audience level, prerequisites, OS/runtime versions, and scope are stated up front.
+- [ ] Commands appear in executable order with expected output and clear placeholders.
+- [ ] Destructive operations show warnings *before* the command.
+- [ ] Acronyms are defined on first use; tables/diagrams match the prose exactly.
+- [ ] Zero invented specs, benchmarks, or real secrets appear anywhere.
 
 ## Core Rule
 Technical writing must be understandable without sacrificing technical accuracy.

@@ -64,6 +64,12 @@ description: "Portable AI assistant handoff template for transferring project st
 - [Explicit "Do NOT" list: no overwrite, no history rewrite, no commit/push, etc.]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Vague status claims:** Writing "almost done" or "tests pass" without exact commit hash, file path, or command output.
+- **Dropping uncommitted work:** Omitting `git status --short` so the next AI silently overwrites local edits.
+- **Leaking secrets:** Pasting `.env` values, tokens, or signing keys into the handoff document.
+- **Missing next action:** Ending with a wish list instead of one exact immediate command/step.
+
 ## Quality Checklist
 - [ ] A brand-new AI assistant can resume immediately without asking basic context questions.
 - [ ] Every "Complete" or "Passed" claim cites actual evidence.

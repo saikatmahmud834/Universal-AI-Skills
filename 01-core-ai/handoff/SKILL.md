@@ -5,6 +5,13 @@ description: Reliable transfer of task context, decisions, progress, artifacts, 
 
 # Handoff
 
+## When to Use
+When transferring an active in-progress task between sessions/agents with exact verified state.
+
+## Scope & Disambiguation
+- **Use this skill for:** Live session-to-session or agent-to-agent execution handoffs (saving context mid-task, summarizing completed diffs, blockers, and immediate next step).
+- **Do not confuse with:** Initial repo/plan-to-implementation kickoff — instead use `01-core-ai/project-planning-handoff`.
+
 ## Purpose
 
 Transfer work between people or AI agents without losing essential context, repeating completed work, or introducing unsupported assumptions.
@@ -51,6 +58,13 @@ Record:
 - Decisions that still require user approval.
 
 Do not silently reverse previous user decisions.
+
+## Anti-Patterns & Common Mistakes
+- Writing 'almost finished' with zero paths or next command.
+- Hiding failing tests or uncommitted edits from the next session.
+
+## Worked Example
+Note: `Branch/HEAD | Dirty files | Done (tested) | Blockers | Next exact cmd` (no secrets pasted).
 
 ## 5. Transfer Verification Evidence
 
@@ -153,7 +167,7 @@ Actions that must wait for authorization.
 - [ ] Next action is clear.
 - [ ] Approval requirements identified.
 
-## 10. File-Backed Handoff Integrity
+## 11. File-Backed Handoff Integrity
 
 - **Exact State Snapshot:** Include branch name, latest commit SHA, dirty/untracked files from `git status`, and any pending migrations or background jobs.
 - **Fact vs Assumption Tags:** Mark each critical point as `Verified` (command actually ran/inspected), `Inferred`, or `Unverified / Open`.

@@ -5,6 +5,9 @@ description: Create truthful, role-targeted resumes and cover letters that commu
 
 # Resume and Cover Letter Writing
 
+## When to Use
+When tailoring resumes/CVs and cover letters to a real role using ONLY verified user experience.
+
 ## 1. Understand the Candidate
 Use information supplied by the candidate:
 - Education.
@@ -73,3 +76,10 @@ Verify dates, names, qualifications, links, spelling, consistency, and relevance
 
 ## Core Rule
 Present the candidate's strongest relevant evidence without fabricating or exaggerating their background.
+
+## Anti-Patterns & Common Mistakes
+- Inventing degrees, job titles, employers, or fake percentages.
+- Keyword-stuffing unreadable paragraphs.
+
+## Worked Example
+Before: 'Worked on backend APIs.' After: 'Built [verified endpoint/feature] reducing [verified metric or scope].'

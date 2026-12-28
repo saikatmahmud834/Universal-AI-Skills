@@ -5,6 +5,9 @@ description: "Prioritize competing tasks and build realistic daily, weekly, or p
 
 # Prioritization and Planning
 
+## When to Use
+When ranking competing tasks, saying no to low-impact work, and building realistic weekly plans. **When not to use:** Multi-quarter company strategy (`10-business/business-strategy`).
+
 Use this skill when everything feels urgent, choosing between competing commitments, designing a daily or weekly plan, or saying no to low-value work without dropping critical obligations.
 
 ## Core Principles

@@ -5,6 +5,9 @@ description: Apply disciplined test-driven development using red-green-refactor 
 
 # Test-Driven Development (TDD)
 
+## When to Use
+When driving implementation via tight Red -> Green -> Refactor loops with fast, behavior-focused tests.
+
 ## 1. Core Principle
 Use tests to define expected behavior before implementing the corresponding functionality.
 
@@ -47,6 +50,13 @@ Never claim a test failed or passed unless it was actually executed.
 - Do not replace a test framework without justification.
 - Add tests around existing behavior before risky changes.
 - Never delete or weaken a failing test merely to obtain a passing build.
+
+## Anti-Patterns & Common Mistakes
+- Writing tests *after* code that merely mirror buggy logic.
+- Skipping the Red failure check (risks always-passing tests).
+
+## Worked Example
+Cycle: 1) Red test `rejects expired token` -> 2) minimal check -> Green -> 3) clean helper -> re-run suite green.
 
 ## 8. Verification
 - Run the focused test first.

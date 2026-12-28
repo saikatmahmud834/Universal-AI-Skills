@@ -5,6 +5,9 @@ description: Plan and execute safe multi-file edits, cross-file refactors, symbo
 
 # Multi-File Code Editing
 
+## When to Use
+When applying coordinated changes across types, callers, migrations, configs, and tests without drift.
+
 ## Purpose
 
 Perform coordinated changes across multiple files safely without leaving broken imports, partial migrations, or mixed conventions. For isolated single-bug fixes, prefer `02-engineering/surgical-code-repair`.
@@ -33,6 +36,13 @@ Perform coordinated changes across multiple files safely without leaving broken 
 - Respect existing formatting, naming, and import conventions in each file.
 - Do not perform blind global regex find-and-replace without inspecting matched lines and word boundaries.
 - Leave unrelated files untouched even if minor improvements look tempting.
+
+## Anti-Patterns & Common Mistakes
+- Updating a function signature and forgetting indirect callers/mocks.
+- Mixing unrelated style reformats into functional diffs.
+
+## Worked Example
+Plan: rename `userId -> accountId` -> update schema, repo, API DTO, callers, tests -> grep leftover refs -> run suite.
 
 ## 4. Verification and Diff Audit
 

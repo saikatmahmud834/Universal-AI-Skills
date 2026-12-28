@@ -5,6 +5,9 @@ description: Structured planning for complex tasks, software projects, research,
 
 # Planning
 
+## When to Use
+When breaking ambiguous multi-step work into verifiable phases, dependencies, risks, and rollback checkpoints.
+
 ## Purpose
 
 Create practical, verifiable plans before executing complex or multi-step tasks. Reduce ambiguity, prevent unnecessary work, identify dependencies, and make progress measurable.
@@ -53,6 +56,13 @@ State important assumptions explicitly. Ask focused questions only when missing 
 - Prefer established project conventions and existing capabilities.
 - Avoid premature optimization and unnecessary abstractions.
 - Explain important tradeoffs before committing to a direction.
+
+## Anti-Patterns & Common Mistakes
+- Huge monolithic steps with no intermediate check.
+- Ignoring failure modes, unknowns, or rollback strategy.
+
+## Worked Example
+Plan: `1. Add DB migration (verify dry-run) -> 2. Update API (unit+int tests) -> 3. Rollout flag -> Rollback: revert flag.`
 
 ## 6. Plan Verification
 
@@ -115,7 +125,7 @@ At the end, report:
 - [ ] Approval requirements identified.
 - [ ] Completion report planned.
 
-## 10. Task Breakdown and Vertical Slices
+## 11. Task Breakdown and Vertical Slices
 
 - **Vertical Slices over Layers:** Prefer thin end-to-end slices that deliver and verify real behavior early (instead of finishing all schemas, then all APIs, then all UI before testing anything).
 - **Explicit Out-of-Scope:** List what will *not* be changed in this task to prevent scope creep during implementation.

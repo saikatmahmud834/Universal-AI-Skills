@@ -5,6 +5,9 @@ description: Develop animated film, television, and short-form scripts with visu
 
 # Animation Scriptwriting
 
+## When to Use
+When writing visual-first scripts for 2D/3D/motion animation with readable poses and timing.
+
 ## 1. Purpose
 
 Write stories designed for animated performance, visual expression, and coherent production.
@@ -63,6 +66,13 @@ When relevant, track:
 - Scene complexity.
 
 Do not invent production budgets or technical limits.
+
+## Anti-Patterns & Common Mistakes
+- Dialogue-heavy talking heads ignoring visual humor.
+- Unproducible crowd/camera chaos per 3-second shot.
+
+## Worked Example
+Action: `Milo slams the tea tin—lid pops, bounces off his forehead, lands upright on the cat.` (visual gag, zero narration).
 
 ## 7. Quality Checklist
 

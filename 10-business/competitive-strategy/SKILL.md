@@ -5,6 +5,13 @@ description: Analyze competitors, substitutes, industry forces, differentiation,
 
 # Competitive Strategy
 
+## When to Use
+When converting competitive findings into positioning, differentiation, moat, and counter-moves. **When not to use:** Collecting raw competitor facts (`06-research/competitive-analysis`).
+
+## Scope & Disambiguation
+- **Use this skill for:** Strategic positioning, differentiation, moat decisions, pricing posture, and trade-offs based on competitive dynamics.
+- **Do not confuse with:** Raw factual data collection and competitor teardown research — instead use `06-research/competitive-analysis`.
+
 ## Purpose
 Help organizations understand their competitive environment and choose a defensible market position. Focus on customer value, strategic differentiation, and sustainable business advantages.
 
@@ -120,6 +127,9 @@ For each competitor record:
 8. Advantage and defensibility assessment.
 9. Strategic response options.
 10. Monitoring plan.
+
+## Worked Example
+**Illustrative Example — Wedge Positioning:** Instead of fighting incumbents on enterprise features, position around *10-minute setup + transparent flat pricing* for 5–20 person teams where incumbent onboarding takes 6 weeks.
 
 ## Quality Checklist
 - [ ] Competitive boundaries are clear.

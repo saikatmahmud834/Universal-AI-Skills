@@ -5,6 +5,9 @@ description: "Organize notes, references, and learnings for fast retrieval and r
 
 # Personal Knowledge Management (PKM)
 
+## When to Use
+When structuring capture, atomic notes, tags, linking, and retrieval workflows. **When not to use:** Engineering repo ADRs (`02-engineering/documentation-and-adrs`).
+
 Use this skill when designing a note-taking system, organizing research/bookmarks/technical notes, turning raw highlights into reusable knowledge, or cleaning up a cluttered digital archive.
 
 ## Core Principles
@@ -53,6 +56,9 @@ Apply **progressive summarization** only when a note proves useful:
 - Clipping hundreds of full web pages with zero personal summary.
 - Storing secrets/credentials in synced markdown folders.
 - Nesting 6+ folder levels so nothing can be found quickly.
+
+## Worked Example
+Note title: 'SQL JOIN fanout corrupts sums' -> 2-line fix + 1 query link + tag `#sql`. Test: retrievable in <10s.
 
 ## Completion Checklist
 

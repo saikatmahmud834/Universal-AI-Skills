@@ -5,6 +5,9 @@ description: Design, write, analyze, and revise effective screenplay scenes with
 
 # Scene Construction
 
+## When to Use
+When building single dramatic scenes with goal, obstacle, turn, and late-in/early-out pacing.
+
 ## 1. Purpose
 
 Build scenes that contribute directly to character development, story progression, tension, or emotional impact.
@@ -73,6 +76,13 @@ For every scene:
 - Keep location and time continuity clear.
 - Check whether the scene belongs in the story.
 - Avoid dialogue that merely explains what the audience already knows.
+
+## Anti-Patterns & Common Mistakes
+- Showing every parking/greeting beat before conflict starts.
+- Static scenes ending in the exact same status they began.
+
+## Worked Example
+Enter late at the argument peak: `Start: 'Sign it.'` -> Obstacle: missing page -> Turn: he keeps the copy -> Exit on door click.
 
 ## 7. Quality Checklist
 

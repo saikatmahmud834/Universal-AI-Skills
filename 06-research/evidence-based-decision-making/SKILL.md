@@ -5,6 +5,9 @@ description: Make and explain decisions using verified evidence, explicit assump
 
 # Evidence-Based Decision Making
 
+## When to Use
+When weighing options using source strength, trade-offs, reversibility, base rates, and explicit uncertainty.
+
 ## 1. Define the Decision
 - State the decision that must be made.
 - Identify the decision owner and deadline.
@@ -77,3 +80,10 @@ Record the decision, date, context, evidence, alternatives, assumptions, risks, 
 
 ## Core Rule
 Make decisions traceable to evidence and remain willing to revise them when new evidence appears.
+
+## Anti-Patterns & Common Mistakes
+- Cherry-picking anecdotes over broader base rates.
+- Hiding unknowns to sound falsely decisive.
+
+## Worked Example
+Table: `Option | Evidence strength | Upside | Downside | Reversal cost | Trigger to revisit`.

@@ -5,6 +5,13 @@ description: Create and maintain useful software and project documentation that 
 
 # Documentation Writing
 
+## When to Use
+When writing READMEs, onboarding guides, how-tos, and API usage docs verified against real code.
+
+## Scope & Disambiguation
+- **Use this skill for:** Writing clear READMEs, onboarding guides, how-to tutorials, and API usage documentation for readers.
+- **Do not confuse with / See also:** `02-engineering/documentation-and-adrs` (architecture decisions/trade-offs) or `14-templates/documentation-template` (blank fill-in skeleton).
+
 ## 1. Identify Documentation Needs
 Determine the reader and purpose:
 - User documentation.
@@ -60,6 +67,13 @@ Use a clear hierarchy:
 - Identify outdated instructions.
 - Link related documentation.
 - Record important changes and deprecations.
+
+## Anti-Patterns & Common Mistakes
+- Documenting flags or endpoints without checking source.
+- Burying install steps beneath long marketing prose.
+
+## Worked Example
+Quickstart: prereq version -> exact install cmd -> minimal working call -> expected stdout -> top 2 error fixes.
 
 ## 8. Verification
 - Test commands and examples where practical.

@@ -5,6 +5,9 @@ description: Coordinate multiple AI agents and specialized workers through task 
 
 # Multi-Agent Orchestration
 
+## When to Use
+When splitting independent work across sub-agents with clear ownership, read-only boundaries, and merge review.
+
 ## Purpose
 
 Coordinate multiple AI agents to solve complex tasks efficiently while maintaining correctness, consistency, security, and human control.
@@ -31,6 +34,10 @@ The orchestrator must:
 - Identify constraints and dependencies.
 - Determine the required expertise.
 - Establish what actions need user approval.
+
+## Anti-Patterns & Common Mistakes
+- Letting two agents edit the exact same file in parallel.
+- Blindly trusting sub-agent summaries without checking diffs.
 
 ## 3. Decompose and Delegate
 
@@ -167,7 +174,7 @@ Do not claim parallel execution if agents were not actually available or used.
 - [ ] Integration verified.
 - [ ] Final status reported accurately.
 
-## 10. AI Coding Agent Orchestration Protocols
+## 13. AI Coding Agent Orchestration Protocols
 
 - **Budget & Stop Caps:** Set explicit limits on parallel agents, tool calls, and retry rounds before launching multi-agent work.
 - **Isolation for Writes:** Never let two agents edit the same files concurrently. Use separate branches/worktrees or strict file-ownership partitions; keep explorers and reviewers read-only.

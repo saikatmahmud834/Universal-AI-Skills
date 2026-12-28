@@ -5,6 +5,9 @@ description: Validate complete user journeys across application interfaces, serv
 
 # End-to-End Testing
 
+## When to Use
+When verifying critical user journeys across UI, API, and DB in a browser/device harness.
+
 ## 1. Objective
 Verify that complete user workflows behave as expected from entry point to final outcome.
 
@@ -58,6 +61,13 @@ Use only workflows relevant to the application.
 - Preserve unrelated working functionality.
 - Do not weaken user-journey assertions to force a pass.
 - Re-run the original scenario after correction.
+
+## Anti-Patterns & Common Mistakes
+- Hard `sleep(5000)` waits causing flaky CI runs.
+- Duplicating 100 unit checks as slow brittle E2E specs.
+
+## Worked Example
+Flow: signup -> add item -> mock payment success -> verify order row + confirmation email state; use `data-testid` selectors.
 
 ## 9. Verification Report
 Record test environment, user journey, steps, expected and actual results, evidence, and unresolved limitations.

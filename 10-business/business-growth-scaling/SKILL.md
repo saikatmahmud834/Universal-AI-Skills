@@ -5,6 +5,9 @@ description: Develop sustainable business growth strategies, improve acquisition
 
 # Business Growth and Scaling
 
+## When to Use
+When scaling acquisition, retention, pricing, or operations past initial product-market fit. **When not to use:** Pre-PMF idea checks (`startup-validation`).
+
 ## Purpose
 Help businesses grow sustainably by improving customer acquisition, retention, revenue quality, operational capacity, and unit economics. Determine when and how to scale without sacrificing customer experience, financial stability, or organizational resilience.
 
@@ -156,6 +159,9 @@ Assign owners and mitigation plans to material risks.
 8. Growth scenarios.
 9. Expansion roadmap with decision gates.
 10. Growth KPI and risk dashboard specification.
+
+## Worked Example
+**Illustrative Example — Channel Scaling Gate:** Before raising paid ads from $2k to $15k/mo, verify payback < 6 months and Day-30 retention flat/rising. If churn spikes, pause spend and fix onboarding before scaling traffic.
 
 ## Quality Checklist
 - [ ] Demand is supported by evidence.

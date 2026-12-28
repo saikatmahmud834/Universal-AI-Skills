@@ -5,6 +5,9 @@ description: Research software, hardware, protocols, APIs, engineering methods, 
 
 # Technical Research
 
+## When to Use
+When comparing frameworks, APIs, benchmarks, RFCs, CVEs, or runtime compatibility from official docs.
+
 ## 1. Define the Technical Question
 - Identify the system, component, or technology.
 - Specify versions, platforms, constraints, and intended use.
@@ -67,3 +70,15 @@ Include the question, environment, versions, sources, methodology, findings, evi
 
 ## Core Rule
 A technical conclusion must be traceable to documentation, source inspection, or reproducible evidence.
+
+## Anti-Patterns & Common Mistakes
+- Trusting outdated forum answers over current official docs.
+- Citing vendor micro-benchmarks as universal speed truth.
+
+## Worked Example
+Eval matrix: `Lib/Version | Official doc date | Maintenance signal | Known limit | Benchmark workload caveat`.
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

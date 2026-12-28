@@ -5,6 +5,9 @@ description: Design, measure, and improve business operations, workflows, capaci
 
 # Operations Management
 
+## When to Use
+When mapping SOPs, SLAs, bottlenecks, capacity, QA controls, and incident recovery. **When not to use:** Setting company-wide market positioning (`business-strategy`).
+
 ## Purpose
 Help organizations deliver products and services reliably, efficiently, safely, and consistently. Improve operational performance while balancing cost, quality, customer experience, employee well-being, and resilience.
 
@@ -122,6 +125,9 @@ Use methods proportionate to operational complexity.
 8. Quality improvement plan.
 9. Supplier risk assessment.
 10. Operational resilience plan.
+
+## Worked Example
+**Illustrative Example — Bottleneck Fix:** Support tickets wait 18h in triage before 15m resolution. Adding a 3-category intake form + auto-routing template cuts handoff wait without hiring.
 
 ## Quality Checklist
 - [ ] Customer service expectations are defined.

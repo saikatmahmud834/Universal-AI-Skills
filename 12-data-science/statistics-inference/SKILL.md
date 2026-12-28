@@ -5,6 +5,9 @@ description: "Descriptive statistics, probability distributions, confidence inte
 
 # Statistics and Inference
 
+## When to Use
+When selecting hypothesis tests, computing confidence intervals/effect sizes, correcting multiple comparisons, and stating uncertainty honestly. **When not to use:** Production SQL ETL engineering (`sql-data-workflows`).
+
 Use this skill when summarizing quantitative data, choosing a statistical test, interpreting p-values or confidence intervals, estimating uncertainty, or auditing statistical claims for validity.
 
 ## Core Principles
@@ -67,6 +70,9 @@ When testing `m` hypotheses simultaneously:
 - Cherry-picking subgroups after viewing results ("p-hacking" / HARKing).
 - Confusing relative lift (`+20%`) with absolute lift (`+0.4 percentage points`) without reporting the baseline.
 - Applying parametric normality tests blindly on huge samples where trivial deviations look significant.
+
+## Worked Example
+**Illustrative Example — Reporting Template:** Report effect size + CI alongside p-value: "Mean latency decreased by 18 ms (95% CI: 9 to 27 ms, p < 0.001); practical win exceeds the 10 ms target." 
 
 ## Completion Checklist
 

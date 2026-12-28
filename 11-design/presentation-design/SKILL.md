@@ -163,6 +163,14 @@ Avoid:
 
 Provide a slide outline, narrative structure, visual direction, slide content, data sources, speaker notes when requested, and a tested presentation file.
 
+## Anti-Patterns & Common Mistakes
+- Topic-only titles ('Q3 Data') with zero insight.
+- 12-bullet slides read verbatim like a script.
+- Mixing 4 tiny unreadable charts on one slide.
+
+## Worked Example
+Action title: 'Support wait fell 42% after auto-routing' + 1 clean bar chart + 2-line takeaway (detail in notes).
+
 ## Quality Gate
 
 A presentation is ready when its narrative is coherent, each slide has a clear purpose, evidence is accurate, visuals are legible, sources are traceable, and the exported file works in the intended environment.

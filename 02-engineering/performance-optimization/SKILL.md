@@ -5,6 +5,9 @@ description: Cross-stack performance optimization using baseline measurement, bo
 
 # General Performance Optimization
 
+## When to Use
+When diagnosing measured latency, CPU, memory, N+1 query, or bundle bottlenecks and verifying gains.
+
 ## Purpose
 
 Improve speed, memory, battery, throughput, or cost based on **evidence rather than guesses**. Complements `03-android/android-performance` (Android-specific) and `05-testing/performance-load-testing` (load-testing methodology).
@@ -43,3 +46,8 @@ Check the highest-leverage layers first:
 - Micro-optimizing cold paths while ignoring I/O or N+1 queries.
 - Adding caching without defining invalidation, memory bounds, and staleness tolerance.
 - Dropping validation, error handling, or security checks just to gain speed.
+
+## Verification Checklist
+- [ ] Scope, assumptions, and constraints are stated clearly.
+- [ ] Changes or recommendations stay minimal, safe, and reversible.
+- [ ] Verification reports exact evidence and labels unverified checks honestly.

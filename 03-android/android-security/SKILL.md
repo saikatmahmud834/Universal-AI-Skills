@@ -5,6 +5,9 @@ description: Design, review, and harden Android applications using platform secu
 
 # Android Security
 
+## When to Use
+When hardening manifests, exported components, WebViews, TLS/network config, Keystore storage, and backups.
+
 ## 1. Security Baseline
 - Follow current Android platform security guidance.
 - Inspect minSdk, targetSdk, compileSdk, and supported device requirements.
@@ -78,3 +81,15 @@ Report findings, severity, affected components, evidence, remediation, verificat
 
 ## Core Rule
 Apply least privilege, protect secrets, validate trust boundaries, and verify security controls rather than assuming they work.
+
+## Anti-Patterns & Common Mistakes
+- Embedding server API secrets inside `BuildConfig` or strings.
+- Shipping `allowBackup='true'` with sensitive auth tokens.
+
+## Worked Example
+Manifest check: `android:exported='false'` unless intent needed; Keystore-backed prefs; disable cleartext & JS bridge unless scoped.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

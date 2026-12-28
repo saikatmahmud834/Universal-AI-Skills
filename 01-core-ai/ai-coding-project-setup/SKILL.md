@@ -5,6 +5,9 @@ description: Prepare any new or existing repository for reliable AI coding agent
 
 # AI Coding Project Setup
 
+## When to Use
+When bootstrapping a repo with clean instructions (`CLAUDE.md`/`AGENTS.md`), ignore rules, test cmds, and conventions.
+
 ## Purpose
 
 Make a repository predictable, safe, and easy for any AI coding agent (and human collaborator) to understand, edit, and verify—without bloating the repo with tool-specific boilerplate or fragile setup scripts.
@@ -31,6 +34,13 @@ Keep instructions concrete and verifiable; move deep guides or specs into separa
 - Add or verify `.gitignore` blocks secrets and junk: `.env`, `.env.*`, `*.jks`, `*.keystore`, `*.pem`, `*.key`, `google-services.json`, `__pycache__/`, `node_modules/`, temp/editor files.
 - Ensure a clear root `LICENSE` exists before importing or publishing code.
 - Maintain a `SOURCES.md` (or sidecar `SOURCE.md` files) when reusing external code, skills, templates, or datasets.
+
+## Anti-Patterns & Common Mistakes
+- Writing bloated 500-line rule files nobody reads.
+- Listing unverified commands or committing local secret files.
+
+## Worked Example
+Setup: doc exact build/test/lint cmds, architecture map, prohibited edits, and `.env.example`—no stale copied rules.
 
 ## 4. Verification and Quality Gates
 

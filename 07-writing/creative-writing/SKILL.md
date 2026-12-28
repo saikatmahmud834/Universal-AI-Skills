@@ -1,58 +1,47 @@
 ---
 name: creative-writing
-description: Create engaging original creative writing while preserving the requested genre, voice, audience, structure, and creative intent.
+description: Draft and revise original fiction, literary prose, narrative essays, and creative pieces faithful to the user's brief, voice, constraints, and emotional intent. Use for general creative writing tasks.
 ---
 
 # Creative Writing
 
-## 1. Understand the Brief
-- Identify the requested format, genre, audience, and purpose.
-- Understand the intended emotional effect.
-- Identify length, language, tone, and style constraints.
-- Preserve any supplied characters, settings, themes, and facts.
+## When to Use
+- Writing short stories, flash fiction, narrative essays, reflective pieces, or creative prompts from scratch.
+- Revising creative drafts for originality, concrete imagery, pacing, voice consistency, and brief alignment.
 
-## 2. Develop the Concept
-- Establish a central idea.
-- Identify the main conflict or creative tension.
-- Choose a suitable narrative or expressive structure.
-- Avoid unnecessary complexity.
+**When Not to Use:** Deep craft diagnostics on specific fiction subsystems—route to `08-storytelling/` (`character-development`, `dialogue-writing`, `plot-development`, `worldbuilding`, `continuity-canon-management`) or screenplay formatting (`09-scriptwriting/`).
 
-## 3. Originality
-- Create original wording, characters, and situations.
-- Avoid copying recognizable passages from existing works.
-- Do not imitate a living author's distinctive style.
-- Use broad genre conventions and high-level stylistic traits instead.
+## 1. Anchor the Brief & Concept
+- Lock format, genre, audience, length, language, tone, and intended emotional effect.
+- Preserve every supplied character, setting, theme, and constraint—never silently overwrite author canon.
+- Define one central tension or creative idea before drafting; avoid cluttering short pieces with unnecessary subplots.
 
-## 4. Structure
-For narrative writing, consider:
-- Opening and setup.
-- Character or subject development.
-- Conflict or progression.
-- Turning points.
-- Resolution.
+## 2. Protect Originality & User Control
+- Craft original wording, imagery, and situations; never copy recognizable passages or imitate a living author's distinctive style.
+- Use broad genre conventions and high-level craft traits instead.
+- Ask before making major structural or lore changes to an existing manuscript.
 
-Adapt the structure to the requested format.
+## 3. Craft Concrete Language, Voice & Structure
+- Adapt structure to format (e.g., setup -> progression -> turn -> resonance for narrative prose).
+- Favor concrete sensory detail over abstract modifiers; keep POV, tense, and voice consistent.
+- Give speakers distinct rhythm and purpose in dialogue—cut filler exposition.
 
-## 5. Language and Voice
-- Use concrete and meaningful details.
-- Maintain consistent voice and point of view.
-- Avoid repetitive descriptions and unnecessary exposition.
-- Match vocabulary to the audience.
+## Example: Before vs. After (Abstract vs. Concrete Prose)
+- **Before (generic, abstract):** "The old market was very busy and noisy in the morning, making Arif feel nostalgic about his childhood days there."
+- **After (concrete detail + voice):** "Steam from the turmeric pots blurred the tin signs overhead. Arif stepped aside for a boy hauling wet sacks of ginger and caught the exact cedar-and-rain smell of his grandfather's stall."
 
-## 6. Dialogue
-- Give speakers distinct voices.
-- Keep dialogue purposeful.
-- Avoid unnatural exposition.
-- Preserve continuity and character motivations.
+## Anti-Patterns & Common Mistakes
+- **Overwriting / purple prose:** Stacking ornate adjectives and cliches that bury clarity and emotion.
+- **Imitating living authors:** Copying signature cadence instead of building an original voice.
+- **Drift from the brief:** Ignoring requested length, tone, language, or supplied story facts.
+- **Exposition bloat:** Explaining theme, backstory, and feelings directly instead of letting details work.
 
-## 7. Revision
-Review pacing, clarity, consistency, originality, emotional impact, and relevance to the brief.
-
-## 8. User Control
-- Follow requested creative constraints.
-- Do not silently change established story facts.
-- Ask before making major changes to an existing work.
-- Preserve the author's intended meaning.
+## Verification Checklist
+- [ ] Draft fulfills requested format, genre, length, language, and emotional goal.
+- [ ] Supplied characters, facts, and author intent remain intact.
+- [ ] Language stays original, concrete, and free of recognizable imitation or cliche stacking.
+- [ ] POV, tense, voice, and pacing stay consistent from opening to final line.
+- [ ] Dialogue (if present) sounds natural and serves scene movement.
 
 ## Core Rule
 Creativity should serve the user's brief while maintaining originality and narrative consistency.

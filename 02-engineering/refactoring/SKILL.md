@@ -5,6 +5,9 @@ description: Improve code structure, readability, maintainability, and design wh
 
 # Refactoring
 
+## When to Use
+When improving readability, cohesion, and changeability while preserving exact external behavior.
+
 ## 1. Purpose
 Improve internal code quality without changing externally observable behavior unless explicitly requested.
 
@@ -29,6 +32,10 @@ Improve internal code quality without changing externally observable behavior un
 - Preserve security checks and permission boundaries.
 - Do not silently remove features or edge-case handling.
 - Treat existing tests and documented behavior as compatibility constraints.
+
+## Anti-Patterns & Common Mistakes
+- Mixing bug fixes and feature changes inside a refactor PR.
+- Over-abstracting tiny code used in only one place.
 
 ## 5. Improve Code Quality
 Where justified:

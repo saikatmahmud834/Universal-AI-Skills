@@ -5,6 +5,9 @@ description: Design, evaluate, and improve software architecture, system boundar
 
 # Software Architecture
 
+## When to Use
+When designing system boundaries, data flow, module interfaces, failure isolation, or major refactors.
+
 ## Purpose
 
 Create reliable, secure, maintainable, and appropriately scalable software architectures that satisfy real project requirements without unnecessary complexity.
@@ -130,6 +133,13 @@ Keep diagrams consistent with the actual implementation.
 9. Verify architecture against implementation.
 10. System instructions and user requirements take priority.
 
+## Anti-Patterns & Common Mistakes
+- Introducing microservices before a clean modular monolith.
+- Coupling domain rules directly to HTTP/DB frameworks.
+
+## Worked Example
+Decision: split `PaymentGateway` interface from Stripe adapter; keep retries idempotent; document rollback in ADR.
+
 ## Quick Checklist
 
 - [ ] Requirements understood.
@@ -143,7 +153,7 @@ Keep diagrams consistent with the actual implementation.
 - [ ] Testing strategy defined.
 - [ ] Architecture matches implementation.
 
-## 10. Codebase Design and Changeability
+## 13. Codebase Design and Changeability
 
 - **Deep Modules, Narrow Interfaces:** Hide complexity behind small, clear module interfaces rather than scattering thin pass-through layers across many files.
 - **Design for Deletion & Replacement:** Keep external vendors, frameworks, and AI-tool-specific adapters isolated behind thin boundaries so they can be swapped without rewriting core logic.

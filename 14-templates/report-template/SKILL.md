@@ -54,6 +54,11 @@ description: "Universal report template for executive summaries, technical analy
 - [Raw outputs, command list, methodology, or supporting links]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Burying the headline:** Forcing executives to scroll to section 5 just to find overall status.
+- **Blurred check states:** Presenting skipped or unverified checks as Passed or Complete.
+- **Unowned action items:** Listing recommendations with no priority, owner, or `TBD`.
+
 ## Quality Checklist
 - [ ] Summary alone communicates the outcome and required action.
 - [ ] No unverified item is presented as passed or complete.

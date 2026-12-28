@@ -5,6 +5,9 @@ description: Implement reliable Android background work using WorkManager, const
 
 # Android WorkManager
 
+## When to Use
+When scheduling guaranteed deferrable background work (sync, upload, cleanup) with constraints and backoff.
+
 ## 1. Understand the Task
 - Determine whether the work should be immediate, deferred, or periodic.
 - Inspect existing WorkManager configuration and dependencies.
@@ -64,3 +67,15 @@ description: Implement reliable Android background work using WorkManager, const
 
 ## 10. Core Rule
 Design background work to survive interruption, respect constraints, avoid duplication, and report its real execution state.
+
+## Anti-Patterns & Common Mistakes
+- Using WorkManager for exact real-time alarms or sub-second UI tasks.
+- Infinite `Result.retry()` loops draining battery on permanent 400 errors.
+
+## Worked Example
+Setup: `OneTimeWorkRequestBuilder<SyncWorker>()` with `NetworkType.CONNECTED`, `ExistingWorkPolicy.KEEP`, and bounded retry.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

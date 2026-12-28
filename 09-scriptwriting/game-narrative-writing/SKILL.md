@@ -5,6 +5,9 @@ description: Design interactive game narratives, branching dialogue, quests, cha
 
 # Game Narrative Writing
 
+## When to Use
+When writing interactive quests, branching dialogue, barks, item lore, and player choices.
+
 ## 1. Purpose
 
 Create coherent narratives that respond meaningfully to player actions and support gameplay.
@@ -80,6 +83,13 @@ Maintain:
 - Branch maps.
 - State and condition definitions.
 - Timeline and continuity notes.
+
+## Anti-Patterns & Common Mistakes
+- Fake choices merging into the exact same next line.
+- 15-line NPC monologues blocking gameplay flow.
+
+## Worked Example
+Branch: `[Warn guard] -> alert -2, trust +1` vs `[Bribe: 20c] -> gate opens, rival hears rumor in Act 2`.
 
 ## 8. Quality Checklist
 

@@ -5,6 +5,9 @@ description: Systematically explore and map unfamiliar or large repositories to 
 
 # Codebase Exploration and Mapping
 
+## When to Use
+When onboarding to an unfamiliar repo to map entrypoints, dependencies, build/test cmds, and risky files.
+
 ## Purpose
 
 Build an accurate mental and written map of an unfamiliar codebase quickly using minimal context, so changes target the right modules without breaking hidden dependencies.
@@ -43,3 +46,15 @@ Capture a concise map (under ~100 lines) containing:
 
 - Use `find . -maxdepth 3 -not -path './.git/*'` and `rg -n` to keep output small and memory usage low.
 - For very large repos, map only the relevant subsystem instead of the entire monorepo.
+
+## Anti-Patterns & Common Mistakes
+- Editing files before locating callers and existing tests.
+- Guessing architecture from folder names without opening code.
+
+## Worked Example
+Map: `src/index.ts -> router -> orderService -> db/orders.sql`; tests: `npm test`; risk: raw SQL in `legacy/report.js`.
+
+## Verification Checklist
+- [ ] Scope, assumptions, and constraints are stated clearly.
+- [ ] Changes or recommendations stay minimal, safe, and reversible.
+- [ ] Verification reports exact evidence and labels unverified checks honestly.

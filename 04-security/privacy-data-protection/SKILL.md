@@ -5,6 +5,9 @@ description: Protect personal and sensitive information through data minimizatio
 
 # Privacy and Data Protection
 
+## When to Use
+When minimizing PII collection, enforcing consent/retention/deletion rules, and protecting user data flows.
+
 ## 1. Privacy by Design
 - Consider privacy requirements from the beginning of development.
 - Identify personal, sensitive, and confidential data.
@@ -78,3 +81,10 @@ Describe data categories, processing purposes, risks, safeguards, retention, unr
 
 ## Core Rule
 Collect less, protect what is necessary, restrict access, and never expose personal data unnecessarily.
+
+## Anti-Patterns & Common Mistakes
+- Logging raw passwords, tokens, or national IDs in crash reports.
+- Keeping user data forever with no delete path.
+
+## Worked Example
+Log scrub: replace email/phone/IP with masked or hashed ID before logging; set explicit retention TTL per table.

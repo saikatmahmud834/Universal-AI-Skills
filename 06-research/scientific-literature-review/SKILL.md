@@ -5,6 +5,9 @@ description: Review scientific literature systematically by evaluating research 
 
 # Scientific Literature Review
 
+## When to Use
+When mapping consensus, disagreements, methodology quality, and research gaps across studies.
+
 ## 1. Define the Research Question
 - Formulate a focused and answerable question.
 - Define relevant populations, interventions, comparisons, outcomes, or concepts.
@@ -33,6 +36,13 @@ Record:
 - Methods and measurements.
 - Main findings.
 - Limitations and conflicts of interest.
+
+## Anti-Patterns & Common Mistakes
+- Summarizing papers one-by-one with zero synthesis.
+- Treating small pilot trials equal to systematic reviews.
+
+## Worked Example
+Synthesis: `Theme -> Agreeing studies (design/n) -> Contradicting studies -> Method bias -> Open gap`.
 
 ## 5. Assess Study Quality
 Examine:

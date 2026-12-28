@@ -54,6 +54,10 @@ MAYA looks away.
 - Use page breaks deliberately when preparing a production draft.
 - Do not claim exact runtime from page count alone.
 
+## Anti-Patterns & Common Mistakes
+- Camera direction spam (`ZOOM IN`, `PAN LEFT`) in spec scripts.
+- Dense 8-line action walls instead of 2–4 line beats.
+
 ## 6. Quality Checklist
 
 Before delivering a screenplay:

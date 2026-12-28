@@ -5,6 +5,9 @@ description: "Chart selection, visual hierarchy, honest scales, colorblind-acces
 
 # Data Visualization
 
+## When to Use
+When choosing chart encodings, building dashboards, annotating key takeaways, and eliminating misleading visuals. **When not to use:** Heavy SQL transformation pipelines (`sql-data-workflows`).
+
 Use this skill when designing charts, analytical reports, or dashboards, selecting the right plot type, reviewing misleading visuals, or writing plotting specifications/code (Matplotlib, Seaborn, Plotly, Vega-Lite, BI tools).
 
 ## Core Principles
@@ -61,6 +64,9 @@ Use this skill when designing charts, analytical reports, or dashboards, selecti
 - Overplotted scatter plots with no transparency (`alpha`) or binning.
 - Missing axis labels, units, or timezone annotations.
 - Packing 12 competing metrics into one crowded figure.
+
+## Worked Example
+**Illustrative Example — Chart Match:** Trend over 12 months -> line chart with zero baseline where comparisons require area/height honesty; 4 category totals -> sorted horizontal bar chart (never a 3D pie chart).
 
 ## Completion Checklist
 

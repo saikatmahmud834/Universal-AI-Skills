@@ -5,6 +5,9 @@ description: Communicate story, character, emotion, atmosphere, and information 
 
 # Visual Storytelling
 
+## When to Use
+When conveying story, power shifts, irony, and emotion purely through blocking, props, framing, and contrast.
+
 ## 1. Purpose
 
 Create screenplays that communicate through images and observable behavior rather than excessive explanation.
@@ -80,6 +83,9 @@ Track:
 - Damage and physical changes.
 - Direction of movement.
 - Time progression.
+
+## Worked Example
+Silent beat: Empty second chair pushed neatly in -> he sets his wedding ring inside the teacup -> walks out of frame.
 
 ## 8. Quality Checklist
 

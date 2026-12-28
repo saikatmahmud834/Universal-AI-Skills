@@ -60,6 +60,11 @@ description: "Structured research and fact-checking template covering research q
 2. [Next research step if gaps remain]
 ```
 
+## Anti-Patterns & Common Mistakes
+- **Fabricated sources:** Inventing URLs, DOIs, stats, or dates instead of tagging `Unverified`.
+- **Fact/opinion blending:** Mixing interpretation inside the Evidence Log without labeling analysis.
+- **Cherry-picking:** Dropping contradictory studies instead of documenting the conflict.
+
 ## Quality Checklist
 - [ ] Every factual claim maps to a real, inspected source or is marked `Unverified`.
 - [ ] Facts and interpretations are clearly separated.

@@ -1,62 +1,46 @@
 ---
 name: academic-writing
-description: Produce clear, rigorous academic prose with accurate citations, logical argumentation, appropriate scholarly tone, and transparent evidence.
+description: Write defensible, clearly structured scholarly papers, essays, and literature-based analyses with precise language, honest limitations, and verified citations. Use for academic assignments, theses, and research manuscripts.
 ---
 
 # Academic Writing
 
-## 1. Understand the Assignment
-- Identify discipline, audience, format, and assessment criteria.
-- Determine the research question or thesis.
-- Follow required word limits and citation style.
-- Distinguish original research from literature-based assignments.
+## When to Use
+- Drafting or editing essays, term papers, literature reviews, methods/discussion sections, or scholarly abstracts.
+- Strengthening thesis clarity, counterarguments, formal tone, and citation integrity.
 
-## 2. Build an Argument
-- State a clear central claim.
-- Organize supporting arguments logically.
-- Use evidence appropriate to each claim.
-- Address relevant counterarguments.
-- Avoid unsupported generalizations.
+**When Not to Use:** Locating/appraising new studies before drafting (use `06-research/academic-research` or `scientific-literature-review`) or formatting raw empirical lab notes without a thesis.
 
-## 3. Scholarly Sources
-- Prefer relevant primary research and authoritative scholarship.
-- Evaluate methodology and publication context.
-- Verify authors, titles, dates, and references.
-- Distinguish peer-reviewed work from preprints.
-- Never fabricate citations.
+## 1. Frame the Argument & Structure
+- Confirm discipline, audience, word limit, citation style (APA/IEEE/MLA/Chicago), and central thesis/research question.
+- Adapt standard sections as required: **Introduction -> Background / Literature Review -> Methodology / Argument -> Evidence & Analysis -> Discussion & Limitations -> Conclusion -> References.**
+- Address credible counterarguments directly rather than ignoring conflicting findings.
 
-## 4. Structure
-Adapt as required:
-- Introduction.
-- Background or literature review.
-- Main argument or methodology.
-- Evidence and analysis.
-- Discussion.
-- Conclusion.
-- References.
+## 2. Enforce Scholarly Language & Integrity
+- Use precise, measured wording; define key terms; separate established evidence from interpretation.
+- Distinguish peer-reviewed studies from preprints, working papers, or gray literature.
+- Never fabricate citations, DOIs, authors, page numbers, statistics, or results; never claim certainty beyond the evidence.
 
-## 5. Academic Language
-- Use precise and measured language.
-- Define important concepts.
-- Avoid unnecessary complexity.
-- Distinguish established findings from interpretation.
-- Avoid claiming certainty beyond the evidence.
+## 3. Attribute Cleanly & Revise Rigorously
+- Cite every borrowed idea, dataset, figure, and quotation; paraphrase genuinely to avoid patchwriting/plagiarism.
+- Disclose methodological limits, sample constraints, and contradictory findings transparently.
 
-## 6. Citation and Attribution
-- Cite ideas, data, and quotations from other sources.
-- Follow the required citation format.
-- Verify every reference.
-- Preserve quotation accuracy.
-- Avoid plagiarism and misleading paraphrasing.
+## Example: Before vs. After (Claim Calibration)
+- **Before (overclaimed, unverified):** "AI tutors definitely prove that students learn twice as fast everywhere (Smith, 2024)."
+- **After (measured, verifiable):** "In a single-semester undergraduate sample (n = 120), [verified citation placeholder] reported faster problem completion; however, longer-term retention and non-STEM transfer remain untested."
 
-## 7. Research Integrity
-- Never fabricate data or results.
-- Report limitations and contradictory evidence.
-- Do not manipulate findings to support a preferred conclusion.
-- Respect research ethics and permissions.
+## Anti-Patterns & Common Mistakes
+- **Fabricated / hallucinated references:** Inventing plausible titles, authors, years, or DOIs.
+- **Overclaiming causality:** Turning small correlational results into universal "proves" statements.
+- **Quote-dumping:** Pasting block quotes without analysis connecting them to the thesis.
+- **One-sided advocacy:** Omitting strong counter-evidence or methodological weaknesses.
 
-## 8. Revision
-Check argument structure, evidence, clarity, citations, grammar, consistency, and compliance with assignment requirements.
+## Verification Checklist
+- [ ] Central thesis or research question answers the exact assignment prompt within word limits.
+- [ ] Every factual claim, figure, and quotation ties to a verified source (or clear placeholder if source unprovided).
+- [ ] Counterarguments, contradictory results, and study limitations are addressed honestly.
+- [ ] Tone stays precise and measured with zero patchwriting or unsupported certainty.
+- [ ] Citation format matches the requested style consistently in-text and in references.
 
 ## Core Rule
 Academic writing must communicate a defensible argument through transparent and accurately attributed evidence.

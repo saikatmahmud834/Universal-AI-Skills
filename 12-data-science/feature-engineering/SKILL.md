@@ -5,6 +5,9 @@ description: "Leakage-free feature creation, encoding, scaling, imputation, temp
 
 # Feature Engineering
 
+## When to Use
+When creating, encoding, scaling, and validating tabular/time/text features without data leakage. **When not to use:** Ad-hoc BI reporting (`sql-data-workflows`).
+
 Use this skill when designing, transforming, debugging, or selecting input features for predictive models while preventing target leakage and ensuring training/serving parity.
 
 ## Core Principles
@@ -61,6 +64,9 @@ Investigate immediately if:
 - Using raw autoincrement IDs that inadvertently encode timestamp or source system.
 - Failing to handle unseen categories at inference time.
 - Building hundreds of fragile features when pipeline parity cannot be maintained.
+
+## Worked Example
+**Illustrative Example — Leak-Free Rollup:** Compute `user_7d_spend` using *strictly prior* transactions (`t < prediction_time`), and fit scalers/encoders **only** inside each training fold—never on the full dataset.
 
 ## Completion Checklist
 

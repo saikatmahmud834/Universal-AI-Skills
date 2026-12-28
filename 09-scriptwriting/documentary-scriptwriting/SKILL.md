@@ -5,6 +5,9 @@ description: Write research-driven documentary scripts using verified evidence, 
 
 # Documentary Scriptwriting
 
+## When to Use
+When scripting factual docs balancing interviews, archival footage, VO, and verified claims.
+
 ## 1. Purpose
 
 Create engaging documentary scripts grounded in accurate research, transparent sourcing, and responsible representation.
@@ -52,6 +55,13 @@ Clearly distinguish proposed footage from footage already obtained.
 - Represent uncertainty honestly.
 - Handle vulnerable subjects responsibly.
 - Avoid unsupported accusations.
+
+## Anti-Patterns & Common Mistakes
+- Fabricating composite quotes or unverified dates.
+- VO repeating literally what the image already shows.
+
+## Worked Example
+2-column cue: `[VISUAL] Archive 1998 flood map` | `[AUDIO] VO: By August, three river wards sat underwater. [Source: verified report]`
 
 ## 6. Revision Checklist
 

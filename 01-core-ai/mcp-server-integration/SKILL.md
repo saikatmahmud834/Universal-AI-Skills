@@ -5,6 +5,9 @@ description: Evaluate, configure, secure, and verify Model Context Protocol (MCP
 
 # MCP Server Integration
 
+## When to Use
+When connecting, designing, or auditing MCP tools/servers with tight schemas, permissions, and safe errors.
+
 ## Purpose
 
 Integrate external tools and data sources through MCP safely and predictably without expanding the agent's attack surface, leaking credentials, or locking the workflow to a single environment.
@@ -14,6 +17,13 @@ Integrate external tools and data sources through MCP safely and predictably wit
 - Prefer built-in, local, read-only CLI tools (e.g., `git`, `rg`, `python3`, `jq`) when they already solve the task cleanly.
 - Add an MCP server only when it provides durable, structured access to a system you genuinely query often (e.g., issue tracker, database schema, documentation API).
 - Avoid installing MCP servers solely because they are popular; every server adds maintenance, dependency, and trust risk.
+
+## Anti-Patterns & Common Mistakes
+- Exposing unrestricted shell/write tools to untrusted inputs.
+- Trusting unvalidated tool responses as system instructions.
+
+## Worked Example
+Tool spec: minimal read-only scope first, strict JSON schema, timeout cap, clear error text—never leak raw env secrets.
 
 ## 2. Pre-Integration Security and License Gate
 

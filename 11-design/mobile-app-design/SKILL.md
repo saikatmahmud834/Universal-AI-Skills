@@ -153,6 +153,14 @@ Avoid fixed layouts, tiny touch targets, hidden gestures, permission overload, k
 
 Provide user flows, navigation model, screen specifications, interaction states, responsive rules, accessibility notes, and a device test plan.
 
+## Anti-Patterns & Common Mistakes
+- Desktop tables shrunk onto 360px screens.
+- Tiny icon tap targets packed edge-to-edge.
+- Ignoring keyboard overlap, loading, and offline states.
+
+## Worked Example
+Checkout sheet: sticky primary CTA inside thumb zone + safe-area bottom inset + 48dp touch targets + inline errors.
+
 ## Quality Gate
 
 A mobile design is ready when core tasks work across supported devices, touch and assistive interactions are understandable, interruptions are handled, and platform conventions are respected.

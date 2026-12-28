@@ -1,78 +1,53 @@
 ---
 name: character-development
-description: Design believable, multidimensional characters with clear motivations, flaws, relationships, agency, and meaningful development.
+description: Build believable, multidimensional characters with coherent desires, contradictions, distinct voices, meaningful flaws, and earned arcs. Use when creating protagonists, antagonists, or fixing flat characters.
 ---
 
 # Character Development
 
-## 1. Character Foundation
-Define:
-- Role in the story.
-- Background.
-- Personality.
-- Values and beliefs.
-- Skills and limitations.
-- Important relationships.
-- External goal.
-- Internal need.
+## When to Use
+- Designing protagonists, antagonists, or supporting casts before drafting.
+- Diagnosing passive, inconsistent, or stereotypical characters whose choices feel forced by plot.
 
-## 2. Motivation
-Establish:
-- What the character wants.
-- Why they want it.
-- What they fear losing.
-- What they misunderstand.
-- What they are willing to sacrifice.
+**When Not to Use:** Polishing line-by-line spoken rhythm (use `dialogue-writing`) or tracking scene-by-scene historical facts across books (use `continuity-canon-management`).
 
-Motivation should explain behavior without excusing harmful actions.
+## 1. Anchor Core Engine (Want vs. Need)
+Define five pillars so choices generate plot naturally:
+- **External Want:** concrete goal they pursue on-page.
+- **Internal Need:** unspoken wound, lie, or flaw holding them back.
+- **Value vs. Flaw:** strength that turns destructive under pressure (e.g., loyalty → blind enabling).
+- **Fear / Stake:** what they refuse to lose.
+- **Contradiction:** two genuine traits that clash in crisis.
 
-## 3. Strengths and Flaws
-- Give characters useful strengths.
-- Include believable weaknesses.
-- Connect flaws to decisions and consequences.
-- Avoid making every weakness disappear without effort.
+## 2. Ground Behavior & Relationships
+- Show character through decisions under pressure, habits, and trade-offs—not adjective lists.
+- Build **dynamic relationships**: define what each character wants *from* the other, what they hide, and where values collide.
+- Give antagonists rational self-interest and real leverage; avoid cartoon evil.
 
-## 4. Character Arc
-Possible arcs include:
-- Positive transformation.
-- Negative transformation.
-- Steadfast character who changes the world around them.
-- Tragic realization.
-- Deliberate refusal to change.
+## 3. Shape Earned Arcs & Consistency
+- Track arc type intentionally: positive change, negative fall, or flat steadfast arc (changes others).
+- Every shift in belief requires a **costly turning point**—never an instant speech.
+- Track knowledge, skills, physical limits, and moral boundaries across chapters.
 
-A character arc should emerge through choices and consequences.
+## Example: Before vs. After (Character Sheet)
+- **Before (generic adjectives):** "Amina is a brave, smart, stubborn detective with a dark past."
+- **After (actionable conflict engine):**
+  - **Want:** Clear her brother's arson conviction before Friday's parole hearing.
+  - **Flaw / Lie:** Trusts no one with partial proof—buries allies' leads to keep control.
+  - **Pressure Test:** When a rival offers key CCTV footage only if she signs off on a dirty raid, her justice code collides with her family loyalty.
 
-## 5. Distinctive Character Voice
-Consider:
-- Vocabulary.
-- Sentence rhythm.
-- Humor.
-- Knowledge.
-- Emotional expression.
-- Cultural and personal background.
+## Anti-Patterns & Common Mistakes
+- **Plot puppet:** Making a smart character act stupidly just to trigger the next twist.
+- **CV syndrome:** Writing ten paragraphs of backstory that never affects present-scene choices.
+- **All-flaw or flaw-free:** Making heroes flawless "chosen ones" or villains pure evil with no coherent motive.
+- **Instant epiphany:** Flipping a lifelong belief after one pep talk with no sacrifice.
 
-Avoid relying on superficial accents or stereotypes.
-
-## 6. Relationships
-- Establish mutual needs and tensions.
-- Give each relationship its own history.
-- Show how trust, loyalty, rivalry, and conflict evolve.
-- Avoid making supporting characters exist only to serve the protagonist.
-
-## 7. Agency
-Characters should make meaningful decisions.
-Avoid resolving every major problem through coincidence or unexplained intervention.
-
-## 8. Continuity
-Track ages, history, abilities, knowledge, relationships, possessions, and established personality traits.
-
-## 9. Review
-Ask:
-- Does the character behave consistently?
-- Are motivations understandable?
-- Do decisions affect the plot?
-- Is development earned?
-- Does the character feel distinct?
+## Verification Checklist
+- [ ] External want, internal need, core flaw, and fear create active tension.
+- [ ] Supporting characters and antagonists hold independent goals—not just prop roles.
+- [ ] Key decisions follow logically from established values, skills, and pressure.
+- [ ] Any character arc shift is earned through visible cost and consequence.
+- [ ] Speech patterns, habits, and blind spots distinguish the character from the rest of the cast.
 
 ## Core Rule
-A believable character is defined not only by description, but by choices under pressure.
+Characters become memorable when their deepest strength and flaw collide under real pressure.

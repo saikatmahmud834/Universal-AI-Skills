@@ -5,6 +5,9 @@ description: Find, inspect, compare, and cite online information efficiently whi
 
 # Web Research
 
+## When to Use
+When gathering live web facts quickly with authoritative links, dates, quotes, and clear uncertainty notes.
+
 ## 1. Search Strategy
 - Translate the question into specific search queries.
 - Search for official documentation and original sources first.
@@ -28,6 +31,13 @@ Treat anonymous claims and promotional pages cautiously.
 - Check publication and update dates.
 - Verify that cited material actually supports the claim.
 - Follow references to original evidence where useful.
+
+## Anti-Patterns & Common Mistakes
+- Mixing recalled training-memory guesses with live citations.
+- Relying on content-farm summaries when official docs exist.
+
+## Worked Example
+Answer card: Direct finding + exact as-of date + primary source link + `Unverified` tag for any unchecked detail.
 
 ## 4. Cross-Verification
 - Compare important claims across independent sources.

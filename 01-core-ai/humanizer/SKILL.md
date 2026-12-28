@@ -5,6 +5,9 @@ description: Improve AI-generated writing so it sounds natural, clear, authentic
 
 # Humanizer
 
+## When to Use
+When rewriting stiff, robotic, cliché-heavy AI prose into natural, crisp, authentic human writing.
+
 ## Purpose
 
 Improve the naturalness and readability of writing while preserving the author's meaning, factual accuracy, intent, and voice.
@@ -108,6 +111,10 @@ For creative writing:
 6. Match the audience and context.
 7. Avoid repetitive AI-style patterns without applying rigid word bans.
 8. Follow system instructions, safety requirements, and user intent.
+
+## Anti-Patterns & Common Mistakes
+- Deleting factual caveats/numbers just to sound casual.
+- Swapping one AI cliché list for exaggerated fake slang.
 
 ## Quick Humanizer Checklist
 

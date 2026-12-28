@@ -5,6 +5,9 @@ description: Build maintainable, accessible, performant Android interfaces using
 
 # Jetpack Compose
 
+## When to Use
+When building reactive Compose UIs with clean state hoisting, stable keys, accessibility, and side-effect hygiene.
+
 ## 1. Project Inspection
 - Inspect Compose, Kotlin, AGP, and dependency versions.
 - Follow the existing UI architecture and design system.
@@ -66,3 +69,15 @@ description: Build maintainable, accessible, performant Android interfaces using
 
 ## 10. Core Rule
 Build declarative, accessible, lifecycle-aware interfaces with predictable state and measured performance.
+
+## Anti-Patterns & Common Mistakes
+- Mutating state or firing network calls directly inside composable body.
+- Passing mutable unstable collections causing full-screen recomposition.
+
+## Worked Example
+Pattern: hoist `state` + callbacks to stateless composable; pass `key = { it.id }` in `LazyColumn`; run events in `LaunchedEffect`.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

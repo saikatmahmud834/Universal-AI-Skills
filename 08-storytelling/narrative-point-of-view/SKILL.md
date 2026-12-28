@@ -1,46 +1,53 @@
 ---
 name: narrative-point-of-view
-description: Select and maintain an effective narrative perspective, controlling reader knowledge, voice, reliability, and emotional distance.
+description: Choose, control, and polish narrative point of view, tense, psychic distance, and voice filtering. Use when deciding who tells the story or fixing head-hopping, flat distance, and POV leaks.
 ---
 
 # Narrative Point of View
 
-## 1. Choose the Perspective
-Common perspectives:
-- First person: the narrator participates in the story.
-- Second person: the reader is directly addressed.
-- Third-person limited: follows one character's knowledge and experience.
-- Third-person omniscient: narrator can access multiple characters and broader information.
-- Multiple perspectives: shifts between selected viewpoints.
+## When to Use
+- Picking POV mode (1st, 2nd, 3rd limited, omniscient, epistolary) and tense before drafting.
+- Auditing scenes for head-hopping, impossible observations, filter-word clutter, or drifting narrative distance.
 
-Choose according to the story's purpose.
+**When Not to Use:** Refining spoken lines between characters (use `dialogue-writing`) or structuring overall act beats (use `plot-development`).
 
-## 2. Control Information
-- Reveal only what the chosen narrator can reasonably know.
-- Distinguish observation from assumption.
-- Control when the reader learns important information.
-- Avoid accidental knowledge leaks.
+## 1. Pick POV by Story Job
+Match the lens to the dramatic payoff:
+- **First Person (`I`):** intimate bias, strong voice, sharp blind spots; limits world visibility.
+- **Third Person Limited:** close empathy plus clean flexibility to rotate POV across chapters/scenes.
+- **Third Person Omniscient:** sweeping scale, ironic narrator commentary, controlled multi-mind framing—requires an unmistakable narrator voice.
+- **Multiple POV:** switch *only* at chapter or clear scene breaks (`***`), giving each POV distinct priorities and notice-habits.
 
-## 3. Establish Narrative Voice
-Define vocabulary, tone, sentence rhythm, personality, and emotional distance.
-Keep the voice consistent unless a deliberate change is justified.
+## 2. Guard Knowledge & Sensory Boundaries
+In close POV, render **only** what that character can physically perceive, infer, or misinterpret:
+- A character cannot watch their own facial expression unless reflected.
+- Show another person's hidden feeling through **visible clues**, never omniscient mind-reading.
+- Strip redundant filter verbs (*"she saw," "he felt," "she noticed"*) so experience hits directly.
 
-## 4. Reliability
-An unreliable narrator may misunderstand, conceal, distort, or misinterpret events.
-Make unreliability intentional and fair to the reader.
+## 3. Control Psychic Distance Deliberately
+Zoom smoothly on purpose—never accidentally:
+- **Wide (establishing):** fast context, geography, time skips.
+- **Medium (action):** physical blocking and interaction.
+- **Tight (emotion/crisis):** filtered diction, fractured rhythm, immediate sensation.
 
-## 5. Perspective Shifts
-- Establish clear transitions.
-- Avoid confusing viewpoint changes within a scene.
-- Give each viewpoint a distinct narrative purpose.
-- Do not repeat information without adding meaning.
+## Example: Before vs. After (Head-Hopping Fix)
+- **Before (breaks 3rd limited POV):**
+  "Farid slid the envelope across the table. *If she reads it, I'm finished,* he thought. Across from him, Rafia silently decided she would burn it the moment he left."
+- **After (locked to Farid's POV):**
+  "Farid slid the envelope across the table. If she opened the seal, two years of cover burned with it. Rafia kept her thumb pinned over the crease, not reaching for her glasses."
 
-## 6. Emotional Distance
-Choose how closely the narration follows a character's thoughts and sensations.
-Adjust distance to support tension, intimacy, reflection, or scale.
+## Anti-Patterns & Common Mistakes
+- **Head-hopping:** Jumping into two or three characters' private thoughts inside the same paragraph or beat.
+- **Filter-word fog:** Wrapping every sensation in "heard," "saw," "wondered," "realized," weakening immediacy.
+- **Identical rotating voices:** Three POV characters who notice the exact same details with identical phrasing.
+- **Camera mirror syndrome:** Describing the POV character's own glowing eyes or trembling frown from outside their skull.
 
-## 7. Review
-Check viewpoint consistency, knowledge boundaries, voice, transitions, and reader comprehension.
+## Verification Checklist
+- [ ] One intentional POV mode and tense stay consistent within each scene.
+- [ ] Zero accidental head-hopping or unobservable facts leak into close-POV scenes.
+- [ ] Filter words are trimmed where direct sensory prose hits harder.
+- [ ] Every POV character filters the world through unique vocabulary, bias, and blind spots.
+- [ ] Any POV switch occurs at an unmistakable scene or chapter break with clear grounding within two lines.
 
 ## Core Rule
-Narrative perspective determines not only who tells the story, but also what the reader can experience and understand.
+Point of view is not just pronouns—it is the lens that decides what the reader can know, suspect, and feel.

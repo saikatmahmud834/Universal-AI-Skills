@@ -5,6 +5,9 @@ description: Prepare screenplay loglines, synopses, treatments, pitch documents,
 
 # Script Treatment and Pitch Writing
 
+## When to Use
+When writing concise loglines, synopses, treatments, or pitch decks for producers/clients.
+
 ## 1. Purpose
 
 Present a screen project clearly and persuasively while accurately representing its story, characters, tone, and scope.
@@ -77,6 +80,13 @@ Avoid unsupported claims about market demand, financing, attached talent, or gua
 - Respect ownership and adaptation rights.
 - Avoid disclosing confidential material without permission.
 - Distinguish a proposed project from an approved production.
+
+## Anti-Patterns & Common Mistakes
+- Teaser-style mystery blurbs hiding Act 3 from buyers.
+- 10-page lore dumps with zero character arc.
+
+## Worked Example
+Pitch arc: Hook (1 line) -> World/Hero -> Core Conflict -> Act 2 Turn -> Emotional Ending (don't hide the ending in a treatment!).
 
 ## 8. Quality Checklist
 

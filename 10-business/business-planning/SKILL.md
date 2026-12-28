@@ -5,6 +5,9 @@ description: Create practical business plans covering market research, operation
 
 # Business Planning
 
+## When to Use
+When structuring an execution plan, milestones, budget assumptions, risks, and 90-day roadmap. **When not to use:** Single feature/project delivery schedules (`project-management`).
+
 ## Purpose
 Develop clear, realistic, evidence-based business plans that help founders and organizations evaluate opportunities, allocate resources, communicate decisions, and execute measurable objectives.
 
@@ -105,6 +108,13 @@ Convert objectives into initiatives, milestones, owners, budgets, dependencies, 
 8. Organization and staffing plan.
 9. Financial projections and assumptions.
 10. Risk register and execution roadmap.
+
+## Worked Example
+**Illustrative Example — 90-Day Milestone Table:**
+| Phase | Goal | Owner | Metric | Risk |
+|---|---|---|---|---|
+| Days 1–30 | Pilot launch | Founder | 10 active teams | Slow onboarding |
+| Days 31–60 | Paid conversion | Sales/Product | 3 paying teams | Price objection |
 
 ## Quality Checklist
 - [ ] Business objectives are measurable.

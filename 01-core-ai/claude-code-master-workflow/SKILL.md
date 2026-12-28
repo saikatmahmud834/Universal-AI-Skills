@@ -5,6 +5,9 @@ description: End-to-end master workflow for AI coding agents covering session se
 
 # Claude Code Master Workflow
 
+## When to Use
+When running disciplined AI coding loops: inspect repo, plan, edit minimally, verify with real cmds, summarize diffs.
+
 ## Purpose
 
 Provide a disciplined, repeatable end-to-end workflow for AI-assisted software development. The core rules apply to every coding agent (CLI, IDE, web, or mobile/Termux). Tool-specific commands, hooks, and sub-agents live exclusively inside the adapter section at the end.
@@ -33,6 +36,13 @@ Provide a disciplined, repeatable end-to-end workflow for AI-assisted software d
 - Reset or summarize context after finishing a major milestone so stale assumptions do not leak into the next task.
 - Prefer one clear task per session; split large migrations into checkpointed commits.
 
+## Anti-Patterns & Common Mistakes
+- Editing files blindly from memory without reading them.
+- Claiming tests passed when no command was executed.
+
+## Worked Example
+Loop: read target files -> confirm plan -> smallest patch -> run tests -> report `pass/fail/unverified` honestly.
+
 ## 4. Safety and Permission Gates
 
 Require explicit human confirmation before:
@@ -59,3 +69,8 @@ Require explicit human confirmation before:
 - Place universal repository rules in `AGENTS.md` so multiple agents share identical conventions.
 - When sub-agents or plan modes are unavailable, perform the same Explore -> Plan -> Execute -> Verify stages sequentially in a single session.
 - On mobile/Termux environments, prefer pure-CLI, low-memory verification checks and shallow git operations.
+
+## Verification Checklist
+- [ ] Scope, assumptions, and constraints are stated clearly.
+- [ ] Changes or recommendations stay minimal, safe, and reversible.
+- [ ] Verification reports exact evidence and labels unverified checks honestly.

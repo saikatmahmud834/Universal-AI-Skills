@@ -5,6 +5,9 @@ description: Investigate factual claims systematically, assess supporting and co
 
 # Fact Checking
 
+## When to Use
+When verifying specific claims, quotes, stats, dates, or screenshots against primary origin records.
+
 ## 1. Isolate the Claim
 - Extract the exact factual statement.
 - Separate multiple claims embedded in one sentence.
@@ -56,3 +59,15 @@ Include the claim, scope, evidence, counterevidence, conclusion, confidence, and
 
 ## Core Rule
 Check the claim itself, not merely whether a website or person repeated it.
+
+## Anti-Patterns & Common Mistakes
+- Treating circular citations (3 blogs citing each other) as proof.
+- Judging claims without checking exact wording/context.
+
+## Worked Example
+Verdict label: `Supported / Partially Supported / Unsupported / Misleading` + exact primary quote & check date.
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

@@ -5,6 +5,9 @@ description: Create useful, readable email newsletters with clear editorial purp
 
 # Newsletter Writing
 
+## When to Use
+When crafting scannable recurring emails with a clear hook, insight, story, and single next action.
+
 ## 1. Define the Newsletter
 - Identify audience and subject.
 - Establish the publication purpose.
@@ -54,6 +57,13 @@ A useful structure may include:
 - Include required unsubscribe mechanisms.
 - Respect unsubscribe requests.
 - Do not use purchased or unlawfully obtained mailing lists.
+
+## Anti-Patterns & Common Mistakes
+- Clickbait subjects unsupported by the email body.
+- Cramming 6 unrelated promotions into one edition.
+
+## Worked Example
+Subject: '3 regex bugs that broke prod' -> 1-line hook -> 3 concise takeaways -> 1 clear reply/read CTA.
 
 ## 8. Quality Assurance
 - Test links and rendering.

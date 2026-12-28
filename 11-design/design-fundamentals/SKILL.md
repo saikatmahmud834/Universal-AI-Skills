@@ -181,6 +181,14 @@ When asked to design or review, provide:
 - Responsive considerations.
 - Identified problems and recommended corrections.
 
+## Anti-Patterns & Common Mistakes
+- Uniform bolding everywhere (zero hierarchy).
+- Random non-grid padding (7px, 13px, 19px).
+- Cramped walls of text over 75ch wide.
+
+## Worked Example
+Hierarchy fix: title 28px/700, body 16px/400, meta 13px/muted; group related fields 8px apart, sections 32px.
+
 ## Quality Gate
 
 A design is ready for handoff only when:

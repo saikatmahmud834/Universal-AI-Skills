@@ -5,6 +5,13 @@ description: Analyze competing products, services, and organizations using verif
 
 # Competitive Analysis
 
+## When to Use
+When gathering factual teardowns—features, pricing, reviews, positioning claims, and verified sources.
+
+## Scope & Disambiguation
+- **Use this skill for:** Evidence-gathering teardowns—collecting competitor features, pricing, reviews, claims, and verified source tables.
+- **Do not confuse with:** Strategic positioning, moat design, and go-to-market bets — instead use `10-business/competitive-strategy`.
+
 ## 1. Define the Market
 - Identify the product category and target users.
 - Establish geographic and time boundaries.
@@ -73,3 +80,15 @@ Include market scope, competitor selection method, comparison criteria, evidence
 
 ## Core Rule
 Make comparisons consistent, evidence-based, time-aware, and fair.
+
+## Anti-Patterns & Common Mistakes
+- Guessing private pricing/revenue as confirmed fact.
+- Comparing stale 2022 reviews against 2026 releases.
+
+## Worked Example
+Matrix: `Vendor | Public price | Key limit | Source URL/date | Verified?` (mark unknowns `Not publicly stated`).
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

@@ -163,6 +163,14 @@ Avoid color-only status, missing labels, invisible focus, keyboard traps, inacce
 
 Provide accessibility requirements, annotated design specifications, component behavior, contrast results, keyboard and screen-reader expectations, test cases, and a prioritized issue report.
 
+## Anti-Patterns & Common Mistakes
+- Color-only error states without icon/text.
+- Low-contrast placeholder text posing as labels.
+- Keyboard traps inside modals.
+
+## Worked Example
+Icon-only close button: add `aria-label='Close dialog'`, 44x44px hit area, visible 2px focus ring, Esc closes.
+
 ## Quality Gate
 
 An experience is not ready until essential tasks can be completed with supported input methods and assistive technologies, content remains perceivable, and identified barriers have been tested and addressed.

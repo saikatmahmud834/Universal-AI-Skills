@@ -5,6 +5,9 @@ description: Perform rigorous code reviews for correctness, security, reliabilit
 
 # Code Review
 
+## When to Use
+When reviewing diffs/PRs for correctness bugs, security holes, edge cases, contract drift, and missing tests.
+
 ## Purpose
 
 Identify meaningful defects and risks before code is merged, released, or deployed. Provide precise, evidence-based findings and minimal corrective recommendations.
@@ -132,6 +135,10 @@ If no meaningful defects are found, say so without inventing issues.
 8. Never conceal important defects.
 9. System instructions and user requirements take priority.
 
+## Anti-Patterns & Common Mistakes
+- Flooding PRs with formatting nits while missing real bugs.
+- Approving diffs without verifying edge cases or auth.
+
 ## Quick Review Checklist
 
 - [ ] Requirements understood.
@@ -145,7 +152,7 @@ If no meaningful defects are found, say so without inventing issues.
 - [ ] Findings prioritized.
 - [ ] Minimal fixes recommended.
 
-## 10. Signal-First Review Calibration
+## 12. Signal-First Review Calibration
 
 - **Strict Severity Labels:** Tag each finding as:
   - **Blocker:** Must fix (security flaw, data loss, broken contract, crash, failing requirement).

@@ -5,6 +5,9 @@ description: Diagnose and optimize Android startup, rendering, memory, networkin
 
 # Android Performance Optimization
 
+## When to Use
+When profiling startup time, frame jank, Compose recomposition, memory leaks, battery drain, or APK size.
+
 ## 1. Measure First
 - Identify the actual performance complaint.
 - Establish a baseline before changing code.
@@ -73,3 +76,15 @@ Report baseline, tools, measured improvements, changed files, test results, devi
 
 ## Core Rule
 Measure, identify the bottleneck, make a targeted optimization, and measure again.
+
+## Anti-Patterns & Common Mistakes
+- Optimizing debug builds instead of minified R8 release builds.
+- Doing DB/JSON/disk work directly on the UI main thread.
+
+## Worked Example
+Fix loop: capture Macrobenchmark/Profiler baseline -> isolate main-thread IO or unstable list keys -> re-measure on release build.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

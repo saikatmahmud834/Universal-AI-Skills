@@ -5,6 +5,9 @@ description: Create platform-appropriate social media content that communicates 
 
 # Social Media Writing
 
+## When to Use
+When writing platform-fit posts, threads, captions, and hooks tailored to audience and length limits.
+
 ## 1. Define the Objective
 Identify:
 - Platform.
@@ -64,3 +67,10 @@ Check platform fit, factual accuracy, tone, clarity, accessibility, and requeste
 
 ## Core Rule
 Create content that earns attention through relevance and value rather than deception or manipulation.
+
+## Anti-Patterns & Common Mistakes
+- Posting identical walls of text across every platform.
+- Fabricated viral stats or engagement-bait lies.
+
+## Worked Example
+Hook: 'Most slow SQL dashboards share 1 mistake:' -> 3 punchy lines -> concrete tip -> optional calm CTA.

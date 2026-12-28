@@ -5,6 +5,9 @@ description: Validate startup ideas through customer discovery, evidence-based e
 
 # Startup Validation
 
+## When to Use
+When testing demand, willingness-to-pay, and riskiest assumptions before building full product. **When not to use:** Scaling an already validated repeatable channel (`business-growth-scaling`).
+
 ## Purpose
 Help founders determine whether a startup idea solves a meaningful problem, serves a reachable customer segment, and can become a viable business. Replace unsupported optimism with structured evidence.
 
@@ -114,6 +117,9 @@ Evidence strength depends on context, sampling, and experiment quality.
 8. Continue, iterate, pivot, or stop decision.
 9. Updated business model assumptions.
 10. Next validation roadmap.
+
+## Worked Example
+**Illustrative Example — Smoke Test Criteria:** Run landing page + manual concierge offer to 50 target buyers. Pass threshold: >= 5 prepaid pilots or signed LOIs (not "likes" or polite survey yeses).
 
 ## Quality Checklist
 - [ ] Critical assumptions are explicit.

@@ -5,6 +5,9 @@ description: Plan and conduct rigorous academic research with clear questions, s
 
 # Academic Research
 
+## When to Use
+When searching, appraising, and synthesizing peer-reviewed literature, theses, or scholarly claims.
+
 ## 1. Research Question
 - Formulate a focused question.
 - Explain its academic significance.
@@ -72,3 +75,15 @@ Verify every reference, figure, quotation, calculation, and methodological claim
 
 ## Core Rule
 Academic credibility comes from transparent methods, accurate attribution, and honest interpretation.
+
+## Anti-Patterns & Common Mistakes
+- Citing preprints or blogs as settled peer-reviewed consensus.
+- Fabricating DOIs, authors, or p-values.
+
+## Worked Example
+Evidence row: `Study/Year | Design & n | Key finding | Limit | DOI/URL status (verified or placeholder)`.
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

@@ -5,6 +5,9 @@ description: Respond to security incidents through safe containment, evidence pr
 
 # Security Incident Response
 
+## When to Use
+When containing active breaches, leaked keys, outages, or suspicious access with calm evidence preservation.
+
 ## 1. Recognize and Classify
 - Identify the suspected incident and affected systems.
 - Distinguish confirmed facts from unverified reports.
@@ -74,3 +77,15 @@ Include incident summary, timeline, scope, containment, impact, remediation, rec
 
 ## Core Rule
 Contain safely, preserve evidence, rotate exposed credentials, recover from trusted sources, and verify every remediation.
+
+## Anti-Patterns & Common Mistakes
+- Deleting compromised logs before capturing evidence.
+- Rotating keys without checking if attackers minted persistence tokens.
+
+## Worked Example
+Leak triage: 1) Revoke/rotate key first 2) Preserve audit logs 3) Scope blast radius 4) Patch root cause 5) Post-mortem.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

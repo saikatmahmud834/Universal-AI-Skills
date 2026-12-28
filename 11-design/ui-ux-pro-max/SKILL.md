@@ -5,6 +5,14 @@ description: "UI/UX design intelligence for web, mobile, and desktop. This skill
 
 # UI/UX Pro Max - Design Intelligence
 
+## When to Use
+When delivering complete, high-craft UI/UX direction across layout, typography, states, motion, and responsive polish.
+
+## Bundle-Only Fallback (Web AI)
+When loaded from a standalone bundle without local repository files (`scripts/search.py`, `references/quick-reference.md`, or `references/pro-rules.md`):
+- Explicitly state that the local search script/reference files are not mounted.
+- Apply the core UI/UX rules directly from this skill—never claim you executed `scripts/search.py` or read unmounted reference files.
+
 Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product palettes and exact reasoning profiles, 74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP presets, 25 chart types, and 23 technology stacks.
 
 ## When to Apply
@@ -46,7 +54,7 @@ If `python` is not found, try `python3`, then `py -3`. Requires Python 3.x, no e
 
 ## Workflow
 
-## Query Contract
+### Query Contract
 
 Choose the smallest search mode that fits the request:
 
@@ -243,6 +251,11 @@ Then synthesize the design system + detailed searches and implement.
 ## Before Delivering App UI
 
 Read `references/pro-rules.md` and run through its canonical Pre-Delivery Checklist (icon/visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility — scoped to native/mobile app UI such as iOS, Android, React Native, and Flutter). Also read `references/quick-reference.md` directly for the §1–§3 (CRITICAL + HIGH) final pass, or for full stack-agnostic rules on web and desktop UI.
+
+## Anti-Patterns & Common Mistakes
+- Generic purple-gradient template sameness.
+- Claiming `scripts/search.py` ran when unmounted in Web AI.
+- Missing contrast, focus, or responsive resize checks.
 
 ## Design Taste and Frontend Quality Guardrails
 

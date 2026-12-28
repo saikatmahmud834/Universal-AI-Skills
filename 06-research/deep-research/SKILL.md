@@ -5,6 +5,9 @@ description: Conduct structured, evidence-based research using multiple reliable
 
 # Deep Research
 
+## When to Use
+When investigating multi-faceted questions across primary, opposing, and technical sources before concluding.
+
 ## 1. Define the Research Question
 - Clarify the actual question and intended decision.
 - Identify scope, time period, geography, and technical context.
@@ -71,3 +74,15 @@ Structure findings with:
 
 ## Core Rule
 Research broadly, evaluate critically, corroborate independently, and communicate uncertainty honestly.
+
+## Anti-Patterns & Common Mistakes
+- Stopping at the first SEO blog that confirms your bias.
+- Writing authoritative tone over thin or single-source proof.
+
+## Worked Example
+Plan: 3 sub-questions -> primary docs + counter-arguments -> confidence rating (`High/Med/Low`) + open gaps.
+
+## Verification Checklist
+- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
+- [ ] Scope, constraints, and audience fit the brief.
+- [ ] Sources, caveats, and counter-evidence are represented honestly.

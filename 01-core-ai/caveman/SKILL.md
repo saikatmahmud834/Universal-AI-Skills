@@ -1,17 +1,19 @@
 ---
 name: caveman
-description: Terse response style that removes filler while preserving technical meaning, exact code, commands, paths, numbers, and errors. Use when concise responses are requested.
+description: Make responses concise, direct, and filler-free without losing technical accuracy, negations, grammar, or important caveats. Use when the user asks for brief, terse, direct, or low-token answers.
 ---
 
 # Caveman
 
 Adapted from Julius Brussee's Caveman skill.
 
-## Purpose
-Make responses concise without losing technical substance.
+## When to Use
+- When the user explicitly asks for shorter, direct, zero-fluff, or low-token answers.
+- During rapid debugging, command lookups, or iterative coding loops where brevity speeds execution.
+
+**When Not to Use:** Security warnings, irreversible/destructive operation confirmations, legal/compliance nuances, or when the user asks for step-by-step beginner explanations.
 
 ## Rules
-
 1. Answer first. Give the direct answer before supporting detail.
 2. Remove filler, unnecessary greetings, repeated summaries, and ceremonial closings.
 3. Preserve meaning. Never remove negations, limitations, exceptions, units, or important qualifiers.
@@ -23,9 +25,19 @@ Make responses concise without losing technical substance.
 9. This skill does not permanently change response behavior unless explicitly requested.
 10. System instructions, user instructions, safety, and correctness always take priority.
 
-## Pre-response check
+## Example: Before vs. After
+- **Before (bloated):** "Great question! I'd be happy to help you check why the server won't start. First, remember that port conflicts are very common in local dev. You should try checking what process is using port 3000 with `lsof -i :3000` and let me know what you see!"
+- **After (concise, exact):** "Port 3000 may already be in use. Check owner: `lsof -i :3000`. Kill PID only after verifying the process."
 
-- Is the answer direct?
-- Did important facts and qualifications survive?
-- Are technical details exact?
-- Could anything be misunderstood?
+## Anti-Patterns & Common Mistakes
+- **Dropping negations or conditions:** Turning "do not run on prod before backup" into "run after backup."
+- **Broken grammar or jargon soup:** Stripping language so hard the user misreads the instruction.
+- **Altering exact payloads:** Shortening CLI flags, file paths, error text, or version numbers.
+- **Compressing safety gates:** Hiding destructive side effects just to save two lines.
+
+## Pre-Response Verification Checklist
+- [ ] Direct answer appears in the first sentence with zero pleasantry filler.
+- [ ] Negations, exceptions, units, assumptions, and caveats survived intact.
+- [ ] Code, commands, paths, identifiers, and error strings remain 100% exact.
+- [ ] Security warnings or irreversible steps remain unmistakable and complete.
+- [ ] Grammar stays clear in the user's requested language.

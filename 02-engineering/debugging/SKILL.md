@@ -26,6 +26,10 @@ Determine whether the failure comes from:
 
 Do not change application code to hide an environment or infrastructure problem.
 
+## Anti-Patterns & Common Mistakes
+- Shotgun-changing 4 files at once hoping it passes.
+- Swallowing exceptions or commenting out failing assertions.
+
 ## 3. Investigate Before Editing
 - Inspect the failing code and its direct dependencies.
 - Check recent changes and the relevant diff.

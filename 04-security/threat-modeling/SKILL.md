@@ -5,6 +5,9 @@ description: Identify assets, trust boundaries, attacker capabilities, abuse cas
 
 # Threat Modeling
 
+## When to Use
+When mapping trust boundaries, assets, attacker paths (STRIDE), abuse cases, and mitigations before coding.
+
 ## 1. Define the System
 - Identify system boundaries and major components.
 - Map users, services, external systems, and data flows.
@@ -81,3 +84,15 @@ Document system scope, assets, trust boundaries, threats, mitigations, residual 
 
 ## Core Rule
 Model realistic threats around valuable assets and trust boundaries, then verify that mitigations actually work.
+
+## Anti-Patterns & Common Mistakes
+- Drawing pretty diagrams with no trust boundaries or abuse cases.
+- Treating threat modeling as a post-launch paperwork checkbox.
+
+## Worked Example
+Boundary: Mobile client -> Public API (untrusted). Threat: token theft/IDOR -> Control: short TTL JWT + server ownership check.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

@@ -92,10 +92,18 @@ Avoid desktop-only thinking, unclear navigation, generic placeholder content, un
 - Accessibility checklist.
 - Responsive and browser test plan.
 
+## Anti-Patterns & Common Mistakes
+- Competing dual CTAs with equal visual weight.
+- Hidden mobile horizontal scroll or clipping text.
+- Decorative animations blocking readability or speed.
+
+## Worked Example
+Hero block: clear value headline + 1-line subhead + 1 primary CTA + calm visual proof above fold at 1440px and 390px.
+
 ## Quality Gate
 Users must be able to understand the website's purpose, find essential information, complete core tasks, and access content across supported devices and input methods.
 
-## 9. Independent Design Review (EGM)
+## 13. Independent Design Review (EGM)
 
 Run a detached, **Evidence-Grounded** design critique as a separate pass after building (never while actively coding the layout):
 1. **First-Impression Clarity:** Within 3 seconds, is it clear what the page is, who it serves, and what the primary action is?

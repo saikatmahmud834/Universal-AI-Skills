@@ -5,6 +5,9 @@ description: Write safe, idiomatic, maintainable Kotlin using clear types, struc
 
 # Kotlin Development
 
+## When to Use
+When writing idiomatic Kotlin with null safety, sealed states, value classes, and structured coroutines/Flow.
+
 ## 1. Understand the Project
 - Inspect Kotlin and Gradle versions.
 - Follow existing architecture and code conventions.
@@ -76,3 +79,15 @@ Describe the Kotlin changes, compatibility considerations, tests executed, actua
 
 ## Core Rule
 Write clear, type-safe Kotlin. Respect structured concurrency, preserve contracts, and verify behavior.
+
+## Anti-Patterns & Common Mistakes
+- Spamming `!!` non-null assertions or `GlobalScope.launch`.
+- Swallowing `CancellationException` inside generic `catch (e: Exception)`.
+
+## Worked Example
+State model: `sealed interface UiState { data object Loading; data class Ready(val items: List<Item>); data class Error(val msg: String) }`.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

@@ -5,6 +5,9 @@ description: Detect unintended behavior changes after bug fixes, refactoring, de
 
 # Regression Testing
 
+## When to Use
+When preventing fixed bugs from returning via minimal repro tests and targeted risk-based suites.
+
 ## 1. Objective
 Ensure new changes do not break previously working behavior.
 
@@ -25,6 +28,13 @@ Ensure new changes do not break previously working behavior.
 - Preserve data formats and compatibility.
 - Verify existing interfaces and integrations.
 - Check platform and dependency compatibility.
+
+## Anti-Patterns & Common Mistakes
+- Claiming 'no regression' without naming exact re-run tests.
+- Blindly skipping old failing assertions without root cause.
+
+## Worked Example
+Bug #412 (leap-year billing crash) -> add failing test for `2024-02-29` first -> fix -> verify red-to-green in CI.
 
 ## 5. Regression Test Quality
 - Convert confirmed bugs into repeatable regression tests.

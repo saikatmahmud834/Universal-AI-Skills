@@ -5,6 +5,9 @@ description: Protect Git repositories, branches, commit history, credentials, an
 
 # Git and Repository Security
 
+## When to Use
+When protecting branches, commits, history, `.gitignore`, pre-commit secret scans, and repo permissions.
+
 ## 1. Repository Inspection
 - Inspect repository visibility and access settings.
 - Review branches, remotes, collaborators, and repository rules.
@@ -61,3 +64,15 @@ description: Protect Git repositories, branches, commit history, credentials, an
 
 ## Core Rule
 Protect credentials, history, branch integrity, and user changes. Never assume repository security without verifying enforcement.
+
+## Anti-Patterns & Common Mistakes
+- Fixing leaked secrets only by deleting in a new commit (still in history!).
+- Force-pushing shared protected branches.
+
+## Worked Example
+Guard: `.gitignore` blocks `.env`, `*.jks`, `*.pem` + secret scan pre-push + branch protection requiring passing checks.
+
+## Verification Checklist
+- [ ] Scope, threat/runtime constraints, and verification method are explicit.
+- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
+- [ ] Claims distinguish inspected/tested proof from unverified assumptions.

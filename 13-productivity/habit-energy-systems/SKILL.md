@@ -54,6 +54,9 @@ Respond with structural changes—not "push harder":
 - Keeping the same willpower-draining environment while blaming discipline.
 - Treating chronic exhaustion as a productivity problem instead of a recovery problem.
 
+## Worked Example
+Cue: close laptop at 18:00 -> Action: 20m walk + tomorrow's #1 task written -> Fallback (rain/late): 5m stretch + top-1 note.
+
 ## Completion Checklist
 
 - [ ] Target changes are limited to 1–2 concrete habits.

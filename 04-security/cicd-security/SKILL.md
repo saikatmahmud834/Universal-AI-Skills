@@ -3,14 +3,24 @@ name: cicd-security
 description: Secure CI/CD workflows, automation permissions, build validation, signing credentials, and release publication.
 ---
 
-# CI/CD Pipeline Security
+# CI/CD Release-Gate & Artifact Integrity
 
+## Scope & Disambiguation
+- **Use this skill for:** Release-gate & artifact integrity policy—dev-to-release promotion gates, commit provenance, APK/package signing verification, SHA-256 checksums, and fail-closed branch protection.
+- **Do not confuse with / See also:** `04-security/cicd-pipeline-security` (use that for workflow YAML hardening, GitHub Actions permissions, PR triggers, and Action SHA pinning).
 ## 1. Pipeline Design
 - Separate validation, testing, building, and publishing stages.
 - Use explicit dependencies between stages.
 - Apply least privilege to every workflow.
 - Minimize external actions and executable scripts.
 - Protect workflow configuration from unauthorized modification.
+
+## Anti-Patterns & Common Mistakes
+- Allowing manual prod deploys bypassing failed QA gates.
+- Distributing unsigned artifacts or unverified commit builds.
+
+## Worked Example
+Release gate: build from protected tag -> verify `sha256sum -c` + APK/package signature -> block promote if any check fails.
 
 ## 2. Development Validation Gate
 - Run secret scanning before sensitive build operations.
