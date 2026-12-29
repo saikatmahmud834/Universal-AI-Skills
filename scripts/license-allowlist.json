@@ -179,6 +179,11 @@
     "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
     "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
   },
+  "04-security/authorized-scope-evidence/SKILL.md": {
+    "license": "Apache-2.0",
+    "source": "https://github.com/BitterSecurity/Decepticon",
+    "copyright": "Conceptual adaptation for authorized defensive audits (inspired by BitterSecurity/Decepticon, Apache-2.0)"
+  },
   "04-security/cicd-pipeline-security/SKILL.md": {
     "license": "MIT",
     "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
@@ -209,6 +214,11 @@
     "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
     "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
   },
+  "04-security/purple-team-detection/SKILL.md": {
+    "license": "Apache-2.0",
+    "source": "https://github.com/BitterSecurity/Decepticon",
+    "copyright": "Conceptual adaptation for defensive detection engineering (inspired by BitterSecurity/Decepticon, Apache-2.0)"
+  },
   "04-security/secrets-protection/SKILL.md": {
     "license": "MIT",
     "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
@@ -224,10 +234,20 @@
     "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
     "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
   },
+  "04-security/taint-analysis-code-audit/SKILL.md": {
+    "license": "Apache-2.0",
+    "source": "https://github.com/BitterSecurity/Decepticon",
+    "copyright": "Conceptual adaptation for read-only taint-analysis code review (inspired by BitterSecurity/Decepticon, Apache-2.0)"
+  },
   "04-security/threat-modeling/SKILL.md": {
     "license": "MIT",
     "source": "https://github.com/saikatmahmud834/Universal-AI-Skills",
     "copyright": "Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)"
+  },
+  "04-security/vuln-class-checklist/SKILL.md": {
+    "license": "Apache-2.0",
+    "source": "https://github.com/BitterSecurity/Decepticon",
+    "copyright": "Conceptual adaptation for defensive vulnerability checklist reviews (inspired by BitterSecurity/Decepticon, Apache-2.0)"
   },
   "04-security/vulnerability-assessment/SKILL.md": {
     "license": "MIT",
