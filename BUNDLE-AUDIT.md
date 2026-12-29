@@ -1,6 +1,6 @@
 # Bundle License Audit Report
 
-- **Included (verified safe):** 158
+- **Included (verified safe):** 162
 - **Skipped (needs license review):** 0
 
 ## How to Include Skipped Skills Safely
@@ -48,16 +48,20 @@
 - `03-android/workmanager/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/application-security-testing/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/authentication-authorization/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
+- `04-security/authorized-scope-evidence/SKILL.md` — `Apache-2.0` (https://github.com/BitterSecurity/Decepticon)
 - `04-security/cicd-pipeline-security/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/cicd-security/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/dependency-supply-chain/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/git-repository-security/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/incident-response/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/privacy-data-protection/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
+- `04-security/purple-team-detection/SKILL.md` — `Apache-2.0` (https://github.com/BitterSecurity/Decepticon)
 - `04-security/secrets-protection/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/secure-coding/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `04-security/security-audit-compliance/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
+- `04-security/taint-analysis-code-audit/SKILL.md` — `Apache-2.0` (https://github.com/BitterSecurity/Decepticon)
 - `04-security/threat-modeling/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
+- `04-security/vuln-class-checklist/SKILL.md` — `Apache-2.0` (https://github.com/BitterSecurity/Decepticon)
 - `04-security/vulnerability-assessment/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `05-testing/api-testing/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `05-testing/end-to-end-testing/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)

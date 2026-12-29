@@ -1,7 +1,46 @@
-# Universal-AI-Skills Bundle: Engineering, Android, Security & Testing (Part 5/7)
+# Universal-AI-Skills Bundle: Engineering, Android, Security & Testing (Part 5/8)
 
 > Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
+
+---
+
+## Skill: `04-security/authorized-scope-evidence/SKILL.md`
+- **License:** `Apache-2.0`
+- **Attribution:** Conceptual adaptation for authorized defensive audits (inspired by BitterSecurity/Decepticon, Apache-2.0)
+- **Source:** https://github.com/BitterSecurity/Decepticon
+
+# Authorized Scope and Evidence Reporting
+
+## When to Use
+Before starting any security review, code audit, configuration assessment, or vulnerability remediation report.
+
+## 1. Confirm Authorization and Scope
+- Verify repository ownership or explicit written permission before reviewing or testing.
+- Document in-scope repositories, environments, and explicit out-of-scope boundaries.
+
+## 2. Operate Non-Destructively
+- Prioritize static code inspection, configuration review, and isolated unit tests.
+- Never alter production data, disrupt availability, or probe external systems outside authorized scope.
+
+## 3. Protect Sensitive Evidence
+- Redact tokens, passwords, signing material, private keys, and personal data from notes and reports.
+- Reference only minimal code lines, configuration keys, and safe mock test data.
+
+## 4. Structure Findings with Evidence
+- Include Severity, `path/to/File.ext:line`, Category, Observation (1–2 sentences), Impact, Remediation, and Verification.
+- Separate confirmed flaws from assumptions requiring runtime verification.
+
+## Anti-Patterns & Common Mistakes
+- Probing third-party hosts without explicit written approval.
+- Writing vague findings with no file reference or verification step.
+- Pasting real credentials or user payloads into reports.
+
+## Worked Example
+[HIGH] `app/.../ViewModel.kt:412` — Access Control / Error Handling. Default SAF URI is persisted without verifying `takePersistableUriPermission` succeeded, causing restart failures. Fix: save default only when grant succeeds; verify with a non-persistable URI test.
+
+## Core Rule
+Stay strictly within authorized scope, redact sensitive material, and ground every finding in concise, verifiable evidence.
 
 ---
 
@@ -427,96 +466,3 @@ Leak triage: 1) Revoke/rotate key first 2) Preserve audit logs 3) Scope blast ra
 - [ ] Scope, threat/runtime constraints, and verification method are explicit.
 - [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
 - [ ] Claims distinguish inspected/tested proof from unverified assumptions.
-
----
-
-## Skill: `04-security/privacy-data-protection/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Privacy and Data Protection
-
-## When to Use
-When minimizing PII collection, enforcing consent/retention/deletion rules, and protecting user data flows.
-
-## 1. Privacy by Design
-- Consider privacy requirements from the beginning of development.
-- Identify personal, sensitive, and confidential data.
-- Collect only information necessary for a defined purpose.
-- Avoid collecting data merely because it may be useful later.
-- Make privacy-preserving defaults the standard.
-
-## 2. Data Classification
-Classify information according to sensitivity:
-- Public information.
-- Internal information.
-- Confidential business information.
-- Personal information.
-- Highly sensitive credentials or regulated data.
-
-Apply appropriate access, storage, and retention controls.
-
-## 3. Data Collection and Consent
-- Explain what information is collected and why.
-- Obtain legally appropriate consent where required.
-- Avoid misleading permission requests.
-- Do not collect information unrelated to the feature.
-- Provide meaningful user choices where applicable.
-
-## 4. Storage and Transmission
-- Use secure storage appropriate to data sensitivity.
-- Encrypt sensitive information in transit and at rest where appropriate.
-- Protect backups, exports, and temporary files.
-- Restrict access through least privilege.
-- Avoid exposing private data in logs, analytics, or crash reports.
-
-## 5. Data Retention and Deletion
-- Define retention periods based on legitimate requirements.
-- Delete information when it is no longer needed.
-- Handle deletion requests through authorized processes.
-- Consider backups, caches, replicas, and derived data.
-- Do not claim complete deletion without verifying all relevant storage locations.
-
-## 6. Third-Party Data Sharing
-- Identify external services receiving user data.
-- Share only the minimum necessary information.
-- Review provider security and privacy practices.
-- Avoid sending sensitive information to untrusted services.
-- Document important data transfers.
-
-## 7. Privacy-Safe Development
-- Use synthetic data in tests and examples.
-- Redact identifiers and secrets in diagnostic output.
-- Do not copy private user data into public issues or repositories.
-- Restrict access to production datasets.
-- Avoid embedding personal information in source code.
-
-## 8. Privacy Review
-Review:
-- Data collection and purpose.
-- Permissions and access.
-- Storage and transmission.
-- Third-party sharing.
-- Retention and deletion.
-- User transparency and control.
-
-## 9. Incident Handling
-- Escalate suspected personal-data exposure.
-- Preserve evidence securely.
-- Limit further exposure.
-- Follow applicable notification and legal requirements.
-- Never reproduce exposed personal information in reports.
-
-## 10. Final Report
-Describe data categories, processing purposes, risks, safeguards, retention, unresolved gaps, and verification evidence.
-
-## Core Rule
-Collect less, protect what is necessary, restrict access, and never expose personal data unnecessarily.
-
-## Anti-Patterns & Common Mistakes
-- Logging raw passwords, tokens, or national IDs in crash reports.
-- Keeping user data forever with no delete path.
-
-## Worked Example
-Log scrub: replace email/phone/IP with masked or hashed ID before logging; set explicit retention TTL per table.

@@ -24,12 +24,14 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part3.md
 - **02-dev-android-sec-test-part4.md** (20.8 KB) | Skills: jetpack-compose, kotlin, room-database, workmanager, application-security-testing, authentication-authorization
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part4.md
-- **02-dev-android-sec-test-part5.md** (21.0 KB) | Skills: cicd-pipeline-security, cicd-security, dependency-supply-chain, git-repository-security, incident-response, privacy-data-protection
+- **02-dev-android-sec-test-part5.md** (19.5 KB) | Skills: authorized-scope-evidence, cicd-pipeline-security, cicd-security, dependency-supply-chain, git-repository-security, incident-response
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part5.md
-- **02-dev-android-sec-test-part6.md** (21.3 KB) | Skills: secrets-protection, secure-coding, security-audit-compliance, threat-modeling, vulnerability-assessment
+- **02-dev-android-sec-test-part6.md** (20.6 KB) | Skills: privacy-data-protection, purple-team-detection, secrets-protection, secure-coding, security-audit-compliance
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part6.md
-- **02-dev-android-sec-test-part7.md** (22.3 KB) | Skills: api-testing, end-to-end-testing, integration-testing, performance-load-testing, regression-testing, test-automation, test-coverage-quality-gates, unit-testing
+- **02-dev-android-sec-test-part7.md** (20.2 KB) | Skills: taint-analysis-code-audit, threat-modeling, vuln-class-checklist, vulnerability-assessment, api-testing, end-to-end-testing, integration-testing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part7.md
+- **02-dev-android-sec-test-part8.md** (13.8 KB) | Skills: performance-load-testing, regression-testing, test-automation, test-coverage-quality-gates, unit-testing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part8.md
 - **03-research-writing-story-script-part1.md** (20.0 KB) | Skills: academic-research, competitive-analysis, data-research, deep-research, evidence-based-decision-making, fact-checking, market-research
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part1.md
 - **03-research-writing-story-script-part2.md** (20.6 KB) | Skills: multi-source-research-agent, osint-research, scientific-literature-review, source-verification, technical-research, web-research, academic-writing

@@ -1,7 +1,139 @@
-# Universal-AI-Skills Bundle: Engineering, Android, Security & Testing (Part 6/7)
+# Universal-AI-Skills Bundle: Engineering, Android, Security & Testing (Part 6/8)
 
 > Auto-generated copyright-safe bundle. Contains 5 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
+
+---
+
+## Skill: `04-security/privacy-data-protection/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Privacy and Data Protection
+
+## When to Use
+When minimizing PII collection, enforcing consent/retention/deletion rules, and protecting user data flows.
+
+## 1. Privacy by Design
+- Consider privacy requirements from the beginning of development.
+- Identify personal, sensitive, and confidential data.
+- Collect only information necessary for a defined purpose.
+- Avoid collecting data merely because it may be useful later.
+- Make privacy-preserving defaults the standard.
+
+## 2. Data Classification
+Classify information according to sensitivity:
+- Public information.
+- Internal information.
+- Confidential business information.
+- Personal information.
+- Highly sensitive credentials or regulated data.
+
+Apply appropriate access, storage, and retention controls.
+
+## 3. Data Collection and Consent
+- Explain what information is collected and why.
+- Obtain legally appropriate consent where required.
+- Avoid misleading permission requests.
+- Do not collect information unrelated to the feature.
+- Provide meaningful user choices where applicable.
+
+## 4. Storage and Transmission
+- Use secure storage appropriate to data sensitivity.
+- Encrypt sensitive information in transit and at rest where appropriate.
+- Protect backups, exports, and temporary files.
+- Restrict access through least privilege.
+- Avoid exposing private data in logs, analytics, or crash reports.
+
+## 5. Data Retention and Deletion
+- Define retention periods based on legitimate requirements.
+- Delete information when it is no longer needed.
+- Handle deletion requests through authorized processes.
+- Consider backups, caches, replicas, and derived data.
+- Do not claim complete deletion without verifying all relevant storage locations.
+
+## 6. Third-Party Data Sharing
+- Identify external services receiving user data.
+- Share only the minimum necessary information.
+- Review provider security and privacy practices.
+- Avoid sending sensitive information to untrusted services.
+- Document important data transfers.
+
+## 7. Privacy-Safe Development
+- Use synthetic data in tests and examples.
+- Redact identifiers and secrets in diagnostic output.
+- Do not copy private user data into public issues or repositories.
+- Restrict access to production datasets.
+- Avoid embedding personal information in source code.
+
+## 8. Privacy Review
+Review:
+- Data collection and purpose.
+- Permissions and access.
+- Storage and transmission.
+- Third-party sharing.
+- Retention and deletion.
+- User transparency and control.
+
+## 9. Incident Handling
+- Escalate suspected personal-data exposure.
+- Preserve evidence securely.
+- Limit further exposure.
+- Follow applicable notification and legal requirements.
+- Never reproduce exposed personal information in reports.
+
+## 10. Final Report
+Describe data categories, processing purposes, risks, safeguards, retention, unresolved gaps, and verification evidence.
+
+## Core Rule
+Collect less, protect what is necessary, restrict access, and never expose personal data unnecessarily.
+
+## Anti-Patterns & Common Mistakes
+- Logging raw passwords, tokens, or national IDs in crash reports.
+- Keeping user data forever with no delete path.
+
+## Worked Example
+Log scrub: replace email/phone/IP with masked or hashed ID before logging; set explicit retention TTL per table.
+
+---
+
+## Skill: `04-security/purple-team-detection/SKILL.md`
+- **License:** `Apache-2.0`
+- **Attribution:** Conceptual adaptation for defensive detection engineering (inspired by BitterSecurity/Decepticon, Apache-2.0)
+- **Source:** https://github.com/BitterSecurity/Decepticon
+
+# Purple-Team Detection Engineering
+
+## When to Use
+When designing alerts, audit logs, anomaly checks, or defensive validation tests alongside security hardening fixes.
+
+## 1. Focus on High-Signal Behaviors
+- Derive detections from observable abuse behaviors rather than brittle static strings or noisy raw dumps.
+- Cap mappings to 2–3 high-level parent tactics or categories per behavior to stay actionable.
+
+## 2. Core Defensive Focus Areas
+- Identity & Access Abuse: monitor anomalous auth failures, unexpected session changes, or token reuse; pair with MFA and rate limiting.
+- Privilege & Configuration Drift: alert on unexpected changes to authz policies, exported interfaces, CI secrets, or scheduled tasks.
+- Data Access & Egress: watch for abnormal bulk reads, unexpected outbound hosts, or temp-storage spikes; enforce allowlists and encryption.
+
+## 3. Keep Telemetry Safe and Actionable
+- Never log passwords, session tokens, private keys, or decrypted sensitive payloads.
+- Attach every detection rule to a clear triage step and a preventive code/config fix.
+
+## 4. Validate Safely
+- Test detections with synthetic unit tests, mocked events, or isolated staging scenarios.
+
+## Anti-Patterns & Common Mistakes
+- Building sprawling alert matrices with no clear triage ownership.
+- Logging sensitive user payloads in telemetry.
+- Using monitoring as a substitute for fixing the root vulnerability.
+
+## Worked Example
+For temporary link sharing: emit non-sensitive metadata (`file_category`, `expiry_hours`, `vault_flag`), alert on repeated Vault-share confirmations or abnormal bulk exports, and enforce user confirmation plus short expiry defaults.
+
+## Core Rule
+Pair preventive hardening with focused, privacy-safe behavioral detections mapped to clear triage actions.
 
 ---
 
@@ -352,188 +484,3 @@ For deep repository security audits, track work explicitly across six phases:
 
 ## Worked Example
 Finding row: `ID | Severity | Control | Evidence (file:line) | Owner | Due | Status (Open/Verified/Accepted Risk)`.
-
----
-
-## Skill: `04-security/threat-modeling/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Threat Modeling
-
-## When to Use
-When mapping trust boundaries, assets, attacker paths (STRIDE), abuse cases, and mitigations before coding.
-
-## 1. Define the System
-- Identify system boundaries and major components.
-- Map users, services, external systems, and data flows.
-- Identify deployment and execution environments.
-- Record assumptions and exclusions.
-
-## 2. Identify Assets
-Consider:
-- Credentials and cryptographic keys.
-- Personal and confidential data.
-- User accounts and authorization state.
-- Source code and build pipelines.
-- Release artifacts.
-- Critical business operations.
-
-## 3. Identify Trust Boundaries
-- Locate transitions between trusted and untrusted components.
-- Identify external inputs and outputs.
-- Examine client-server boundaries.
-- Review privileged operations and administrative interfaces.
-- Identify where data changes trust level.
-
-## 4. Identify Threat Actors and Capabilities
-Consider realistic capabilities and access:
-- Unauthenticated external users.
-- Authenticated but malicious users.
-- Compromised dependencies or services.
-- Malicious insiders.
-- Compromised automation credentials.
-
-Avoid speculative assumptions about specific individuals.
-
-## 5. Analyze Threats
-Use suitable frameworks such as STRIDE:
-- Spoofing.
-- Tampering.
-- Repudiation.
-- Information disclosure.
-- Denial of service.
-- Elevation of privilege.
-
-Also consider abuse cases and business-specific threats.
-
-## 6. Evaluate Risk
-Assess:
-- Likelihood.
-- Impact.
-- Exploit prerequisites.
-- Exposure.
-- Existing mitigations.
-- Potential consequences to users and systems.
-
-Explain uncertainty instead of inventing precise risk values.
-
-## 7. Select Mitigations
-- Apply least privilege.
-- Validate untrusted input.
-- Enforce authorization at trusted boundaries.
-- Protect secrets and sensitive data.
-- Add monitoring and safe failure behavior.
-- Prefer established security mechanisms.
-
-## 8. Validate Mitigations
-- Create tests for important threats.
-- Review whether controls actually enforce the intended boundary.
-- Test failure and abuse scenarios safely.
-- Reassess residual risk.
-
-## 9. Maintain the Model
-Update the threat model when architecture, dependencies, permissions, data flows, or deployment environments change.
-
-## 10. Final Report
-Document system scope, assets, trust boundaries, threats, mitigations, residual risks, and validation evidence.
-
-## Core Rule
-Model realistic threats around valuable assets and trust boundaries, then verify that mitigations actually work.
-
-## Anti-Patterns & Common Mistakes
-- Drawing pretty diagrams with no trust boundaries or abuse cases.
-- Treating threat modeling as a post-launch paperwork checkbox.
-
-## Worked Example
-Boundary: Mobile client -> Public API (untrusted). Threat: token theft/IDOR -> Control: short TTL JWT + server ownership check.
-
-## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
-
----
-
-## Skill: `04-security/vulnerability-assessment/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Vulnerability Assessment
-
-## When to Use
-When triaging CVEs/findings by real exploitability, exposure, asset criticality, and remediation priority.
-
-## 1. Authorization and Scope
-- Assess only systems within the user's authorized scope.
-- Identify assets, environments, and exclusions.
-- Avoid destructive or disruptive testing.
-- Protect personal data and confidential information.
-
-## 2. Asset and Attack Surface Review
-- Inventory exposed interfaces and components.
-- Identify dependencies and external services.
-- Review authentication, authorization, storage, and network boundaries.
-- Identify sensitive data and privileged operations.
-
-## 3. Vulnerability Discovery
-- Review source code and configuration.
-- Use appropriate static and dependency scanners.
-- Inspect platform permissions and exposed services.
-- Review relevant security advisories.
-- Record evidence without exposing secrets.
-
-## 4. Validate Findings
-- Reproduce suspected issues safely where authorized.
-- Distinguish confirmed vulnerabilities from scanner warnings.
-- Identify affected versions and configurations.
-- Determine realistic exploitability and impact.
-- Do not claim a vulnerability is confirmed without sufficient evidence.
-
-## 5. Risk Prioritization
-Evaluate:
-- Potential confidentiality impact.
-- Potential integrity impact.
-- Potential availability impact.
-- Exploitability and attack prerequisites.
-- Exposure and affected users.
-- Existing mitigations.
-
-Use a recognized severity framework such as CVSS when appropriate. Explain contextual adjustments.
-
-## 6. Remediation
-- Prioritize critical and high-risk verified issues.
-- Apply the smallest effective correction.
-- Preserve unrelated working functionality.
-- Avoid disabling security checks or features to hide findings.
-- Coordinate disruptive changes with the system owner.
-
-## Anti-Patterns & Common Mistakes
-- Panicking over raw CVSS scores while ignoring reachability.
-- Claiming 'fixed' without verifying patched version + repro test.
-
-## Worked Example
-Triage: Critical RCE on public endpoint = P0 patch now; low CVE in dev-only unused test helper = P3 tracked upgrade.
-
-## 7. Verification
-- Re-test the original vulnerability.
-- Run relevant regression tests.
-- Confirm the correction does not create new weaknesses.
-- Document remaining exposure and limitations.
-
-## 8. Reporting
-For each finding include:
-- Identifier and title.
-- Affected component and version.
-- Severity and rationale.
-- Evidence and impact.
-- Recommended remediation.
-- Verification status.
-- Remaining uncertainty.
-
-Never include working credentials or sensitive personal data in reports.
-
-## Core Rule
-Assess within authorization, validate before classifying, prioritize by evidence, and verify remediation.
