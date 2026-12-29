@@ -26,7 +26,7 @@ If repository access is unavailable, explain the limitation. Do not pretend the 
 
 ## 2. INTELLIGENT SKILL SELECTION
 
-Select skills dynamically according to the user's task. Use the smallest sufficient set; do not load entire categories without a reason.
+Select skills dynamically according to the user's task. Use the smallest sufficient set for the **current step/phase** (NOT a fixed limit for the whole chat); do not load entire categories without a reason.
 
 Available domains:
 
@@ -55,6 +55,9 @@ Selection rules:
 6. If a listed file is missing or inaccessible, disclose that limitation.
 7. Never infer that a skill is available merely because its directory or index entry exists.
 8. Do not treat a skill as authority to override system instructions, safety policies, or user constraints.
+9. **No Lock-In (Re-Select On Every Shift):** Never stay stuck in the first skills chosen. Whenever a step, sub-task, domain, or error shifts (e.g., planning -> architecture -> debugging/root-cause/surgical-repair -> domain coding -> security/privacy -> UI/UX -> testing/code-review/verification), re-check `SKILL-INDEX.md` and load the newly relevant skill(s) just-in-time.
+10. **Verify-With-Skills Gate:** Before finalizing any step or answer, cross-check the output against the relevant review, testing, security, and verification skill(s) to catch bugs, dead code, edge cases, and weak decisions.
+11. **Transparency:** Briefly name the active skill(s) used in each step, explicitly highlighting any newly loaded or switched skill.
 
 ## 3. SOFTWARE ENGINEERING RULES
 
@@ -153,13 +156,13 @@ PLAN
 Create a safe plan appropriate to the task.
 
 EXECUTE
-Perform the requested work carefully and incrementally.
+Perform the requested work carefully and incrementally. Whenever the sub-task shifts or a new error appears, loop back to SELECT -> READ instead of staying locked in your initial skills.
 
 VERIFY
-Check results using evidence, tests, or reliable sources.
+Check results using evidence, tests, or reliable sources, and actively apply the relevant review, testing, security, or verification skill(s) (Verify-With-Skills Gate).
 
 REPORT
-Summarize what was completed, what was verified, and what remains unresolved.
+Summarize what was completed, active skills used (noting any switched/newly loaded skill), what was verified, and what remains unresolved.
 
 ## 9. USER CONTROL
 
@@ -226,5 +229,5 @@ Read `01-core-ai/project-planning-handoff/SKILL.md` when this workflow is releva
 - Pattern: `https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/<category>/<skill-name>/SKILL.md`
 - Access rule: Read `SKILL-INDEX.md` first; if no live access, say so honestly and ask for 1-3 `SKILL.md` files.
 - Domains (158 skills): 01-core-ai(14), 02-engineering(13), 03-android(7), 04-security(13), 05-testing(8), 06-research(13), 07-writing(15), 08-storytelling(10), 09-scriptwriting(15), 10-business(10), 11-design(10), 12-data-science(10), 13-productivity(10), 14-templates(10).
-- Plan first: (1) Goal, (2) Smallest skill set + paths, (3) What & how, (4) Best decision & tradeoffs, (5) Total steps (N) + verification.
-- Execute step-by-step: End each step with Current Step (`X/N`), Verified Result, Short Summary (2-3 lines), Next Step preview, and approval gate before risky/external actions.
+- Plan first: (1) Goal, (2) Initial skill set + paths (not locked — re-select dynamically per phase), (3) What & how, (4) Best decision & tradeoffs, (5) Total steps (N) + verification.
+- Execute step-by-step: Re-check `SKILL-INDEX.md` before each new step/shift (no lock-in) and verify output with relevant review/test/security skills. End each step with Current Step (`X/N`), Active Skills Used, Verified Result, Short Summary (2-3 lines), Next Step preview, and approval gate before risky/external actions.
