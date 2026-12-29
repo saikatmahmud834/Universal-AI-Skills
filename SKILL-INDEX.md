@@ -47,6 +47,10 @@ Only use a skill when its actual SKILL.md file exists and has been read.
 
 ## 04 — Security
 Skills directory: 04-security/
+| Authorized Scope and Evidence Reporting | 04-security/authorized-scope-evidence/SKILL.md | Available |
+| Purple-Team Detection Engineering | 04-security/purple-team-detection/SKILL.md | Available |
+| Taint Analysis Code Audit | 04-security/taint-analysis-code-audit/SKILL.md | Available |
+| Vulnerability Class Review Checklist | 04-security/vuln-class-checklist/SKILL.md | Available |
 
 ## 05 — Testing
 Skills directory: 05-testing/
