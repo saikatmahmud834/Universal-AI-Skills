@@ -1,87 +1,61 @@
 ---
-name: root-cause-analysis
-description: Identify and verify the underlying causes of technical failures instead of treating symptoms or applying speculative fixes.
+name: "root-cause-analysis"
+description: "Investigate recurring bugs, multi-component failures, or outages using evidence timelines, competing hypotheses, 5-Whys, blast-radius analysis, and systemic preventions."
+license: "MIT"
 ---
 
-# Root Cause Analysis
+# Deep Root Cause Analysis (RCA)
 
-## 1. Define the Problem
-- Describe the observed failure precisely.
-- Identify expected versus actual behavior.
-- Record the affected component, environment, and conditions.
-- Separate confirmed facts from assumptions.
+## When to Use
+- When live debugging hits the 2-failure circuit breaker or a bug recurs after quick fixes.
+- Post-incident investigations, outages, data corruption, or cross-service failures.
 
-## 2. Collect Evidence
-- Inspect relevant logs, error messages, stack traces, and test results.
-- Identify the earliest meaningful failure.
-- Review recent code, dependency, configuration, and environment changes.
-- Inspect the failing execution path and its dependencies.
-- Protect sensitive values; never expose credentials in evidence.
+## When Not to Use
+- Simple localized crash with an obvious immediate fix (use debugging or surgical-code-repair).
 
-## 3. Trace Causal Dependencies
-- Follow the failure through the relevant components.
-- Identify which conditions must be true for the failure to occur.
-- Distinguish direct causes, contributing factors, and unrelated symptoms.
-- Check whether multiple failures share one underlying cause.
-- Do not assume temporal sequence proves causation.
+## Purpose
+Uncover the true systemic technical and process causes so fixes eliminate the entire failure class permanently rather than patching symptoms.
 
-## 4. Test Root-Cause Hypotheses
-- Form explicit hypotheses supported by evidence.
-- Prefer the simplest explanation consistent with the observations.
-- Test hypotheses with targeted, reversible checks.
-- Change one relevant variable at a time where practical.
-- Reject hypotheses that fail to explain the evidence.
-- Do not invent certainty when evidence is incomplete.
+## Decision Rules
+- **If** Only one hypothesis is being considered -> **Then** Force 2-3 competing hypotheses and list evidence that would falsify each before concluding.
+- **If** Analysis stops at 'human error' or 'bad config' -> **Then** Apply 5-Whys—ask why the system lacked validation, hooks, or rollback to stop that error causing harm.
+- **If** Incident is still active and harming users -> **Then** Stabilize blast radius FIRST (rollback/kill-switch), preserve logs/evidence, THEN run full RCA.
+- **If** Root cause is confirmed in one spot -> **Then** Sweep sibling modules/endpoints/scripts for the exact same failure pattern.
 
-## 5. Identify the Correct Fix
-- Address the verified underlying cause, not merely its visible symptom.
-- Prefer the smallest change that resolves the cause.
-- Preserve working code, user modifications, interfaces, and architecture.
-- Avoid broad rewrites for localized problems.
-- Do not suppress errors, weaken tests, or disable safeguards.
-- Request approval before destructive or irreversible remediation.
+## Workflow
+1. 1. Preserve Evidence & Timeline: Exact timestamps, logs, deploys, metrics, and blast radius.
+2. 2. Separate Symptom -> Proximate Trigger -> Underlying Root Cause (5-Whys).
+3. 3. Test Competing Hypotheses: Prove causal chain with primary evidence and rule out alternatives.
+4. 4. Plan 3-Layer Fixes: Containment + permanent root fix + automated guardrail (test/hook/monitor).
+5. 5. Blameless Report: Output factual timeline, proven cause, sibling audit, and owned preventions.
 
-## Anti-Patterns & Common Mistakes
-- Blaming individuals instead of fixing missing guardrails.
-- Stopping at the first symptom ('restarted pod, closed').
+## Output Contract
+- **rca_report:**
+  - Impact & Blast Radius
+  - UTC Timeline
+  - Proximate vs Root Cause (Evidence)
+  - Ruled-Out Hypotheses
+  - Fix + Automated Guardrail + Sibling Audit
+
+## Failure Recovery
+- **Failure:** Logs lack proof for definitive root cause -> **Recovery:** Separate Proven vs Inferred clearly, add safe targeted logging, and mark cause provisional until confirmed.
+
+## Anti-Patterns
+- Stopping at surface symptom ('OOM crash') without asking why memory grew unbounded.
+- Blaming a person instead of fixing missing guardrails.
+- Writing vague follow-ups ('be careful') instead of concrete automated checks.
 
 ## Worked Example
-5-Whys: Job failed -> OOM -> loaded full CSV -> no stream limit -> missing batch test; Fix: streaming + memory alert.
+- **scenario:** Recurring silent JSON truncation when Web AI fetched large skill bundles.
+- **rca:** Symptom: missed QA checklists -> Proximate: 40KB bundle clipped mid-fetch -> Root: no hard byte cap in builder -> Guardrail: fail-closed MAX_BUNDLE_BYTES=23000 in sync_json_skills.py.
 
-## 6. Verify Causality
-- Confirm the proposed cause explains the original failure.
-- Apply the minimal correction.
-- Re-run the failing test or reproduce the original scenario.
-- Run relevant regression checks.
-- Confirm that the fix does not introduce new failures.
-- Distinguish verified outcomes from assumptions or untested scenarios.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Active security breach or live outage containment -> load `incident-response`
+- If Applying minimal verified code patch once cause is proven -> load `surgical-code-repair`
+- If Adding automated hook/CI prevention -> load `hooks-and-automation`
 
-## 7. Prevent Recurrence
-When useful, recommend proportionate prevention:
-- Regression tests.
-- Input validation and error handling.
-- Monitoring and diagnostic logging without secrets.
-- Configuration or dependency safeguards.
-- Documentation of important operational assumptions.
-
-Do not add unnecessary systems or complexity.
-
-## 8. Final Analysis
-Report:
-1. Observed symptoms.
-2. Evidence collected.
-3. Verified root cause or remaining uncertainty.
-4. Contributing factors.
-5. Minimal corrective change.
-6. Verification results.
-7. Practical prevention measures, if justified.
-
-## Core Rule
-Follow evidence from symptom to cause. Verify the cause before changing code. Fix only what is necessary and preserve what works.
-
-## 9. Symptom, Trigger, and Blast-Radius Check
-
-- **Distinguish Three Layers:** Clearly separate the *symptom* (what broke visually/in logs), the *trigger* (the input/sequence that activated it), and the *root cause* (the flawed invariant or assumption that allowed it).
-- **Regression Proof First:** Capture a failing test or minimal deterministic reproduction before applying the fix whenever feasible.
-- **Blast-Radius Sweep:** After finding the root cause, search for sibling locations sharing the same flawed pattern, helper, or assumption.
-- **Preserve Falsified Hypotheses:** Note ruled-out causes briefly in the report so future engineers do not re-investigate dead ends.
+## Verification Checklist
+- [ ] Timeline and root cause backed by primary evidence (zero speculation).
+- [ ] At least 2 competing hypotheses evaluated honestly.
+- [ ] Proximate trigger separated from systemic root cause.
+- [ ] Automated preventive guardrail and sibling audit included.

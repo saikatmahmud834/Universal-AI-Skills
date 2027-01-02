@@ -1,83 +1,59 @@
 ---
-name: jetpack-compose
-description: Build maintainable, accessible, performant Android interfaces using Jetpack Compose and modern declarative UI principles.
+name: "jetpack-compose"
+description: "Build predictable, jank-free, accessible Jetpack Compose UIs with Unidirectional Data Flow, state hoisting, collectAsStateWithLifecycle, safe side-effects, and stable recomposition."
+license: "MIT"
 ---
 
-# Jetpack Compose
+# Jetpack Compose Modern UI Architecture
 
 ## When to Use
-When building reactive Compose UIs with clean state hoisting, stable keys, accessibility, and side-effect hygiene.
+- Building or refactoring Android screens, reusable components, or navigation in Jetpack Compose.
+- Fixing recomposition bugs, lost state on rotation/process death, or side-effect leaks.
 
-## 1. Project Inspection
-- Inspect Compose, Kotlin, AGP, and dependency versions.
-- Follow the existing UI architecture and design system.
-- Check existing navigation, state management, and theme conventions.
-- Do not introduce incompatible APIs.
+## When Not to Use
+- Legacy XML View/RecyclerView maintenance unrelated to Compose.
 
-## 2. Composable Design
-- Keep composables focused and reusable.
-- Separate UI rendering from business logic.
-- Use meaningful names and stable parameters.
-- Avoid oversized composables with unrelated responsibilities.
-- Use previews where practical.
+## Purpose
+Keep Compose UI declarative, fast, previewable, and accessible via UDF, clean hoisting, safe effect APIs, and lifecycle-aware Flows.
 
-## 3. State Management
-- Keep state as close as practical to where it is used.
-- Hoist state when multiple components need to share it.
-- Use remember and rememberSaveable appropriately.
-- Avoid unnecessary mutable global state.
-- Handle configuration changes and process recreation.
+## Decision Rules
+- **If** Collecting ViewModel StateFlow in Compose on Android -> **Then** Use collectAsStateWithLifecycle()—avoid raw collectAsState().
+- **If** Deciding state ownership -> **Then** Business/screen state -> ViewModel StateFlow; ephemeral UI surviving rotation/process death -> rememberSaveable; local animation/toggle -> remember.
+- **If** Running suspend work or listeners from Compose -> **Then** Use keyed LaunchedEffect, DisposableEffect (with onDispose), or rememberUpdatedState—NEVER run side-effects inside the Composable body.
+- **If** Rendering LazyColumn/LazyRow -> **Then** Provide stable key={it.id}, contentType, and @Immutable UI models.
+- **If** Creating interactive icons/controls -> **Then** Add contentDescription/semantics and >=48dp touch targets.
 
-## 4. Recomposition and Performance
-- Understand Compose stability and recomposition.
-- Avoid unnecessary state reads and unstable parameters.
-- Use stable keys in lazy lists.
-- Avoid expensive calculations inside frequently recomposed UI.
-- Use derivedStateOf only when it provides a real benefit.
-- Measure before applying complex optimizations.
+## Workflow
+1. 1. Define @Immutable UiState + Event sealed interface.
+2. 2. Split Route (connects ViewModel + collectAsStateWithLifecycle) from Stateless Screen (state, onEvent, modifier=Modifier).
+3. 3. Guard Side-Effects & Recomposition: Key effects cleanly, use derivedStateOf for scroll/input state.
+4. 4. Verify Dark Mode, font scaling, >=48dp touch targets, Previews, and semantics tests.
 
-## 5. Side Effects
-- Use LaunchedEffect, DisposableEffect, and SideEffect according to their intended lifecycle.
-- Choose effect keys carefully.
-- Cancel obsolete work.
-- Avoid launching uncontrolled coroutines from composables.
-- Never perform blocking operations on the main thread.
+## Output Contract
+- **compose_contract:**
+  - @Immutable UiState + Event
+  - Thin Route + Stateless Previewable Screen
+  - Lifecycle-safe Flow & accessible semantics
 
-## 6. Navigation
-- Follow the existing navigation architecture.
-- Pass minimal navigation arguments.
-- Handle back navigation and restored state.
-- Avoid placing sensitive data in navigation routes.
+## Failure Recovery
+- **Failure:** One-shot snackbar/navigation event replays after rotation -> **Recovery:** Model as consumed state field with explicit onEventConsumed callback or lifecycle-aware buffered Channel.
 
-## 7. Accessibility
-- Provide meaningful descriptions for important interactive elements.
-- Support screen readers and appropriate touch targets.
-- Preserve contrast and readable text.
-- Avoid communicating information through color alone.
-
-## 8. UI Testing
-- Test important user interactions and visible states.
-- Verify loading, empty, error, and success states.
-- Use semantic selectors where possible.
-- Avoid brittle tests based on screen coordinates.
-
-## 9. Safe Changes
-- Preserve existing visual behavior unless redesign is requested.
-- Avoid rewriting unrelated screens.
-- Maintain compatibility with existing themes and components.
-- Test affected screens after changes.
-
-## 10. Core Rule
-Build declarative, accessible, lifecycle-aware interfaces with predictable state and measured performance.
-
-## Anti-Patterns & Common Mistakes
-- Mutating state or firing network calls directly inside composable body.
-- Passing mutable unstable collections causing full-screen recomposition.
+## Anti-Patterns
+- Passing ViewModel into reusable child Composables.
+- Launching coroutines or mutating state directly inside Composable body.
+- Using plain collectAsState() or omitting LazyColumn keys.
 
 ## Worked Example
-Pattern: hoist `state` + callbacks to stateless composable; pass `key = { it.id }` in `LazyColumn`; run events in `LaunchedEffect`.
+- **scenario:** Stateless NotesScreen with scroll-to-top FAB.
+- **structure:** NotesRoute collects vm.uiState.collectAsStateWithLifecycle() -> NotesScreen(state, onEvent, modifier) uses LazyColumn(key={it.id}) + derivedStateOf { listState.firstVisibleItemIndex > 3 }.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Profiling Compose frame drops -> load `android-performance`
+- If Writing Compose semantics UI tests -> load `android-testing`
+- If Auditing accessibility contrast and screen readers -> load `accessibility-design`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] ViewModel Flows collected via collectAsStateWithLifecycle().
+- [ ] Screen Composable is stateless and accepts Modifier = Modifier.
+- [ ] Zero side-effects inside composition body.
+- [ ] Lazy lists use stable keys + immutable models; touch targets >=48dp.

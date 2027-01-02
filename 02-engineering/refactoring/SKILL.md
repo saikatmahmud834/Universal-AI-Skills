@@ -1,92 +1,58 @@
 ---
-name: refactoring
-description: Improve code structure, readability, maintainability, and design while preserving existing behavior and minimizing unnecessary changes.
+name: "refactoring"
+description: "Improve internal clarity, modularity, and maintainability in small green-to-green steps backed by characterization tests without altering observable behavior."
+license: "MIT"
 ---
 
-# Refactoring
+# Behavior-Preserving Refactoring
 
 ## When to Use
-When improving readability, cohesion, and changeability while preserving exact external behavior.
+- Simplifying tangled functions, removing harmful duplication, or preparing a module for an upcoming feature.
+- Paying down targeted technical debt in active code.
 
-## 1. Purpose
-Improve internal code quality without changing externally observable behavior unless explicitly requested.
+## When Not to Use
+- Fixing an active production bug with tightest diff (use surgical-code-repair).
+- Mixing new features or API changes into the same commit.
 
-## 2. Understand Before Changing
-- Inspect the target code and its callers.
-- Understand existing architecture, interfaces, and dependencies.
-- Identify current behavior and relevant tests.
-- Check for uncommitted user changes.
-- Establish a clear reason for every proposed refactor.
+## Purpose
+Make code dramatically cleaner and easier to extend while keeping external behavior 100% identical and tests green at every small step.
 
-## 3. Scope Control
-- Refactor only the requested or demonstrably problematic area.
-- Prefer small, incremental changes.
-- Preserve unrelated working code.
-- Avoid rewriting entire files or modules without strong justification.
-- Do not combine unrelated cleanup with a bug fix.
-- Avoid unnecessary dependencies, abstractions, and new configuration.
+## Decision Rules
+- **If** Target code has missing or weak test coverage -> **Then** Write characterization tests locking current behavior BEFORE refactoring a single line.
+- **If** Request needs both refactor and new feature -> **Then** Split into 2 separate green commits: (1) behavior-preserving refactor, (2) feature addition.
+- **If** Code is repeated only twice with diverging futures -> **Then** Wait—premature wrong abstraction is worse than two clear copies.
+- **If** A refactor step breaks tests or cascades -> **Then** Revert to last green checkpoint and break into smaller mechanical moves.
 
-## 4. Preserve Behavior
-- Preserve public APIs and compatibility unless a change is authorized.
-- Preserve data formats, persistence behavior, and error semantics.
-- Preserve security checks and permission boundaries.
-- Do not silently remove features or edge-case handling.
-- Treat existing tests and documented behavior as compatibility constraints.
+## Workflow
+1. 1. Lock Safety Net: Run existing tests + add characterization tests for uncovered branches.
+2. 2. Target One Smell: Isolate exact structural flaw (deep nesting, god function, mixed side-effects).
+3. 3. Small Mechanical Steps: Guard clauses, extract pure helpers, clean naming—one move at a time.
+4. 4. Green-to-Green Verify: Run tests after each step.
+5. 5. Diff Audit: Confirm zero behavioral drift or leftover dead helpers.
 
-## Anti-Patterns & Common Mistakes
-- Mixing bug fixes and feature changes inside a refactor PR.
-- Over-abstracting tiny code used in only one place.
+## Output Contract
+- **refactor_summary:**
+  - Smell Addressed
+  - Behavior-Preservation Test Proof
+  - Small Steps Applied
 
-## 5. Improve Code Quality
-Where justified:
-- Remove genuine duplication.
-- Clarify naming and control flow.
-- Reduce unnecessary complexity.
-- Improve cohesion and separation of responsibilities.
-- Simplify error handling without hiding failures.
-- Improve testability and maintainability.
-- Keep abstractions proportionate to actual needs.
+## Failure Recovery
+- **Failure:** Found a latent bug while refactoring -> **Recovery:** Do NOT fix it silently inside the refactor commit—finish clean refactor, then fix the bug in its own commit with a regression test.
 
-## 6. Safe Refactoring Process
-1. Identify the specific improvement.
-2. Inspect affected code and dependencies.
-3. Confirm baseline behavior with relevant tests where practical.
-4. Make one logical change at a time.
-5. Run targeted tests after each meaningful change.
-6. Inspect the diff for unintended modifications.
-7. Run relevant regression and build checks.
+## Anti-Patterns
+- Bundling feature changes, bugfixes, and wide refactors into one mega-commit.
+- Refactoring untested legacy code blindly.
+- Splitting one clear 30-line function into 10 tiny unreadable pass-through wrappers.
 
-## 7. Prohibited Shortcuts
-- Do not remove failing tests to obtain a green build.
-- Do not disable lint, validation, or security checks to hide problems.
-- Do not change behavior under the label of refactoring.
-- Do not perform speculative large-scale rewrites.
-- Do not overwrite user modifications.
-- Do not claim behavior is preserved without appropriate verification.
+## Worked Example
+- **scenario:** Simplifying a 120-line nested checkout discount function.
+- **steps:** Added 6 characterization tests -> replaced 5 nested ifs with early guard clauses -> extracted pure calculateTierDiscount() + applyCoupon() -> all 6 tests stayed green.
 
-## 8. When Broader Changes Are Justified
-A broader refactor may be appropriate when:
-- The existing structure prevents a safe correction.
-- Repeated defects demonstrate a systemic design problem.
-- The user explicitly requests architectural restructuring.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Renaming shared symbols across 3+ files -> load `multi-file-code-editing`
+- If Fixing a bug with minimal diff -> load `surgical-code-repair`
 
-Explain the reason, scope, risks, and verification plan. Obtain approval when the change is substantial or destructive.
-
-## 9. Final Report
-Report:
-- Why the refactor was necessary.
-- Which files and components changed.
-- What structural improvements were made.
-- Whether observable behavior was intended to remain unchanged.
-- Tests, builds, and checks actually completed.
-- Any remaining risks or unverified behavior.
-
-## Core Rule
-Improve structure without unnecessary behavior changes. Make the smallest maintainable refactor and verify that existing functionality still works.
-
-## 10. Code Simplification and Complexity Reduction
-
-- **Subtract Before Adding:** Look for dead code, unused flags, duplicate helpers, and redundant wrappers to remove before introducing new abstractions.
-- **Flatten Complexity:** Replace deep nesting with early returns, clear guard clauses, and cohesive named steps—only extract a helper when it genuinely improves clarity or removes real duplication.
-- **Strict Behavior Parity:** Keep refactoring separate from feature or bug-fix edits whenever possible so diffs stay easy to verify and revert.
-- **Readability Over Cleverness:** Favor explicit, boring code that future humans and AI agents can trace accurately over terse one-liners or premature generic frameworks.
+## Verification Checklist
+- [ ] Tests ran green before and after refactoring.
+- [ ] Zero observable behavior or feature changes mixed into refactor commit.
+- [ ] Nesting/coupling visibly reduced with zero dead helpers remaining.

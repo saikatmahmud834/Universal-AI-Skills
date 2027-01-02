@@ -1,0 +1,89 @@
+{
+  "id": "code-review",
+  "name": "High-Signal Code Review",
+  "description": "Review diffs systematically for correctness, security, concurrency, regressions, and maintainability using prioritized severity labels and actionable fixes.",
+  "category": "02-engineering",
+  "license": "MIT",
+  "when_to_use": [
+    "Reviewing a pull request, git diff, or AI-generated patch before merging or committing.",
+    "Auditing code changes for subtle logic bugs, security flaws, or missing edge-case tests."
+  ],
+  "when_not_to_use": [
+    "Applying fixes directly without review (use surgical-code-repair).",
+    "Deep specialized penetration or taint audits (load taint-analysis-code-audit or vuln-class-checklist)."
+  ],
+  "purpose": "Catch real defects, security holes, and regressions early while avoiding nitpick noise—every finding cites exact file:line evidence and a concrete fix.",
+  "decision_rules": [
+    {
+      "if": "Issue causes data loss, security vulnerability, crash, race condition, or broken contract",
+      "then": "Flag as [BLOCKER] and require fix before merge."
+    },
+    {
+      "if": "Issue risks future bugs, poor error handling, missing edge-case test, or measurable slowdown",
+      "then": "Flag as [MAJOR] with exact reproduction/fix guidance."
+    },
+    {
+      "if": "Issue is minor naming/readability polish with no behavioral risk",
+      "then": "Flag as [NIT] clearly so it never blocks delivery."
+    },
+    {
+      "if": "An automated linter/formatter handles a style rule",
+      "then": "Do not spam manual review comments about formatting; focus human/AI review on logic, state, and security."
+    }
+  ],
+  "workflow": [
+    "Read the PR intent/requirements first, then inspect git diff --stat and changed files in full context.",
+    "Pass 1 (Correctness & Edge Cases): Check null/empty/boundary inputs, state transitions, error paths, and off-by-one bugs.",
+    "Pass 2 (Security & Data Safety): Check authz/ownership, input validation, injection, secret leaks, and destructive defaults.",
+    "Pass 3 (Concurrency, Performance & Compatibility): Check race conditions, main-thread blocking, N+1 queries, and public API breakage.",
+    "Pass 4 (Tests & Diff Hygiene): Verify tests assert real behavior (not mocked tautologies) and diff contains zero stray debug edits."
+  ],
+  "output_contract": {
+    "review_report_format": [
+      "Summary Verdict: APPROVE | REQUEST CHANGES | COMMENT",
+      "Findings grouped by [BLOCKER], [MAJOR], [NIT] — each with file:line, impact, and concrete fix",
+      "Test Coverage Assessment (what is verified vs missing)",
+      "Unchecked Scope (anything not inspected or not executed)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Diff is too huge (>800 lines) to review reliably in one pass",
+      "action": "Prioritize security, data/schema, and public API files first; recommend splitting refactor from behavior changes."
+    }
+  ],
+  "anti_patterns": [
+    "Rubber-stamping 'LGTM' without checking callers, error paths, or test assertions.",
+    "Nitpicking variable names while missing an IDOR, race condition, or null crash.",
+    "Criticizing code without explaining impact or offering a concrete fix.",
+    "Demanding unrelated refactors outside the PR's scope."
+  ],
+  "worked_example": {
+    "scenario": "Reviewing a payment webhook handler diff.",
+    "findings": [
+      "[BLOCKER] api/webhook.py:48 — Signature compared with `==` instead of `hmac.compare_digest()` and runs after JSON parse; vulnerable to timing/forged payload issues. Fix: verify raw body HMAC with `compare_digest` first.",
+      "[MAJOR] api/webhook.py:72 — Missing idempotency check on `event.id`; retries will double-credit users. Fix: persist processed `event_id` with unique constraint.",
+      "[NIT] api/webhook.py:15 — Rename `d` to `payload` for clarity."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Diff touches auth, crypto, SQL, file paths, or untrusted input",
+      "load_skill": "secure-coding"
+    },
+    {
+      "condition": "Review uncovered a complex bug needing root-cause trace",
+      "load_skill": "root-cause-analysis"
+    },
+    {
+      "condition": "Ready to verify fixes after author updates the diff",
+      "load_skill": "verification"
+    }
+  ],
+  "verification_checklist": [
+    "Correctness, edge cases, error paths, and security boundaries were checked in context.",
+    "Every finding has a severity label ([BLOCKER]/[MAJOR]/[NIT]), file:line pointer, and concrete fix.",
+    "Tests were checked for real behavioral assertions rather than hollow mocks.",
+    "Unverified areas or unrun checks are stated explicitly."
+  ]
+}

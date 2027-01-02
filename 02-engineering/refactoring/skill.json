@@ -1,0 +1,78 @@
+{
+  "id": "refactoring",
+  "name": "Behavior-Preserving Refactoring",
+  "description": "Improve internal clarity, modularity, and maintainability in small green-to-green steps backed by characterization tests without altering observable behavior.",
+  "category": "02-engineering",
+  "license": "MIT",
+  "when_to_use": [
+    "Simplifying tangled functions, removing harmful duplication, or preparing a module for an upcoming feature.",
+    "Paying down targeted technical debt in active code."
+  ],
+  "when_not_to_use": [
+    "Fixing an active production bug with tightest diff (use surgical-code-repair).",
+    "Mixing new features or API changes into the same commit."
+  ],
+  "purpose": "Make code dramatically cleaner and easier to extend while keeping external behavior 100% identical and tests green at every small step.",
+  "decision_rules": [
+    {
+      "if": "Target code has missing or weak test coverage",
+      "then": "Write characterization tests locking current behavior BEFORE refactoring a single line."
+    },
+    {
+      "if": "Request needs both refactor and new feature",
+      "then": "Split into 2 separate green commits: (1) behavior-preserving refactor, (2) feature addition."
+    },
+    {
+      "if": "Code is repeated only twice with diverging futures",
+      "then": "Wait—premature wrong abstraction is worse than two clear copies."
+    },
+    {
+      "if": "A refactor step breaks tests or cascades",
+      "then": "Revert to last green checkpoint and break into smaller mechanical moves."
+    }
+  ],
+  "workflow": [
+    "1. Lock Safety Net: Run existing tests + add characterization tests for uncovered branches.",
+    "2. Target One Smell: Isolate exact structural flaw (deep nesting, god function, mixed side-effects).",
+    "3. Small Mechanical Steps: Guard clauses, extract pure helpers, clean naming—one move at a time.",
+    "4. Green-to-Green Verify: Run tests after each step.",
+    "5. Diff Audit: Confirm zero behavioral drift or leftover dead helpers."
+  ],
+  "output_contract": {
+    "refactor_summary": [
+      "Smell Addressed",
+      "Behavior-Preservation Test Proof",
+      "Small Steps Applied"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Found a latent bug while refactoring",
+      "action": "Do NOT fix it silently inside the refactor commit—finish clean refactor, then fix the bug in its own commit with a regression test."
+    }
+  ],
+  "anti_patterns": [
+    "Bundling feature changes, bugfixes, and wide refactors into one mega-commit.",
+    "Refactoring untested legacy code blindly.",
+    "Splitting one clear 30-line function into 10 tiny unreadable pass-through wrappers."
+  ],
+  "worked_example": {
+    "scenario": "Simplifying a 120-line nested checkout discount function.",
+    "steps": "Added 6 characterization tests -> replaced 5 nested ifs with early guard clauses -> extracted pure calculateTierDiscount() + applyCoupon() -> all 6 tests stayed green."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Renaming shared symbols across 3+ files",
+      "load_skill": "multi-file-code-editing"
+    },
+    {
+      "condition": "Fixing a bug with minimal diff",
+      "load_skill": "surgical-code-repair"
+    }
+  ],
+  "verification_checklist": [
+    "Tests ran green before and after refactoring.",
+    "Zero observable behavior or feature changes mixed into refactor commit.",
+    "Nesting/coupling visibly reduced with zero dead helpers remaining."
+  ]
+}

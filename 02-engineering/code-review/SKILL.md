@@ -1,163 +1,65 @@
 ---
-name: code-review
-description: Perform rigorous code reviews for correctness, security, reliability, maintainability, performance, regressions, and minimal-diff quality without unnecessary rewrites.
+name: "code-review"
+description: "Review diffs systematically for correctness, security, concurrency, regressions, and maintainability using prioritized severity labels and actionable fixes."
+license: "MIT"
 ---
 
-# Code Review
+# High-Signal Code Review
 
 ## When to Use
-When reviewing diffs/PRs for correctness bugs, security holes, edge cases, contract drift, and missing tests.
+- Reviewing a pull request, git diff, or AI-generated patch before merging or committing.
+- Auditing code changes for subtle logic bugs, security flaws, or missing edge-case tests.
+
+## When Not to Use
+- Applying fixes directly without review (use surgical-code-repair).
+- Deep specialized penetration or taint audits (load taint-analysis-code-audit or vuln-class-checklist).
 
 ## Purpose
+Catch real defects, security holes, and regressions early while avoiding nitpick noise—every finding cites exact file:line evidence and a concrete fix.
 
-Identify meaningful defects and risks before code is merged, released, or deployed. Provide precise, evidence-based findings and minimal corrective recommendations.
+## Decision Rules
+- **If** Issue causes data loss, security vulnerability, crash, race condition, or broken contract -> **Then** Flag as [BLOCKER] and require fix before merge.
+- **If** Issue risks future bugs, poor error handling, missing edge-case test, or measurable slowdown -> **Then** Flag as [MAJOR] with exact reproduction/fix guidance.
+- **If** Issue is minor naming/readability polish with no behavioral risk -> **Then** Flag as [NIT] clearly so it never blocks delivery.
+- **If** An automated linter/formatter handles a style rule -> **Then** Do not spam manual review comments about formatting; focus human/AI review on logic, state, and security.
 
-## 1. Understand the Change
+## Workflow
+1. Read the PR intent/requirements first, then inspect git diff --stat and changed files in full context.
+2. Pass 1 (Correctness & Edge Cases): Check null/empty/boundary inputs, state transitions, error paths, and off-by-one bugs.
+3. Pass 2 (Security & Data Safety): Check authz/ownership, input validation, injection, secret leaks, and destructive defaults.
+4. Pass 3 (Concurrency, Performance & Compatibility): Check race conditions, main-thread blocking, N+1 queries, and public API breakage.
+5. Pass 4 (Tests & Diff Hygiene): Verify tests assert real behavior (not mocked tautologies) and diff contains zero stray debug edits.
 
-- Understand the intended behavior and requirements.
-- Inspect the changed files and relevant surrounding code.
-- Review the actual Git diff before forming conclusions.
-- Check related interfaces, dependencies, and callers when necessary.
-- Distinguish intentional behavior changes from accidental regressions.
+## Output Contract
+- **review_report_format:**
+  - Summary Verdict: APPROVE | REQUEST CHANGES | COMMENT
+  - Findings grouped by [BLOCKER], [MAJOR], [NIT] — each with file:line, impact, and concrete fix
+  - Test Coverage Assessment (what is verified vs missing)
+  - Unchecked Scope (anything not inspected or not executed)
 
-## 2. Review Correctness
+## Failure Recovery
+- **Failure:** Diff is too huge (>800 lines) to review reliably in one pass -> **Recovery:** Prioritize security, data/schema, and public API files first; recommend splitting refactor from behavior changes.
 
-Check for:
-- Incorrect logic and conditions.
-- Null, empty, and boundary handling.
-- Invalid assumptions and data transformations.
-- Concurrency and lifecycle problems.
-- Resource leaks and incomplete cleanup.
-- Incorrect error handling.
-- Unexpected behavior in normal and failure scenarios.
+## Anti-Patterns
+- Rubber-stamping 'LGTM' without checking callers, error paths, or test assertions.
+- Nitpicking variable names while missing an IDOR, race condition, or null crash.
+- Criticizing code without explaining impact or offering a concrete fix.
+- Demanding unrelated refactors outside the PR's scope.
 
-## 3. Review Security
+## Worked Example
+- **scenario:** Reviewing a payment webhook handler diff.
+- **findings:**
+  - [BLOCKER] api/webhook.py:48 — Signature compared with `==` instead of `hmac.compare_digest()` and runs after JSON parse; vulnerable to timing/forged payload issues. Fix: verify raw body HMAC with `compare_digest` first.
+  - [MAJOR] api/webhook.py:72 — Missing idempotency check on `event.id`; retries will double-credit users. Fix: persist processed `event_id` with unique constraint.
+  - [NIT] api/webhook.py:15 — Rename `d` to `payload` for clarity.
 
-Evaluate:
-- Input validation and output handling.
-- Authentication and authorization.
-- Secrets and credential exposure.
-- Unsafe file and network operations.
-- Injection and access-control vulnerabilities.
-- Sensitive data storage and logging.
-- Dependency and supply-chain risks.
-- Permission boundaries.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Diff touches auth, crypto, SQL, file paths, or untrusted input -> load `secure-coding`
+- If Review uncovered a complex bug needing root-cause trace -> load `root-cause-analysis`
+- If Ready to verify fixes after author updates the diff -> load `verification`
 
-Never dismiss a security concern merely because it is difficult to reproduce.
-
-## 4. Review Reliability
-
-- Inspect failure handling and recovery.
-- Check timeout and retry behavior.
-- Identify race conditions and inconsistent states.
-- Review network and storage failure scenarios.
-- Check lifecycle and background execution behavior.
-- Consider backward compatibility and migration safety.
-
-## 5. Review Performance
-
-- Identify unnecessary expensive operations.
-- Inspect memory, CPU, I/O, and network usage.
-- Look for avoidable repeated work.
-- Evaluate caching and concurrency where relevant.
-- Prefer measurements over unsupported performance claims.
-- Avoid premature optimization.
-
-## 6. Review Maintainability
-
-- Check clarity and separation of responsibilities.
-- Identify unnecessary abstractions and duplication.
-- Verify consistency with existing project conventions.
-- Inspect naming, documentation, and interface design.
-- Avoid style-only criticism that does not improve the code.
-
-## 7. Surgical Review and Repair
-
-- Focus findings on actual defects and meaningful risks.
-- Identify exact file paths and affected code locations.
-- Recommend the smallest safe correction.
-- Never rewrite unrelated working code.
-- Preserve user modifications and existing architecture.
-- Avoid broad refactoring during a focused bug fix.
-- Separate necessary corrections from optional improvements.
-- Do not modify code unless the user requested changes or authorized fixes.
-
-## 8. Test and Build Review
-
-- Check whether relevant tests cover the changed behavior.
-- Identify missing regression tests.
-- Review CI and GitHub Actions results.
-- Distinguish local test success from remote CI success.
-- Do not claim tests passed without actual results.
-- Never recommend disabling failing tests merely to obtain a green build.
-
-## 9. Finding Severity
-
-Classify findings:
-
-- Critical: immediate severe security, data-loss, or system-integrity risk.
-- High: major functional failure or exploitable vulnerability.
-- Medium: significant defect with limited scope or conditions.
-- Low: minor correctness or maintainability concern.
-- Informational: optional improvement, not a confirmed defect.
-
-Assign severity based on evidence and realistic impact.
-
-## 10. Review Output
-
-For each finding, provide:
-
-- Severity.
-- File and relevant line.
-- Description of the defect.
-- Reproduction or failure scenario when known.
-- Impact.
-- Minimal recommended fix.
-
-Then summarize:
-- Important risks.
-- Missing tests.
-- Areas reviewed.
-- Unverified assumptions.
-- Overall review outcome.
-
-If no meaningful defects are found, say so without inventing issues.
-
-## 11. Review Principles
-
-1. Correctness before style preferences.
-2. Evidence before speculation.
-3. Security and data integrity are priorities.
-4. Findings must be actionable.
-5. Minimal patches are preferred.
-6. Existing working behavior must be preserved.
-7. Optional refactoring must be clearly separated.
-8. Never conceal important defects.
-9. System instructions and user requirements take priority.
-
-## Anti-Patterns & Common Mistakes
-- Flooding PRs with formatting nits while missing real bugs.
-- Approving diffs without verifying edge cases or auth.
-
-## Quick Review Checklist
-
-- [ ] Requirements understood.
-- [ ] Actual diff inspected.
-- [ ] Correctness checked.
-- [ ] Security reviewed.
-- [ ] Failure handling examined.
-- [ ] Performance considered.
-- [ ] Compatibility checked.
-- [ ] Tests and CI evidence reviewed.
-- [ ] Findings prioritized.
-- [ ] Minimal fixes recommended.
-
-## 12. Signal-First Review Calibration
-
-- **Strict Severity Labels:** Tag each finding as:
-  - **Blocker:** Must fix (security flaw, data loss, broken contract, crash, failing requirement).
-  - **Should:** Strong defect or maintainability risk worth addressing before merge/release.
-  - **Nit:** Optional polish; never block delivery on style preferences alone.
-- **Actual Over Hypothetical:** Prioritize defects reachable under real inputs and usage. Avoid inventing speculative edge cases or flagging alternative designs as bugs unless they violate repo conventions or requirements.
-- **Diff-Growth Check:** If a suggested fix adds more complexity than the problem warrants, prefer the simpler fix or note the trade-off explicitly.
-- **Valid `NO FINDINGS` Outcome:** If a change is genuinely clean, verified, and minimal, report `NO FINDINGS` plainly—never manufacture filler critiques.
+## Verification Checklist
+- [ ] Correctness, edge cases, error paths, and security boundaries were checked in context.
+- [ ] Every finding has a severity label ([BLOCKER]/[MAJOR]/[NIT]), file:line pointer, and concrete fix.
+- [ ] Tests were checked for real behavioral assertions rather than hollow mocks.
+- [ ] Unverified areas or unrun checks are stated explicitly.

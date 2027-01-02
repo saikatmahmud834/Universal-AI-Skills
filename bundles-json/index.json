@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 15,
-  "total_skills": 47,
+  "total_bundles": 20,
+  "total_skills": 67,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -53,6 +53,71 @@
         "verification"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part4.json"
+    },
+    {
+      "bundle": "02-engineering-part1.json",
+      "category": "02-engineering",
+      "bytes": 19595,
+      "kb": 19.1,
+      "skills": [
+        "architecture",
+        "code-review",
+        "codebase-exploration-mapping",
+        "debugging"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part1.json"
+    },
+    {
+      "bundle": "02-engineering-part2.json",
+      "category": "02-engineering",
+      "bytes": 19367,
+      "kb": 18.9,
+      "skills": [
+        "documentation-and-adrs",
+        "domain-modeling",
+        "multi-file-code-editing",
+        "performance-optimization"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part2.json"
+    },
+    {
+      "bundle": "02-engineering-part3.json",
+      "category": "02-engineering",
+      "bytes": 19409,
+      "kb": 19.0,
+      "skills": [
+        "refactoring",
+        "root-cause-analysis",
+        "superpowers",
+        "surgical-code-repair",
+        "tdd"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part3.json"
+    },
+    {
+      "bundle": "03-android-part1.json",
+      "category": "03-android",
+      "bytes": 21336,
+      "kb": 20.8,
+      "skills": [
+        "android-performance",
+        "android-security",
+        "android-testing",
+        "jetpack-compose",
+        "kotlin"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part1.json"
+    },
+    {
+      "bundle": "03-android-part2.json",
+      "category": "03-android",
+      "bytes": 8906,
+      "kb": 8.7,
+      "skills": [
+        "room-database",
+        "workmanager"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part2.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",

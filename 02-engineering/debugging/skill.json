@@ -1,0 +1,90 @@
+{
+  "id": "debugging",
+  "name": "Systematic Live Debugging",
+  "description": "Reproduce, isolate, diagnose, and verify software defects efficiently using binary-search narrowing, single-variable tests, and minimal evidence-backed fixes.",
+  "category": "02-engineering",
+  "license": "MIT",
+  "when_to_use": [
+    "Triage and fixing active crashes, test failures, build errors, UI glitches, or wrong runtime outputs.",
+    "Narrowing down where and why code misbehaves right now."
+  ],
+  "when_not_to_use": [
+    "Deep post-incident systemic analysis across teams/infrastructure (use root-cause-analysis).",
+    "Pure performance profiling of slow-but-correct code (use performance-optimization)."
+  ],
+  "purpose": "Move from vague symptom to minimal verified fix quickly without shotgun guessing, wasted retries, or hiding errors.",
+  "decision_rules": [
+    {
+      "if": "Error log contains multiple cascading failures",
+      "then": "Always diagnose the FIRST meaningful error in the stack/log—later errors are usually downstream noise."
+    },
+    {
+      "if": "Bug is reproducible locally",
+      "then": "Capture a minimal deterministic reproduction (failing unit test or exact CLI command) BEFORE editing production code."
+    },
+    {
+      "if": "Bug is intermittent or flaky",
+      "then": "Inspect statefulness, concurrency/race conditions, clocks/timezones, ordering, network timeouts, or dirty caches—never slap on arbitrary sleep()."
+    },
+    {
+      "if": "First 2 fix attempts fail to resolve the exact symptom",
+      "then": "STOP editing (circuit breaker); re-verify your core assumption and switch to root-cause-analysis."
+    }
+  ],
+  "workflow": [
+    "1. Capture Exact Evidence: Read full error message, stack trace, environment/versions, and exact expected vs actual behavior.",
+    "2. Reproduce Minimally: Isolate the smallest failing test or input.",
+    "3. Narrow by Bisection: Cut the search space in half (input -> boundary -> logic -> storage/external call; or git bisect on regressions).",
+    "4. Form & Test 1 Hypothesis: Change one variable or add targeted non-secret diagnostics to confirm the exact failing invariant.",
+    "5. Apply Minimal Fix + Regression Test: Fix the root defect, remove temporary debug logs, and keep the new failing-turned-passing test.",
+    "6. Verify & Check Siblings: Run focused test + regression suite and check nearby code for the same bug pattern."
+  ],
+  "output_contract": {
+    "debug_report_fields": [
+      "Observed Symptom & First Meaningful Error",
+      "Exact Root Cause (file:line + broken invariant)",
+      "Minimal Fix & Regression Test Added",
+      "Verification Commands Run (PASS / FAIL / NOT RUN)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Cannot reproduce locally because bug only occurs in CI or production",
+      "action": "Compare env vars, dependency versions, OS/locale, data size, and permissions; add safe structured diagnostics (zero secrets) to narrow the divergence."
+    }
+  ],
+  "anti_patterns": [
+    "Shotgun debugging (editing 5 things at once hoping something sticks).",
+    "Catching and swallowing exceptions, adding arbitrary sleep(), or deleting failing tests.",
+    "Leaving console.log / println / temporary bypass flags in the final diff.",
+    "Debugging by guessing without reading the actual failing line and inputs."
+  ],
+  "worked_example": {
+    "scenario": "build_bundles.py command never ran in `sync && jq empty ... && build_bundles.py` on Termux.",
+    "diagnosis": [
+      "First error observed: 'The program jq is not installed' (exit 127).",
+      "Root cause: `&&` short-circuited after missing `jq`, so `build_bundles.py` was never executed—sync itself already passed.",
+      "Minimal fix: Validate JSON with Python stdlib (already in sync_json_skills.py) and run `python3 scripts/build_bundles.py` directly."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "2 fix attempts failed or systemic multi-component failure suspected",
+      "load_skill": "root-cause-analysis"
+    },
+    {
+      "condition": "Root cause confirmed in fragile code needing minimal-diff patch",
+      "load_skill": "surgical-code-repair"
+    },
+    {
+      "condition": "Need to lock in fix with Red-Green-Refactor test cycle",
+      "load_skill": "tdd"
+    }
+  ],
+  "verification_checklist": [
+    "First meaningful error and reproduction were verified directly.",
+    "Root cause (not just symptom) was fixed with a minimal diff.",
+    "Regression test proves failure before fix and pass after fix (or marked NOT RUN honestly).",
+    "All temporary debug logs/hacks were removed before completion."
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "bundle": "02-engineering-part3.json",
+  "category": "02-engineering",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "refactoring",
+      "name": "Behavior-Preserving Refactoring",
+      "description": "Improve internal clarity, modularity, and maintainability in small green-to-green steps backed by characterization tests without altering observable behavior.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Simplifying tangled functions, removing harmful duplication, or preparing a module for an upcoming feature.",
+        "Paying down targeted technical debt in active code."
+      ],
+      "when_not_to_use": [
+        "Fixing an active production bug with tightest diff (use surgical-code-repair).",
+        "Mixing new features or API changes into the same commit."
+      ],
+      "purpose": "Make code dramatically cleaner and easier to extend while keeping external behavior 100% identical and tests green at every small step.",
+      "decision_rules": [
+        {
+          "if": "Target code has missing or weak test coverage",
+          "then": "Write characterization tests locking current behavior BEFORE refactoring a single line."
+        },
+        {
+          "if": "Request needs both refactor and new feature",
+          "then": "Split into 2 separate green commits: (1) behavior-preserving refactor, (2) feature addition."
+        },
+        {
+          "if": "Code is repeated only twice with diverging futures",
+          "then": "Wait—premature wrong abstraction is worse than two clear copies."
+        },
+        {
+          "if": "A refactor step breaks tests or cascades",
+          "then": "Revert to last green checkpoint and break into smaller mechanical moves."
+        }
+      ],
+      "workflow": [
+        "1. Lock Safety Net: Run existing tests + add characterization tests for uncovered branches.",
+        "2. Target One Smell: Isolate exact structural flaw (deep nesting, god function, mixed side-effects).",
+        "3. Small Mechanical Steps: Guard clauses, extract pure helpers, clean naming—one move at a time.",
+        "4. Green-to-Green Verify: Run tests after each step.",
+        "5. Diff Audit: Confirm zero behavioral drift or leftover dead helpers."
+      ],
+      "output_contract": {
+        "refactor_summary": [
+          "Smell Addressed",
+          "Behavior-Preservation Test Proof",
+          "Small Steps Applied"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Found a latent bug while refactoring",
+          "action": "Do NOT fix it silently inside the refactor commit—finish clean refactor, then fix the bug in its own commit with a regression test."
+        }
+      ],
+      "anti_patterns": [
+        "Bundling feature changes, bugfixes, and wide refactors into one mega-commit.",
+        "Refactoring untested legacy code blindly.",
+        "Splitting one clear 30-line function into 10 tiny unreadable pass-through wrappers."
+      ],
+      "worked_example": {
+        "scenario": "Simplifying a 120-line nested checkout discount function.",
+        "steps": "Added 6 characterization tests -> replaced 5 nested ifs with early guard clauses -> extracted pure calculateTierDiscount() + applyCoupon() -> all 6 tests stayed green."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Renaming shared symbols across 3+ files",
+          "load_skill": "multi-file-code-editing"
+        },
+        {
+          "condition": "Fixing a bug with minimal diff",
+          "load_skill": "surgical-code-repair"
+        }
+      ],
+      "verification_checklist": [
+        "Tests ran green before and after refactoring.",
+        "Zero observable behavior or feature changes mixed into refactor commit.",
+        "Nesting/coupling visibly reduced with zero dead helpers remaining."
+      ]
+    },
+    {
+      "id": "root-cause-analysis",
+      "name": "Deep Root Cause Analysis (RCA)",
+      "description": "Investigate recurring bugs, multi-component failures, or outages using evidence timelines, competing hypotheses, 5-Whys, blast-radius analysis, and systemic preventions.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "When live debugging hits the 2-failure circuit breaker or a bug recurs after quick fixes.",
+        "Post-incident investigations, outages, data corruption, or cross-service failures."
+      ],
+      "when_not_to_use": [
+        "Simple localized crash with an obvious immediate fix (use debugging or surgical-code-repair)."
+      ],
+      "purpose": "Uncover the true systemic technical and process causes so fixes eliminate the entire failure class permanently rather than patching symptoms.",
+      "decision_rules": [
+        {
+          "if": "Only one hypothesis is being considered",
+          "then": "Force 2-3 competing hypotheses and list evidence that would falsify each before concluding."
+        },
+        {
+          "if": "Analysis stops at 'human error' or 'bad config'",
+          "then": "Apply 5-Whys—ask why the system lacked validation, hooks, or rollback to stop that error causing harm."
+        },
+        {
+          "if": "Incident is still active and harming users",
+          "then": "Stabilize blast radius FIRST (rollback/kill-switch), preserve logs/evidence, THEN run full RCA."
+        },
+        {
+          "if": "Root cause is confirmed in one spot",
+          "then": "Sweep sibling modules/endpoints/scripts for the exact same failure pattern."
+        }
+      ],
+      "workflow": [
+        "1. Preserve Evidence & Timeline: Exact timestamps, logs, deploys, metrics, and blast radius.",
+        "2. Separate Symptom -> Proximate Trigger -> Underlying Root Cause (5-Whys).",
+        "3. Test Competing Hypotheses: Prove causal chain with primary evidence and rule out alternatives.",
+        "4. Plan 3-Layer Fixes: Containment + permanent root fix + automated guardrail (test/hook/monitor).",
+        "5. Blameless Report: Output factual timeline, proven cause, sibling audit, and owned preventions."
+      ],
+      "output_contract": {
+        "rca_report": [
+          "Impact & Blast Radius",
+          "UTC Timeline",
+          "Proximate vs Root Cause (Evidence)",
+          "Ruled-Out Hypotheses",
+          "Fix + Automated Guardrail + Sibling Audit"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Logs lack proof for definitive root cause",
+          "action": "Separate Proven vs Inferred clearly, add safe targeted logging, and mark cause provisional until confirmed."
+        }
+      ],
+      "anti_patterns": [
+        "Stopping at surface symptom ('OOM crash') without asking why memory grew unbounded.",
+        "Blaming a person instead of fixing missing guardrails.",
+        "Writing vague follow-ups ('be careful') instead of concrete automated checks."
+      ],
+      "worked_example": {
+        "scenario": "Recurring silent JSON truncation when Web AI fetched large skill bundles.",
+        "rca": "Symptom: missed QA checklists -> Proximate: 40KB bundle clipped mid-fetch -> Root: no hard byte cap in builder -> Guardrail: fail-closed MAX_BUNDLE_BYTES=23000 in sync_json_skills.py."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Active security breach or live outage containment",
+          "load_skill": "incident-response"
+        },
+        {
+          "condition": "Applying minimal verified code patch once cause is proven",
+          "load_skill": "surgical-code-repair"
+        },
+        {
+          "condition": "Adding automated hook/CI prevention",
+          "load_skill": "hooks-and-automation"
+        }
+      ],
+      "verification_checklist": [
+        "Timeline and root cause backed by primary evidence (zero speculation).",
+        "At least 2 competing hypotheses evaluated honestly.",
+        "Proximate trigger separated from systemic root cause.",
+        "Automated preventive guardrail and sibling audit included."
+      ]
+    },
+    {
+      "id": "superpowers",
+      "name": "Spec-Driven Disciplined Delivery",
+      "description": "Deliver medium-to-large features with zero drift via Clarify Spec -> Design -> Vertical Plan -> Strict TDD -> Two-Stage Review (Spec + Quality) -> Evidence Gate.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Building complete non-trivial features or subsystems where zero requirement drift and high testability matter most.",
+        "When maximum end-to-end engineering rigor is needed beyond quick hotfixes."
+      ],
+      "when_not_to_use": [
+        "Trivial 1-file fixes or urgent hotfixes (use claude-code-master-workflow or surgical-code-repair)."
+      ],
+      "purpose": "Unite crisp specs, vertical slices, Red-Green-Refactor TDD, and two-stage review (Spec Compliance + Code Quality) into one airtight delivery loop.",
+      "decision_rules": [
+        {
+          "if": "Requirements have ambiguity or unstated edge cases",
+          "then": "Resolve upfront with focused questions BEFORE designing or coding."
+        },
+        {
+          "if": "Implementing any planned slice",
+          "then": "Follow strict TDD: failing test FIRST (Red) -> minimal passing code (Green) -> clean Refactor."
+        },
+        {
+          "if": "Reviewing a completed slice",
+          "then": "Run Two-Stage Review: Stage 1 = Spec Compliance (all requirements built, zero unrequested extras); Stage 2 = Code Quality/Security/Perf."
+        },
+        {
+          "if": "Slice grows past one clean reviewable unit",
+          "then": "Split into smaller vertical checkpoints rather than shipping one unverified mega-diff."
+        }
+      ],
+      "workflow": [
+        "1. Lock Spec & Non-Goals -> 2. Concise Design & Tradeoffs -> 3. Vertical Slice Plan with verify commands.",
+        "4. Execute each slice via strict Red-Green-Refactor TDD.",
+        "5. Run Stage 1 Spec Review, then Stage 2 Code Quality/Security Review.",
+        "6. Run fresh post-edit verification gate and report PASS/FAIL/NOT RUN honestly."
+      ],
+      "output_contract": {
+        "delivery_gates": [
+          "Locked Spec & Non-Goals",
+          "Vertical Slice Plan",
+          "TDD Red->Green Proof",
+          "Two-Stage Review Sign-Off",
+          "Final Verification Report"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Stage 1 Spec Review detects missing requirement or scope creep",
+          "action": "Fix spec mismatch BEFORE Stage 2 polish to prevent wasted rework."
+        }
+      ],
+      "anti_patterns": [
+        "Jumping into code before locking edge cases and non-goals.",
+        "Writing production code first and adding hollow afterthought tests.",
+        "Skipping Spec Compliance check and only reviewing code style."
+      ],
+      "worked_example": {
+        "scenario": "Offline CSV Note Exporter feature.",
+        "pipeline": "Locked RFC-4180 + Bangla UTF-8 + SAF spec -> Slice 1 TDD pure writer -> Slice 2 TDD SAF launcher -> Stage 1 verified zero extra permissions, Stage 2 verified IO streaming OOM safety -> PASS."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Running Red-Green-Refactor test steps",
+          "load_skill": "tdd"
+        },
+        {
+          "condition": "Executing Stage 2 code/security review",
+          "load_skill": "code-review"
+        },
+        {
+          "condition": "Final post-edit truth gate",
+          "load_skill": "verification"
+        }
+      ],
+      "verification_checklist": [
+        "Spec, edge cases, and non-goals locked before implementation.",
+        "Every slice followed Red-Green-Refactor TDD.",
+        "Both Stage 1 (Spec) and Stage 2 (Quality/Security) reviews passed.",
+        "Fresh post-edit verification backs completion."
+      ]
+    },
+    {
+      "id": "surgical-code-repair",
+      "name": "Surgical Minimal-Diff Code Repair",
+      "description": "Fix confirmed defects in fragile, legacy, or production code with the tightest localized diff, zero drive-by edits, caller safety checks, and a targeted regression test.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Hotfixes, regressions, or repairs in fragile/legacy/production code where wide refactors carry high risk.",
+        "When minimal blast radius and clean instant reversibility are top priorities."
+      ],
+      "when_not_to_use": [
+        "Structural cleanup with no active defect (use refactoring).",
+        "Greenfield feature architecture (use architecture or superpowers)."
+      ],
+      "purpose": "Repair confirmed bugs cleanly and reversibly with minimal lines changed, zero collateral noise, and proof that neighbors remain unbroken.",
+      "decision_rules": [
+        {
+          "if": "Root cause is NOT yet verified with primary evidence",
+          "then": "STOP—load debugging or root-cause-analysis first."
+        },
+        {
+          "if": "Messy unrelated code sits next to the bug",
+          "then": "Leave unrelated lines untouched—zero drive-by formatting or renames."
+        },
+        {
+          "if": "Fix touches a shared utility called by multiple modules",
+          "then": "Audit ALL callers before editing so fixing Caller A never breaks Caller B."
+        },
+        {
+          "if": "Patch exceeds ~40 lines or touches schemas",
+          "then": "Pause and confirm—it is no longer a simple surgical patch."
+        }
+      ],
+      "workflow": [
+        "1. Confirm Exact Fault: Read failing lines, broken invariant, and all direct callers.",
+        "2. Lock Reproduction: Run tightest failing test proving the bug.",
+        "3. Apply Minimal Patch: Edit only lines strictly needed, matching surrounding style.",
+        "4. Verify Target & Neighbors: Run new regression test + sibling tests.",
+        "5. Line-by-Line Diff Audit: Confirm every changed line is essential and cleanly reversible."
+      ],
+      "output_contract": {
+        "repair_summary": [
+          "Confirmed Fault (file:line)",
+          "Minimal Diff Rationale",
+          "Regression & Neighbor Test Results"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Minimal edit breaks another caller's contract",
+          "action": "Revert shared-helper change; guard at the true boundary or escalate to planned multi-file fix."
+        }
+      ],
+      "anti_patterns": [
+        "Reformatting whole files or renaming unrelated variables during a hotfix.",
+        "Slapping on a catch-all try/catch that swallows errors instead of restoring the invariant.",
+        "Modifying shared helpers without checking callers."
+      ],
+      "worked_example": {
+        "scenario": "NullPointerException in DiscountCalc.kt when promoCode is null.",
+        "repair": "Added failing testNullPromoCodeReturnsZero() -> 1-line guard `val code = promoCode?.trim().orEmpty(); if (code.isEmpty()) return Money.ZERO` -> 2 lines changed, 18/18 tests PASS."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Fault location is still unknown",
+          "load_skill": "debugging"
+        },
+        {
+          "condition": "Repair reveals deeper debt needing separate cleanup",
+          "load_skill": "refactoring"
+        },
+        {
+          "condition": "Final pre-commit proof check",
+          "load_skill": "verification"
+        }
+      ],
+      "verification_checklist": [
+        "Exact fault and all direct callers verified before patching.",
+        "Zero unrelated formatting, refactors, or debug prints in diff.",
+        "Regression test proves fix and neighbor tests remain green.",
+        "Patch is cleanly reversible in one revert."
+      ]
+    },
+    {
+      "id": "tdd",
+      "name": "Test-Driven Development (Red-Green-Refactor)",
+      "description": "Drive clean modular design and regression safety with strict Red-Green-Refactor cycles testing observable behavior and verifying every test fails before passing.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Implementing business logic, parsers, state machines, APIs, or fixing any reproducible bug.",
+        "Whenever high confidence and zero untested boundary cases matter."
+      ],
+      "when_not_to_use": [
+        "Throwaway exploratory spikes (convert proven logic to TDD before merge)."
+      ],
+      "purpose": "Ensure every behavior is verified before production code exists, preventing hollow tests, overengineering, and regressions.",
+      "decision_rules": [
+        {
+          "if": "Building a new behavior or fixing a bug",
+          "then": "Write the smallest failing test FIRST and confirm it fails for the EXPECTED behavioral reason (not a typo/compile error)."
+        },
+        {
+          "if": "Test passes before writing production code",
+          "then": "STOP—fix the test so it genuinely reproduces the missing behavior."
+        },
+        {
+          "if": "Test needs 5 mocks of private internals",
+          "then": "Refactor design to inject clean interfaces/pure functions and test observable input->output with fakes."
+        },
+        {
+          "if": "In Refactor phase",
+          "then": "Clean duplication/naming ONLY while tests stay green—never add untested behavior."
+        }
+      ],
+      "workflow": [
+        "1. List Cases: Happy path, boundaries (0, empty, max), invalid inputs, errors.",
+        "2. RED: Write ONE failing test -> run -> verify expected failure reason.",
+        "3. GREEN: Write simplest code to pass -> run -> PASS.",
+        "4. REFACTOR: Clean production + test code while green.",
+        "5. Repeat one small case at a time."
+      ],
+      "output_contract": {
+        "tdd_evidence": [
+          "Behavior Case List",
+          "Confirmed RED -> GREEN Proof",
+          "Clean Refactored Suite"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Legacy code is too coupled to unit-test directly",
+          "action": "Add characterization test at nearest seam, extract pure core, then run strict TDD on core."
+        }
+      ],
+      "anti_patterns": [
+        "Writing production code first and adding weak tests that never failed.",
+        "Asserting private method call counts instead of observable outcomes.",
+        "Leaving uninjected clocks, randoms, or real network calls in unit tests."
+      ],
+      "worked_example": {
+        "scenario": "TDD for RFC-4180 CSV escaping with Bangla UTF-8.",
+        "cycle": "RED: testEscapesQuotes('a\"b') failed -> GREEN: quote doubling + wrapping -> RED/GREEN: Bangla UTF-8 test -> REFACTOR: extracted pure needsQuoting() -> 6/6 PASS."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Structuring unit test suites cleanly",
+          "load_skill": "unit-testing"
+        },
+        {
+          "condition": "Writing Android Coroutines/Compose/Room tests",
+          "load_skill": "android-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Every behavior/fix started with a verified RED failure for the right reason.",
+        "Tests check observable outcomes and boundaries, not private internals.",
+        "Time, randomness, I/O, and dispatchers are injected cleanly.",
+        "Full suite stays green after Refactor."
+      ]
+    }
+  ]
+}

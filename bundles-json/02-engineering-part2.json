@@ -1,0 +1,357 @@
+{
+  "bundle": "02-engineering-part2.json",
+  "category": "02-engineering",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "documentation-and-adrs",
+      "name": "Engineering Documentation & ADRs",
+      "description": "Write durable, low-rot engineering docs, Architecture Decision Records (ADRs), and operational runbooks that capture 'why', contracts, and verified commands.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Recording an irreversible or high-impact technical decision as an Architecture Decision Record (ADR).",
+        "Writing or updating developer READMEs, architecture overviews, API contracts, or incident runbooks."
+      ],
+      "when_not_to_use": [
+        "End-user marketing guides, tutorials, or help-center prose (use documentation-writing or technical-writing).",
+        "Documenting trivial local refactors that carry zero lasting architectural tradeoff."
+      ],
+      "purpose": "Preserve critical engineering context ('why we chose X over Y') and exact operational truth without creating bloated docs that rot the moment code changes.",
+      "decision_rules": [
+        {
+          "if": "A decision affects DB schemas, auth, public APIs, dependencies, or cross-module boundaries",
+          "then": "Write a numbered ADR (docs/adr/000N-title.md) capturing Context, Options Considered, Decision, and Consequences."
+        },
+        {
+          "if": "An earlier ADR is later reversed or replaced",
+          "then": "Never silently edit history—mark the old ADR 'Superseded by 000M' and create a new ADR explaining what changed."
+        },
+        {
+          "if": "Documenting rapidly changing code internals",
+          "then": "Document stable invariants, module boundaries, and pointers to authoritative source/CI files instead of copying volatile implementation code."
+        },
+        {
+          "if": "Writing a setup README or runbook command",
+          "then": "Verify every command and env var against live repo/CI files; mark unrun steps explicitly."
+        }
+      ],
+      "workflow": [
+        "Identify exact audience (new developer, on-call engineer, or AI coding agent) and the 1-2 questions the doc must answer fast.",
+        "Inspect authoritative code, manifests, and CI configs before writing a single command or diagram.",
+        "Structure ADRs strictly as: Status | Context | Options Compared | Decision | Consequences | Revisit Trigger.",
+        "Keep docs concise, scannable, and free of hardcoded secrets or stale line-number references.",
+        "Update README/index links in the same commit as the code change so docs never lag behind reality."
+      ],
+      "output_contract": {
+        "adr_template_fields": [
+          "Title & Date & Status (Proposed | Accepted | Superseded by NNNN)",
+          "Context & Constraints",
+          "Options Considered (with concrete tradeoffs)",
+          "Decision & Rationale",
+          "Consequences, Risks & Revisit Trigger"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Existing docs contradict the actual codebase",
+          "action": "Trust live code/CI as ground truth, update the doc in the same PR, and delete obsolete sections instead of piling disclaimers on top."
+        }
+      ],
+      "anti_patterns": [
+        "Writing ADRs after the fact that omit rejected alternatives and pretend the chosen path had no downsides.",
+        "Copying large code snippets into READMEs where they silently rot within weeks.",
+        "Silently overwriting an old Accepted ADR instead of superseding it.",
+        "Including real API keys, internal credentials, or unverified commands in runbooks."
+      ],
+      "worked_example": {
+        "scenario": "ADR-0001 for Universal-AI-Skills dual-format JSON sync.",
+        "adr": [
+          "Status: Accepted.",
+          "Context: Web AIs need <=23KB strict JSON bundles with auto-switch triggers, while GitHub quality.yml requires SKILL.md with YAML frontmatter.",
+          "Options: (A) Replace SKILL.md with JSON (breaks CI/Claude Code); (B) Single-source skill.json -> auto-generated SKILL.md + bundles-json/*.json.",
+          "Decision: Option B via scripts/sync_json_skills.py.",
+          "Consequences: Zero CI breakage and unified editing; contributors run sync_json_skills.py after editing skill.json."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Designing the architecture choices before documenting them",
+          "load_skill": "architecture"
+        },
+        {
+          "condition": "Writing user-facing product docs or onboarding guides",
+          "load_skill": "documentation-writing"
+        },
+        {
+          "condition": "Setting up root AGENTS.md repo rules",
+          "load_skill": "ai-coding-project-setup"
+        }
+      ],
+      "verification_checklist": [
+        "ADR includes rejected alternatives, honest tradeoffs, and revisit triggers.",
+        "Every command, path, and env var was verified against live repo files.",
+        "Superseded decisions preserve history cleanly rather than silently rewriting it.",
+        "Zero secrets or volatile duplicated code blocks appear in docs."
+      ]
+    },
+    {
+      "id": "domain-modeling",
+      "name": "Domain Modeling & Invariant Design",
+      "description": "Model clean business concepts using Entities, Value Objects, Aggregates, and State Machines that make illegal states unrepresentable and isolate domain logic from DB/API DTOs.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing core business models, workflows, status lifecycles, or pricing/permission rules.",
+        "Fixing 'anemic' or bug-prone models plagued by primitive obsession, invalid flag combos, or leaked DB/JSON schemas."
+      ],
+      "when_not_to_use": [
+        "Simple pass-through CRUD forms with zero invariants or state transitions.",
+        "Low-level infrastructure plumbing unrelated to business rules."
+      ],
+      "purpose": "Encode business rules and valid state transitions directly into types and aggregates so bugs become compile-time or boundary errors instead of silent data corruption.",
+      "decision_rules": [
+        {
+          "if": "A concept has no identity of its own and is defined purely by its value (Money, Email, DateRange, ShotId)",
+          "then": "Model it as an immutable Value Object validating invariants on construction—never pass raw String/Int/Double everywhere."
+        },
+        {
+          "if": "Two boolean flags can form an impossible state (e.g., isPaid=true AND isCancelled=true)",
+          "then": "Replace booleans with an explicit State Machine / Sealed Type (Pending | Paid | Cancelled | Refunded) carrying only state-valid fields."
+        },
+        {
+          "if": "Multiple entities must change atomically to preserve an invariant",
+          "then": "Group them inside one Aggregate with a single Aggregate Root enforcing all mutations; reference other aggregates by ID only."
+        },
+        {
+          "if": "External API JSON or SQL/Room table shape differs from clean business logic",
+          "then": "Keep explicit DTO/Entity mappers at the boundary—never leak persistence or third-party JSON quirks into core domain models."
+        }
+      ],
+      "workflow": [
+        "Capture exact Ubiquitous Language (terms domain experts actually use) and list hard business invariants.",
+        "Separate Entities (stable ID over time), Value Objects (immutable validated values), and Domain Events (facts that happened).",
+        "Design explicit State Machines / Sealed Types so illegal states cannot be constructed.",
+        "Define Aggregate boundaries around strict transactional consistency; keep aggregates small.",
+        "Place DTO/DB mappers strictly at infrastructure boundaries and write pure unit tests proving every invariant rejects invalid inputs."
+      ],
+      "output_contract": {
+        "model_spec_fields": [
+          "Ubiquitous Terms & Hard Invariants",
+          "Entities, Value Objects & Sealed State Transitions",
+          "Aggregate Boundaries & Ownership",
+          "Boundary Mappers (Domain <-> DB/API DTO)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "An Aggregate grows huge and causes lock contention or slow loads",
+          "action": "Split along true transactional invariants; keep only what MUST change atomically together and synchronize the rest via IDs or domain events."
+        }
+      ],
+      "anti_patterns": [
+        "Primitive obsession (using raw Double for currency or raw String for status/IDs everywhere).",
+        "Boolean explosion (isDraft, isPublished, isArchived, isDeleted all independent).",
+        "Letting Room/SQL annotations or third-party API JSON fields dictate core business types.",
+        "Mega-aggregates that load entire object graphs for a single field update."
+      ],
+      "worked_example": {
+        "scenario": "Modeling an Order lifecycle in Kotlin.",
+        "design": [
+          "Value Objects: Money(minorUnits: Long, currency: CurrencyCode) prevents float rounding; OrderId(value: String).",
+          "Sealed State: sealed interface OrderState { data object Draft; data class Paid(val txId: String, val paidAt: Instant); data class Refunded(val txId: String, val reason: String) }.",
+          "Invariant: Cannot refund a Draft order—impossible to represent at compile time."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Mapping modeled aggregates into SQLite/Room tables",
+          "load_skill": "room-database"
+        },
+        {
+          "condition": "Validating module boundaries around bounded contexts",
+          "load_skill": "architecture"
+        },
+        {
+          "condition": "Writing pure invariant unit tests first",
+          "load_skill": "tdd"
+        }
+      ],
+      "verification_checklist": [
+        "Domain terms match real business language (not DB table jargon).",
+        "Illegal flag combinations are eliminated via sealed types/state machines.",
+        "Critical values (money, IDs, ranges) are validated immutable Value Objects.",
+        "Persistence/API DTOs are cleanly separated from core domain types."
+      ]
+    },
+    {
+      "id": "multi-file-code-editing",
+      "name": "Coordinated Multi-File Code Editing",
+      "description": "Execute cross-file symbol renames, API contract updates, and feature wiring safely in strict dependency order with caller audits and atomic checkpoints.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Updating an interface, function signature, schema, or shared type that ripples across 3+ files.",
+        "Wiring a new feature across data, domain, UI, config, and test layers cleanly."
+      ],
+      "when_not_to_use": [
+        "Isolated single-file bugfixes (use surgical-code-repair).",
+        "Unplanned exploratory rewrites without knowing all callers first (use codebase-exploration-mapping)."
+      ],
+      "purpose": "Eliminate half-migrated states, missed callers, broken imports, and tangled diffs by editing in strict dependency order with verified checkpoints.",
+      "decision_rules": [
+        {
+          "if": "Renaming or changing the signature of a shared symbol/API",
+          "then": "Run an exhaustive repo-wide search (including tests, configs, DI modules, scripts, and docs) BEFORE editing a single line."
+        },
+        {
+          "if": "Editing across architectural layers",
+          "then": "Follow strict dependency order: (1) Contract/Types/Schema -> (2) Core Implementation -> (3) Callers/Adapters -> (4) Tests -> (5) Docs."
+        },
+        {
+          "if": "Change touches >10 files or spans multiple modules",
+          "then": "Prefer backward-compatible expand-and-contract steps (add new -> migrate callers -> delete old) so the build stays green at every checkpoint."
+        },
+        {
+          "if": "Build or compile check fails halfway through a multi-file change",
+          "then": "Fix the current layer cleanly before touching more files; never pile edits on top of a broken compile state."
+        }
+      ],
+      "workflow": [
+        "1. Exhaustive Impact Map: Find every definition, caller, test, DI binding, and config reference for all target symbols.",
+        "2. Order the Edits: Sequence files strictly bottom-up by dependency (contracts -> implementation -> callers -> tests).",
+        "3. Apply Minimal Consistent Edits: Keep edits uniform and avoid unrelated style reformatting in touched files.",
+        "4. Checkpoint Verify: Run compile/typecheck + targeted tests covering every modified module.",
+        "5. Full Diff Audit: Run git diff --stat and inspect every file for orphaned imports, dead references, or missed callers."
+      ],
+      "output_contract": {
+        "change_manifest_fields": [
+          "Ordered File Touch List (Contract -> Impl -> Callers -> Tests)",
+          "Search Query proving zero leftover stale references",
+          "Compile/Test Verification Status per affected module"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Unexpected dynamic/reflection/string-based reference breaks at runtime",
+          "action": "Search raw string literals, XML/JSON configs, and serialization names—not just typed symbol references—then add an integration test."
+        }
+      ],
+      "anti_patterns": [
+        "Editing callers before finalizing the core interface/contract, causing repeated rework.",
+        "Forgetting tests, DI wiring, serialization keys, or CI scripts during a rename.",
+        "Leaving half the codebase on old API and half on new API without an intentional expand-contract plan.",
+        "Mixing formatting cleanup across 15 files into a behavioral multi-file change."
+      ],
+      "worked_example": {
+        "scenario": "Changing UserRepo.getUser(id: Int) to getUser(id: UserId) across 6 files.",
+        "sequence": [
+          "Impact Search: rg 'getUser\\(' -> found 1 interface, 1 impl, 2 ViewModels, 2 tests.",
+          "Edit Order: (1) UserId value class + UserRepo.kt -> (2) UserRepoImpl.kt -> (3) ProfileViewModel.kt & SettingsViewModel.kt -> (4) UserRepoTest.kt & ProfileVmTest.kt.",
+          "Verify: rg 'getUser\\([0-9]' returns 0 matches; ./gradlew :app:testDebugUnitTest -> PASS."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Need to locate all callers and module dependencies first",
+          "load_skill": "codebase-exploration-mapping"
+        },
+        {
+          "condition": "Restructuring code purely for clarity without changing behavior",
+          "load_skill": "refactoring"
+        },
+        {
+          "condition": "Auditing the complete multi-file diff before commit",
+          "load_skill": "code-review"
+        }
+      ],
+      "verification_checklist": [
+        "Repo-wide search (including tests, configs, strings) completed before editing.",
+        "Edits applied in dependency order with zero half-migrated leftovers.",
+        "No orphaned imports, dead symbols, or unrelated formatting noise in git diff.",
+        "Compile/typecheck and tests pass across all affected modules (or honestly marked NOT RUN)."
+      ]
+    },
+    {
+      "id": "performance-optimization",
+      "name": "Evidence-Driven Performance Optimization",
+      "description": "Eliminate latency, throughput, memory, and query bottlenecks using measure-first profiling, targeted root fixes, and before/after benchmarks without breaking correctness.",
+      "category": "02-engineering",
+      "license": "MIT",
+      "when_to_use": [
+        "Fixing measured slow latency, high CPU/RAM usage, N+1 DB queries, UI jank, or throughput ceilings.",
+        "Meeting a concrete p95 latency, memory, or query-count SLA."
+      ],
+      "when_not_to_use": [
+        "Speculative micro-optimizations on cold paths with zero profiling evidence.",
+        "Android startup/Compose/battery profiling (pair with android-performance)."
+      ],
+      "purpose": "Achieve real 2x-100x speedups by profiling first, fixing algorithmic/I/O/query bottlenecks before syntax tweaks, and proving gains numerically.",
+      "decision_rules": [
+        {
+          "if": "No baseline measurement or profiler trace exists",
+          "then": "STOP—measure baseline (p50/p95, RAM, query count) on a realistic workload before editing."
+        },
+        {
+          "if": "Bottleneck is algorithmic (O(n^2)) or I/O-bound (N+1 queries, unindexed scans, sequential calls)",
+          "then": "Fix algorithm/index/batching FIRST before micro-tuning code syntax."
+        },
+        {
+          "if": "Adding a cache",
+          "then": "Define cache key, TTL/invalidation rule, max size/eviction policy, and stampede handling upfront."
+        },
+        {
+          "if": "Optimization adds heavy complexity for <5% measured gain",
+          "then": "Revert it unless that 5% protects a hard SLA or major cost."
+        }
+      ],
+      "workflow": [
+        "1. Lock Target: Exact metric + goal (e.g., p95 < 150ms, <=2 SQL queries).",
+        "2. Profile Baseline: Measure realistic data volume and concurrency.",
+        "3. Fix #1 Hotspot: Optimize algorithm, DB index/join, streaming, or bounded caching.",
+        "4. Prove Gain & Correctness: Re-run identical benchmark + full tests; record BEFORE vs AFTER.",
+        "5. Add Regression Guard: Add query-count check or benchmark threshold for hot paths."
+      ],
+      "output_contract": {
+        "optimization_report": [
+          "Workload & Metric Target",
+          "BEFORE vs AFTER Numbers",
+          "Root Hotspot Fixed",
+          "Correctness & Cache-Bound Verification"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Change yields no measurable speedup",
+          "action": "Revert immediately and re-profile—the true bottleneck lies elsewhere."
+        }
+      ],
+      "anti_patterns": [
+        "Guessing hotspots and micro-optimizing readable code with zero profiling data.",
+        "Unbounded in-memory caches with no TTL or eviction cap (causes OOM).",
+        "Benchmarking on tiny 10-row toy datasets that hide O(n^2) or full table scans."
+      ],
+      "worked_example": {
+        "scenario": "GET /orders p95 takes 1.8s for 50 orders.",
+        "fix": "Baseline showed 1+50 N+1 queries and missing index on line_items(order_id). Added index + batch WHERE order_id IN (...) -> p95 dropped 1.8s to 42ms (42x faster), 2 queries total, 28 tests PASS."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Profiling Android startup, Compose jank, or leaks",
+          "load_skill": "android-performance"
+        },
+        {
+          "condition": "Testing throughput under concurrent traffic",
+          "load_skill": "performance-load-testing"
+        }
+      ],
+      "verification_checklist": [
+        "BEFORE and AFTER measured on identical realistic workload.",
+        "Top algorithmic/I/O/query bottleneck fixed before micro-tuning.",
+        "Any added cache has explicit max size, eviction, and invalidation rules.",
+        "All correctness and regression tests pass."
+      ]
+    }
+  ]
+}

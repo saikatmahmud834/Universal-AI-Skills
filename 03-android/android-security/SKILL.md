@@ -1,95 +1,61 @@
 ---
-name: android-security
-description: Design, review, and harden Android applications using platform security practices, secure storage, safe networking, and privacy protection.
+name: "android-security"
+description: "Protect Android apps against data leaks, component hijacking, insecure WebViews, cleartext traffic, secret extraction, and broken IPC using Keystore/Tink and least-privilege defaults."
+license: "MIT"
 ---
 
-# Android Security
+# Android Application Security Hardening
 
 ## When to Use
-When hardening manifests, exported components, WebViews, TLS/network config, Keystore storage, and backups.
+- Implementing or auditing Android token storage, WebViews, deep links, Intents, Manifest components, TLS config, or release hardening.
 
-## 1. Security Baseline
-- Follow current Android platform security guidance.
-- Inspect minSdk, targetSdk, compileSdk, and supported device requirements.
-- Understand the app architecture and threat model.
-- Apply least privilege.
-- Avoid collecting or retaining unnecessary sensitive data.
+## When Not to Use
+- Backend API server auth/SQLi audits (use authentication-authorization or secure-coding).
 
-## 2. Secrets and Signing
-- Never hardcode API keys, passwords, tokens, or signing credentials.
-- Keep keystores and private keys outside source control.
-- Use secure CI secret storage for release signing.
-- Exclude sensitive files through repository rules.
-- Scan changes and Git history for exposed credentials.
-- Rotate any credential confirmed exposed.
-- Never print secret values in logs.
+## Purpose
+Eliminate high-impact Android flaws (exposed components, insecure storage, WebView RCE/XSS, MITM, hardcoded secrets) via modern Android security defaults.
 
-## 3. Android Components
-- Export components only when required.
-- Protect sensitive activities, services, receivers, and providers.
-- Validate intents and incoming extras.
-- Use explicit intents where appropriate.
-- Apply appropriate permissions and component access restrictions.
-- Review deep links and app links for unsafe input.
+## Decision Rules
+- **If** Storing auth tokens or sensitive PII locally -> **Then** Use Android Keystore + Tink (or Tink-encrypted DataStore)—avoid deprecated EncryptedSharedPreferences and NEVER use plain SharedPrefs or external storage.
+- **If** Declaring any Activity, Service, Receiver, or Provider in AndroidManifest.xml -> **Then** Set android:exported='false' by default; validate all incoming Intent/URI/extras strictly when exported='true'.
+- **If** Creating any PendingIntent -> **Then** Use PendingIntent.FLAG_IMMUTABLE by default; if mutable is strictly needed, require an explicit ComponentName.
+- **If** Using WebView -> **Then** Disable allowFileAccess/allowContentAccess, keep JS off unless needed, enforce HTTPS origin allowlists, never expose @JavascriptInterface to untrusted pages.
+- **If** Handling private API keys in Android -> **Then** Treat everything inside an APK (BuildConfig, strings.xml, .so) as public—keep real secrets on a backend server.
 
-## 4. Storage and Data Protection
-- Use internal app storage for private data.
-- Apply appropriate encryption for sensitive stored information.
-- Use Android Keystore for cryptographic key protection.
-- Avoid unsafe external storage access.
-- Protect backups and exported files.
-- Do not log personal data or credentials.
+## Workflow
+1. 1. Manifest Audit: exported=false default, deep-link validation, allowBackup/dataExtractionRules, debuggable=false.
+2. 2. Storage & Logs: Keystore + Tink/encrypted DataStore; zero tokens/OTP/PII in Logcat or external storage.
+3. 3. Network & WebView: cleartextTrafficPermitted=false in network_security_config.xml, zero trust-all TrustManagers, hardened WebViews.
+4. 4. IPC & UI: Strict App Links/URI checks, FLAG_IMMUTABLE PendingIntents, FLAG_SECURE on PIN/OTP screens.
+5. 5. Release Hygiene: R8 enabled, debug logs stripped, repo scanned for keystores/secrets.
 
-## 5. Network Security
-- Prefer HTTPS.
-- Validate server certificates normally; never disable certificate validation.
-- Avoid trusting arbitrary user-provided URLs.
-- Protect against SSRF, unsafe redirects, and private-network access where relevant.
-- Configure cleartext traffic restrictions.
-- Apply safe WebView settings.
-- Do not expose JavaScript bridges to untrusted content without strict controls.
+## Output Contract
+- **android_security_audit:**
+  - Manifest/IPC Exposure
+  - Storage/Crypto/Log Findings
+  - Network/WebView Findings
+  - Prioritized Fixes ([CRITICAL]/[HIGH]/[MEDIUM])
 
-## 6. Authentication and Authorization
-- Validate identity and permissions at the appropriate trust boundary.
-- Do not treat client-side checks as server-side authorization.
-- Handle tokens securely.
-- Apply safe session expiration and logout behavior.
-- Avoid leaking authentication details through logs or errors.
+## Failure Recovery
+- **Failure:** Legacy app uses deprecated EncryptedSharedPreferences -> **Recovery:** Plan tested one-time startup migration into Keystore + Tink DataStore, then securely delete legacy prefs.
 
-## 7. Dependencies and Build
-- Review third-party libraries and update security-sensitive dependencies.
-- Avoid untrusted repositories and unknown binary artifacts.
-- Inspect manifest permissions and exported components.
-- Keep debug-only functionality out of production builds.
-- Secure CI workflows and release artifacts.
-
-## 8. Security Testing
-- Test authorization boundaries.
-- Test malformed and hostile input.
-- Test deep links, file handling, WebViews, and network failures.
-- Review backup, storage, and permission behavior.
-- Use static analysis and dependency scanning where available.
-
-## 9. Safe Remediation
-- Fix the exact vulnerability with the smallest effective change.
-- Preserve unrelated functionality.
-- Do not weaken security controls to make tests pass.
-- Verify the fix and relevant regression behavior.
-
-## 10. Reporting
-Report findings, severity, affected components, evidence, remediation, verification, and unresolved risks. Redact all sensitive values.
-
-## Core Rule
-Apply least privilege, protect secrets, validate trust boundaries, and verify security controls rather than assuming they work.
-
-## Anti-Patterns & Common Mistakes
-- Embedding server API secrets inside `BuildConfig` or strings.
-- Shipping `allowBackup='true'` with sensitive auth tokens.
+## Anti-Patterns
+- Custom X509TrustManager or HostnameVerifier trusting all certificates.
+- Hardcoding private backend/LLM/payment API keys inside BuildConfig or strings.xml.
+- Logging JWTs, OTPs, passwords, or PII in Logcat.
+- Passing unvalidated deep-link URLs straight to WebView.loadUrl().
 
 ## Worked Example
-Manifest check: `android:exported='false'` unless intent needed; Keystore-backed prefs; disable cleartext & JS bridge unless scoped.
+- **scenario:** Hardening an exported deep-link Activity opening WebView.
+- **fix:** Restricted to verified App Links HTTPS host allowlist (scheme=='https' && host=='app.example.com'), disabled allowFileAccess/allowContentAccess, blocked non-allowlisted redirects in shouldOverrideUrlLoading.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Auditing backend token/RBAC logic -> load `authentication-authorization`
+- If Protecting signing keystores and repo secrets -> load `secrets-protection`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Components default to exported=false; exported ones validate all Intents/URIs.
+- [ ] Sensitive storage uses Keystore + Tink/encrypted DataStore with zero Logcat leaks.
+- [ ] Cleartext HTTP blocked and zero trust-all TLS overrides exist.
+- [ ] WebViews disable file/content access and enforce HTTPS origin allowlists.
+- [ ] Zero private secrets or keystores committed in git or APK.

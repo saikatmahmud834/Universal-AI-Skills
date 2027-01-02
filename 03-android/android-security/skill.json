@@ -1,0 +1,84 @@
+{
+  "id": "android-security",
+  "name": "Android Application Security Hardening",
+  "description": "Protect Android apps against data leaks, component hijacking, insecure WebViews, cleartext traffic, secret extraction, and broken IPC using Keystore/Tink and least-privilege defaults.",
+  "category": "03-android",
+  "license": "MIT",
+  "when_to_use": [
+    "Implementing or auditing Android token storage, WebViews, deep links, Intents, Manifest components, TLS config, or release hardening."
+  ],
+  "when_not_to_use": [
+    "Backend API server auth/SQLi audits (use authentication-authorization or secure-coding)."
+  ],
+  "purpose": "Eliminate high-impact Android flaws (exposed components, insecure storage, WebView RCE/XSS, MITM, hardcoded secrets) via modern Android security defaults.",
+  "decision_rules": [
+    {
+      "if": "Storing auth tokens or sensitive PII locally",
+      "then": "Use Android Keystore + Tink (or Tink-encrypted DataStore)—avoid deprecated EncryptedSharedPreferences and NEVER use plain SharedPrefs or external storage."
+    },
+    {
+      "if": "Declaring any Activity, Service, Receiver, or Provider in AndroidManifest.xml",
+      "then": "Set android:exported='false' by default; validate all incoming Intent/URI/extras strictly when exported='true'."
+    },
+    {
+      "if": "Creating any PendingIntent",
+      "then": "Use PendingIntent.FLAG_IMMUTABLE by default; if mutable is strictly needed, require an explicit ComponentName."
+    },
+    {
+      "if": "Using WebView",
+      "then": "Disable allowFileAccess/allowContentAccess, keep JS off unless needed, enforce HTTPS origin allowlists, never expose @JavascriptInterface to untrusted pages."
+    },
+    {
+      "if": "Handling private API keys in Android",
+      "then": "Treat everything inside an APK (BuildConfig, strings.xml, .so) as public—keep real secrets on a backend server."
+    }
+  ],
+  "workflow": [
+    "1. Manifest Audit: exported=false default, deep-link validation, allowBackup/dataExtractionRules, debuggable=false.",
+    "2. Storage & Logs: Keystore + Tink/encrypted DataStore; zero tokens/OTP/PII in Logcat or external storage.",
+    "3. Network & WebView: cleartextTrafficPermitted=false in network_security_config.xml, zero trust-all TrustManagers, hardened WebViews.",
+    "4. IPC & UI: Strict App Links/URI checks, FLAG_IMMUTABLE PendingIntents, FLAG_SECURE on PIN/OTP screens.",
+    "5. Release Hygiene: R8 enabled, debug logs stripped, repo scanned for keystores/secrets."
+  ],
+  "output_contract": {
+    "android_security_audit": [
+      "Manifest/IPC Exposure",
+      "Storage/Crypto/Log Findings",
+      "Network/WebView Findings",
+      "Prioritized Fixes ([CRITICAL]/[HIGH]/[MEDIUM])"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Legacy app uses deprecated EncryptedSharedPreferences",
+      "action": "Plan tested one-time startup migration into Keystore + Tink DataStore, then securely delete legacy prefs."
+    }
+  ],
+  "anti_patterns": [
+    "Custom X509TrustManager or HostnameVerifier trusting all certificates.",
+    "Hardcoding private backend/LLM/payment API keys inside BuildConfig or strings.xml.",
+    "Logging JWTs, OTPs, passwords, or PII in Logcat.",
+    "Passing unvalidated deep-link URLs straight to WebView.loadUrl()."
+  ],
+  "worked_example": {
+    "scenario": "Hardening an exported deep-link Activity opening WebView.",
+    "fix": "Restricted to verified App Links HTTPS host allowlist (scheme=='https' && host=='app.example.com'), disabled allowFileAccess/allowContentAccess, blocked non-allowlisted redirects in shouldOverrideUrlLoading."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Auditing backend token/RBAC logic",
+      "load_skill": "authentication-authorization"
+    },
+    {
+      "condition": "Protecting signing keystores and repo secrets",
+      "load_skill": "secrets-protection"
+    }
+  ],
+  "verification_checklist": [
+    "Components default to exported=false; exported ones validate all Intents/URIs.",
+    "Sensitive storage uses Keystore + Tink/encrypted DataStore with zero Logcat leaks.",
+    "Cleartext HTTP blocked and zero trust-all TLS overrides exist.",
+    "WebViews disable file/content access and enforce HTTPS origin allowlists.",
+    "Zero private secrets or keystores committed in git or APK."
+  ]
+}

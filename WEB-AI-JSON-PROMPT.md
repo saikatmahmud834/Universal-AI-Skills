@@ -45,6 +45,16 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part3.json
 - **01-core-ai-part4.json** (9.5 KB) | Skills: reasoning, verification
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part4.json
+- **02-engineering-part1.json** (19.1 KB) | Skills: architecture, code-review, codebase-exploration-mapping, debugging
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part1.json
+- **02-engineering-part2.json** (18.9 KB) | Skills: documentation-and-adrs, domain-modeling, multi-file-code-editing, performance-optimization
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part2.json
+- **02-engineering-part3.json** (19.0 KB) | Skills: refactoring, root-cause-analysis, superpowers, surgical-code-repair, tdd
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part3.json
+- **03-android-part1.json** (20.8 KB) | Skills: android-performance, android-security, android-testing, jetpack-compose, kotlin
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part1.json
+- **03-android-part2.json** (8.7 KB) | Skills: room-database, workmanager
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part2.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync
