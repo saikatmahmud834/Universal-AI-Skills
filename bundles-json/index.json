@@ -1,43 +1,68 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 3,
-  "total_skills": 8,
+  "total_bundles": 5,
+  "total_skills": 15,
   "bundles": [
     {
       "bundle": "15-ai-image-video-part1.json",
       "category": "15-ai-image-video",
-      "bytes": 19367,
-      "kb": 18.9,
+      "bytes": 18720,
+      "kb": 18.3,
       "skills": [
         "ai-image-prompt-engineering",
-        "character-sheet-and-visual-identity-lock",
-        "cinematic-camera-movement-and-blocking"
+        "ai-video-director-orchestrator",
+        "av-script-narration-and-fact-citation-bridge"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json"
     },
     {
       "bundle": "15-ai-image-video-part2.json",
       "category": "15-ai-image-video",
-      "bytes": 17939,
-      "kb": 17.5,
+      "bytes": 18935,
+      "kb": 18.5,
       "skills": [
-        "cinematic-lighting-color-and-atmosphere",
-        "image-composition-framing-and-style-direction",
-        "image-editing-inpainting-upscaling-and-restoration"
+        "character-sheet-and-visual-identity-lock",
+        "cinematic-camera-movement-and-blocking",
+        "cinematic-lighting-color-and-atmosphere"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part2.json"
     },
     {
       "bundle": "15-ai-image-video-part3.json",
       "category": "15-ai-image-video",
-      "bytes": 12097,
-      "kb": 11.8,
+      "bytes": 22298,
+      "kb": 21.8,
       "skills": [
-        "image-quality-audit-and-regeneration-recovery",
-        "photorealism-optics-and-studio-lighting"
+        "cinematic-storyboarding-and-shot-list",
+        "hook-retention-and-emotional-pacing",
+        "image-composition-framing-and-style-direction",
+        "image-editing-inpainting-upscaling-and-restoration"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part3.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part4.json",
+      "category": "15-ai-image-video",
+      "bytes": 22333,
+      "kb": 21.8,
+      "skills": [
+        "image-quality-audit-and-regeneration-recovery",
+        "photorealism-optics-and-studio-lighting",
+        "video-concept-and-format-packaging",
+        "video-project-and-shot-budgeting"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part4.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part5.json",
+      "category": "15-ai-image-video",
+      "bytes": 6039,
+      "kb": 5.9,
+      "skills": [
+        "visual-bible-and-continuity-lock"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part5.json"
     }
   ]
 }

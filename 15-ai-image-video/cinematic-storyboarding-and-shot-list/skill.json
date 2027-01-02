@@ -1,0 +1,89 @@
+{
+  "id": "cinematic-storyboarding-and-shot-list",
+  "name": "Cinematic Storyboarding & Shot-List Pre-Visualization",
+  "description": "Translate AV scripts or screenplays into numbered, director-grade Storyboards and Shot Lists locking Shot IDs, 3-5.5s clip durations, shot sizes, angles, keyframe dependencies, Visual Bible references, and planned edit transitions.",
+  "category": "15-ai-image-video",
+  "license": "MIT",
+  "when_to_use": [
+    "Pre-visualizing a scene or complete video right after AV script/screenplay lock—BEFORE generating keyframes or video clips.",
+    "Ensuring visual rhythm, shot-size variety, clean cuts, and exact reference-asset dependencies across every shot."
+  ],
+  "when_not_to_use": [
+    "Writing final diffusion model syntax strings (use ai-image-prompt-engineering and cinematic-video-prompt-compiler after shot list lock)."
+  ],
+  "purpose": "Give the production a crystal-clear visual blueprint where every shot has a dramatic purpose, readable framing progression, and traceable asset links.",
+  "decision_rules": [
+    {
+      "if": "Breaking a scene into consecutive shots",
+      "then": "Enforce SHOT-SIZE VARIETY: never stack 4 identical Medium Shots—alternate intentionally across EWS/WS (space) -> MS/OTS (interaction) -> MCU/CU (emotion) -> ECU/Insert (detail/tension)."
+    },
+    {
+      "if": "Assigning duration to each AI video shot",
+      "then": "Keep each discrete generated shot inside the 3.0s to 5.5s AI coherence sweet spot (split any 10s beat into 2 complementary angles or a shot + reaction insert)."
+    },
+    {
+      "if": "Linking shots to upstream Visual Bible & Keyframes",
+      "then": "Every row MUST specify: Shot ID, Asset Tier (HERO-I2V / STILL-KB / GFX), Bible Refs (CHAR_ID, LOC_ID, PROP_ID), Keyframe File ID, and ONE Clear Action."
+    },
+    {
+      "if": "Planning transitions between shots",
+      "then": "Default to crisp STRAIGHT CUTS and J/L audio overlaps; reserve Match Cuts, Whip Pans, or Dissolves strictly for intentional time/space/thematic shifts."
+    }
+  ],
+  "workflow": [
+    "1. Assign Stable Shot IDs (S01-SH01, S01-SH02...) matching AV Script timecodes 1-to-1.",
+    "2. Design Coverage & Rhythm: Choose Shot Size, Camera Angle/Height, and Emotional Purpose per shot.",
+    "3. Lock Single Action & Reference Links: 1 physical motion per shot + exact Visual Bible IDs + Keyframe ID.",
+    "4. Plan Cuts & Continuity: Note screen direction, eyeline match, and planned cut type (Straight / Match / J-Cut).",
+    "5. Audit vs Shot Budget: Confirm total count fits budget and zero repetitive flat runs exist."
+  ],
+  "output_contract": {
+    "master_shot_list_columns": [
+      "Shot ID & Timecode / Duration (3-5.5s)",
+      "Asset Tier (HERO-I2V | 4K-STILL-KB | MOTION-GFX | ARCHIVAL)",
+      "Shot Size, Angle & Camera Movement Intent",
+      "Bible Refs (CHAR / LOC / PROP) & Keyframe ID (KF_S01_SH01)",
+      "Single Clear Visual Action + Planned Edit Transition + Audio Beat"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Script asks for a complex 12s continuous sequence (enter, open safe, read letter, turn to guard)",
+      "action": "Break into three 4s shots: WS enters & kneels -> ECU hands crack dial & lift letter -> MCU freezes as shadow falls across door (3x better cinema, 5x higher AI reliability)."
+    }
+  ],
+  "anti_patterns": [
+    "Cramming 4 sequential actions into one 5-second AI video shot.",
+    "Repeating eye-level Medium Shots across 8 consecutive cuts.",
+    "Omitting Visual Bible IDs or Keyframe links from the shot list.",
+    "Spamming gimmicky dissolves and wipes between normal cuts."
+  ],
+  "worked_example": {
+    "scenario": "3-shot storyboard progression for a 13-second dramatic discovery.",
+    "shots": [
+      "S02-SH01 (4.5s) | HERO-I2V | WS Low-Angle | Refs: CHAR_01, LOC_02 | KF_S02_SH01 | Slow push-in as Maya enters dark archive aisle with flashlight | Cut: J-Cut guard footsteps.",
+      "S02-SH02 (4.0s) | HERO-I2V | ECU Insert | Refs: PROP_02 | KF_S02_SH02 | Static macro: gloved fingers slide cracked drive into terminal | Cut: Hard cut on beep.",
+      "S02-SH03 (4.5s) | 4K-STILL-KB | CU Eye-Level | Refs: CHAR_01 | KF_S02_SH03 | Slow 4% push-in on Maya's eyes freezing in shock | Cut: Smash cut to black."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Specifying exact camera trajectory and 180-degree blocking",
+      "load_skill": "cinematic-camera-movement-and-blocking"
+    },
+    {
+      "condition": "Designing scene lighting mood and color scripts",
+      "load_skill": "cinematic-lighting-color-and-atmosphere"
+    },
+    {
+      "condition": "Generating locked keyframe stills from the shot table",
+      "load_skill": "ai-image-prompt-engineering"
+    }
+  ],
+  "verification_checklist": [
+    "Every shot carries stable ID, 3-5.5s duration, Asset Tier, Bible Refs, and Keyframe ID.",
+    "Shot sizes and angles vary intentionally for cinematic rhythm.",
+    "Each generated shot focuses on ONE clear filmable action.",
+    "Total count aligns cleanly with approved Shot Budget."
+  ]
+}

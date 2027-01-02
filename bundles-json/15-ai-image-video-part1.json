@@ -94,177 +94,183 @@
       ]
     },
     {
-      "id": "character-sheet-and-visual-identity-lock",
-      "name": "Character Turnaround Sheets & Visual Identity Lock",
-      "description": "Guarantee rock-solid face, hair, costume, prop, and location consistency across dozens of AI images and video keyframes using immutable Character Token Blocks, neutral multi-angle turnaround sheets, and reference-anchor workflows.",
+      "id": "ai-video-director-orchestrator",
+      "name": "AI Video Director & Master Production Orchestrator",
+      "description": "Direct complete end-to-end AI video productions through a gated 7-stage control loop (Brief -> Script/Fact-Lock -> Visual Bible -> Keyframe Images + QA -> Video Gen + QA -> Edit/Audio -> Multi-Format Delivery) with strict Dual-Mode honesty.",
       "category": "15-ai-image-video",
       "license": "MIT",
       "when_to_use": [
-        "Creating recurring protagonists, hosts, mascots, products, or locations that MUST look identical across multiple AI images, storyboards, or video shots.",
-        "Building master Character Reference Plates, Expression Sheets, and Environment Anchor Plates before launching I2V generation."
+        "Starting, coordinating, or recovering any complete AI video project—YouTube long-form, Shorts/Reels, documentary, explainer, ad, or cinematic short film.",
+        "Routing seamlessly across existing research/scriptwriting skills and new AI image/video skills without skipping QA gates."
       ],
       "when_not_to_use": [
-        "Developing internal character psychology, backstory, and plot arcs first (use 08-storytelling/character-development)."
+        "Generating a single isolated still photo with no video pipeline (start with ai-image-prompt-engineering)."
       ],
-      "purpose": "Eliminate AI identity drift (changing faces, shifting clothes, morphing hairstyles/props) by locking visual identity BEFORE rendering scene shots.",
+      "purpose": "Act as executive Showrunner & Technical Director—enforcing shot budgets, locked references, quality gates between every stage, and truthful separation between Web AI blueprints and executed CLI renders.",
       "decision_rules": [
         {
-          "if": "A character appears in >=2 images or video shots",
-          "then": "BUILD MASTER IDENTITY PACK FIRST before scene shots: (1) Immutable CHAR_ID Text Token Block (exact age, face geometry, brow/eye/nose/skin tone, specific hairstyle, 1-2 memorable anchors), (2) Clean Neutral Turnaround Reference Sheet, (3) Key Expression Sheet."
+          "if": "Starting ANY new AI video request",
+          "then": "Enforce the Mandatory 7-Stage Gated Loop: (1) Brief & Shot Budget -> (2) Concept/Research/Fact-Checked AV Script -> (3) Visual Bible & Identity Plates -> (4) Keyframe Stills + Image QA Gate -> (5) Video Prompts & I2V/T2V + Video QA Gate -> (6) Edit, Color, Voice/SFX/Mix & Subtitles -> (7) Multi-Format 16:9/9:16 + Copyright & Final Delivery Gate."
         },
         {
-          "if": "Generating a Master Turnaround Sheet (Front / 3-Quarter / Side / Back) for reference locking (IP-Adapter, Kontext, Omni-Ref, FaceID, LoRA, I2V)",
-          "then": "Use flat even studio lighting, plain neutral mid-gray #808080 background, neutral expression, unobstructed clothing, and zero dramatic colored tinting."
+          "if": "Operating in Web AI vs local CLI/Coding Agent (Dual-Mode Honesty)",
+          "then": "In Web AI: deliver complete Production Blueprints, Visual Bible, Compiled Prompts, EDLs, and copy-paste FFmpeg scripts—NEVER claim a video was rendered or watched if unexecuted. In CLI mode: execute real FFmpeg/ffprobe/API checks and report exact exit codes."
         },
         {
-          "if": "Giving a character memorable visual continuity hooks",
-          "then": "Lock 2-3 unmistakable, easy-for-AI-to-hold VISUAL ANCHORS (distinct scarf/jacket color, silhouette hairstyle, round brass glasses, subtle scar)—avoid tiny intricate micro-plaid patterns that flicker across renders."
+          "if": "Project is a documentary, history, science, or factual explainer",
+          "then": "Route Stage 2 MANDATORILY through deep-research, fact-checking, and documentary-scriptwriting BEFORE storyboarding—zero unverified claims allowed."
         },
         {
-          "if": "Same character enters a new shot with different lighting, pose, or emotion",
-          "then": "Keep verbatim CHAR_ID Token Block + Master Reference Image LOCKED and modify ONLY Pose, Expression, Environment, and Lighting slots."
+          "if": "Any stage fails its Quality Gate (Image QA, Video QA, Audio LUFS, or Continuity)",
+          "then": "BLOCK progression immediately and trigger targeted recovery (image-quality-audit-and-regeneration-recovery or video-generation-failure-recovery)."
         }
       ],
       "workflow": [
-        "1. Author Immutable CHAR_ID Token Block: Crisp 35-55 word physical & wardrobe descriptor using concrete geometry.",
-        "2. Generate Hero Portrait Anchor: Crisp neutral front-3/4 portrait under clean even light; pass Image QA strictly.",
-        "3. Build Turnaround & Expression Sheets: Generate matching Front / 3-Quarter / Side / Back turnaround + 4 core expressions on neutral gray using Hero Portrait reference.",
-        "4. Lock Hero Props & Location Plates: Generate 1 wide + 1 reverse establishing plate per recurring location plus isolated prop plates.",
-        "5. Register in Master Visual Bible with deterministic IDs (assets/CHAR_01_turnaround_v1.png)."
+        "1. Intake & Constraints: Confirm topic, genre, runtime, formats (16:9 + 9:16), language (Bangla/English), budget tier, and Dual-Mode environment.",
+        "2. Budget: Call video-project-and-shot-budgeting to cap shot count and hybrid I2V vs animated-still split.",
+        "3. Story & Fact Lock: Route to video-concept-and-format-packaging, hook-retention-and-emotional-pacing, existing story/fact skills, and av-script-narration-and-fact-citation-bridge.",
+        "4. Visual Bible & Keyframes (Image-First Gate): Lock identity/style via visual-bible-and-continuity-lock + Pillar 01 Image Engine -> PASS Image QA before animating.",
+        "5. Video Gen & Post: Compile video prompts -> I2V/T2V -> PASS Video QA -> Edit/FFmpeg/Color/Audio/Subtitles -> Multi-Format + Thumbnail.",
+        "6. Final Sign-Off: Run ai-media-copyright-license-and-disclosure + video-qa-defect-detection-and-delivery-gate."
       ],
       "output_contract": {
-        "identity_lock_pack": [
-          "Immutable CHAR_ID Text Token Block (verbatim reuse string)",
-          "Master Turnaround Sheet Prompt (Front / 3-Quarter / Side / Back on neutral gray)",
-          "Expression Sheet Prompt (4 core emotions)",
-          "Recurring Prop & Environment Anchor Plate Prompts + Asset Naming Map"
+        "director_control_board": [
+          "Project Spec (Genre | Runtime | Formats | Language | Execution Mode: Blueprint vs Executable)",
+          "Stage Gate Tracker (Stage 1..7 -> PENDING | IN PROGRESS | PASS | FAIL/RETRY)",
+          "Active Skill Routing Log & Locked Asset Manifest",
+          "Next Single Executable Milestone"
         ]
       },
       "failure_recovery": [
         {
-          "failure": "Character face drifts slightly on distant wide shots or side profiles",
-          "action": "Anchor wide shots to Full-Body Turnaround Sheet for silhouette/wardrobe lock, use Face-Reference/Inpaint with Hero Portrait on medium/close-ups, and avoid unreferenced back-to-front reveals."
+          "failure": "Credits run low or a hero shot fails 3x mid-production",
+          "action": "Re-budget cleanly: replace low-motion narration beats with 4K keyframe stills + smooth FFmpeg Ken-Burns pan/zoom, simplify failed choreography, and preserve narrative momentum."
         }
       ],
       "anti_patterns": [
-        "Re-describing the character with shifting synonyms across prompts ('green coat' vs 'olive parka').",
-        "Using a heavily neon-lit shadowed shot as primary reference plate (causes color bleed into daylight scenes).",
-        "Putting tiny intricate patterns or complex jewelry text on recurring characters.",
-        "Skipping master turnaround plates and hoping text alone keeps a face identical across 20 shots."
+        "Generating 20 random T2V clips before writing a timed script or locking a Visual Bible.",
+        "Letting a broken keyframe or drifting face pass into editing hoping color grading hides it.",
+        "Claiming in Web AI that an MP4 was rendered and verified when only prompts were written.",
+        "Treating YouTube 16:9 and Shorts 9:16 as two uncoordinated separate productions."
       ],
       "worked_example": {
-        "scenario": "Immutable CHAR_01 Token Block + Turnaround Prompt for an investigative journalist.",
-        "pack": [
-          "CHAR_01_TOKEN: '30-year-old Bangladeshi woman with warm medium-brown skin, oval face, defined dark eyebrows, expressive dark brown eyes, shoulder-length wavy black hair tied loosely back with a few stray strands, small silver stud earrings, wearing a crisp dark terracotta cotton kurta under a tailored charcoal linen blazer and carrying a worn tan leather satchel.'",
-          "Turnaround Prompt: 'Character model turnaround sheet showing three full-body views (front view, three-quarter view, side profile) of [CHAR_01_TOKEN], relaxed neutral posture, neutral expression, flat even soft studio lighting, seamless neutral mid-gray background, sharp photographic focus, identical clothing across all three views, 16:9.'"
+        "scenario": "Directing a 2-min Bangla-English documentary on Bengal Muslin (16:9 + 60s 9:16 Short).",
+        "loop": [
+          "Stage 1: Shot budget 26 shots (14 I2V + 12 4K Ken-Burns/map stills) -> PASS.",
+          "Stage 2: Fact-checked via fact-checking -> timed AV script (~280 words) -> PASS.",
+          "Stage 3-4: Locked CHAR_01 + LOC_01 + 26 keyframes -> 2 hands fixed via inpaint -> Image QA PASS.",
+          "Stage 5-7: I2V prompts -> FFmpeg assembly + Bangla VO/SFX/-14 LUFS mix + SRT -> 16:9 + 9:16 + Thumbnail -> Final Gate PASS."
         ]
       },
       "auto_switch_triggers": [
         {
-          "condition": "Registering locked character/prop/location plates into full video continuity bible",
+          "condition": "Calculating exact shot counts and hybrid credit budgets",
+          "load_skill": "video-project-and-shot-budgeting"
+        },
+        {
+          "condition": "Locking characters, props, locations, and continuity",
           "load_skill": "visual-bible-and-continuity-lock"
         },
         {
-          "condition": "Animating locked still keyframes into motion cleanly via I2V",
-          "load_skill": "image-to-video-and-keyframe-animation"
+          "condition": "Packaging an AI-feasible video concept",
+          "load_skill": "video-concept-and-format-packaging"
         },
         {
-          "condition": "Repairing minor face or wardrobe drift via surgical inpainting",
-          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
+          "condition": "Running final video/audio QA gate before delivery",
+          "load_skill": "video-qa-defect-detection-and-delivery-gate"
         }
       ],
       "verification_checklist": [
-        "Character traits and wardrobe are locked in one verbatim reusable Token Block.",
-        "Master turnaround sheet uses flat neutral lighting on neutral gray background.",
-        "2-3 clear visual anchors exist without flicker-prone micro-patterns.",
-        "Recurring props and location plates carry deterministic asset IDs."
+        "All 7 gated stages sequenced with explicit PASS/FAIL checkpoints.",
+        "Dual-Mode honesty strictly separates Web AI blueprints from executed CLI renders.",
+        "Documentary/factual projects passed research and fact-checking before visuals.",
+        "Single project coordinates both 16:9 and 9:16 delivery cleanly."
       ]
     },
     {
-      "id": "cinematic-camera-movement-and-blocking",
-      "name": "Cinematic Camera Movement, Blocking & Axis Continuity",
-      "description": "Direct purposeful camera movement, 3D spatial blocking, parallax depth, eyeline matches, and 180-degree axis rules tailored for both real cinematography and stable, morph-free AI video generation.",
+      "id": "av-script-narration-and-fact-citation-bridge",
+      "name": "Timed 2-Column AV Script & Documentary Fact-Lock Bridge",
+      "description": "Transform stories or verified research into a production-ready timed 2-column Audio-Visual (AV) Script—locking exact WPM pacing, visual asset tiers, on-screen text, SFX cues, and mandatory documentary [SRC] verification.",
       "category": "15-ai-image-video",
       "license": "MIT",
       "when_to_use": [
-        "Choosing exact camera movements, lens dynamics, and character/subject spatial blocking for every shot in a storyboard or AI video prompt.",
-        "Fixing dizzy, erratic, disorienting, or static-boring AI video camera behavior."
+        "Converting a concept, documentary research pack, explainer outline, or short script into a shot-timed 2-column AV production script ready for storyboarding and voiceover.",
+        "Binding every factual claim in non-fiction videos directly to verified primary sources."
       ],
       "when_not_to_use": [
-        "Static single-frame still optics with zero movement (use photorealism-optics-and-studio-lighting)."
+        "Traditional narrative feature spec screenplays (use screenplay-formatting)."
       ],
-      "purpose": "Make every camera movement serve an unmistakable emotional purpose while obeying spatial continuity (180-degree rule, eyelines) and staying within AI video models' clean motion physics.",
+      "purpose": "Bridge writing and visual production seamlessly so every spoken sentence aligns to the exact second with a feasible visual beat, clean audio cue, and 100% verified fact trail.",
       "decision_rules": [
         {
-          "if": "Specifying camera motion inside a 4-to-5 second AI video shot",
-          "then": "Enforce the **One-Motivated-Move Rule**: pick ONLY ONE clean camera motion per clip (e.g., slow dolly push-in OR smooth lateral truck left OR locked tripod)—NEVER stack 3 simultaneous moves ('zoom in while orbiting 360 and tilting up with handheld shake'), which triggers warping and melted backgrounds."
+          "if": "Timing spoken narration to exact runtime",
+          "then": "Use realistic natural pace: English ~130-150 WPM (~2.2-2.5 w/s); Bangla ~115-135 WPM (~2.0-2.2 w/s)—ALWAYS leave 15-20% breathing pauses for visuals, SFX hits, and music swells."
         },
         {
-          "if": "Matching camera move to exact emotional subtext",
-          "then": "Use deliberate film grammar: Slow Push-In = rising intimacy/realization/dread; Slow Pull-Back = isolation/scale reveal; Lateral Tracking = momentum/journey with strong foreground parallax; Locked Static Tripod = observational tension/comedy/quiet power; Subtle Handheld = documentary urgency; Slow Tilt/Crane Up = awe/reveal."
+          "if": "Script makes ANY historical, scientific, statistical, or biographical claim",
+          "then": "Attach verified inline source tag ([SRC-01]) via fact-checking + source-verification, AND label visual rows clearly as [AI-RECONSTRUCTION] vs [ARCHIVAL / PRIMARY]."
         },
         {
-          "if": "Cutting between two characters in dialogue or a chase across consecutive shots",
-          "then": "Enforce the **180-Degree Axis & Eyeline Match**: keep Character A consistently looking left-to-right and Character B right-to-left across reverse angles, and keep movement direction consistent (left->right) across cuts unless a visible neutral bridge shot resets the axis."
+          "if": "Writing Visual column alongside Audio column",
+          "then": "Tag EVERY row with Asset Tier (HERO-I2V | 4K-STILL-KB | MOTION-GFX | ARCHIVAL) and make visuals EXTEND or CONTRAST narration—never literal 'see-say' stock clichés."
         },
         {
-          "if": "Creating dramatic cinematic depth during lateral or dolly movement",
-          "then": "Place a clear FOREGROUND element (doorframe, misty leaves, railing, shoulder silhouette) closer to the lens so genuine 3D parallax sells real physical camera movement."
+          "if": "Drafting Bangla or bilingual narration for AI TTS or voiceover",
+          "then": "Use short ear-friendly spoken clauses with explicit [PAUSE 0.8s] / [EMPHASIS] cues and phonetic clarity for acronyms/years."
         }
       ],
       "workflow": [
-        "1. Assign Emotional Motivation: State WHY the camera moves (or deliberately stays still) on each shot.",
-        "2. Lock Spatial Blocking & Axis: Sketch subject positions, facing direction (L->R / R->L), eyeline height, and foreground/background depth planes.",
-        "3. Pick 1 Clean Camera Trajectory + Speed: Specify direction, speed ('very slow', 'steady medium'), and lens stability ('smooth gimbal/dolly' vs 'subtle handheld micro-sway').",
-        "4. Check Cross-Cut Continuity: Verify incoming and outgoing motion directions, eyelines, and focal-length transitions feel seamless across cuts.",
-        "5. Translate to Prompt-Safe Language: Convert technical direction into concrete motion phrases AI video generators interpret accurately."
+        "1. Lock Word Budget & Source Ledger: Compute target word count from runtime + language WPM; lock [SRC-01..N] for factual projects.",
+        "2. Draft Spoken-First Audio Track: Crisp conversational sentences with intentional beats and transitions.",
+        "3. Pair Visual & SFX Rows: Map each 3-6s beat to Shot ID (S01-SH01), Asset Tier, concrete visual action, on-screen text, and SFX/music cue.",
+        "4. Audit 'See-Say' & Fact Parity: Eliminate literal redundant visuals and verify 0 unverified claims remain.",
+        "5. Run Read-Aloud Timing Check: Confirm total word count + pause budget matches target runtime within +-5%."
       ],
       "output_contract": {
-        "camera_blocking_spec": [
-          "Shot ID & Emotional Intent of Motion",
-          "Exact Single Camera Move + Speed + Stability Cue",
-          "Spatial Blocking & 180-Degree Screen Direction (`L->R` / `R->L` / Center)",
-          "Foreground Parallax Anchor & Eyeline Continuity Note"
+        "av_script_table": [
+          "Script Header (Title | Language | Runtime | Word Budget | Source Ledger [SRC-01..N])",
+          "2-Column Production Table (Timecode | Shot ID | Visual Beat + Asset Tier + Text | Spoken Audio + SFX/Music + [SRC])",
+          "Timing & Fact-Lock Sign-Off Summary"
         ]
       },
       "failure_recovery": [
         {
-          "failure": "AI video model ignores subtle dolly move or hallucinates wild spinning camera orbits",
-          "action": "Switch to explicit camera-control sliders/parameters if supported, simplify prompt motion to 'locked tripod with subtle subject motion' (or use First-Frame + Last-Frame zoomed keyframe interpolation for rock-solid push-ins)."
+          "failure": "Narration exceeds target runtime by 40%",
+          "action": "Cut redundant adjectives and verbal descriptions of visible action—never speed up voiceover to unnatural chipmunk pace."
         }
       ],
       "anti_patterns": [
-        "Stacking pan + tilt + orbit + zoom inside one 4-second clip.",
-        "Crossing the 180-degree line randomly so characters appear to look the same direction instead of at each other.",
-        "Using frantic unmotivated drone orbits on quiet intimate emotional scenes.",
-        "Prompting ambiguous camera terms ('cool dynamic cinematic camera movement') that cause random AI swooping."
+        "Dense written-essay sentences that sound robotic and breathless aloud.",
+        "'See-Say' literal visuals (say 'money' -> show coin; say 'clock' -> show clock).",
+        "Slipping unverified viral myths or invented quotes into documentaries.",
+        "Wall-to-wall narration with zero silence, SFX, or visual breath."
       ],
       "worked_example": {
-        "scenario": "2-shot dialogue reverse cut obeying 180-degree axis and foreground parallax.",
-        "shots": [
-          "S03-SH01 (4s): Medium close-up over Character B's blurred right shoulder (foreground parallax); Character A positioned left-third facing screen-right; very slow smooth dolly push-in on A's face as she hesitates.",
-          "S03-SH02 (4s): Matching reverse MCU over Character A's blurred left shoulder; Character B positioned right-third facing screen-left; locked static tripod holding B's cold stare."
+        "scenario": "2 rows from a timed documentary AV script.",
+        "rows": [
+          "0:00-0:05 | S01-SH01 | [HERO-I2V][AI-RECONSTRUCTION] Macro golden light across gossamer white muslin gliding through a brass ring. | SFX: delicate fabric whisper. VO: 'Two centuries ago, Bengal wove cotton so sheer Europeans called it woven air.' [SRC-01] [PAUSE 0.5s]",
+          "0:05-0:10 | S01-SH02 | [MOTION-GFX] Parchment map tracing Sonargaon -> London trade route; text '1750s'. | MUSIC: low cello/tanpura enters. VO: 'A single yard sold for more than pure silver—until the craft vanished almost overnight.' [SRC-02]"
         ]
       },
       "auto_switch_triggers": [
         {
-          "condition": "Compiling camera moves into full temporal video prompts",
-          "load_skill": "cinematic-video-prompt-compiler"
+          "condition": "Auditing every factual claim before locking AV script",
+          "load_skill": "fact-checking"
         },
         {
-          "condition": "Controlling complex action and avoiding AI motion-physics glitches",
-          "load_skill": "motion-action-and-physics-control"
-        },
-        {
-          "condition": "Laying out full scene shot progression",
+          "condition": "Breaking every AV row into numbered Storyboard shots",
           "load_skill": "cinematic-storyboarding-and-shot-list"
+        },
+        {
+          "condition": "Producing natural AI voiceover and dialogue timing",
+          "load_skill": "ai-voiceover-dialogue-and-lipsync"
         }
       ],
       "verification_checklist": [
-        "Each 4-5s shot uses at most ONE clear, emotionally motivated camera movement.",
-        "Screen direction (180-degree axis) and eyelines hold cleanly across cuts.",
-        "Foreground/midground/background depth layers support real parallax where camera moves.",
-        "Camera instructions use unambiguous concrete phrasing (no vague 'epic dynamic camera')."
+        "Word count + pause budget matches target runtime and language WPM.",
+        "Every factual claim maps to a verified [SRC] entry (zero fabricated quotes).",
+        "Every row assigns Shot ID, Asset Tier, non-redundant visual beat, and SFX/music cue.",
+        "Lines read smoothly aloud in natural spoken English or Bangla."
       ]
     }
   ]

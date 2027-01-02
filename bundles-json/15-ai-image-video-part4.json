@@ -1,0 +1,349 @@
+{
+  "bundle": "15-ai-image-video-part4.json",
+  "category": "15-ai-image-video",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "image-quality-audit-and-regeneration-recovery",
+      "name": "Image Quality Audit Gate & Retry Recovery Matrix",
+      "description": "Enforce a strict 7-point visual QA gate before approving any AI image or video keyframe—detecting anatomy, physics, realism, text, background, and identity defects and routing failures through a 3-strike root-cause retry matrix.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Mandatory QA Gate after generating ANY standalone AI image, thumbnail, character sheet, or video keyframe—BEFORE delivering or feeding into Image-to-Video.",
+        "Diagnosing WHY a generation failed and choosing the cheapest targeted fix instead of blind retries."
+      ],
+      "when_not_to_use": [
+        "Auditing temporal video flicker, motion morphing, or audio sync across rendered video clips (use video-qa-defect-detection-and-delivery-gate)."
+      ],
+      "purpose": "Stop defective, plastic, or off-brand AI images from leaking into deliverables or poisoning downstream video generation—while cutting wasted credits via root-cause retry intelligence.",
+      "decision_rules": [
+        {
+          "if": "Auditing ANY generated image before approval",
+          "then": "Run the Mandatory 7-Point Defect Sweep at 100% zoom: (1) Anatomy (5 fingers, natural limbs, aligned pupils, teeth), (2) Physics & Light (consistent shadow angles, grounded contact shadows, reflections), (3) Anti-Plastic Realism (pores/fabric/grain), (4) Text & Signage (zero alien glyphs), (5) Background Integrity (no melted faces/extra limbs), (6) Identity & Style Lock vs Visual Bible, (7) Composition & Safe Zones."
+        },
+        {
+          "if": "Image FAILS only 1-2 localized spots while framing/identity/lighting PASS",
+          "then": "Route to SURGICAL INPAINT via image-editing-inpainting-upscaling-and-restoration—never discard and re-roll blindly."
+        },
+        {
+          "if": "Image FAILS fundamentally (wrong face, broken composition, plastic skin)",
+          "then": "Diagnose root cause and change ONE targeted lever per retry: Plastic look -> strip buzzwords + add candid optics; Identity drift -> raise reference weight / use neutral turnaround; Prompt bleed -> shorten & separate spatial planes."
+        },
+        {
+          "if": "Same shot fails 3 targeted attempts (3-Strike Circuit Breaker)",
+          "then": "STOP burning credits—switch model family, simplify staging (fewer hands/subjects), or choose a cleaner angle."
+        }
+      ],
+      "workflow": [
+        "1. Inspect at Two Zooms: Thumbnail zoom (10-15% silhouette/clarity) + 100% pixel zoom (eyes, hands, teeth, text, background limbs).",
+        "2. Score All 7 QA Pillars: Tag each PASS | MINOR FIX (Inpaint) | CRITICAL FAIL (Regenerate).",
+        "3. Issue Clear Verdict: APPROVE | SURGICAL INPAINT | REGENERATE WITH DIAGNOSIS.",
+        "4. Apply Root-Cause Retry Matrix (if failed): Change specific diagnosed lever—never spam identical prompts.",
+        "5. Tag Approved Master: Save as _APPROVED_vN.png so downstream I2V never grabs a rejected draft."
+      ],
+      "output_contract": {
+        "image_qa_gate_card": [
+          "Asset ID & Inspection Mode (Visual Verified vs Text-Only Checklist Mode)",
+          "7-Point Defect Table (Anatomy | Physics/Light | Realism | Text | Background | Identity/Style | Safe Zones -> PASS/FAIL)",
+          "Verdict: APPROVE | SURGICAL INPAINT | REGENERATE (with exact lever change)",
+          "Retry Counter (Strike 1/3 -> 3/3 Circuit Breaker)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Operating in text-only Web AI without visual access to the user's rendered image",
+          "action": "Never claim visual inspection passed—ask user to upload/describe flaws or supply a crisp 7-point inspection checklist + exact fix recipes."
+        }
+      ],
+      "anti_patterns": [
+        "Approving images at tiny phone-thumbnail size without checking 100% zoom on eyes, hands, and text.",
+        "Spamming Generate 8 times with the exact same broken prompt.",
+        "Feeding an un-audited 6-fingered keyframe into Image-to-Video (multiplies defect across 120 frames!).",
+        "Claiming an image passed QA when the AI could not visually see the file."
+      ],
+      "worked_example": {
+        "scenario": "QA Gate audit on S02_SH03_keyframe_v1.png before I2V.",
+        "audit": "Anatomy: FAIL (fused left fingers) | Physics/Light: PASS | Realism: PASS | Text: PASS | Background: PASS | Identity: PASS | Framing: PASS. Verdict: SURGICAL INPAINT (6/7 PASS) -> Mask left hand + 20% border (0.65) -> Re-audit v2 -> APPROVE for I2V."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying surgical inpainting for localized MINOR FIX verdicts",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
+        },
+        {
+          "condition": "Rewriting fundamentally failed prompts cleanly",
+          "load_skill": "ai-image-prompt-engineering"
+        },
+        {
+          "condition": "Switching image model family after Strike 3",
+          "load_skill": "ai-image-and-video-model-adapter"
+        },
+        {
+          "condition": "Animating APPROVED keyframe into video",
+          "load_skill": "image-to-video-and-keyframe-animation"
+        }
+      ],
+      "verification_checklist": [
+        "All 7 defect pillars checked at thumbnail + 100% zoom (or honest checklist mode).",
+        "Localized flaws routed to surgical inpainting instead of full regeneration.",
+        "Fundamental retries adjust a diagnosed lever (zero blind re-rolls).",
+        "3-strike circuit breaker respected; approved plates tagged cleanly."
+      ]
+    },
+    {
+      "id": "photorealism-optics-and-studio-lighting",
+      "name": "Photorealism, Camera Optics & Studio Lighting Mastery",
+      "description": "Eliminate the synthetic 'plastic/waxy AI look' completely by engineering true-to-life camera optics, focal-length perspective, physical lighting setups, natural micro-imperfections, and authentic film/sensor texture.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Generating indistinguishable-from-real photographs, human portraits, documentary stills, architectural photography, or commercial product shots.",
+        "Fixing overly smooth airbrushed faces, neon/teal-orange AI clichés, or flat shadowless lighting."
+      ],
+      "when_not_to_use": [
+        "Stylized 2D anime, flat vector art, or cel-shaded illustrations (use image-composition-framing-and-style-direction)."
+      ],
+      "purpose": "Make every photorealistic AI image look captured through real glass optics under physically plausible light—complete with believable skin texture, real shadow falloff, and authentic material response.",
+      "decision_rules": [
+        {
+          "if": "Generated portraits look waxy, airbrushed, overly symmetrical, or AI-glossy",
+          "then": "Inject NATURAL MICRO-IMPERFECTIONS explicitly: natural skin pores, fine laugh lines, subtle skin-tone variation, stray flyaway hairs, realistic eye catchlights matching light source, candid micro-expression, and subtle film/ISO grain—delete 'flawless, perfect skin, beauty lighting'."
+        },
+        {
+          "if": "Selecting focal length and aperture for visual psychology",
+          "then": "Match real optics: 24mm f/4-f/8 = sweeping architectural depth; 35mm f/2.0 = grounded cinema/street documentary; 50mm f/1.8 = human-eye candid; 85mm f/1.4-f/2.0 = flattering portrait compression + creamy bokeh; 100mm macro = crisp fabric/product detail."
+        },
+        {
+          "if": "Designing physically believable lighting",
+          "then": "Always name ONE primary MOTIVATED Light Source + Direction + Quality (Hard vs Soft) + Shadow Falloff + Rim/Practical accent—never vague 'epic cinematic lighting'."
+        },
+        {
+          "if": "Shooting reflective products (glass, metal, watches) or wet night streets",
+          "then": "Specify exact specular reflections (softbox gradient strips on brushed metal, wet asphalt streetlight reflections, grounded contact shadows)."
+        }
+      ],
+      "workflow": [
+        "1. Pick Authentic Capture Medium: Candid 35mm film still, editorial medium-format portrait, gritty photojournalism, or clean studio commercial rig.",
+        "2. Lock Lens & Exposure Physics: Exact focal length (24/35/50/85/100mm), aperture depth-of-field, and shutter cue.",
+        "3. Engineer Motivated Light Setup: Rembrandt, Split, Chiaroscuro, Soft Window Overcast, Golden-Hour Backlight, Practical Tungsten+Cool Night, or Studio Key+Rim.",
+        "4. Add Authentic Surface & Imperfection Cues: Pores, fabric weave, minor dust/wear, grounded contact shadows, natural color balance.",
+        "5. Verify Optical Coherence: Confirm eye catchlights, shadow angles, and depth-of-field falloff obey one real camera."
+      ],
+      "output_contract": {
+        "optics_lighting_block": [
+          "Camera & Lens Spec (Focal Length | Aperture | Medium/Film Stock)",
+          "Motivated Lighting Blueprint (Key Direction & Quality | Shadow Falloff | Rim/Practical)",
+          "Anti-Plastic Micro-Texture Cues (Skin/Material/Environment Imperfections)",
+          "Color-Temperature & Contrast Calibration"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Image still exhibits artificial HDR glow or doll-like eyes",
+          "action": "Switch lighting cue to 'overcast diffused natural daylight, unretouched editorial documentary photograph, natural muted Kodak Portra 400 tonal curve, candid off-camera gaze'."
+        }
+      ],
+      "anti_patterns": [
+        "Writing 'hyperrealistic, ultra detailed, 8k HDR, symmetrical perfect face' (guarantees waxy plastic skin).",
+        "Using vague 'cinematic volumetric lighting' on every prompt so everything turns into foggy purple sci-fi.",
+        "Forgetting grounded contact shadows so subjects/products look pasted onto the background.",
+        "Mixing incompatible optical physics (24mm wide perspective with extreme 200mm telephoto bokeh)."
+      ],
+      "worked_example": {
+        "scenario": "Turning a synthetic AI portrait prompt into candid documentary photorealism.",
+        "before": "Photorealistic 8k masterpiece portrait of a young South Asian man in Dhaka, perfect skin, epic cinematic lighting, bokeh.",
+        "after": "Unretouched candid 35mm documentary portrait of a 28-year-old Bangladeshi architect standing under a shaded brick veranda in Dhaka during overcast monsoon afternoon light. Natural skin texture with subtle pores, light stubble, and stray damp hair; wrinkled navy cotton shirt. Soft directional courtyard daylight from camera-right creates gentle facial modeling and natural eye catchlights. 85mm prime at f/2.0, Kodak Portra 400 subtle grain, candid off-camera glance."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Assembling the full 8-slot still-image prompt",
+          "load_skill": "ai-image-prompt-engineering"
+        },
+        {
+          "condition": "Setting framing geometry, negative space, and artistic style",
+          "load_skill": "image-composition-framing-and-style-direction"
+        },
+        {
+          "condition": "Translating still lighting moods into multi-shot film atmosphere",
+          "load_skill": "cinematic-lighting-color-and-atmosphere"
+        }
+      ],
+      "verification_checklist": [
+        "Focal length, aperture depth-of-field, and capture medium are optically consistent.",
+        "Primary light source has physical motivation, direction, quality, and matching shadows.",
+        "Natural micro-imperfections eliminate the waxy/plastic AI look.",
+        "Zero synthetic HDR/oversaturated buzzwords contaminate the prompt."
+      ]
+    },
+    {
+      "id": "video-concept-and-format-packaging",
+      "name": "AI-Feasible Video Concept & Format Packaging",
+      "description": "Transform raw topics into high-impact, AI-feasible video concepts (Documentary, Explainer, Cinematic Short, Faceless YouTube, Vertical Series) engineered to play to AI visual strengths and dodge AI failure traps.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Turning a rough idea, topic, or client brief into a sharp, clickable video concept BEFORE scripting or spending generation credits.",
+        "Selecting format and redesigning AI-hostile scenes proactively."
+      ],
+      "when_not_to_use": [
+        "Writing full 120-page Hollywood spec features (use screenwriting-fundamentals)."
+      ],
+      "purpose": "Prevent wasted credits on concepts AI models render poorly—reshaping every idea into an iconic visual concept that shines with modern AI tools.",
+      "decision_rules": [
+        {
+          "if": "Concept depends on AI-HOSTILE visuals (30-person melee crowds, intricate interlocking fingers, readable moving newspaper paragraphs, 45s continuous single takes)",
+          "then": "REDESIGN upfront: swap huge brawls for dramatic 1-on-1 silhouettes + scale wides; swap moving text for crisp post Motion Graphics; pace in punchy 3-5s cuts."
+        },
+        {
+          "if": "Packaging for YouTube Long-Form + Shorts/Reels dual delivery",
+          "then": "Confirm (1) High-CTR Title + Thumbnail visual pre-test FIRST, (2) a standalone 45-60s 'golden core' slice that cuts cleanly into a Short, and (3) a consistent repeatable aesthetic."
+        },
+        {
+          "if": "Choosing visual medium for the topic",
+          "then": "History/Mystery/Sci-Fi -> 35mm Photoreal Cinema or Painterly Documentary; Abstract Science/Tech -> Stylized 3D Isometric + Clean Motion Graphics; Fables/Folklore -> Painterly 2D Anime/Watercolor (ultra-consistent, zero uncanny valley!)."
+        },
+        {
+          "if": "Testing concept viability before scripting",
+          "then": "Run the Title+Thumbnail+Hook Pre-Test: if you cannot write a compelling 1-line Title, 3-element Thumbnail visual, and 3-second Opening Hook now, sharpen the concept BEFORE drafting scenes."
+        }
+      ],
+      "workflow": [
+        "1. Define Audience & Curiosity Angle: Lock who watches, why they click (Title+Thumbnail check), and emotional/intellectual payoff.",
+        "2. Select Format & Visual Style: Pick optimal format and AI-friendly aesthetic lane.",
+        "3. Run AI Feasibility Audit: Redesign AI-hostile traps into cinema-grade workarounds.",
+        "4. Lock Dual-Format Potential: Define 16:9 Master spine + standalone 9:16 Short slice.",
+        "5. Output 1-Page Concept Sheet ready for Shot Budgeting and Scriptwriting."
+      ],
+      "output_contract": {
+        "concept_package": [
+          "3 Working Title Options + 1-Line Thumbnail Visual Concept",
+          "Format, Target Runtime (16:9 & 9:16 Slice) & Visual Aesthetic Direction",
+          "Core Premise, Opening Hook Spark & Payoff",
+          "AI Feasibility Audit (Avoided Failure Traps + Cinema Workarounds)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Topic is dry/abstract with zero inherent visual drama (e.g., 'How SQL indexes work')",
+          "action": "Anchor it in a vivid physical visual metaphor (gigantic glowing library searching 10M books vs instant laser B-tree path) paired with clean post diagrams."
+        }
+      ],
+      "anti_patterns": [
+        "Scripting a 10-minute video before testing whether anyone would click the Title + Thumbnail.",
+        "Demanding complex 20-hand physics or tiny legible moving screens from AI video generators.",
+        "Using generic neon cyberpunk visuals for grounded historical documentaries.",
+        "Packing an entire encyclopedia ('All of World History in 3 Minutes') into one unfocused video."
+      ],
+      "worked_example": {
+        "scenario": "Packaging 'The Vanished Secret of Dhaka Muslin' for AI Documentary.",
+        "package": "Title: 'The Forgotten Bangladeshi Fabric Worth More Than Gold' | Thumbnail: Translucent white cloth glowing through a gold ring + 'LOST FOREVER?'. Format: 4-min 16:9 + 55s 9:16 Ring-Test Short. Feasibility Redesign: silhouette colonial ships in fog + macro loom/thread I2V + animated trade maps in post."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Engineering the 0-3s hook and full retention curve",
+          "load_skill": "hook-retention-and-emotional-pacing"
+        },
+        {
+          "condition": "Calculating shot budget and hybrid I2V/Still split",
+          "load_skill": "video-project-and-shot-budgeting"
+        },
+        {
+          "condition": "Applying core storytelling spine or short-film structure",
+          "load_skill": "storytelling-fundamentals"
+        }
+      ],
+      "verification_checklist": [
+        "Concept passes the Title + Thumbnail + 3-Second Hook pre-test.",
+        "Visual style fits audience trust and AI model strengths.",
+        "AI-hostile traps were redesigned proactively into feasible workarounds.",
+        "Dual-format 16:9 + 9:16 reuse is built in from day 1."
+      ]
+    },
+    {
+      "id": "video-project-and-shot-budgeting",
+      "name": "Video Project Planning & Shot/Credit Budgeting",
+      "description": "Plan realistic AI video timelines, exact shot counts, retry reserves, and smart hybrid asset mixes (I2V video vs animated 4K stills vs motion graphics) to maximize cinema quality per dollar or free-tier quota.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Before generating a single image or video clip—calculating exact shot count, clip lengths, credit/quota cost, and production milestones.",
+        "Cutting AI generation costs by 50-70% without losing cinematic quality."
+      ],
+      "when_not_to_use": [
+        "Pure software sprint planning unrelated to media (use planning or project-management)."
+      ],
+      "purpose": "Prevent burning all free/paid credits on Scene 1 by locking exact shot budgets, hybrid visual tiers, and retry reserves upfront.",
+      "decision_rules": [
+        {
+          "if": "Estimating total shot count for a target runtime",
+          "then": "Use realistic pace math: Shorts/Reels (avg 2.5-3.5s/shot -> ~18-24 shots/min); YouTube Cinema/Documentary (avg 4.0-6.0s/shot -> ~10-15 shots/min) + mandatory 25-35% Retry Reserve."
+        },
+        {
+          "if": "Budget or free-tier daily credits are limited",
+          "then": "Apply the Smart 40/40/20 Hybrid Rule: ~40% Hero AI Video (I2V for peak emotional/action beats), ~40% 4K AI Stills with smooth FFmpeg Ken-Burns pan/zoom (10x cheaper, 0% morphing!), and ~20% Clean Motion Graphics/Maps/Archival."
+        },
+        {
+          "if": "Planning clip durations",
+          "then": "Target reliable 4-to-5 second clips (peak temporal coherence) instead of risky 10-15s continuous takes that morph after second 5."
+        },
+        {
+          "if": "Quoting tool credit costs",
+          "then": "Consult 15-ai-image-video/tool-registry.md or user-confirmed live quotas—tag unverified quotas [VERIFY CURRENT QUOTA]."
+        }
+      ],
+      "workflow": [
+        "1. Lock Deliverables: Exact runtime(s), pace tier, and available free/paid/local GPU budget.",
+        "2. Compute Shot Budget: Base Shots + 30% Retry Reserve, assigning every shot an Asset Tier (HERO-I2V | STILL-KB | ARCHIVAL/GFX).",
+        "3. Plan Multi-Format Reuse: Identify 16:9 hero shots reusable in the 9:16 Short to avoid double spend.",
+        "4. Batch Production Order: Script -> Bible/Refs -> All Keyframes Batch -> Hero I2V Batch -> Audio -> Edit/QA.",
+        "5. Enforce Spend Caps: Hard 3-strike retry cap per shot before swapping to 4K animated still fallback."
+      ],
+      "output_contract": {
+        "shot_budget_sheet": [
+          "Target Runtime, Pace (avg sec/shot) & Base Shots + 30% Retry Reserve",
+          "Hybrid Tier Split (HERO-I2V | 4K STILL-KB | GFX/Archival)",
+          "Estimated Generation Units (Images + Video Clips) & Tool-Tier Map",
+          "Batch Schedule & Hard 3-Strike Spend Guardrail"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Free credits run out mid-project",
+          "action": "Lock ALL 4K keyframes first, assemble full timed animatic with voiceover & music to prove pacing, then spend fresh credits strictly on the top 10 highest-impact hero shots."
+        }
+      ],
+      "anti_patterns": [
+        "Generating 100% full AI video for maps and establishing narration bridges where 4K stills look sharper and cost 1/10th.",
+        "Budgeting zero retry buffer and stalling at 60% completion.",
+        "Attempting risky 12-second continuous generations that waste 3x credits.",
+        "Generating randomly shot-by-shot instead of clean batch stages."
+      ],
+      "worked_example": {
+        "scenario": "Shot Budget for a 2-minute (120s) Science Explainer on free/low budget.",
+        "budget": "Pace 4.5s/shot -> 27 base shots = 10 Hero I2V clips + 12 4K Ken-Burns Stills + 5 Motion-Graphics diagrams. With 30% retry reserve: ~30 Still Images + ~14 Video Clips (saves >60% video credits)."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Coordinating the master 7-stage loop",
+          "load_skill": "ai-video-director-orchestrator"
+        },
+        {
+          "condition": "Mapping budgeted shots into a numbered Storyboard",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
+        },
+        {
+          "condition": "Selecting optimal free/paid/local models per tier",
+          "load_skill": "ai-image-and-video-model-adapter"
+        }
+      ],
+      "verification_checklist": [
+        "Shot count matches target runtime and pace with 25-35% retry reserve.",
+        "Hybrid mix (Hero I2V vs 4K Still vs GFX) maximizes quality per credit.",
+        "Clips stay in reliable 4-5s coherence windows with a 3-strike retry cap.",
+        "Tool quotas are verified or explicitly tagged [VERIFY CURRENT QUOTA]."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "video-concept-and-format-packaging",
+  "name": "AI-Feasible Video Concept & Format Packaging",
+  "description": "Transform raw topics into high-impact, AI-feasible video concepts (Documentary, Explainer, Cinematic Short, Faceless YouTube, Vertical Series) engineered to play to AI visual strengths and dodge AI failure traps.",
+  "category": "15-ai-image-video",
+  "license": "MIT",
+  "when_to_use": [
+    "Turning a rough idea, topic, or client brief into a sharp, clickable video concept BEFORE scripting or spending generation credits.",
+    "Selecting format and redesigning AI-hostile scenes proactively."
+  ],
+  "when_not_to_use": [
+    "Writing full 120-page Hollywood spec features (use screenwriting-fundamentals)."
+  ],
+  "purpose": "Prevent wasted credits on concepts AI models render poorly—reshaping every idea into an iconic visual concept that shines with modern AI tools.",
+  "decision_rules": [
+    {
+      "if": "Concept depends on AI-HOSTILE visuals (30-person melee crowds, intricate interlocking fingers, readable moving newspaper paragraphs, 45s continuous single takes)",
+      "then": "REDESIGN upfront: swap huge brawls for dramatic 1-on-1 silhouettes + scale wides; swap moving text for crisp post Motion Graphics; pace in punchy 3-5s cuts."
+    },
+    {
+      "if": "Packaging for YouTube Long-Form + Shorts/Reels dual delivery",
+      "then": "Confirm (1) High-CTR Title + Thumbnail visual pre-test FIRST, (2) a standalone 45-60s 'golden core' slice that cuts cleanly into a Short, and (3) a consistent repeatable aesthetic."
+    },
+    {
+      "if": "Choosing visual medium for the topic",
+      "then": "History/Mystery/Sci-Fi -> 35mm Photoreal Cinema or Painterly Documentary; Abstract Science/Tech -> Stylized 3D Isometric + Clean Motion Graphics; Fables/Folklore -> Painterly 2D Anime/Watercolor (ultra-consistent, zero uncanny valley!)."
+    },
+    {
+      "if": "Testing concept viability before scripting",
+      "then": "Run the Title+Thumbnail+Hook Pre-Test: if you cannot write a compelling 1-line Title, 3-element Thumbnail visual, and 3-second Opening Hook now, sharpen the concept BEFORE drafting scenes."
+    }
+  ],
+  "workflow": [
+    "1. Define Audience & Curiosity Angle: Lock who watches, why they click (Title+Thumbnail check), and emotional/intellectual payoff.",
+    "2. Select Format & Visual Style: Pick optimal format and AI-friendly aesthetic lane.",
+    "3. Run AI Feasibility Audit: Redesign AI-hostile traps into cinema-grade workarounds.",
+    "4. Lock Dual-Format Potential: Define 16:9 Master spine + standalone 9:16 Short slice.",
+    "5. Output 1-Page Concept Sheet ready for Shot Budgeting and Scriptwriting."
+  ],
+  "output_contract": {
+    "concept_package": [
+      "3 Working Title Options + 1-Line Thumbnail Visual Concept",
+      "Format, Target Runtime (16:9 & 9:16 Slice) & Visual Aesthetic Direction",
+      "Core Premise, Opening Hook Spark & Payoff",
+      "AI Feasibility Audit (Avoided Failure Traps + Cinema Workarounds)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Topic is dry/abstract with zero inherent visual drama (e.g., 'How SQL indexes work')",
+      "action": "Anchor it in a vivid physical visual metaphor (gigantic glowing library searching 10M books vs instant laser B-tree path) paired with clean post diagrams."
+    }
+  ],
+  "anti_patterns": [
+    "Scripting a 10-minute video before testing whether anyone would click the Title + Thumbnail.",
+    "Demanding complex 20-hand physics or tiny legible moving screens from AI video generators.",
+    "Using generic neon cyberpunk visuals for grounded historical documentaries.",
+    "Packing an entire encyclopedia ('All of World History in 3 Minutes') into one unfocused video."
+  ],
+  "worked_example": {
+    "scenario": "Packaging 'The Vanished Secret of Dhaka Muslin' for AI Documentary.",
+    "package": "Title: 'The Forgotten Bangladeshi Fabric Worth More Than Gold' | Thumbnail: Translucent white cloth glowing through a gold ring + 'LOST FOREVER?'. Format: 4-min 16:9 + 55s 9:16 Ring-Test Short. Feasibility Redesign: silhouette colonial ships in fog + macro loom/thread I2V + animated trade maps in post."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Engineering the 0-3s hook and full retention curve",
+      "load_skill": "hook-retention-and-emotional-pacing"
+    },
+    {
+      "condition": "Calculating shot budget and hybrid I2V/Still split",
+      "load_skill": "video-project-and-shot-budgeting"
+    },
+    {
+      "condition": "Applying core storytelling spine or short-film structure",
+      "load_skill": "storytelling-fundamentals"
+    }
+  ],
+  "verification_checklist": [
+    "Concept passes the Title + Thumbnail + 3-Second Hook pre-test.",
+    "Visual style fits audience trust and AI model strengths.",
+    "AI-hostile traps were redesigned proactively into feasible workarounds.",
+    "Dual-format 16:9 + 9:16 reuse is built in from day 1."
+  ]
+}

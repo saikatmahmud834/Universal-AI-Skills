@@ -11,9 +11,13 @@
 6. **Header:** `[Active Skills: ... | Switched/Added: ... | Unreadable: None বা URL]`।
 
 ## Live JSON Skill Bundles (<= 23 KB each)
-- **15-ai-image-video-part1.json** (18.9 KB) | Skills: ai-image-prompt-engineering, character-sheet-and-visual-identity-lock, cinematic-camera-movement-and-blocking
+- **15-ai-image-video-part1.json** (18.3 KB) | Skills: ai-image-prompt-engineering, ai-video-director-orchestrator, av-script-narration-and-fact-citation-bridge
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
-- **15-ai-image-video-part2.json** (17.5 KB) | Skills: cinematic-lighting-color-and-atmosphere, image-composition-framing-and-style-direction, image-editing-inpainting-upscaling-and-restoration
+- **15-ai-image-video-part2.json** (18.5 KB) | Skills: character-sheet-and-visual-identity-lock, cinematic-camera-movement-and-blocking, cinematic-lighting-color-and-atmosphere
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part2.json
-- **15-ai-image-video-part3.json** (11.8 KB) | Skills: image-quality-audit-and-regeneration-recovery, photorealism-optics-and-studio-lighting
+- **15-ai-image-video-part3.json** (21.8 KB) | Skills: cinematic-storyboarding-and-shot-list, hook-retention-and-emotional-pacing, image-composition-framing-and-style-direction, image-editing-inpainting-upscaling-and-restoration
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part3.json
+- **15-ai-image-video-part4.json** (21.8 KB) | Skills: image-quality-audit-and-regeneration-recovery, photorealism-optics-and-studio-lighting, video-concept-and-format-packaging, video-project-and-shot-budgeting
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part4.json
+- **15-ai-image-video-part5.json** (5.9 KB) | Skills: visual-bible-and-continuity-lock
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part5.json

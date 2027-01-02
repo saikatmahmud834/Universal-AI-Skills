@@ -5,6 +5,180 @@
   "skill_count": 3,
   "skills": [
     {
+      "id": "character-sheet-and-visual-identity-lock",
+      "name": "Character Turnaround Sheets & Visual Identity Lock",
+      "description": "Guarantee rock-solid face, hair, costume, prop, and location consistency across dozens of AI images and video keyframes using immutable Character Token Blocks, neutral multi-angle turnaround sheets, and reference-anchor workflows.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Creating recurring protagonists, hosts, mascots, products, or locations that MUST look identical across multiple AI images, storyboards, or video shots.",
+        "Building master Character Reference Plates, Expression Sheets, and Environment Anchor Plates before launching I2V generation."
+      ],
+      "when_not_to_use": [
+        "Developing internal character psychology, backstory, and plot arcs first (use 08-storytelling/character-development)."
+      ],
+      "purpose": "Eliminate AI identity drift (changing faces, shifting clothes, morphing hairstyles/props) by locking visual identity BEFORE rendering scene shots.",
+      "decision_rules": [
+        {
+          "if": "A character appears in >=2 images or video shots",
+          "then": "BUILD MASTER IDENTITY PACK FIRST before scene shots: (1) Immutable CHAR_ID Text Token Block (exact age, face geometry, brow/eye/nose/skin tone, specific hairstyle, 1-2 memorable anchors), (2) Clean Neutral Turnaround Reference Sheet, (3) Key Expression Sheet."
+        },
+        {
+          "if": "Generating a Master Turnaround Sheet (Front / 3-Quarter / Side / Back) for reference locking (IP-Adapter, Kontext, Omni-Ref, FaceID, LoRA, I2V)",
+          "then": "Use flat even studio lighting, plain neutral mid-gray #808080 background, neutral expression, unobstructed clothing, and zero dramatic colored tinting."
+        },
+        {
+          "if": "Giving a character memorable visual continuity hooks",
+          "then": "Lock 2-3 unmistakable, easy-for-AI-to-hold VISUAL ANCHORS (distinct scarf/jacket color, silhouette hairstyle, round brass glasses, subtle scar)—avoid tiny intricate micro-plaid patterns that flicker across renders."
+        },
+        {
+          "if": "Same character enters a new shot with different lighting, pose, or emotion",
+          "then": "Keep verbatim CHAR_ID Token Block + Master Reference Image LOCKED and modify ONLY Pose, Expression, Environment, and Lighting slots."
+        }
+      ],
+      "workflow": [
+        "1. Author Immutable CHAR_ID Token Block: Crisp 35-55 word physical & wardrobe descriptor using concrete geometry.",
+        "2. Generate Hero Portrait Anchor: Crisp neutral front-3/4 portrait under clean even light; pass Image QA strictly.",
+        "3. Build Turnaround & Expression Sheets: Generate matching Front / 3-Quarter / Side / Back turnaround + 4 core expressions on neutral gray using Hero Portrait reference.",
+        "4. Lock Hero Props & Location Plates: Generate 1 wide + 1 reverse establishing plate per recurring location plus isolated prop plates.",
+        "5. Register in Master Visual Bible with deterministic IDs (assets/CHAR_01_turnaround_v1.png)."
+      ],
+      "output_contract": {
+        "identity_lock_pack": [
+          "Immutable CHAR_ID Text Token Block (verbatim reuse string)",
+          "Master Turnaround Sheet Prompt (Front / 3-Quarter / Side / Back on neutral gray)",
+          "Expression Sheet Prompt (4 core emotions)",
+          "Recurring Prop & Environment Anchor Plate Prompts + Asset Naming Map"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Character face drifts slightly on distant wide shots or side profiles",
+          "action": "Anchor wide shots to Full-Body Turnaround Sheet for silhouette/wardrobe lock, use Face-Reference/Inpaint with Hero Portrait on medium/close-ups, and avoid unreferenced back-to-front reveals."
+        }
+      ],
+      "anti_patterns": [
+        "Re-describing the character with shifting synonyms across prompts ('green coat' vs 'olive parka').",
+        "Using a heavily neon-lit shadowed shot as primary reference plate (causes color bleed into daylight scenes).",
+        "Putting tiny intricate patterns or complex jewelry text on recurring characters.",
+        "Skipping master turnaround plates and hoping text alone keeps a face identical across 20 shots."
+      ],
+      "worked_example": {
+        "scenario": "Immutable CHAR_01 Token Block + Turnaround Prompt for an investigative journalist.",
+        "pack": [
+          "CHAR_01_TOKEN: '30-year-old Bangladeshi woman with warm medium-brown skin, oval face, defined dark eyebrows, expressive dark brown eyes, shoulder-length wavy black hair tied loosely back with a few stray strands, small silver stud earrings, wearing a crisp dark terracotta cotton kurta under a tailored charcoal linen blazer and carrying a worn tan leather satchel.'",
+          "Turnaround Prompt: 'Character model turnaround sheet showing three full-body views (front view, three-quarter view, side profile) of [CHAR_01_TOKEN], relaxed neutral posture, neutral expression, flat even soft studio lighting, seamless neutral mid-gray background, sharp photographic focus, identical clothing across all three views, 16:9.'"
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Registering locked character/prop/location plates into full video continuity bible",
+          "load_skill": "visual-bible-and-continuity-lock"
+        },
+        {
+          "condition": "Animating locked still keyframes into motion cleanly via I2V",
+          "load_skill": "image-to-video-and-keyframe-animation"
+        },
+        {
+          "condition": "Repairing minor face or wardrobe drift via surgical inpainting",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
+        }
+      ],
+      "verification_checklist": [
+        "Character traits and wardrobe are locked in one verbatim reusable Token Block.",
+        "Master turnaround sheet uses flat neutral lighting on neutral gray background.",
+        "2-3 clear visual anchors exist without flicker-prone micro-patterns.",
+        "Recurring props and location plates carry deterministic asset IDs."
+      ]
+    },
+    {
+      "id": "cinematic-camera-movement-and-blocking",
+      "name": "Cinematic Camera Movement, Blocking & Axis Continuity",
+      "description": "Direct purposeful camera movement, 3D spatial blocking, parallax depth, eyeline matches, and 180-degree axis rules tailored for both real cinematography and stable, morph-free AI video generation.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Choosing exact camera movements, lens dynamics, and character/subject spatial blocking for every shot in a storyboard or AI video prompt.",
+        "Fixing dizzy, erratic, disorienting, or static-boring AI video camera behavior."
+      ],
+      "when_not_to_use": [
+        "Static single-frame still optics with zero movement (use photorealism-optics-and-studio-lighting)."
+      ],
+      "purpose": "Make every camera movement serve an unmistakable emotional purpose while obeying spatial continuity (180-degree rule, eyelines) and staying within AI video models' clean motion physics.",
+      "decision_rules": [
+        {
+          "if": "Specifying camera motion inside a 4-to-5 second AI video shot",
+          "then": "Enforce the **One-Motivated-Move Rule**: pick ONLY ONE clean camera motion per clip (e.g., slow dolly push-in OR smooth lateral truck left OR locked tripod)—NEVER stack 3 simultaneous moves ('zoom in while orbiting 360 and tilting up with handheld shake'), which triggers warping and melted backgrounds."
+        },
+        {
+          "if": "Matching camera move to exact emotional subtext",
+          "then": "Use deliberate film grammar: Slow Push-In = rising intimacy/realization/dread; Slow Pull-Back = isolation/scale reveal; Lateral Tracking = momentum/journey with strong foreground parallax; Locked Static Tripod = observational tension/comedy/quiet power; Subtle Handheld = documentary urgency; Slow Tilt/Crane Up = awe/reveal."
+        },
+        {
+          "if": "Cutting between two characters in dialogue or a chase across consecutive shots",
+          "then": "Enforce the **180-Degree Axis & Eyeline Match**: keep Character A consistently looking left-to-right and Character B right-to-left across reverse angles, and keep movement direction consistent (left->right) across cuts unless a visible neutral bridge shot resets the axis."
+        },
+        {
+          "if": "Creating dramatic cinematic depth during lateral or dolly movement",
+          "then": "Place a clear FOREGROUND element (doorframe, misty leaves, railing, shoulder silhouette) closer to the lens so genuine 3D parallax sells real physical camera movement."
+        }
+      ],
+      "workflow": [
+        "1. Assign Emotional Motivation: State WHY the camera moves (or deliberately stays still) on each shot.",
+        "2. Lock Spatial Blocking & Axis: Sketch subject positions, facing direction (L->R / R->L), eyeline height, and foreground/background depth planes.",
+        "3. Pick 1 Clean Camera Trajectory + Speed: Specify direction, speed ('very slow', 'steady medium'), and lens stability ('smooth gimbal/dolly' vs 'subtle handheld micro-sway').",
+        "4. Check Cross-Cut Continuity: Verify incoming and outgoing motion directions, eyelines, and focal-length transitions feel seamless across cuts.",
+        "5. Translate to Prompt-Safe Language: Convert technical direction into concrete motion phrases AI video generators interpret accurately."
+      ],
+      "output_contract": {
+        "camera_blocking_spec": [
+          "Shot ID & Emotional Intent of Motion",
+          "Exact Single Camera Move + Speed + Stability Cue",
+          "Spatial Blocking & 180-Degree Screen Direction (`L->R` / `R->L` / Center)",
+          "Foreground Parallax Anchor & Eyeline Continuity Note"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "AI video model ignores subtle dolly move or hallucinates wild spinning camera orbits",
+          "action": "Switch to explicit camera-control sliders/parameters if supported, simplify prompt motion to 'locked tripod with subtle subject motion' (or use First-Frame + Last-Frame zoomed keyframe interpolation for rock-solid push-ins)."
+        }
+      ],
+      "anti_patterns": [
+        "Stacking pan + tilt + orbit + zoom inside one 4-second clip.",
+        "Crossing the 180-degree line randomly so characters appear to look the same direction instead of at each other.",
+        "Using frantic unmotivated drone orbits on quiet intimate emotional scenes.",
+        "Prompting ambiguous camera terms ('cool dynamic cinematic camera movement') that cause random AI swooping."
+      ],
+      "worked_example": {
+        "scenario": "2-shot dialogue reverse cut obeying 180-degree axis and foreground parallax.",
+        "shots": [
+          "S03-SH01 (4s): Medium close-up over Character B's blurred right shoulder (foreground parallax); Character A positioned left-third facing screen-right; very slow smooth dolly push-in on A's face as she hesitates.",
+          "S03-SH02 (4s): Matching reverse MCU over Character A's blurred left shoulder; Character B positioned right-third facing screen-left; locked static tripod holding B's cold stare."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Compiling camera moves into full temporal video prompts",
+          "load_skill": "cinematic-video-prompt-compiler"
+        },
+        {
+          "condition": "Controlling complex action and avoiding AI motion-physics glitches",
+          "load_skill": "motion-action-and-physics-control"
+        },
+        {
+          "condition": "Laying out full scene shot progression",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
+        }
+      ],
+      "verification_checklist": [
+        "Each 4-5s shot uses at most ONE clear, emotionally motivated camera movement.",
+        "Screen direction (180-degree axis) and eyelines hold cleanly across cuts.",
+        "Foreground/midground/background depth layers support real parallax where camera moves.",
+        "Camera instructions use unambiguous concrete phrasing (no vague 'epic dynamic camera')."
+      ]
+    },
+    {
       "id": "cinematic-lighting-color-and-atmosphere",
       "name": "Cinematic Lighting, Color Scripts & Atmospheric Depth",
       "description": "Design scene-by-scene film color scripts, physically motivated flicker-free lighting, and living atmospheric depth (mist, dust motes, rain, practical glow) that make AI video sequences feel like theatrical cinema.",
@@ -89,182 +263,6 @@
         "Every scene locks consistent motivated light direction, contrast, and steady exposure.",
         "Subtle living atmospheric elements add natural realism without washing out faces.",
         "Highlights and shadows preserve clean headroom for post-production color matching."
-      ]
-    },
-    {
-      "id": "image-composition-framing-and-style-direction",
-      "name": "Image Composition, Aspect Framing & Visual Style Direction",
-      "description": "Direct intentional frame geometry, aspect-ratio-native compositions (16:9, 9:16, 1:1, 4:5), purposeful negative space for thumbnails/posters, and era/genre-accurate art direction with zero visual drift.",
-      "category": "15-ai-image-video",
-      "license": "MIT",
-      "when_to_use": [
-        "Composing cinema keyframes, YouTube thumbnails, vertical Shorts/Reels stills, posters, illustrations, historical scenes, or stylized 2D/3D art.",
-        "Locking a cohesive visual art style across an entire series of images or an AI video project."
-      ],
-      "when_not_to_use": [
-        "Camera motion trajectories over time (use cinematic-camera-movement-and-blocking) or localized hand/face repair (use image-editing-inpainting-upscaling-and-restoration)."
-      ],
-      "purpose": "Ensure every generated image has gallery-grade visual flow, clean subject separation, platform-safe framing, and rock-solid artistic style consistency.",
-      "decision_rules": [
-        {
-          "if": "Target is a YouTube Thumbnail, Poster, or Banner needing overlaid text",
-          "then": "Compose for NEGATIVE SPACE upfront ('subject on right third facing left, clean dark uncluttered negative space across upper-left third for typography, bottom-right clear for timestamp')."
-        },
-        {
-          "if": "Generating vertical 9:16 stills for Shorts/Reels vs horizontal 16:9 cinema",
-          "then": "Compose NATIVELY for exact aspect ratio: 9:16 uses vertical depth and keeps bottom 22% + right 15% free of faces/text for UI overlays; 16:9 uses horizontal leading lines and clean rule-of-thirds headroom."
-        },
-        {
-          "if": "Directing a Historical, Period, or Cultural scene (e.g., 18th-century Bengal, 1940s Dhaka)",
-          "then": "Specify period-accurate materials, architecture, clothing cuts, and light sources (oil lamps/daylight)—explicitly forbid modern anachronisms (wristwatches, plastic bottles, LED bulbs, concrete utility poles)."
-        },
-        {
-          "if": "Locking a consistent visual style across 10-30 images in one project",
-          "then": "Define ONE immutable STYLE_LOCK phrase (Medium + Palette + Texture + Light Rule, <=25 words) and append it verbatim to every prompt without swapping synonyms."
-        }
-      ],
-      "workflow": [
-        "1. Lock Aspect Ratio & Safe Zones: Confirm 16:9 / 9:16 / 1:1 / 4:5 and reserve clean zones for UI overlays or text.",
-        "2. Choose Deliberate Composition Geometry: Rule of Thirds, Centered Symmetry, Leading Lines, Foreground Depth Framing, Low/High/Dutch angle.",
-        "3. Enforce Figure-Ground Separation: Separate subject via luminance contrast, color contrast, rim light, or optical blur.",
-        "4. Lock Art Style & Era Rules: Pick exact aesthetic + period authenticity guardrails.",
-        "5. Run 1-Second Squint Test: Confirm the eye hits the focal hero immediately and reads the mood effortlessly."
-      ],
-      "output_contract": {
-        "art_direction_block": [
-          "Aspect Ratio, Safe Zones & Negative-Space Placement",
-          "Composition Geometry & Camera Angle Rationale",
-          "Immutable STYLE_LOCK Phrase (verbatim reuse string)",
-          "Period / Cultural Authenticity & Anachronism Guardrails"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "Subject blends confusingly into a cluttered background",
-          "action": "Add rim-light separation, lower background contrast/saturation ('softly blurred muted background'), and simplify background elements to 1-2 clean planes."
-        }
-      ],
-      "anti_patterns": [
-        "Defaulting to flat centered passport-photo framing on every image.",
-        "Generating a tight 16:9 landscape and brutally chopping faces to force 9:16.",
-        "Swapping style adjectives randomly mid-project ('oil painting' -> '3D render' -> 'concept art').",
-        "Letting modern LED signs, plastic cups, or watches sneak into historical scenes."
-      ],
-      "worked_example": {
-        "scenario": "Immutable STYLE_LOCK + Composition for a 9:16 animated historical Reels series.",
-        "spec": "9:16 vertical, subject in upper-middle 55%, darker quiet bottom 25% for Bangla captions. Low-angle framed through misty bamboo archways toward an antique wooden boat. STYLE_LOCK: 'hand-painted watercolor and fine ink linework animation still, warm sepia-gold highlights and deep river indigo shadows, visible cold-press paper grain, gentle poetic realism'."
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Adding detailed thumbnail/poster typography layout rules",
-          "load_skill": "graphic-design"
-        },
-        {
-          "condition": "Compiling complete 8-slot image generation prompts",
-          "load_skill": "ai-image-prompt-engineering"
-        },
-        {
-          "condition": "Locking repeatable character/environment sheets across shots",
-          "load_skill": "character-sheet-and-visual-identity-lock"
-        }
-      ],
-      "verification_checklist": [
-        "Composition is engineered natively for the target aspect ratio and safe zones.",
-        "Intentional framing geometry and figure-ground contrast direct the eye in <1 second.",
-        "One concise immutable STYLE_LOCK phrase enforces series-wide consistency.",
-        "Historical/cultural scenes include explicit era-accuracy and anti-anachronism cues."
-      ]
-    },
-    {
-      "id": "image-editing-inpainting-upscaling-and-restoration",
-      "name": "Precision Image Inpainting, Outpainting & 4K Upscaling",
-      "description": "Salvage and perfect 90%-great AI images surgically without losing composition—fixing broken hands/eyes/text via feathered inpainting, expanding 16:9 <-> 9:16 via outpainting, matching relighting, and clean 4K upscaling.",
-      "category": "15-ai-image-video",
-      "license": "MIT",
-      "when_to_use": [
-        "Fixing localized flaws (6 fingers, warped eyes, extra limb, garbled sign text, unwanted prop) inside an otherwise great generated image.",
-        "Extending aspect ratio (16:9 <-> 9:16 outpainting), swapping backgrounds cleanly, or upscaling stills to 2K/4K for thumbnails, print, or I2V keyframes."
-      ],
-      "when_not_to_use": [
-        "When >50% of the image has broken composition, wrong angle, or wrong lighting (regenerate cleanly via ai-image-prompt-engineering)."
-      ],
-      "purpose": "Save 80% of generation credits and keep winning compositions via surgical local fixes, seamless framing extensions, and detail-preserving upscaling.",
-      "decision_rules": [
-        {
-          "if": "An image has great lighting, framing, and identity EXCEPT 1-2 localized flaws",
-          "then": "NEVER re-roll the whole image blindly—apply SURGICAL INPAINTING masking the defect + 15-20% feathered border so skin/light/grain blends seamlessly."
-        },
-        {
-          "if": "Choosing denoising/edit strength for Inpainting",
-          "then": "Minor texture/eye polish = low-medium (0.30-0.45); deformed fingers, prop swap, or object removal = medium-high (0.60-0.80) with a local prompt describing ONLY the masked area + matching light/grain."
-        },
-        {
-          "if": "Fixing garbled text on a thumbnail, poster, or clean sign (especially Bangla)",
-          "then": "Inpaint the surface CLEAN/BLANK first and overlay razor-sharp vector typography in Figma/Canva/Photoshop/Pillow."
-        },
-        {
-          "if": "Outpainting 16:9 <-> 9:16 or expanding framing",
-          "then": "Expand in moderate steps (<=35-45% canvas extension per pass) preserving horizon line, perspective, and light direction."
-        },
-        {
-          "if": "Upscaling a finished hero image or keyframe to 2K/4K",
-          "then": "Use low creative denoise (<=0.20-0.30) so locked faces never morph into strangers and edges avoid over-sharpened halos."
-        }
-      ],
-      "workflow": [
-        "1. Triage Edit vs Regenerate: Confirm core framing/identity is >=80% strong.",
-        "2. Isolate & Mask Cleanly: Cover defect + 15-20% context (include cast shadows when removing/adding objects!).",
-        "3. Prompt Locally with Global Cohesion: Describe ONLY the target replacement echoing original light direction, color temperature, depth blur, and grain.",
-        "4. Fix Text & Relighting Separately: Clean blank-inpaint + vector text overlay for razor-sharp typography.",
-        "5. Final Clean Upscale & 100% Zoom Check: Upscale at low drift, inspect eyes/hands/edges at 100% zoom, save _APPROVED master plate."
-      ],
-      "output_contract": {
-        "image_repair_plan": [
-          "Edit vs Regenerate Verdict",
-          "Exact Mask Regions & Feather/Strength Guidance",
-          "Targeted Local Inpaint/Outpaint Prompts (matching light + grain)",
-          "Upscale & Post-Overlay Plan + 100% Zoom Verification"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "Inpainting a mangled hand fails twice due to awkward overlapping fingers",
-          "action": "Simplify the pose inside the mask (relaxed flat hand or simple prop grip) OR crop tighter above the wrist if composition improves."
-        }
-      ],
-      "anti_patterns": [
-        "Re-rolling an entire prompt 15 times because one finger glitched on a brilliant shot.",
-        "Masking an object tightly while leaving its cast shadow floating behind on the floor.",
-        "Pasting the full 120-word scene prompt into a tiny hand-inpaint box (spawns mini faces inside the hand!).",
-        "Cranking upscaler creative denoise to 0.70 and morphing the locked protagonist's face."
-      ],
-      "worked_example": {
-        "scenario": "Repairing a 95%-perfect historical weaver keyframe with 6 fingers and a stray modern bottle.",
-        "steps": [
-          "Pass 1: Mask bottle + cast shadow + 20% clay floor -> Local prompt: 'plain sun-dried mud floor with scattered cotton fibers, soft warm shadow, matching 35mm grain' (0.75).",
-          "Pass 2: Mask left hand + thread -> Local prompt: 'weathered elderly Bengali left hand with natural five fingers gently pinching fine white thread, warm left sunlight, shallow DOF' (0.65).",
-          "Pass 3: Clean 2x upscale at denoise 0.20 -> verify 5 fingers & face at 100% zoom."
-        ]
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Running the full 7-point defect check before and after repair",
-          "load_skill": "image-quality-audit-and-regeneration-recovery"
-        },
-        {
-          "condition": "Adding crisp vector typography on blank-inpainted thumbnails",
-          "load_skill": "graphic-design"
-        },
-        {
-          "condition": "Animating the perfected upscaled still into video",
-          "load_skill": "image-to-video-and-keyframe-animation"
-        }
-      ],
-      "verification_checklist": [
-        "Inpaint/outpaint masks include sufficient feathered context and associated shadows.",
-        "Local prompts match global light direction, color temp, blur, and grain.",
-        "Critical text (especially Bangla) is verified crisp or overlaid as vector.",
-        "Upscaled 2K/4K output checked at 100% zoom with zero face drift or seam lines."
       ]
     }
   ]
