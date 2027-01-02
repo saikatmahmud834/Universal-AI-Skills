@@ -146,6 +146,11 @@ jobs:
           print("\nVALIDATION PASSED")
           PY
 
+      - name: Verify JSON skill sync (no drift)
+        run: |
+          python scripts/sync_json_skills.py
+          git diff --exit-code
+
       - name: Scan for exposed secrets
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:

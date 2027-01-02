@@ -72,7 +72,7 @@ Before using or redistributing it:
 
 ## Project Status
 
-The repository contains 14 skill domains. The exact number of valid, indexed, and fully verified skills must be established by the library-wide audit. See `AI-HANDOFF.md` for phase history and remaining work.
+The repository contains 15 skill domains. The exact number of valid, indexed, and fully verified skills must be established by the library-wide audit. See `AI-HANDOFF.md` for phase history and remaining work.
 ## Current Library Status (2026-12-27)
 
 - **Total Verified Skills:** 158 (148 preserved + 10 new clean-room skills)
@@ -80,3 +80,9 @@ The repository contains 14 skill domains. The exact number of valid, indexed, an
 - **Rejected / Excluded Proposals:** 6 (including `mksglu/context-mode` due to ELv2)
 - **Format & Safety:** Pure Markdown additions, zero upstream scripts/hooks/fonts/images imported, mobile/Termux-compatible
 - **Provenance & Licensing:** See `SOURCES.md` and per-skill `SOURCE.md` sidecars inside each newly added skill directory
+
+## V2 JSON Architecture & AI Image/Video Suite
+- **195 Skills across 15 Domains** (162 upgraded core skills + 33 new AI Image & Cinematic Video skills in `15-ai-image-video/`).
+- **Dual-Format Single Source of Truth:** Every skill is authored in strict RFC-8259 `skill.json` (with `decision_rules`, `failure_recovery`, `worked_example`, and `auto_switch_triggers`) and deterministically synced via `python3 scripts/sync_json_skills.py` to `SKILL.md` + `<= 23 KB` Zero-Truncation JSON bundles (`bundles-json/`).
+- **Web AI Master Prompt (JSON Zero-Truncation + Auto Skill-Switching):** Use `WEB-AI-JSON-PROMPT.md` or `QUICK-PROMPT.md`.
+- **Updatable AI Model Registry:** `15-ai-image-video/tool-registry.md` (single reference file for image/video model profiles).
