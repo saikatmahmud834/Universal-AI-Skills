@@ -1,0 +1,369 @@
+{
+  "bundle": "14-templates-part1.json",
+  "category": "14-templates",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "ai-handoff-template",
+      "name": "Reusable AI Session Handoff Template",
+      "description": "Ready-to-fill structured template for transferring active AI/coding/research sessions cleanly across chats, agents, or teammates with verified/unverified tags, dirty files, dead-ends, and exact first next action.",
+      "category": "14-templates",
+      "license": "MIT",
+      "when_to_use": [
+        "Generating a standardized copy-paste handoff document when pausing a session, switching AI tools, or handing work to another engineer/agent."
+      ],
+      "when_not_to_use": [
+        "Learning handoff judgment rules deeply (pair with 01-core-ai/handoff) or kicking off a brand-new unstarted plan (use project-planning-template)."
+      ],
+      "purpose": "Provide one crisp, zero-bloat, fill-in-the-blank handoff schema that enforces epistemic honesty (`[Verified]` vs `[Unverified]`), preserves exact paths/SHAs, and prevents repeated dead-ends.",
+      "decision_rules": [
+        {
+          "if": "Filling ANY section of this template",
+          "then": "Delete unused placeholder hints, NEVER leave empty vague 'TBD' on critical branch/file/next-action fields, and scrub all secrets/tokens."
+        },
+        {
+          "if": "A test or file check was NOT freshly observed before handoff",
+          "then": "Tag it strictly `[Unverified]` or `NOT RUN`—never upgrade memory to `[Verified]`."
+        }
+      ],
+      "workflow": [
+        "1. Copy exact template schema below.",
+        "2. Populate verified live state (Branch, HEAD, Files, Checks, Dead-Ends).",
+        "3. Tag every claim `[Verified]`, `[Inferred]`, or `[Unverified]`.",
+        "4. Verify First Next Action is immediately executable and zero secrets remain."
+      ],
+      "output_contract": {
+        "template_markdown": [
+          "# AI Session Handoff — <Task / Feature>",
+          "- **Date (UTC):** YYYY-MM-DD HH:MM | **Repo / Branch / HEAD:** `<repo>` | `<branch>` | `<sha>`",
+          "- **Objective (1 line):** <exact measurable goal>",
+          "- **Completed [Verified]:** <exact files/outputs confirmed>",
+          "- **In-Progress / Dirty Files:** <path — complete or mid-edit>",
+          "- **Locked Decisions & Dead-Ends NOT to Repeat:** <key choices + failed paths>",
+          "- **Verification Status:** `<cmd>` -> PASS | FAIL | NOT RUN | BLOCKED (<reason>)",
+          "- **Open Blockers / Risks:** <list or None>",
+          "- **Exact First Next Action:** <exact file/skill/command to execute on resume>"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Chat-only Web AI session has no git repo/SHA",
+          "action": "Replace Repo/Branch/HEAD cleanly with `Session Scope & Loaded Bundles` while keeping every other field intact."
+        }
+      ],
+      "anti_patterns": [
+        "Leaving raw placeholder brackets or vague 'almost done' statements.",
+        "Omitting dirty uncommitted files or failed attempts.",
+        "Pasting API keys, cookies, or private credentials into the template."
+      ],
+      "worked_example": {
+        "scenario": "Mid-upgrade handoff at 180/195 skills.",
+        "filled": "Repo/Branch/HEAD: Universal-AI-Skills | upgrade/json-v2-suite | 20ae70a | Completed [Verified]: 180/195 skill.json synced & pushed | Next Action: Apply final 15 skills (13-productivity 5 + 14-templates 10) and run `python3 scripts/sync_json_skills.py`."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying full session-handoff discipline and edge rules",
+          "load_skill": "handoff"
+        },
+        {
+          "condition": "Running final claim-to-evidence verification",
+          "load_skill": "verification"
+        }
+      ],
+      "verification_checklist": [
+        "All template placeholders replaced with real verified facts (or explicit NOT RUN/None).",
+        "Every factual claim tagged Verified/Inferred/Unverified.",
+        "First Next Action is immediately executable.",
+        "Zero secrets or credentials included."
+      ]
+    },
+    {
+      "id": "decision-record-template",
+      "name": "Reusable Architecture & Decision Record (ADR) Template",
+      "description": "Concise, durable ADR/Decision Record template capturing context, constraints, >=2 compared alternatives, chosen decision, consequences, and revisit triggers for version-controlled engineering or business decisions.",
+      "category": "14-templates",
+      "license": "MIT",
+      "when_to_use": [
+        "Recording an irreversible or high-impact technical, product, security, or operational decision permanently in `docs/adr/NNNN-slug.md`."
+      ],
+      "when_not_to_use": [
+        "Trivial reversible choices or deep tradeoff exploration prior to deciding (use reasoning or architecture first)."
+      ],
+      "purpose": "Preserve the exact 'WHY' behind important decisions so future teammates and AI agents never waste weeks re-debating settled choices or repeating rejected mistakes.",
+      "decision_rules": [
+        {
+          "if": "Populating an ADR",
+          "then": "Keep it <=1 page, record at least 2 real alternatives with honest pros/cons, state both positive AND negative consequences candidly, and lock explicit Status (`Proposed | Accepted | Superseded by ADR-XXXX`)."
+        },
+        {
+          "if": "A past Accepted ADR is later reversed",
+          "then": "NEVER silently edit history—mark the old file `Superseded by ADR-NNNN` and create a new numbered ADR explaining what new evidence triggered the change."
+        }
+      ],
+      "workflow": [
+        "1. Assign next sequential ID (`ADR-0001-<slug>.md`) and Status.",
+        "2. Fill Context, Constraints & Driving Forces factually.",
+        "3. Record Decision + Rationale + Alternatives Rejected (fairly).",
+        "4. State Positive/Negative Consequences, Security/Migration Impacts & Revisit Trigger."
+      ],
+      "output_contract": {
+        "template_markdown": [
+          "# ADR-NNNN: <Short Decision Title>",
+          "- **Date:** YYYY-MM-DD | **Status:** Proposed / Accepted / Superseded by ADR-XXXX | **Owner:** <Name>",
+          "## Context & Constraints: <facts, requirements, hard limits>",
+          "## Decision: <1-3 crisp sentences stating what we will do>",
+          "## Alternatives Considered: Option A (pros/cons/why rejected) | Option B (pros/cons/why rejected)",
+          "## Consequences: Positive (+) | Trade-offs & Negative (-) | Risks & Mitigations",
+          "## Verification & Revisit Trigger: <how we confirm success + exact condition to reopen>"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Decision has major open unknowns blocking acceptance",
+          "action": "Save with Status `Proposed`, list exact blocking questions + spike owner, and freeze as `Accepted` only once resolved."
+        }
+      ],
+      "anti_patterns": [
+        "Writing post-hoc PR fluff pretending the chosen option has zero downsides.",
+        "Omitting rejected alternatives so future devs propose them all over again.",
+        "Silently overwriting old Accepted ADRs instead of superseding cleanly."
+      ],
+      "worked_example": {
+        "scenario": "ADR-0001: Dual-Sync JSON Single Source of Truth.",
+        "filled": "Status: Accepted | Context: CI quality.yml mandates SKILL.md YAML frontmatter while Web AIs need <=23KB JSON bundles. Decision: Author skill.json as SSoT and generate SKILL.md + bundles-json via scripts/sync_json_skills.py. Tradeoff: Requires running sync script before commit. Revisit: Only if CI & CLI tools natively adopt JSON."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Evaluating deeper architectural options before freezing ADR",
+          "load_skill": "architecture"
+        },
+        {
+          "condition": "Managing ADR lifecycle and repo docs",
+          "load_skill": "documentation-and-adrs"
+        }
+      ],
+      "verification_checklist": [
+        "Status, date, owner, and factual constraints recorded.",
+        "At least 2 realistic alternatives evaluated honestly.",
+        "Both positive gains and negative trade-offs documented.",
+        "Clear revisit trigger included; old ADRs superseded rather than overwritten."
+      ]
+    },
+    {
+      "id": "documentation-template",
+      "name": "Reusable Diataxis Documentation Template Pack",
+      "description": "Ready-to-fill Markdown templates for Quickstarts/How-To Guides, Reference Pages, Runbooks, and READMEs ensuring verified prerequisites, exact commands, expected outputs, and troubleshooting.",
+      "category": "14-templates",
+      "license": "MIT",
+      "when_to_use": [
+        "Spinning up consistent READMEs, setup quickstarts, operational runbooks, or feature guides across repositories."
+      ],
+      "when_not_to_use": [
+        "Formal normative API/RFC specs (use technical-spec-template) or long analytical reports (use report-template)."
+      ],
+      "purpose": "Standardize documentation structure so users and operators get verified prerequisites, exact copy-paste steps, expected output checkpoints, and fast troubleshooting every time.",
+      "decision_rules": [
+        {
+          "if": "Selecting a doc skeleton from this pack",
+          "then": "Pick strictly ONE matching template: (A) Quickstart / How-To Guide, (B) Operational Runbook, or (C) Project README—trim unused sections instead of leaving empty stubs."
+        },
+        {
+          "if": "Filling commands, paths, or UI labels",
+          "then": "Verify against real live configs/files or explicitly tag `[VERIFY LOCALLY]`—zero invented flags."
+        }
+      ],
+      "workflow": [
+        "1. Select matching template (Quickstart | Runbook | README).",
+        "2. Fill Goal, Prerequisites, Verified Steps & Expected Output Checkpoints.",
+        "3. Add Top 2-3 Real Troubleshooting Fixes + Support/Ownership Links.",
+        "4. Delete all unused placeholder lines and verify Markdown/links."
+      ],
+      "output_contract": {
+        "quickstart_template": [
+          "# <Task / Guide Title>",
+          "**Goal:** <1 sentence outcome> | **Last Verified:** YYYY-MM-DD",
+          "## Prerequisites: <exact OS/tool versions & permissions>",
+          "## Steps: 1. <Action + exact cmd> -> Expected Output: `<snippet>`",
+          "## Verification: <how to confirm complete success>",
+          "## Troubleshooting: - **Error:** `<msg>` -> **Fix:** `<exact action>`",
+          "## Related Links: <next guide / reference>"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Doc grows beyond 1,000 words mixing concepts and setup steps",
+          "action": "Keep the Quickstart focused on steps only and link conceptual background to a separate Explanation page."
+        }
+      ],
+      "anti_patterns": [
+        "Leaving empty 'Coming soon' template headings in published docs.",
+        "Omitting prerequisites or expected outputs.",
+        "Including unverified guessed CLI flags or hardcoded private URLs/secrets."
+      ],
+      "worked_example": {
+        "scenario": "Filled Termux Skill Sync Quickstart.",
+        "filled": "Goal: Sync all skill.json -> SKILL.md + <=23KB JSON bundles. Prereqs: Termux + `pkg install python git`. Step 1: `python3 scripts/sync_json_skills.py` -> Expected: `SYNC PASSED`. Troubleshooting: `ValueError: exceeds 23000 bytes` -> trim oversized skill JSON."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying full Diataxis clarity and editing craft",
+          "load_skill": "documentation-writing"
+        },
+        {
+          "condition": "Writing strict API/schema specs",
+          "load_skill": "technical-spec-template"
+        }
+      ],
+      "verification_checklist": [
+        "Matched single clear doc mode (Quickstart / Runbook / README).",
+        "Exact prerequisites, verified commands, and expected outputs filled.",
+        "Top troubleshooting errors included; zero empty placeholder stubs.",
+        "Zero secrets or fabricated flags."
+      ]
+    },
+    {
+      "id": "meeting-notes-template",
+      "name": "Reusable Action-First Meeting Notes Template",
+      "description": "Concise, decision-focused meeting agenda and recap template capturing objective, locked decisions, single-owner action items with due dates, and parked tangents—zero raw transcript bloat.",
+      "category": "14-templates",
+      "license": "MIT",
+      "when_to_use": [
+        "Preparing a crisp pre-meeting agenda or capturing high-signal meeting notes and follow-up recaps immediately after a call."
+      ],
+      "when_not_to_use": [
+        "Deciding whether a meeting should be canceled/async or coaching facilitation (use meeting-communication-efficiency)."
+      ],
+      "purpose": "Guarantee every meeting leaves an unmistakable 1-page record of WHAT WAS DECIDED and WHO OWES WHAT BY WHEN.",
+      "decision_rules": [
+        {
+          "if": "Recording action items in this template",
+          "then": "Every single row MUST have 1 named Owner, 1 concrete Verb Deliverable, and 1 exact Due Date—reject vague 'Team will look into X soon'."
+        },
+        {
+          "if": "Summarizing discussion points",
+          "then": "Capture ONLY decisions, rationale, blockers, and open questions (<=1 line per bullet)—NEVER transcribe meandering banter verbatim."
+        }
+      ],
+      "workflow": [
+        "1. Fill Pre-Meeting Header (Goal, Attendees, Timed Agenda, Pre-Read link).",
+        "2. Capture Decisions, Key Blockers & Parking Lot live.",
+        "3. Read back Action Items table in final 5 minutes.",
+        "4. Distribute clean 1-page recap immediately with zero placeholder clutter."
+      ],
+      "output_contract": {
+        "template_markdown": [
+          "# Meeting Notes: <Topic> — YYYY-MM-DD",
+          "- **Objective:** <1 line> | **Attendees:** <names> | **Facilitator:** <name>",
+          "## Decisions Locked: - [DECISION] <what + brief why>",
+          "## Action Items: | Owner | Action Deliverable | Due Date | Status |",
+          "## Key Context / Blockers: <<=5 crisp bullets>",
+          "## Parking Lot / Open Questions: <owner + follow-up venue>"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Messy raw transcript has unclear owners or unresolved debates",
+          "action": "Separate clear decisions from `[UNRESOLVED — NEEDS OWNER]` items and ask the organizer to assign owners before circulating."
+        }
+      ],
+      "anti_patterns": [
+        "3-page play-by-play transcripts burying 2 actual decisions.",
+        "Action items with multiple owners ('Engineering/Design') or missing due dates.",
+        "Never sending the recap so attendees walk away with conflicting memories."
+      ],
+      "worked_example": {
+        "scenario": "Filled Release Sync Recap.",
+        "filled": "Decision: Ship v2.4 Thu 10:00 UTC pending Room migration test green. Actions: | Saikat | Run MigrationTest + post PASS log | Wed 18:00 UTC | Open | | Ops | Prepare Play Console 10% staged rollout | Thu 08:00 UTC | Open |."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Improving async-first meeting hygiene and facilitation",
+          "load_skill": "meeting-communication-efficiency"
+        },
+        {
+          "condition": "Sending a clean follow-up email recap",
+          "load_skill": "professional-email-writing"
+        }
+      ],
+      "verification_checklist": [
+        "Objective and locked decisions appear right at the top.",
+        "Every action item has 1 named owner, concrete verb, and exact date.",
+        "Tangents isolated in Parking Lot; zero raw transcript bloat.",
+        "Zero unreplaced template placeholders remain."
+      ]
+    },
+    {
+      "id": "project-planning-template",
+      "name": "Reusable Vertical-Slice Project Plan Template",
+      "description": "Structured project planning template uniting objective, non-goals, locked assumptions, vertical milestones with owners and verify commands, RAID risk table, and rollback plan.",
+      "category": "14-templates",
+      "license": "MIT",
+      "when_to_use": [
+        "Drafting a clean `docs/PLAN.md` or project kickoff document for engineering, product, content, or cross-functional initiatives."
+      ],
+      "when_not_to_use": [
+        "Learning vertical-slicing strategy or critical-path methods (pair with 01-core-ai/planning or 10-business/project-management)."
+      ],
+      "purpose": "Turn goals into an executable, scannable plan with zero ambiguity on scope boundaries, verification checks, risks, and rollback.",
+      "decision_rules": [
+        {
+          "if": "Populating Milestones in this template",
+          "then": "Pair EVERY milestone with exact target files/deliverables, Owner, Dependency, and a runnable Verification Check—zero unverified horizontal 'do backend' lines."
+        },
+        {
+          "if": "Target dates or effort estimates are uncertain",
+          "then": "Enter explicit confidence ranges (e.g., `3-5 days [Estimate]`) plus key assumptions rather than fabricated precision."
+        }
+      ],
+      "workflow": [
+        "1. Fill Objective, Success Criteria & Explicit Non-Goals.",
+        "2. List Verified Constraints, Base State & Locked Decisions.",
+        "3. Populate Ordered Vertical Milestones (M1..Mn) with Files + Verify Checks.",
+        "4. Fill RAID Risk Table (Risk | Impact | Mitigation | Owner) + Rollback & Approval Gates."
+      ],
+      "output_contract": {
+        "template_markdown": [
+          "# Project Plan: <Name>",
+          "- **Owner:** <name> | **Date:** YYYY-MM-DD | **Status:** Draft / Approved",
+          "## Objective & Success Criteria: <measurable outcome>",
+          "## Explicit Non-Goals (Out of Scope): <bullet list>",
+          "## Ordered Vertical Milestones: | ID | Deliverable / Scope | Files/Assets | Verify Check | Owner | Target |",
+          "## Risks, Dependencies & Rollback: | Risk/Dep | Severity | Mitigation | Owner | + Rollback Command/Plan",
+          "## Approval Gates: <actions requiring explicit human sign-off>"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Plan exceeds 2 pages because scope is massive",
+          "action": "Split into Phase 1 MVP Plan (detailed milestones) + Phase 2 High-Level Backlog so active execution stays razor-sharp."
+        }
+      ],
+      "anti_patterns": [
+        "Omitting Non-Goals so scope silently doubles.",
+        "Milestones with zero verification commands or owners.",
+        "Leaving empty placeholder tables or guessing repo paths without checking."
+      ],
+      "worked_example": {
+        "scenario": "Filled Mini-Plan for Universal-AI-Skills V2.",
+        "filled": "Objective: Upgrade 162 skills + add 33 AI Image/Video skills in dual-sync JSON <=23KB. Non-Goals: Do not break existing SKILL.md CI. M1: sync_json_skills.py -> Verify: exits 0. M2-M9: Domain batches -> Verify: SYNC PASSED + push branch. M10: Update quality.yml + merge main. Rollback: keep main untouched until final CI passes."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying full vertical-slice planning strategy",
+          "load_skill": "planning"
+        },
+        {
+          "condition": "Freezing approved plan into a DoR-gated coding kickoff",
+          "load_skill": "project-planning-handoff"
+        }
+      ],
+      "verification_checklist": [
+        "Objective, measurable success criteria, and Non-Goals filled cleanly.",
+        "Every milestone is a vertical slice with an explicit verify check and owner.",
+        "Top risks, dependencies, approval gates, and rollback strategy populated.",
+        "Estimates/assumptions clearly tagged; zero empty template stubs."
+      ]
+    }
+  ]
+}

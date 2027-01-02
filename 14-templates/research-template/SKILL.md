@@ -1,72 +1,58 @@
 ---
-name: research-template
-description: "Structured research and fact-checking template covering research questions, methodology, source evaluation, evidence logs, findings, limitations, and citations. Use when conducting technical, market, academic, or general research."
+name: "research-template"
+description: "Structured research brief template enforcing clear research questions, primary-vs-secondary source ledgers, calibrated confidence ratings, counter-evidence, and explicit open unknowns."
+license: "MIT"
 ---
 
-# Research Template
+# Reusable Evidence-Tagged Research Dossier Template
 
 ## When to Use
-- Investigating a topic, tool, market, vulnerability, or technical decision.
-- Compiling source-backed answers with transparent confidence levels.
-- Fact-checking claims before publishing documentation or making recommendations.
+- Organizing deep research, competitive intelligence, documentary fact dossiers, or technical investigations into one reusable verified document.
 
-## Instructions for AI Assistants
-- Never invent citations, URLs, statistics, or publication dates.
-- Separate **verified facts**, **reasonable inferences**, and **open uncertainties**.
-- Record source quality (primary vs secondary) and recency.
-- Explicitly note conflicting evidence instead of hiding it.
+## When Not to Use
+- Executing search/verification methods themselves (pair with deep-research, fact-checking, or source-verification).
 
-## Template
+## Purpose
+Keep every research finding permanently linked to its dated primary origin, confidence level, counter-evidence, and remaining gaps so zero hallucinations creep into downstream writing or scripts.
 
-```markdown
-# Research Brief: [Topic]
+## Decision Rules
+- **If** Logging sources in the Evidence Table -> **Then** Classify every entry strictly as `Primary` vs `Secondary`, stamp exact publish/access date, and tag unreadable/paywalled links `[UNREADABLE]`—NEVER fabricate citations or DOIs.
+- **If** Summarizing uncertain or conflicting research -> **Then** Assign calibrated Confidence (`High | Medium | Low | Unknown`) per sub-question and dedicate a mandatory Counter-Evidence & Unknowns section.
 
-**Date:** [YYYY-MM-DD]
-**Researcher:** [Name / AI Assistant]
-**Primary Question:** [Exact question to answer]
-**Status:** [In Progress / Draft / Verified]
+## Workflow
+1. 1. Fill Core Question, Scope, As-Of Date & Stopping Criteria.
+2. 2. Log Sub-Question Findings with inline `[SRC-NN]` tags and Confidence levels.
+3. 3. Populate Counter-Evidence / Contradictions & Explicit Unknowns.
+4. 4. Complete Dated Source Ledger (ID | Title/Publisher | Primary/Secondary | Date | URL/Note).
 
-## 1. Executive Summary
-- **Short Answer:** [2–4 sentences]
-- **Confidence Level:** [High / Medium / Low — brief reason]
-- **Key Caveats:** [Important limits or missing evidence]
+## Output Contract
+- **template_markdown:**
+  - # Research Dossier: <Topic>
+  - - **As-Of Date:** YYYY-MM-DD | **Core Question:** <exact inquiry> | **Overall Confidence:** High/Med/Low
+  - ## Executive Answer: <3-5 crisp lines>
+  - ## Sub-Question Findings: ### Q1 -> Finding [SRC-01] (Confidence: High/Med/Low)
+  - ## Counter-Evidence, Caveats & Conflicts: <competing data/views>
+  - ## Open Unknowns / Unreadable Sources: <explicit gaps>
+  - ## Source Ledger: | ID | Source & Publisher | Type (Primary/Secondary) | Date | URL / Verification Note |
 
-## 2. Sub-Questions & Scope
-- Q1: [Sub-question]
-- Q2: [Sub-question]
-- **Out of Scope:** [What was not investigated]
+## Failure Recovery
+- **Failure:** Offline or blocked fetch prevents verifying key citations -> **Recovery:** Keep verified notes clearly separated, list exact `[NEEDS PRIMARY VERIFICATION]` search queries in Open Unknowns, and downgrade confidence honestly.
 
-## 3. Methodology & Search Strategy
-- **Sources Consulted:** [Official docs, papers, repos, interviews, datasets]
-- **Date Range / Version:** [e.g., 2024–2026, v2.x]
-- **Selection Criteria:** [Why sources were included or excluded]
+## Anti-Patterns
+- Mixing verified primary facts and unverified guesses in the same unmarked paragraph.
+- Omitting dates or counter-evidence.
+- Listing fabricated URLs/DOIs or counting 5 syndicated copies as 5 sources.
 
-## 4. Evidence Log
-| Claim / Finding | Source (Title / URL) | Source Type | Date | Status |
-|---|---|---|---|---|
-| [Claim] | [Citation] | [Primary / Secondary] | [YYYY-MM-DD] | [Verified / Unverified / Disputed] |
+## Worked Example
+- **scenario:** Documentary Dossier Header on Lost Dhaka Muslin.
+- **filled:** As-Of: 2027-01-02 | Q1: Historical thread count & Phuti Karpas botanical lineage [SRC-01 Primary Museum Catalog, Confidence: High] | Counter-Evidence: Economic historians debate relative weight of British tariffs vs industrial mechanization [SRC-02] | Open Unknown: Exact 18th-c village loom census.
 
-## 5. Detailed Findings
-### [Theme / Sub-Question 1]
-- **Evidence:** [Summary with source tags]
-- **Analysis:** [Interpretation clearly labeled as analysis]
+## Auto-Switch Triggers (Load Next Skill When)
+- If Executing full multi-hop deep research -> load `deep-research`
+- If Fact-checking atomic claims in the dossier -> load `fact-checking`
 
-## 6. Contradictions & Gaps
-- **Conflicting Views:** [Source A vs Source B]
-- **Information Gaps:** [What could not be confirmed]
-
-## 7. Conclusions & Recommendations
-1. [Actionable conclusion grounded in evidence]
-2. [Next research step if gaps remain]
-```
-
-## Anti-Patterns & Common Mistakes
-- **Fabricated sources:** Inventing URLs, DOIs, stats, or dates instead of tagging `Unverified`.
-- **Fact/opinion blending:** Mixing interpretation inside the Evidence Log without labeling analysis.
-- **Cherry-picking:** Dropping contradictory studies instead of documenting the conflict.
-
-## Quality Checklist
-- [ ] Every factual claim maps to a real, inspected source or is marked `Unverified`.
-- [ ] Facts and interpretations are clearly separated.
-- [ ] Contradictions and research limits are documented.
-- [ ] Citations include dates/versions where freshness matters.
+## Verification Checklist
+- [ ] Every major claim links to a dated `[SRC-NN]` entry.
+- [ ] Primary vs secondary sources and calibrated confidence ratings are explicit.
+- [ ] Counter-evidence and open unknowns populated honestly.
+- [ ] Zero fabricated citations, DOIs, or URLs.

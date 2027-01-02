@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 48,
-  "total_skills": 180,
+  "total_bundles": 51,
+  "total_skills": 195,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -483,6 +483,48 @@
         "personal-knowledge-management"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part1.json"
+    },
+    {
+      "bundle": "13-productivity-part2.json",
+      "category": "13-productivity",
+      "bytes": 22061,
+      "kb": 21.5,
+      "skills": [
+        "prioritization-planning",
+        "task-management",
+        "time-management-focus",
+        "weekly-review-reflection",
+        "workflow-automation"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part2.json"
+    },
+    {
+      "bundle": "14-templates-part1.json",
+      "category": "14-templates",
+      "bytes": 19989,
+      "kb": 19.5,
+      "skills": [
+        "ai-handoff-template",
+        "decision-record-template",
+        "documentation-template",
+        "meeting-notes-template",
+        "project-planning-template"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/14-templates-part1.json"
+    },
+    {
+      "bundle": "14-templates-part2.json",
+      "category": "14-templates",
+      "bytes": 21172,
+      "kb": 20.7,
+      "skills": [
+        "prompt-workflow-template",
+        "report-template",
+        "research-template",
+        "review-checklist-template",
+        "technical-spec-template"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/14-templates-part2.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",

@@ -111,6 +111,12 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part3.json
 - **13-productivity-part1.json** (21.8 KB) | Skills: decision-making-frameworks, goal-setting-execution, habit-energy-systems, meeting-communication-efficiency, personal-knowledge-management
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part1.json
+- **13-productivity-part2.json** (21.5 KB) | Skills: prioritization-planning, task-management, time-management-focus, weekly-review-reflection, workflow-automation
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part2.json
+- **14-templates-part1.json** (19.5 KB) | Skills: ai-handoff-template, decision-record-template, documentation-template, meeting-notes-template, project-planning-template
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/14-templates-part1.json
+- **14-templates-part2.json** (20.7 KB) | Skills: prompt-workflow-template, report-template, research-template, review-checklist-template, technical-spec-template
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/14-templates-part2.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync

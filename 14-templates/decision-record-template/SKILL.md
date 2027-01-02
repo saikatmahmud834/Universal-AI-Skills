@@ -1,64 +1,58 @@
 ---
-name: decision-record-template
-description: "Architecture and Project Decision Record (ADR) template for documenting important decisions, context, evaluated options, trade-offs, and consequences. Use when choosing technologies, directory structures, standards, or workflows."
+name: "decision-record-template"
+description: "Concise, durable ADR/Decision Record template capturing context, constraints, >=2 compared alternatives, chosen decision, consequences, and revisit triggers for version-controlled engineering or business decisions."
+license: "MIT"
 ---
 
-# Decision Record (ADR) Template
+# Reusable Architecture & Decision Record (ADR) Template
 
 ## When to Use
-- Making a hard-to-reverse technical, structural, or process decision.
-- Comparing two or more viable options with meaningful trade-offs.
-- Preserving *why* a choice was made so future contributors or AI assistants do not revisit settled decisions blindly.
+- Recording an irreversible or high-impact technical, product, security, or operational decision permanently in `docs/adr/NNNN-slug.md`.
 
-## Instructions for AI Assistants
-- Describe the real constraints driving the decision.
-- Include at least two realistic options (including "do nothing / keep status quo" when relevant).
-- Document both positive and negative consequences honestly.
-- Never alter historical ADRs silently; supersede them with a new record.
+## When Not to Use
+- Trivial reversible choices or deep tradeoff exploration prior to deciding (use reasoning or architecture first).
 
-## Template
+## Purpose
+Preserve the exact 'WHY' behind important decisions so future teammates and AI agents never waste weeks re-debating settled choices or repeating rejected mistakes.
 
-```markdown
-# Decision Record [ADR-XXXX]: [Short Decision Title]
+## Decision Rules
+- **If** Populating an ADR -> **Then** Keep it <=1 page, record at least 2 real alternatives with honest pros/cons, state both positive AND negative consequences candidly, and lock explicit Status (`Proposed | Accepted | Superseded by ADR-XXXX`).
+- **If** A past Accepted ADR is later reversed -> **Then** NEVER silently edit history—mark the old file `Superseded by ADR-NNNN` and create a new numbered ADR explaining what new evidence triggered the change.
 
-**Date:** [YYYY-MM-DD]
-**Status:** [Proposed / Accepted / Rejected / Superseded by ADR-YYYY]
-**Decision Makers:** [Names / Roles]
+## Workflow
+1. 1. Assign next sequential ID (`ADR-0001-<slug>.md`) and Status.
+2. 2. Fill Context, Constraints & Driving Forces factually.
+3. 3. Record Decision + Rationale + Alternatives Rejected (fairly).
+4. 4. State Positive/Negative Consequences, Security/Migration Impacts & Revisit Trigger.
 
-## 1. Context
-[What situation, problem, or constraint forces a decision now?]
+## Output Contract
+- **template_markdown:**
+  - # ADR-NNNN: <Short Decision Title>
+  - - **Date:** YYYY-MM-DD | **Status:** Proposed / Accepted / Superseded by ADR-XXXX | **Owner:** <Name>
+  - ## Context & Constraints: <facts, requirements, hard limits>
+  - ## Decision: <1-3 crisp sentences stating what we will do>
+  - ## Alternatives Considered: Option A (pros/cons/why rejected) | Option B (pros/cons/why rejected)
+  - ## Consequences: Positive (+) | Trade-offs & Negative (-) | Risks & Mitigations
+  - ## Verification & Revisit Trigger: <how we confirm success + exact condition to reopen>
 
-## 2. Decision
-[State the exact choice clearly in 1–3 sentences.]
+## Failure Recovery
+- **Failure:** Decision has major open unknowns blocking acceptance -> **Recovery:** Save with Status `Proposed`, list exact blocking questions + spike owner, and freeze as `Accepted` only once resolved.
 
-## 3. Options Considered
-### Option A — [Name]
-- **Pros:** [Key benefits]
-- **Cons:** [Costs, risks, or limitations]
+## Anti-Patterns
+- Writing post-hoc PR fluff pretending the chosen option has zero downsides.
+- Omitting rejected alternatives so future devs propose them all over again.
+- Silently overwriting old Accepted ADRs instead of superseding cleanly.
 
-### Option B — [Name]
-- **Pros:** [Key benefits]
-- **Cons:** [Costs, risks, or limitations]
+## Worked Example
+- **scenario:** ADR-0001: Dual-Sync JSON Single Source of Truth.
+- **filled:** Status: Accepted | Context: CI quality.yml mandates SKILL.md YAML frontmatter while Web AIs need <=23KB JSON bundles. Decision: Author skill.json as SSoT and generate SKILL.md + bundles-json via scripts/sync_json_skills.py. Tradeoff: Requires running sync script before commit. Revisit: Only if CI & CLI tools natively adopt JSON.
 
-## 4. Rationale
-[Why was the chosen option selected over the alternatives? Reference criteria.]
+## Auto-Switch Triggers (Load Next Skill When)
+- If Evaluating deeper architectural options before freezing ADR -> load `architecture`
+- If Managing ADR lifecycle and repo docs -> load `documentation-and-adrs`
 
-## 5. Consequences
-- **Positive:** [Expected improvements]
-- **Negative / Trade-offs:** [Accepted costs or complexity]
-- **Follow-up Actions:** [Concrete tasks or docs to update]
-
-## 6. Revisit Trigger
-[What evidence or future change would justify revisiting this decision?]
-```
-
-## Anti-Patterns & Common Mistakes
-- **Single-option rubber stamp:** Listing only the chosen path without real alternatives or status quo.
-- **Hiding trade-offs:** Writing only pros and omitting maintenance cost, latency, or migration risks.
-- **Silent rewrites:** Editing an old Accepted ADR instead of creating a new record that supersedes it.
-
-## Quality Checklist
-- [ ] Decision statement is unambiguous.
-- [ ] Alternatives include fair pros and cons.
-- [ ] Negative trade-offs are acknowledged, not hidden.
-- [ ] Status and revisit triggers are clearly recorded.
+## Verification Checklist
+- [ ] Status, date, owner, and factual constraints recorded.
+- [ ] At least 2 realistic alternatives evaluated honestly.
+- [ ] Both positive gains and negative trade-offs documented.
+- [ ] Clear revisit trigger included; old ADRs superseded rather than overwritten.

@@ -1,62 +1,57 @@
 ---
-name: meeting-notes-template
-description: "Structured meeting agenda, notes, decisions, and action-item template for syncs, planning sessions, retrospectives, and stakeholder reviews. Use to capture clear outcomes, owners, deadlines, and unresolved questions."
+name: "meeting-notes-template"
+description: "Concise, decision-focused meeting agenda and recap template capturing objective, locked decisions, single-owner action items with due dates, and parked tangents—zero raw transcript bloat."
+license: "MIT"
 ---
 
-# Meeting Notes Template
+# Reusable Action-First Meeting Notes Template
 
 ## When to Use
-- Preparing an agenda before a meeting or review.
-- Turning raw transcripts or rough notes into structured decisions and action items.
-- Following up asynchronously with teammates who missed the discussion.
+- Preparing a crisp pre-meeting agenda or capturing high-signal meeting notes and follow-up recaps immediately after a call.
 
-## Instructions for AI Assistants
-- Extract **decisions** and **action items** separately from general discussion.
-- Never assign an owner or deadline unless stated in the source notes; otherwise write `TBD`.
-- Keep summaries neutral, concise, and faithful to what was actually discussed.
-- Flag unresolved disagreements or blocked items prominently.
+## When Not to Use
+- Deciding whether a meeting should be canceled/async or coaching facilitation (use meeting-communication-efficiency).
 
-## Template
+## Purpose
+Guarantee every meeting leaves an unmistakable 1-page record of WHAT WAS DECIDED and WHO OWES WHAT BY WHEN.
 
-```markdown
-# Meeting Notes: [Meeting Title]
+## Decision Rules
+- **If** Recording action items in this template -> **Then** Every single row MUST have 1 named Owner, 1 concrete Verb Deliverable, and 1 exact Due Date—reject vague 'Team will look into X soon'.
+- **If** Summarizing discussion points -> **Then** Capture ONLY decisions, rationale, blockers, and open questions (<=1 line per bullet)—NEVER transcribe meandering banter verbatim.
 
-**Date / Time:** [YYYY-MM-DD HH:MM TZ]
-**Facilitator:** [Name / TBD]
-**Attendees:** [List]
-**Goal:** [One-line purpose of the meeting]
+## Workflow
+1. 1. Fill Pre-Meeting Header (Goal, Attendees, Timed Agenda, Pre-Read link).
+2. 2. Capture Decisions, Key Blockers & Parking Lot live.
+3. 3. Read back Action Items table in final 5 minutes.
+4. 4. Distribute clean 1-page recap immediately with zero placeholder clutter.
 
-## 1. Agenda
-1. [Topic 1 — timebox]
-2. [Topic 2 — timebox]
+## Output Contract
+- **template_markdown:**
+  - # Meeting Notes: <Topic> — YYYY-MM-DD
+  - - **Objective:** <1 line> | **Attendees:** <names> | **Facilitator:** <name>
+  - ## Decisions Locked: - [DECISION] <what + brief why>
+  - ## Action Items: | Owner | Action Deliverable | Due Date | Status |
+  - ## Key Context / Blockers: <<=5 crisp bullets>
+  - ## Parking Lot / Open Questions: <owner + follow-up venue>
 
-## 2. Key Discussion Summary
-### [Topic 1]
-- [Key points, facts shared, concerns raised]
+## Failure Recovery
+- **Failure:** Messy raw transcript has unclear owners or unresolved debates -> **Recovery:** Separate clear decisions from `[UNRESOLVED — NEEDS OWNER]` items and ask the organizer to assign owners before circulating.
 
-## 3. Decisions Made
-| ID | Decision | Rationale / Context | Owner |
-|---|---|---|---|
-| D1 | [Exact decision] | [Brief reason] | [Name / TBD] |
+## Anti-Patterns
+- 3-page play-by-play transcripts burying 2 actual decisions.
+- Action items with multiple owners ('Engineering/Design') or missing due dates.
+- Never sending the recap so attendees walk away with conflicting memories.
 
-## 4. Action Items
-- [ ] **[Action]** — Owner: [Name / TBD] — Due: [YYYY-MM-DD / TBD] — Status: [Open]
+## Worked Example
+- **scenario:** Filled Release Sync Recap.
+- **filled:** Decision: Ship v2.4 Thu 10:00 UTC pending Room migration test green. Actions: | Saikat | Run MigrationTest + post PASS log | Wed 18:00 UTC | Open | | Ops | Prepare Play Console 10% staged rollout | Thu 08:00 UTC | Open |.
 
-## 5. Open Questions & Parking Lot
-- [Deferred topic or unanswered question — who will follow up]
+## Auto-Switch Triggers (Load Next Skill When)
+- If Improving async-first meeting hygiene and facilitation -> load `meeting-communication-efficiency`
+- If Sending a clean follow-up email recap -> load `professional-email-writing`
 
-## 6. Next Meeting
-- **Date:** [YYYY-MM-DD / TBD]
-- **Carry-over items:** [List]
-```
-
-## Anti-Patterns & Common Mistakes
-- **Mixing ideas with decisions:** Logging casual brainstorm comments inside the Decisions table.
-- **Invented owners/dates:** Guessing a teammate's name or due date instead of writing `TBD`.
-- **Transcript dumping:** Copying raw rambling chatter instead of crisp conclusions and action verbs.
-
-## Quality Checklist
-- [ ] Decisions are explicitly separated from opinions or brainstorm ideas.
-- [ ] Every action item starts with a verb and lists an owner (or `TBD`).
-- [ ] Unresolved items are captured in Open Questions.
-- [ ] No fabricated owners, dates, or commitments appear.
+## Verification Checklist
+- [ ] Objective and locked decisions appear right at the top.
+- [ ] Every action item has 1 named owner, concrete verb, and exact date.
+- [ ] Tangents isolated in Parking Lot; zero raw transcript bloat.
+- [ ] Zero unreplaced template placeholders remain.
