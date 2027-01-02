@@ -1,0 +1,78 @@
+{
+  "id": "operations-management",
+  "name": "Operations, SOPs, Bottlenecks & SLA Resilience",
+  "description": "Design reliable, lean operational workflows by mapping value streams, fixing Theory-of-Constraints bottlenecks, writing executable SOPs/SLAs, controlling quality root causes, and planning disruption resilience.",
+  "category": "10-business",
+  "license": "MIT",
+  "when_to_use": [
+    "Mapping SOPs, fixing recurring delivery delays/rework, setting SLAs, planning capacity, managing supplier risk, or building operational continuity plans."
+  ],
+  "when_not_to_use": [
+    "Choosing corporate market positioning (use business-strategy) or one-off finite project schedules (use project-management)."
+  ],
+  "purpose": "Deliver consistent quality on time at sustainable cost by eliminating real workflow bottlenecks and handoff friction rather than automating broken processes.",
+  "decision_rules": [
+    {
+      "if": "Improving a slow or error-prone operational workflow",
+      "then": "Map the CURRENT end-to-end process and measure wait vs work time FIRST (Theory of Constraints)—optimize ONLY the true bottleneck, never non-bottleneck steps."
+    },
+    {
+      "if": "Tempted to automate a chaotic manual workflow immediately",
+      "then": "SIMPLIFY and STANDARDIZE the process first (clear intake, single owner, checklist)—automating a broken process just creates faster chaos."
+    },
+    {
+      "if": "Writing an SOP or operational checklist",
+      "then": "Keep it runnable by a new operator under pressure: Trigger -> Exact Numbered Steps -> Owner -> Expected SLA -> Escalation/Fallback path."
+    },
+    {
+      "if": "One vendor, tool, or single team member is a Single Point of Failure",
+      "then": "Flag concentration risk immediately and establish cross-training, backup vendor/tool, and recovery priority RTO/RPO."
+    }
+  ],
+  "workflow": [
+    "1. Define Operating Model & Customer SLA Promises.",
+    "2. Map Value Stream (steps, handoffs, queues, rework loops, owners).",
+    "3. Measure Baseline (cycle time, wait time, first-pass yield, defect rate).",
+    "4. Fix #1 Bottleneck via controlled PDCA trial & measure delta.",
+    "5. Standardize Runnable SOP + Backup/Resilience Controls."
+  ],
+  "output_contract": {
+    "ops_pack": [
+      "Process & Bottleneck Map (Work vs Wait Time)",
+      "Baseline vs Target SLA Metrics",
+      "Runnable SOP (Trigger | Steps | Owner | Escalation)",
+      "Single-Point-of-Failure & Continuity Plan"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Team ignores a 15-page SOP because it is too slow to follow",
+      "action": "Compress into a 1-page executable checklist embedded right inside the actual tool/form they already use."
+    }
+  ],
+  "anti_patterns": [
+    "Optimizing a fast upstream step that only piles bigger queues onto the real bottleneck.",
+    "Automating an unclear broken workflow.",
+    "Measuring busyness/utilization while customer delivery SLAs slip."
+  ],
+  "worked_example": {
+    "scenario": "Support tickets wait 18h in triage before a 15m fix.",
+    "fix": "Bottleneck is untriaged intake, not engineer speed -> Added 3-category intake form + auto-routing template + clear SLA owner -> cut triage wait 18h -> 2h without hiring."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Investigating recurring defect root causes deeply",
+      "load_skill": "root-cause-analysis"
+    },
+    {
+      "condition": "Automating a now-standardized workflow cleanly",
+      "load_skill": "workflow-automation"
+    }
+  ],
+  "verification_checklist": [
+    "Current workflow mapped and true bottleneck proven by wait/defect data.",
+    "Process simplified before automation.",
+    "SOP has clear trigger, owner, SLA, and escalation path.",
+    "Single points of failure and disruption fallbacks documented."
+  ]
+}

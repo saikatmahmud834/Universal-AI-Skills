@@ -1,144 +1,60 @@
 ---
-name: startup-validation
-description: Validate startup ideas through customer discovery, evidence-based experiments, and measurable decision criteria.
+name: "startup-validation"
+description: "Test riskiest startup assumptions before writing heavy code using non-leading problem interviews, smoke/concierge/prepaid-pilot experiments, pre-set Pass/Pivot/Stop thresholds, and behavioral evidence."
+license: "MIT"
 ---
 
-# Startup Validation
+# Lean Startup & Pre-Build Demand Validation
 
 ## When to Use
-When testing demand, willingness-to-pay, and riskiest assumptions before building full product. **When not to use:** Scaling an already validated repeatable channel (`business-growth-scaling`).
+- Validating a new startup, indie app, SaaS, or paid product idea BEFORE investing months building full software.
+- Designing smallest-viable experiments to prove real problem pain and willingness to pay.
+
+## When Not to Use
+- Scaling an already proven repeatable channel (use business-growth-scaling).
 
 ## Purpose
-Help founders determine whether a startup idea solves a meaningful problem, serves a reachable customer segment, and can become a viable business. Replace unsupported optimism with structured evidence.
+Save months of wasted building by proving real problem frequency, reachable distribution, and real commitment (time/money) through fast honest experiments.
 
-## Core Principles
-- Treat startup ideas as hypotheses, not established facts.
-- Validate the problem before building a complex solution.
-- Talk to potential customers about real behavior.
-- Prefer observable behavior over compliments or hypothetical interest.
-- Test the riskiest assumptions first.
-- Use the smallest experiment that can produce useful evidence.
-- Define success and failure criteria before running experiments.
-- Protect participants' privacy and communicate honestly.
+## Decision Rules
+- **If** Conducting customer discovery interviews (Mom Test Rule) -> **Then** Ask strictly about PAST concrete behavior ('Walk me through the last time X happened; what did you pay or build to fix it?')—NEVER pitch your idea and ask 'Would you use/buy this?'
+- **If** Evaluating validation strength (Evidence Hierarchy) -> **Then** Prepaid pilot / real purchase > Signed LOI / active concierge usage > Time commitment (upload real data) > Specific past-pain interview >>> Polite survey 'yes' or social likes (zero weight).
+- **If** Running ANY smoke test, landing page, or concierge MVP -> **Then** Lock exact PASS, ITERATE, PIVOT, and STOP thresholds BEFORE launching—never move goalposts afterward to justify weak results.
+- **If** Testing riskiest assumptions first -> **Then** Validate Demand & Problem BEFORE building automated backend infrastructure—deliver manually (Concierge/Wizard-of-Oz) for the first 5-10 users.
 
 ## Workflow
+1. 1. State Crisp Hypothesis (Customer + Urgent Problem + Solution + Price).
+2. 2. Rank Riskiest Assumptions (Demand -> Problem -> Distribution -> Economics -> Tech).
+3. 3. Run Non-Leading Past-Behavior Discovery Interviews.
+4. 4. Run Smallest Behavioral Experiment (Concierge / Clickable Prototype / Smoke Test / Prepaid Pilot) with pre-set Pass/Stop thresholds.
+5. 5. Decide Honestly: Continue | Iterate | Pivot | Stop (with exact sample size & limits).
 
-### Step 1: Define the Startup Hypothesis
-Describe the proposed customer, problem, solution, value, business model, and expected outcome in clear language.
+## Output Contract
+- **validation_pack:**
+  - Startup Hypothesis & Ranked Assumption Register
+  - Non-Leading Interview Guide
+  - Experiment Card (Method | Sample | Duration | Pre-Set Pass/Pivot/Stop Threshold)
+  - Evidence-Based Verdict
 
-### Step 2: Identify Critical Assumptions
-Group assumptions into:
-- Problem: Is the problem real and frequent?
-- Customer: Who experiences it?
-- Solution: Does the proposed solution help?
-- Demand: Will customers adopt or pay?
-- Distribution: Can customers be reached affordably?
-- Economics: Can the business become financially sustainable?
-- Execution: Can the team deliver reliably?
+## Failure Recovery
+- **Failure:** Experiment misses pass threshold cleanly (e.g., 0/50 paid commits) -> **Recovery:** Honor the threshold—interview the non-converters to diagnose Wrong Pain vs Wrong Price vs Wrong Audience, then pivot cleanly instead of coding blindly.
 
-Rank assumptions by uncertainty and potential impact.
-
-### Step 3: Conduct Customer Discovery
-Recruit participants who represent the intended customer segment.
-
-Ask about:
-- Recent experiences with the problem.
-- Current solutions and workarounds.
-- Frequency and consequences.
-- Existing spending and decision processes.
-- Reasons for switching or refusing alternatives.
-
-Avoid leading questions and recording personal information without appropriate consent.
-
-### Step 4: Evaluate Existing Evidence
-Review customer interviews, behavioral data, competitor offerings, public market information, pilot results, and actual purchasing behavior.
-
-Separate direct evidence from assumptions and opinions.
-
-### Step 5: Design Experiments
-Choose proportionate experiments such as:
-- Problem interviews.
-- Clickable prototypes.
-- Landing-page tests.
-- Concierge pilots.
-- Small paid pilots.
-- Pre-orders where legally and ethically appropriate.
-- Pricing and onboarding experiments.
-
-For every experiment define the hypothesis, audience, method, duration, budget, success threshold, and failure threshold.
-
-### Step 6: Measure Results
-Track relevant metrics:
-- Qualified customer interest.
-- Problem frequency.
-- Activation and completion.
-- Conversion.
-- Retention.
-- Repeat usage.
-- Willingness to pay.
-- Acquisition cost.
-- Customer satisfaction and complaints.
-
-Use meaningful denominators and disclose sample-size limitations.
-
-### Step 7: Make a Decision
-Choose one:
-- Continue: Evidence supports the critical assumptions.
-- Iterate: The problem appears real, but the solution or delivery needs improvement.
-- Pivot: Evidence suggests a different customer, problem, or business model.
-- Stop: The opportunity is not sufficiently supported or viable.
-
-Explain the evidence and uncertainty behind the decision.
-
-### Step 8: Plan the Next Validation Cycle
-Record lessons, revise assumptions, select the next highest-risk question, and design a smaller or more informative experiment.
-
-## Evidence Hierarchy
-Generally, stronger evidence includes:
-1. Repeated real customer behavior.
-2. Actual purchases or paid pilots.
-3. Consistent use and retention.
-4. Observed problem-solving behavior.
-5. Specific customer interviews.
-6. Survey responses.
-7. General expressions of interest.
-8. Founder intuition alone.
-
-Evidence strength depends on context, sampling, and experiment quality.
-
-## Deliverables
-1. Startup hypothesis.
-2. Customer and problem definition.
-3. Assumption register.
-4. Customer discovery findings.
-5. Experiment plans.
-6. Results and metric definitions.
-7. Evidence limitations.
-8. Continue, iterate, pivot, or stop decision.
-9. Updated business model assumptions.
-10. Next validation roadmap.
+## Anti-Patterns
+- Spending 6 months coding before talking to 10 real target buyers.
+- Asking friends 'Do you like my app idea?' and counting compliments as validation.
+- Lowering pass criteria after a failed test to stay optimistic.
+- Faking traction, testimonials, or waitlists.
 
 ## Worked Example
-**Illustrative Example — Smoke Test Criteria:** Run landing page + manual concierge offer to 50 target buyers. Pass threshold: >= 5 prepaid pilots or signed LOIs (not "likes" or polite survey yeses).
+- **scenario:** Validating a B2B WhatsApp invoice-reminder tool before coding.
+- **experiment:** Reach 50 local shop owners -> offer 1-month manual concierge service at 500 BDT/mo. Pre-set Pass: >=5 owners pay upfront and hand over real invoice lists within 14 days (0 likes counted).
 
-## Quality Checklist
-- [ ] Critical assumptions are explicit.
-- [ ] Target participants match the customer segment.
-- [ ] Questions avoid leading language.
-- [ ] Experiments test meaningful risks.
-- [ ] Success criteria were defined in advance.
-- [ ] Results include denominators and limitations.
-- [ ] Decisions follow evidence.
-- [ ] Customer privacy is protected.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Sizing the broader market after initial demand validates -> load `market-research-analysis`
+- If Stress-testing unit economics and pricing tiers -> load `business-model-design`
 
-## Common Mistakes
-- Building before validating the problem.
-- Asking people whether they like an idea.
-- Treating survey interest as proof of demand.
-- Ignoring negative feedback.
-- Changing success criteria after seeing results.
-- Testing too many assumptions at once.
-- Scaling before repeatable demand exists.
-
-## Ethical Requirements
-Never fabricate traction, testimonials, customer commitments, or experiment results. Obtain appropriate consent, protect personal information, and clearly communicate pricing, limitations, and risks.
+## Verification Checklist
+- [ ] Riskiest assumptions ranked and tested before heavy engineering.
+- [ ] Discovery questions target real past behavior (zero leading pitches).
+- [ ] Pass/Pivot/Stop thresholds locked BEFORE running experiment.
+- [ ] Verdict relies on real behavioral commitment with zero fabricated traction.

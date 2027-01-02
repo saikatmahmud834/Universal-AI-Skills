@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 40,
-  "total_skills": 148,
+  "total_bundles": 44,
+  "total_skills": 165,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -324,35 +324,37 @@
     {
       "bundle": "09-scriptwriting-part2.json",
       "category": "09-scriptwriting",
-      "bytes": 19139,
-      "kb": 18.7,
+      "bytes": 21559,
+      "kb": 21.1,
       "skills": [
         "game-narrative-writing",
         "podcast-audio-drama",
         "scene-construction",
-        "screenplay-formatting"
+        "screen-character-dialogue",
+        "screenplay-adaptation"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part2.json"
     },
     {
       "bundle": "09-scriptwriting-part3.json",
       "category": "09-scriptwriting",
-      "bytes": 18627,
-      "kb": 18.2,
+      "bytes": 18904,
+      "kb": 18.5,
       "skills": [
+        "screenplay-formatting",
         "screenwriting-fundamentals",
         "script-treatment-pitch",
-        "short-film-writing",
-        "tv-web-series-writing"
+        "short-film-writing"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part3.json"
     },
     {
       "bundle": "09-scriptwriting-part4.json",
       "category": "09-scriptwriting",
-      "bytes": 5008,
-      "kb": 4.9,
+      "bytes": 9613,
+      "kb": 9.4,
       "skills": [
+        "tv-web-series-writing",
         "visual-storytelling"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part4.json"
@@ -373,12 +375,63 @@
     {
       "bundle": "10-business-part2.json",
       "category": "10-business",
-      "bytes": 4964,
-      "kb": 4.8,
+      "bytes": 22114,
+      "kb": 21.6,
       "skills": [
-        "competitive-strategy"
+        "competitive-strategy",
+        "market-research-analysis",
+        "operations-management",
+        "product-management",
+        "project-management"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/10-business-part2.json"
+    },
+    {
+      "bundle": "10-business-part3.json",
+      "category": "10-business",
+      "bytes": 4712,
+      "kb": 4.6,
+      "skills": [
+        "startup-validation"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/10-business-part3.json"
+    },
+    {
+      "bundle": "11-design-part1.json",
+      "category": "11-design",
+      "bytes": 22459,
+      "kb": 21.9,
+      "skills": [
+        "accessibility-design",
+        "brand-identity",
+        "design-fundamentals",
+        "design-systems",
+        "figma-workflow"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part1.json"
+    },
+    {
+      "bundle": "11-design-part2.json",
+      "category": "11-design",
+      "bytes": 19460,
+      "kb": 19.0,
+      "skills": [
+        "graphic-design",
+        "mobile-app-design",
+        "presentation-design",
+        "ui-ux-pro-max"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part2.json"
+    },
+    {
+      "bundle": "11-design-part3.json",
+      "category": "11-design",
+      "bytes": 4901,
+      "kb": 4.8,
+      "skills": [
+        "web-design"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part3.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",

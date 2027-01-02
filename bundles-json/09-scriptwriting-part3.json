@@ -5,6 +5,86 @@
   "skill_count": 4,
   "skills": [
     {
+      "id": "screenplay-formatting",
+      "name": "Industry Screenplay Formatting & Fountain Standards",
+      "description": "Format spec scripts and shooting drafts cleanly using industry-standard sluglines, present-tense visual action, character cues, extensions (V.O./O.S.), transitions, and Fountain-compatible syntax.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Formatting a screenplay properly for readers, contests, Fountain/Final Draft import, or AI video script handoff.",
+        "Auditing an existing draft to fix broken sluglines, past-tense prose, or amateur camera-direction clutter."
+      ],
+      "when_not_to_use": [
+        "2-column YouTube/documentary AV scripts (use av-script-narration-and-fact-citation-bridge) or novel prose."
+      ],
+      "purpose": "Ensure every script page reads effortlessly at the ~1-page-per-minute industry rhythm with clean, professional formatting and zero amateur errors.",
+      "decision_rules": [
+        {
+          "if": "Writing ANY Scene Heading (Slugline)",
+          "then": "Use strict `INT./EXT. SPECIFIC LOCATION - DAY/NIGHT` (all caps); use `CONTINUOUS`, `LATER`, or `MOMENTS LATER` only when exact continuity demands it."
+        },
+        {
+          "if": "Writing Action/Description lines",
+          "then": "ALWAYS use active PRESENT TENSE (`He grabs the key`, NEVER `He grabbed` or `He is grabbing`), describe ONLY what camera sees and mic hears, keep paragraphs <=3-4 lines, and ALL-CAPS character names ONLY on their first speaking/major introduction (plus age/1-line visual impression)."
+        },
+        {
+          "if": "Specifying off-camera speech",
+          "then": "Use `(O.S.)` when character is physically in the scene location but out of frame; use `(V.O.)` for narrator, phone voice, memory, or non-present voice."
+        },
+        {
+          "if": "Writing a spec script vs a shooting/production script",
+          "then": "In a spec script, omit scene numbers and avoid spamming `CUT TO:` or `CLOSE ON:`—imply visual focus naturally through crisp action lines; add scene numbers/shot specs ONLY in shooting drafts or shot lists."
+        }
+      ],
+      "workflow": [
+        "1. Validate Sluglines (INT./EXT., exact location, lighting time DAY/NIGHT).",
+        "2. Convert all Action lines to crisp present-tense visual/auditory beats (<=4 lines/block).",
+        "3. Enforce Character Introductions (ALL CAPS first appearance + brief visual impression) and exact `(O.S.)`/`(V.O.)`/`(CONT'D)` usage.",
+        "4. Strip Amateur Clutter (excessive camera angles, unfilmable internal thoughts, redundant `CUT TO:`).",
+        "5. Output Clean Plaintext/Fountain-Ready Pages (~1 page = ~1 minute runtime)."
+      ],
+      "output_contract": {
+        "formatted_script": [
+          "Valid Sluglines (INT./EXT. - LOCATION - TIME)",
+          "Present-Tense <=4-Line Action Blocks",
+          "Accurate Character Cues & (O.S.)/(V.O.) Tags",
+          "Fountain/Final-Draft Ready Layout"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "User provides prose story with internal monologue and past tense",
+          "action": "Convert past tense to active present tense, externalize internal thoughts into visible physical beats, and insert proper sluglines cleanly."
+        }
+      ],
+      "anti_patterns": [
+        "Writing unfilmable prose ('Tariq secretly remembers his uncle's warning from 1998').",
+        "Using past tense or progressive tense ('He was running') in action lines.",
+        "Capitalizing character names in action lines on every single page instead of first intro only.",
+        "Spamming `CUT TO:` after every scene or directing camera lenses inside a spec script."
+      ],
+      "worked_example": {
+        "scenario": "Proper Fountain-ready opening scene.",
+        "sample": "EXT. SADARGHAT FERRY PIER - NIGHT\nMonsoon rain hammers rusted iron roofs. KABIR (30s, drenched jacket, sharp eyes) scans the empty ticket gate.\nA launch horn groans across the dark river.\nSTRANGER (O.S.)\nYou brought the ledger?"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Breaking formatted scenes into camera shot lists for AI video",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
+        },
+        {
+          "condition": "Sharpening spoken screen dialogue inside formatted pages",
+          "load_skill": "screen-character-dialogue"
+        }
+      ],
+      "verification_checklist": [
+        "Every slugline has INT./EXT., specific location, and DAY/NIGHT.",
+        "Action lines stay present-tense, strictly visual/auditory, and <=4 lines.",
+        "First character intros use ALL CAPS; (O.S.) and (V.O.) used accurately.",
+        "Zero unfilmable interior thoughts or redundant spec-script camera clutter."
+      ]
+    },
+    {
       "id": "screenwriting-fundamentals",
       "name": "Screenwriting Architecture & Visual Drama",
       "description": "Architect compelling feature, pilot, or short screenplays from logline to FADE OUT using externalized conflict, visual storytelling, crisp 3-act/sequence escalation, and thematic unity.",
@@ -239,85 +319,6 @@
         "Cast (1-2) and locations (1-2) stay tightly producible.",
         "Hooks within the first 10-20 seconds and plays cleanly on mute.",
         "Ends on an earned reversal or emotional punch and cuts immediately."
-      ]
-    },
-    {
-      "id": "tv-web-series-writing",
-      "name": "TV & Web Series Episodic Architecture",
-      "description": "Design binge-worthy TV and YouTube/web series with repeatable story engines, strong Pilot setups, balanced A/B/C storylines, crisp episode hooks/cliffhangers, and season-long character arcs.",
-      "category": "09-scriptwriting",
-      "license": "MIT",
-      "when_to_use": [
-        "Creating a TV pilot, multi-episode web series, animated serial, or recurring YouTube narrative channel.",
-        "Balancing standalone episodic satisfaction with serialized season-long hooks."
-      ],
-      "when_not_to_use": [
-        "Standalone single short films (use short-film-writing) or one-off features (use screenwriting-fundamentals)."
-      ],
-      "purpose": "Build a sustainable Series Engine capable of generating fresh, escalating episodes week after week while keeping audiences eager to click 'Next Episode'.",
-      "decision_rules": [
-        {
-          "if": "Designing a new series concept",
-          "then": "Verify the SERIES ENGINE first: can this core cast + central friction cleanly power 10-30 distinct episodes without exhausting the premise in Episode 2?"
-        },
-        {
-          "if": "Writing Episode 1 (The Pilot)",
-          "then": "Deliver ALL 4 Pilot jobs cleanly: (1) Hook tone/world in first 2 min (Cold Open), (2) Establish core protagonist Want/Flaw + key ensemble dynamic, (3) Deliver a satisfying Episode-1 mini-story, (4) Ignite the Season-Long Question/Twist at the end."
-        },
-        {
-          "if": "Structuring episodes for Web/YouTube (5-15 min) vs Streaming/TV (30-60 min)",
-          "then": "Web/YouTube = tight A-plot + tiny B-beat (zero bloat, fast 15s Cold Open); TV/Streaming = A-plot (main conflict) + B-plot (emotional/relationship mirror) + optional C-runner weaving thematically."
-        },
-        {
-          "if": "Ending an episode with a cliffhanger",
-          "then": "Resolve the episode's immediate A-goal FIRST (so viewers feel satisfied, not cheated), THEN drop a sharp new revelation or complication pulling straight into Ep N+1."
-        }
-      ],
-      "workflow": [
-        "1. Lock Series Engine, Format Runtime & Standalone-vs-Serialized Ratio.",
-        "2. Design Ensemble Friction Matrix (every character pair has a built-in spark or value clash).",
-        "3. Map Season Arc (Ep 1 Pilot -> Mid-Season Reversal -> Penultimate Crisis -> Season Finale + Season 2 seed).",
-        "4. Build Episode Beat Sheet (Cold Open -> A/B Intercut -> Act Turns -> Satisfying Resolution + Next-Ep Hook).",
-        "5. Log Canon & Continuity Checkpoints across episodes."
-      ],
-      "output_contract": {
-        "series_pack": [
-          "Series Engine & Tone Statement",
-          "Ensemble Friction Matrix",
-          "Season Episode-by-Episode Arc Map",
-          "Pilot Cold Open + A/B Beat Sheet"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "Premise feels like a stretched 2-hour movie with no repeatable engine",
-          "action": "Introduce an ongoing arena, rotating case/dilemma engine, or deep multi-faction power struggle that continuously produces new weekly conflicts."
-        }
-      ],
-      "anti_patterns": [
-        "Spending the entire Pilot on slow setup with zero standalone payoff until Episode 4.",
-        "Cheap fake-out cliffhangers that cheat viewers and resolve trivially in 5 seconds next episode.",
-        "B-plots totally unrelated thematically to the episode's A-plot."
-      ],
-      "worked_example": {
-        "scenario": "6-episode 8-min YouTube thriller web series 'Night Shift Dispatch'.",
-        "engine": "Arena: 1 overnight emergency dispatcher + 1 rookie field courier -> Every episode = 1 high-stakes standalone midnight call (A-plot) while slowly uncovering a connected citywide smuggling conspiracy (Serialized Season Arc)."
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Tracking secrets, clues, and canon across episodes",
-          "load_skill": "continuity-canon-management"
-        },
-        {
-          "condition": "Packaging the series into a producer pitch bible",
-          "load_skill": "script-treatment-pitch"
-        }
-      ],
-      "verification_checklist": [
-        "Series Engine clearly sustains multiple distinct episodes.",
-        "Pilot delivers tone, cast friction, standalone Ep-1 payoff, and season hook.",
-        "A/B plots intercut smoothly and reinforce theme.",
-        "Episode endings satisfy immediate tension before launching the next hook."
       ]
     }
   ]

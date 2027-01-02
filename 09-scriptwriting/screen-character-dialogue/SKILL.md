@@ -1,119 +1,60 @@
 ---
-name: screen-character-dialogue
-description: Create distinctive screen characters and natural, purposeful dialogue for films, television, and short-form screenplays.
+name: "screen-character-dialogue"
+description: "Write actor-ready, concise screen dialogue where spoken lines act as tactical behavior, never repeat visible screen action, avoid cluttering parentheticals, and reveal character under pressure."
+license: "MIT"
 ---
 
-# Screen Character and Dialogue
+# Screenplay Character Voice & Lean Film Dialogue
 
 ## When to Use
-When sharpening character-specific spoken lines, subtext, rhythm, and playable action beats.
+- Writing or punching up dialogue for film, TV, short-film, or AI-video screenplays.
+- Trimming wordy speeches into playable screen lines.
 
-## 1. Purpose
+## When Not to Use
+- Prose novel dialogue tags/punctuation (use 08-storytelling/dialogue-writing).
 
-Develop believable characters with distinct voices, clear motivations, meaningful relationships, and dialogue that serves dramatic action.
+## Purpose
+Make every spoken screen line short, actable, subtext-loaded, and distinct—letting faces, silences, and cuts carry half the meaning.
 
-## 2. Character Foundation
+## Decision Rules
+- **If** A screen dialogue block exceeds 3-4 lines -> **Then** Trim or break with physical action/reaction beats unless it is an intentional earned climax monologue.
+- **If** Dialogue describes what the viewer ALREADY sees on screen -> **Then** DELETE the redundant line—let visuals carry the object and dialogue carry subtext or silence.
+- **If** Tempted to add actor line-reading parentheticals (`(angrily)`) on every turn -> **Then** DELETE 90% of parentheticals—keep ONLY when literal words mean the opposite (`(deadpan)`, `(to phone)`).
+- **If** Checking speakability for actors or AI TTS -> **Then** Read aloud in one breath; strip tongue-twisters and essay syntax.
 
-For each principal character, define:
+## Workflow
+1. 1. Lock Verbal Action Verb (deflect, corner, bluff, soothe).
+2. 2. Cut visual-action duplication.
+3. 3. Compress to <=3-line turns with loaded silences.
+4. 4. Strip 90% of parentheticals + run Name-Cover Voice Test.
+5. 5. Read aloud for breath and subtext.
 
-- Identity and background.
-- Immediate objective.
-- Deeper motivation.
-- Strengths and weaknesses.
-- Fears and contradictions.
-- Important relationships.
-- Personal values.
-- Internal and external conflicts.
-- Potential for change.
+## Output Contract
+- **screen_dialogue:**
+  - <=3-line tight turns
+  - Zero visual duplication
+  - Minimal essential parentheticals
+  - Distinct playable voices
 
-Avoid reducing characters to stereotypes.
+## Failure Recovery
+- **Failure:** Scene feels slow despite sharp lines -> **Recovery:** Cut 2 exchanges off the top, replace 1 verbal reply with a silent close-up reaction, and sharpen the closing sting.
 
-## 3. Character Differentiation
-
-Distinguish voices through:
-
-- Vocabulary.
-- Sentence length.
-- Rhythm.
-- Formality.
-- Humor.
-- Emotional openness.
-- Cultural and personal context.
-- Communication habits.
-
-Do not rely on accents or catchphrases as the only source of distinction.
-
-## 4. Dialogue Principles
-
-Good screenplay dialogue should:
-
-- Sound appropriate for the character.
-- Have a clear dramatic purpose.
-- Reveal information naturally.
-- Express conflict or changing relationships.
-- Avoid unnecessary repetition.
-- Use subtext where appropriate.
-- Respect the scene's emotional context.
-
-## 5. Subtext
-
-Characters do not always say exactly what they mean.
-
-Use subtext through:
-
-- Avoidance.
-- Contradiction.
-- Deflection.
-- Silence.
-- Incomplete answers.
-- Humor under pressure.
-- Indirect requests.
-- Changes in tone.
-
-Keep the intended meaning understandable through context.
-
-## 6. Dialogue Revision
-
-For each line, ask:
-
-1. Would this character actually say it?
-2. Does it advance the interaction?
-3. Is the information necessary?
-4. Can behavior communicate it more effectively?
-5. Does it repeat something already established?
-6. Does it sound distinct from other characters?
-
-## 7. Character Continuity
-
-Track:
-
-- Established knowledge.
-- Personal history.
-- Relationships.
-- Goals and motivations.
-- Speech patterns.
-- Emotional development.
-- Important promises and decisions.
-
-Characters must not suddenly know information they have not learned.
-
-## Anti-Patterns & Common Mistakes
-- Characters stating their trauma directly on-the-nose.
-- Long essay speeches nobody could say in one breath.
+## Anti-Patterns
+- 10-line podcast-essay speeches.
+- Micromanaging actors via `(sarcastically)` on every cue.
+- Explaining visible props aloud.
 
 ## Worked Example
-`TARIQ`: (staring at the cold plate) 'I didn't miss the train. I let it leave.' (subtext beats 'I feel guilty').
+- **scenario:** Tightening a betrayal beat.
+- **after:** Nadia drops the passport onto the table.
+NADIA: Flight leaves in forty minutes.
+RAFIQ (doesn't look up): Then you're late.
 
-## 8. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying Fountain/industry screenplay formatting -> load `screenplay-formatting`
+- If Syncing dialogue with AI TTS and lip-sync -> load `ai-voiceover-dialogue-and-lipsync`
 
-- Are motivations believable?
-- Do characters have distinct voices?
-- Does dialogue sound natural when read aloud?
-- Is exposition integrated into the interaction?
-- Does subtext support the scene?
-- Are character reactions consistent?
-- Does dialogue avoid unnecessary explanation?
-
-## Core Rule
-
-Dialogue should sound like people speaking while doing something important, not like the writer explaining the screenplay to the audience.
+## Verification Checklist
+- [ ] Dialogue turns <=3-4 lines with zero visual redundancy.
+- [ ] Parentheticals used sparingly for true irony/clarity.
+- [ ] Passes Name-Cover Voice Test aloud.

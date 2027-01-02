@@ -1,0 +1,401 @@
+{
+  "bundle": "11-design-part1.json",
+  "category": "11-design",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "accessibility-design",
+      "name": "Inclusive & WCAG 2.2 AA Accessibility Design",
+      "description": "Design and audit perceivable, operable, understandable, and robust interfaces (WCAG 2.2 AA) covering contrast, keyboard/focus traps, screen-reader semantics, touch targets, reduced motion, and accessible forms.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing or auditing web apps, Android/iOS screens, design systems, forms, modals, or media for accessibility.",
+        "Writing accessibility acceptance criteria or fixing keyboard/screen-reader barriers."
+      ],
+      "when_not_to_use": [
+        "Pure backend/CLI algorithms with zero user interface."
+      ],
+      "purpose": "Ensure every user—including keyboard-only, screen-reader, low-vision, colorblind, motor, and mobile-sunlight users—can complete core tasks effortlessly.",
+      "decision_rules": [
+        {
+          "if": "Checking text and UI contrast (WCAG 2.2 AA)",
+          "then": "Enforce >=4.5:1 for normal text, >=3:1 for large text (>=18pt/24px or 14pt bold) and meaningful UI borders/icons—NEVER communicate error/success state by color alone (always pair icon + text)."
+        },
+        {
+          "if": "Building interactive controls, modals, or custom widgets",
+          "then": "Prefer native semantic elements (`<button>`, `<a>`, native Compose/iOS controls), guarantee full keyboard Tab/Enter/Esc operability, visible focus rings, logical focus trapping inside modals, and focus restoration on close."
+        },
+        {
+          "if": "Sizing touch/click targets",
+          "then": "Enforce >=44x44px (web/iOS) / >=48x48dp (Android) with >=8px spacing so adjacent controls never trigger accidental taps."
+        },
+        {
+          "if": "Using animations, icons, or media",
+          "then": "Respect `prefers-reduced-motion`, add explicit `aria-label`/`contentDescription` on icon-only buttons, empty alt (`alt=''`) on decorative images, and captions/transcripts for video/audio."
+        },
+        {
+          "if": "Auditing accessibility compliance",
+          "then": "Combine automated scans (axe/Lighthouse) WITH manual keyboard + screen-reader + 200% zoom testing—NEVER claim full WCAG compliance from automated scans alone."
+        }
+      ],
+      "workflow": [
+        "1. Audit Semantic Structure (headings H1->H3, landmarks, native controls, accessible names).",
+        "2. Check Contrast, 200% Zoom/Reflow & Non-Color State Cues.",
+        "3. Keyboard & Focus Walkthrough (Tab order, visible focus, Esc close, zero traps, focus restore).",
+        "4. Form & Error Audit (persistent labels—never placeholder-only, inline field-linked errors, password-manager paste allowed).",
+        "5. Media, Motion & Severity Report (Blocker | Major | Minor with exact fix & verification)."
+      ],
+      "output_contract": {
+        "a11y_audit": [
+          "Severity-Ranked Barrier List (Component | WCAG Criterion | User Impact | Exact Fix)",
+          "Keyboard & Focus Order Spec",
+          "Automated vs Manual Test Coverage (explicitly noting manual checks)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Custom JS/Compose widget breaks screen-reader announcements or focus",
+          "action": "Replace with native semantic control wherever possible; otherwise explicitly implement ARIA/Semantics role, state, name, and keyboard handlers and verify manually."
+        }
+      ],
+      "anti_patterns": [
+        "Removing browser focus outlines (`outline: none`) with no visible replacement.",
+        "Color-only red borders for form errors with no icon or clear message.",
+        "Placeholder text masquerading as persistent field labels.",
+        "Claiming 'WCAG Compliant' solely from a 100% Lighthouse score."
+      ],
+      "worked_example": {
+        "scenario": "Accessible icon-only modal close button.",
+        "spec": "Native `<button aria-label='Close dialog'>`, min 44x44px / 48x48dp hit target, visible 2px >=3:1 focus ring, Esc key closes modal and returns focus cleanly to the triggering button."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Writing clear screen-reader labels and error microcopy",
+          "load_skill": "ux-writing"
+        },
+        {
+          "condition": "Enforcing accessible color/type tokens across components",
+          "load_skill": "design-systems"
+        }
+      ],
+      "verification_checklist": [
+        "Text >=4.5:1 and UI >=3:1 contrast; zero color-only status cues.",
+        "100% keyboard operable with visible focus and zero modal traps.",
+        "Icon buttons labeled; forms have persistent labels and field-linked errors.",
+        "Touch targets >=44px/48dp, reduced-motion respected, manual checks separated from automated scans."
+      ]
+    },
+    {
+      "id": "brand-identity",
+      "name": "Brand Identity & Cohesive Visual System",
+      "description": "Build a recognizable, accessible, multi-channel brand identity—positioning, voice traits, scalable logo specs, semantic color/type palettes, real-world channel tests, and trademark/license hygiene.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Creating or refreshing a brand identity, logo direction, brand palette/typography, voice guide, or multi-platform brand guidelines."
+      ],
+      "when_not_to_use": [
+        "Interactive UI component states and CSS tokens alone (use design-systems) or single poster/thumbnail composition (use graphic-design)."
+      ],
+      "purpose": "Create a coherent, memorable strategic + visual brand system that stays unmistakably recognizable from a 16px favicon to a YouTube channel or mobile app.",
+      "decision_rules": [
+        {
+          "if": "Designing a logo or mark",
+          "then": "Test legibility at tiny favicon/avatar size (24px) AND pure 1-color monochrome FIRST—reject intricate gradients or fragile hairlines that turn into mud when scaled down."
+        },
+        {
+          "if": "Selecting a brand color palette",
+          "then": "Enforce strict role hierarchy (1 Primary, 1 optional Accent, calm Neutrals, semantic Status) AND verify >=4.5:1 WCAG contrast on real text/button pairs—never 5 competing neon accents."
+        },
+        {
+          "if": "Choosing brand typography",
+          "then": "Cap at 1-2 font families, verify licensing (SIL OFL/commercial clearance), fallback fonts, and full target-language glyphs (e.g., clean Bangla + Latin pairing if bilingual)."
+        },
+        {
+          "if": "Exploring brand names or marks",
+          "then": "Check cultural/linguistic meaning and obvious collisions, and explicitly note that formal legal clearance requires a qualified trademark search—never declare 'trademark safe' from a quick web query."
+        }
+      ],
+      "workflow": [
+        "1. Lock Positioning, Audience, Promise & 3-4 Voice Traits (with 'Is / Is Not' boundaries).",
+        "2. Define Visual Core: Logo variants (full/mark/mono/reversed + clearspace), Accessible Color Roles, Licensed Typography Hierarchy.",
+        "3. Stress-Test Across Real Surfaces (16px favicon, mobile app icon, YouTube banner/thumbnail, dark/light card, email).",
+        "4. Document Concise Brand Guidelines + Do/Don't Usage Examples + Asset/Font License Log."
+      ],
+      "output_contract": {
+        "brand_kit": [
+          "Positioning & Voice Traits (Is / Is Not)",
+          "Logo Specs & Scaling Rules",
+          "Accessible Color Palette (Hex + Roles + Contrast)",
+          "Licensed Typography & Real-Channel Application Specs"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Existing brand refresh risks alienating loyal users",
+          "action": "Preserve the most recognized anchor equity (signature hue or core silhouette) while cleaning up contrast, typography, and clutter gradually."
+        }
+      ],
+      "anti_patterns": [
+        "Designing a decorative logo before clarifying brand positioning and audience.",
+        "Five loud competing brand colors with failing text contrast.",
+        "Using pirated/unlicensed fonts or claiming trademark clearance from a basic Google search."
+      ],
+      "worked_example": {
+        "scenario": "Accessible color & voice core for a developer tools brand.",
+        "kit": "Voice: Direct, Calm, Evidence-First (Not sarcastic or hypey). Palette: Primary `#1D4ED8` (CTAs, white text >=6.7:1), Ink `#0F172A`, Surface `#F8FAFC`, Accent `#D97706` (alerts only). Font: Inter + JetBrains Mono (SIL OFL)."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Converting brand colors/type into UI design tokens",
+          "load_skill": "design-systems"
+        },
+        {
+          "condition": "Generating consistent brand visuals/thumbnails with AI",
+          "load_skill": "visual-style-and-art-direction"
+        }
+      ],
+      "verification_checklist": [
+        "Logo remains crisp at 24px and in 1-color monochrome.",
+        "Color roles have clear hierarchy and verified accessible contrast.",
+        "Fonts are licensed and support required scripts (Latin/Bangla).",
+        "Guidelines tested across real digital/social/mobile surfaces."
+      ]
+    },
+    {
+      "id": "design-fundamentals",
+      "name": "Visual Design Fundamentals & Craft Critique",
+      "description": "Apply timeless visual design laws—focal hierarchy, grid alignment, intentional whitespace, typography scale, contrast, proximity/Gestalt grouping, and restraint—to elevate any UI, slide, or graphic.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing or critiquing any visual layout (UI, poster, thumbnail, slide, dashboard) where visual clarity, hierarchy, spacing, or balance feels off.",
+        "Diagnosing why a layout looks cluttered, amateur, or hard to scan."
+      ],
+      "when_not_to_use": [
+        "Pure backend code or detailed Figma component library tooling (use figma-workflow)."
+      ],
+      "purpose": "Guide the viewer's eye effortlessly in the intended reading order (1st -> 2nd -> 3rd) through disciplined hierarchy, alignment, spacing, and restraint.",
+      "decision_rules": [
+        {
+          "if": "A layout feels cluttered, loud, or confusing (Squint Test)",
+          "then": "Squint at the design: if 4+ elements scream for attention equally, pick ONE dominant focal point, mute secondary borders/colors, and double negative space around the hero."
+        },
+        {
+          "if": "Grouping related labels, metrics, or controls (Law of Proximity)",
+          "then": "Make spacing INSIDE a group strictly tighter than spacing BETWEEN groups (e.g., 8px label-to-value vs 24px between cards)—use whitespace before adding heavy divider boxes."
+        },
+        {
+          "if": "Choosing type hierarchy and spacing",
+          "then": "Use a disciplined modular scale (e.g., 4/8px spacing grid; max 3-4 distinct font sizes per screen; 1.4-1.6 body line-height; 45-75 char measure) instead of random 13px/15px/19px values."
+        },
+        {
+          "if": "Adding decorative icons, borders, gradients, or shadows",
+          "then": "Apply the Subtraction Test: remove every ornament that does not clarify hierarchy, grouping, or interactive state."
+        }
+      ],
+      "workflow": [
+        "1. Lock Communication Goal & Strict 1-2-3 Reading Order.",
+        "2. Establish Grid, Margins & 4/8px Spacing Rhythm.",
+        "3. Build Clear Contrast Hierarchy (size, weight, value, whitespace—not random colors).",
+        "4. Group via Proximity & Align Every Edge Cleanly.",
+        "5. Run Squint Test + Subtraction Pass (cut redundant boxes, lines, and competing accents)."
+      ],
+      "output_contract": {
+        "design_critique": [
+          "Intended 1-2-3 Focal Hierarchy",
+          "Spacing, Grid & Typography Scale Spec",
+          "Concrete Subtraction/Alignment Fixes"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Stakeholder keeps demanding 'make every button and banner bigger and brighter'",
+          "action": "Demonstrate side-by-side that when everything is bold red 24px, NOTHING stands out—prove higher click clarity via disciplined focal contrast."
+        }
+      ],
+      "anti_patterns": [
+        "Center-aligning long multi-line paragraphs or mixing random unaligned margins.",
+        "Putting heavy drop-shadows and thick borders around every single element ('boxitis').",
+        "Using 5 fonts and 6 competing accent colors on one view."
+      ],
+      "worked_example": {
+        "scenario": "Fixing a cluttered KPI card grid.",
+        "fix": "Removed 6 nested borders and colored card backgrounds; set 8px internal label-to-metric gap vs 24px inter-card gap; bold 28px metric + muted 12px uppercase label -> instant 1-second scannability."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying fundamentals specifically to thumbnails/posters",
+          "load_skill": "graphic-design"
+        },
+        {
+          "condition": "Translating visual craft into full UI/UX systems",
+          "load_skill": "ui-ux-pro-max"
+        }
+      ],
+      "verification_checklist": [
+        "Unmistakable 1-2-3 focal hierarchy passes the Squint Test.",
+        "Consistent 4/8px spacing grid and clean edge alignment throughout.",
+        "Proximity groups items naturally without redundant box clutter.",
+        "Typography scale, contrast, and restraint stay disciplined."
+      ]
+    },
+    {
+      "id": "design-systems",
+      "name": "Scalable Design Systems & Semantic Tokens",
+      "description": "Architect maintainable UI design systems using 2-tier semantic design tokens (primitive -> semantic), complete component state matrices, light/dark parity, and code-synced governance.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Creating or scaling a UI token system, component library, theming/dark mode architecture, or cross-platform (Web/Android/iOS) UI parity."
+      ],
+      "when_not_to_use": [
+        "One-off marketing posters (use graphic-design) or solo single-page prototypes needing zero reuse."
+      ],
+      "purpose": "Keep product interfaces visually cohesive, fast to build, and effortlessly themeable across light/dark modes without rigid over-engineering.",
+      "decision_rules": [
+        {
+          "if": "Naming design tokens for colors, typography, and spacing",
+          "then": "Use a 2-TIER TOKEN ARCHITECTURE: Primitive (`blue-600`, `space-4`) -> Semantic (`color.action.primary`, `color.surface.card`, `color.text.muted`)—NEVER hardcode raw hex or primitive names directly inside UI components."
+        },
+        {
+          "if": "Defining ANY reusable interactive component (Button, Input, Card, Modal, Tab)",
+          "then": "Spec ALL 7 States upfront: Default, Hover, Focus-Visible, Active/Pressed, Disabled, Loading, and Error—plus short/long text overflow."
+        },
+        {
+          "if": "Supporting Dark Mode or high-contrast themes",
+          "then": "Switch ONLY semantic token mappings (never invert colors blindly); verify >=4.5:1 text and >=3:1 border contrast in BOTH light and dark modes."
+        },
+        {
+          "if": "Deciding whether a new pattern belongs in the Design System",
+          "then": "Rule of Three: keep one-off experiments local first; promote into the shared system once reused cleanly across >=2-3 real surfaces."
+        }
+      ],
+      "workflow": [
+        "1. Audit Existing UI & Collapse redundant colors/fonts/radii into lean primitives.",
+        "2. Define Semantic Token Layer (W3C DTCG JSON / CSS vars / Compose MaterialTheme tokens).",
+        "3. Build Core Components First (Button, Input, Text, Card, Dialog, Banner, Nav) with full 7-state matrices and a11y contracts.",
+        "4. Sync Figma <-> Code naming 1-to-1 so zero translation guesswork exists.",
+        "5. Maintain Lean Docs & Deprecation Policy (version cleanly, never silently break consumers)."
+      ],
+      "output_contract": {
+        "design_system_spec": [
+          "2-Tier Token Table (Primitive -> Semantic for Light & Dark)",
+          "Component State Matrix (7 States + Overflow + A11y)",
+          "Figma-to-Code Naming Contract"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Design system becomes so rigid that teams fork rogue copies everywhere",
+          "action": "Add clean composable slots/variants for genuine use cases and prune unused bloated variants."
+        }
+      ],
+      "anti_patterns": [
+        "Hardcoding raw `#3B82F6` hex values inside 40 components instead of semantic tokens.",
+        "Shipping components that only define the Default happy state (zero focus/error/loading/long-text specs).",
+        "Building 60 speculative components nobody uses yet."
+      ],
+      "worked_example": {
+        "scenario": "Semantic token mapping for Light + Dark mode.",
+        "tokens": "`color.surface.base`: Light `#FFFFFF` / Dark `#0B1120` | `color.text.primary`: Light `#0F172A` / Dark `#F8FAFC` | `color.action.primary`: Light `#1D4ED8` / Dark `#60A5FA` (all pairs verified >=4.5:1)."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Organizing Figma variables, auto-layout, and dev handoff",
+          "load_skill": "figma-workflow"
+        },
+        {
+          "condition": "Implementing Material 3 tokens in Jetpack Compose",
+          "load_skill": "jetpack-compose"
+        }
+      ],
+      "verification_checklist": [
+        "2-tier primitive -> semantic token hierarchy enforced (zero raw hex in components).",
+        "Every interactive component specifies all 7 states + overflow + accessibility.",
+        "Light and dark semantic pairs verified for WCAG AA contrast.",
+        "1-to-1 naming parity between design files and code."
+      ]
+    },
+    {
+      "id": "figma-workflow",
+      "name": "Clean Figma Architecture & Dev Handoff Workflow",
+      "description": "Structure maintainable, engineering-ready Figma files using Auto Layout, Variables, Component Properties, explicit edge/error states, and zero-ambiguity dev handoff frames.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Setting up Figma pages, Auto Layout responsive components, Variables/modes, or preparing clean developer handoff specs."
+      ],
+      "when_not_to_use": [
+        "Writing production frontend/Android code directly without Figma files."
+      ],
+      "purpose": "Eliminate 'Frame 482' chaos and messy handoffs by keeping Figma components responsive, token-bound, cleanly named, and mapped 1-to-1 to engineering states.",
+      "decision_rules": [
+        {
+          "if": "Building any reusable UI container or screen in Figma",
+          "then": "Use AUTO LAYOUT (`Fill`, `Hug`, explicit gap/padding bound to Variables) everywhere—NEVER position UI children with fragile absolute pixel coordinates."
+        },
+        {
+          "if": "Managing component variations (sizes, icons, states)",
+          "then": "Use Figma Component Properties (Boolean, Text, Instance Swap) + minimal Variant axes instead of creating 250 exploding copy-pasted variants."
+        },
+        {
+          "if": "Structuring a Figma file for team/dev collaboration",
+          "then": "Separate pages clearly: `00 Cover & Status`, `01 Ready for Dev (Locked)`, `02 Prototypes & Flows`, `03 Local Components`, `99 Exploration / Archive`."
+        },
+        {
+          "if": "Handing off a screen to Engineering",
+          "then": "Include ALL real states on the Ready-for-Dev canvas (Default, Empty, Loading, Error, Long-Text/Bangla expansion, Mobile + Desktop breakpoints, and Focus/A11y notes)—never hand off 1 happy-path desktop frame."
+        }
+      ],
+      "workflow": [
+        "1. Bind Colors, Spacing & Radii to Figma Variables (Light/Dark modes).",
+        "2. Build Auto-Layout Responsive Components with semantic layer names (zero `Rectangle 19`).",
+        "3. Test Resize & Long-String Stress inside Figma before marking Ready for Dev.",
+        "4. Annotate Edge States, Interactions, Touch Targets & Token Names cleanly.",
+        "5. Lock Dev-Ready Version & Archive old drafts."
+      ],
+      "output_contract": {
+        "figma_handoff_pack": [
+          "Clean Page & Layer Structure",
+          "Auto-Layout + Variables Spec",
+          "Complete Edge-State Frames (Empty | Loading | Error | Long-Text | Responsive)",
+          "Interaction & A11y Dev Annotations"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Inherited a messy legacy Figma file with 400 detached components",
+          "action": "Create a clean `01 Ready for Dev` page using rebuilt tokenized components for the active sprint rather than spending 3 weeks reorganizing archived screens."
+        }
+      ],
+      "anti_patterns": [
+        "Detaching component instances casually to tweak spacing.",
+        "Handing devs only a single happy-path 1440px frame with 'Lorem ipsum' short words.",
+        "Leaving unnamed layers (`Group 14`, `Frame 99`) and raw hardcoded hex values."
+      ],
+      "worked_example": {
+        "scenario": "Dev-ready Checkout Card in Figma.",
+        "spec": "Auto Layout vertical (gap `space-3`, padding `space-4`), `Fill container` width, Variables bound for Light/Dark, tested at 360px + 1280px with 2-line Bangla title + inline error + loading spinner states."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Defining the underlying semantic token architecture",
+          "load_skill": "design-systems"
+        },
+        {
+          "condition": "Designing responsive mobile touch ergonomics",
+          "load_skill": "mobile-app-design"
+        }
+      ],
+      "verification_checklist": [
+        "Auto Layout and Variables used consistently (zero hardcoded random spacing/hex).",
+        "Component Properties prevent variant explosion; zero detached overrides.",
+        "Dev handoff includes Empty, Loading, Error, Long-Text, and Responsive states.",
+        "Layers, pages, and Dev-Ready status are cleanly named."
+      ]
+    }
+  ]
+}

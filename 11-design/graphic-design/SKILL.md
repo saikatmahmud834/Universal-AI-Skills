@@ -1,95 +1,58 @@
 ---
-name: graphic-design
-description: "Plan and produce effective graphic communication for digital and print media, including posters, banners, social graphics, editorial layouts, advertisements, infographics, and production-ready assets."
+name: "graphic-design"
+description: "Design punchy, legible YouTube thumbnails, social visuals, posters, covers, and print layouts with instant focal contrast, <=4-word display hooks, safe margins, and verified export specs."
+license: "MIT"
 ---
 
-# Graphic Design
-
-## Purpose
-Communicate a message through deliberate composition, typography, color, imagery, and production choices. Every graphic should serve an audience, message, context, and delivery format.
+# High-Impact Graphic, Thumbnail & Poster Design
 
 ## When to Use
-- Posters, flyers, banners, and advertisements.
-- Social media graphics and editorial layouts.
-- Infographics and promotional visuals.
-- Digital campaign assets and print-ready artwork.
-- Graphic asset reviews.
+- Designing YouTube thumbnails, social banners, posters, flyers, book/podcast covers, or print/digital marketing graphics.
 
-## 1. Establish the Brief
-Identify the objective, audience, main and supporting messages, call to action, dimensions, orientation, platform or print process, brand constraints, deadline, and production limits. Resolve conflicting requirements before composition.
+## When Not to Use
+- Interactive app/web interfaces (use mobile-app-design or web-design) or raw AI image generation prompts alone (pair with ai-image-prompt-engineering).
 
-## 2. Content Hierarchy
-Organize content by importance:
-1. Primary message.
-2. Supporting message.
-3. Essential details.
-4. Call to action.
-5. Legal or attribution information.
+## Purpose
+Capture attention in under 1 second at tiny mobile scale with crystal-clear focal hierarchy, bold readable typography, and production-accurate export specs.
 
-Do not let decoration overpower the message.
+## Decision Rules
+- **If** Designing a YouTube thumbnail or social feed visual -> **Then** Enforce the 1-Second Thumbnail Rule: 1 unmistakable focal subject + <=3-4 high-contrast display words (extending, never duplicating the video title) + clean background separation + verified legibility shrunk down to 120px wide (keep bottom-right timestamp corner clear!).
+- **If** Exporting for Digital vs Print -> **Then** Digital = sRGB, exact px dimensions (e.g., 1280x720 YouTube, 1080x1350 IG), crisp PNG/WebP; Print = 300 DPI, CMYK profile, 3mm bleed + inner safe margin, outlined/embedded licensed fonts.
+- **If** Overlaying text on photography or AI-generated art -> **Then** Guarantee legibility via clean negative space, subtle dark/light gradient scrim, or crisp contrast separation—NEVER drop thin text over busy high-frequency textures.
+- **If** Using photos, icons, illustrations, or fonts -> **Then** Verify commercial license clearance and aspect ratio without stretching/distorting subjects.
 
-## 3. Composition
-Choose a suitable grid-based, symmetrical, asymmetrical, modular, editorial, full-bleed, layered, or minimal composition. Apply alignment, proximity, contrast, repetition, scale, negative space, and visual balance. Test at actual display size.
+## Workflow
+1. 1. Lock Format, Exact Dimensions, Platform Safe Zones & 1-Second Message.
+2. 2. Establish Dominant Focal Subject + Background Contrast Separation.
+3. 3. Set Bold Concise Typography (<=2 font families, strong size contrast, clean alignment).
+4. 4. Run Tiny-Scale Test (120px mobile width) + Safe-Zone Check (timestamp/crop overlap).
+5. 5. Export Clean Production Files (sRGB digital or 300 DPI CMYK + bleed print) + License Check.
 
-## 4. Typography
-- Limit the number of type families.
-- Establish clear hierarchy and readable line lengths.
-- Check line breaks, spacing, and language support.
-- Verify font licensing.
-- Preserve legibility over images.
-- Avoid artificial font distortion.
+## Output Contract
+- **graphic_brief:**
+  - Exact Dimensions, Safe Zones & Color Profile
+  - Focal Subject & Background Separation Plan
+  - Display Text (<=4 words for thumbnails) & Font Pairing
+  - Tiny-Scale Legibility & Export Checklist
 
-For multilingual work, inspect actual script rendering and line wrapping.
+## Failure Recovery
+- **Failure:** Thumbnail looks fine fullscreen on desktop but turns unreadable on mobile feed -> **Recovery:** Zoom subject 40% tighter, blur/darken background, cut text to 2-3 bold words, and boost subject-background luminance contrast.
 
-## 5. Color and Image Treatment
-Define a purposeful palette, use contrast to separate content, maintain consistency, check exposure and color balance, avoid excessive filters, and verify text readability over backgrounds. Never use color alone to communicate essential meaning.
-
-## 6. Asset Rights
-Before using assets, confirm ownership or license, permitted commercial use, required attribution, and releases where applicable. Record sources and do not remove copyright notices. Never claim an asset is royalty-free without evidence.
-
-## 7. Digital Production
-Use target platform dimensions, preserve safe areas, optimize image size and format, check mobile readability, consider light and dark surfaces, inspect reduced-size legibility, and verify export dimensions.
-
-## 8. Print Production
-Confirm requirements with the printer:
-- Physical dimensions.
-- Color mode and profile.
-- Bleed and safe margins.
-- Image resolution at final size.
-- Font embedding or outlining.
-- Required export format.
-
-Never assume one universal print specification. Inspect the exported file, not only the working canvas.
-
-## 9. Infographics and Data Graphics
-Verify source data, preserve accurate proportions, label units and time periods, explain visual encoding, provide accessible text alternatives, avoid misleading scales, and separate facts from interpretation. Visual attractiveness never justifies distorted data.
-
-## 10. Production Workflow
-1. Review the brief.
-2. Gather appropriately licensed assets.
-3. Create rough composition options.
-4. Select a direction based on the objective.
-5. Establish hierarchy and typography.
-6. Refine color and imagery.
-7. Check copy and factual details.
-8. Review at final size.
-9. Export to the requested specification.
-10. Reopen and inspect the exported file.
-11. Deliver source files when requested.
-
-## 11. Common Failure Modes
-Avoid too many fonts, inconsistent alignment, low-resolution images, weak contrast, unclear hierarchy, excessive decoration, tiny text, unlicensed assets, incorrect dimensions, print bleed errors, and misleading data visualization.
-
-## Deliverables
-Provide creative direction, composition rationale, palette, typography, asset licensing notes, final dimensions, export settings, and editable source format when requested.
-
-## Anti-Patterns & Common Mistakes
-- Cramming full paragraphs onto a small card.
-- Busy gradients/shadows killing text contrast.
-- Missing safe margins or print bleed.
+## Anti-Patterns
+- Cramming 15 words and 4 tiny faces onto a YouTube thumbnail.
+- Placing critical text under YouTube's bottom-right duration badge or Reels UI overlays.
+- Stretching logos/photos non-proportionally or exporting 72 DPI RGB files for commercial print.
 
 ## Worked Example
-Thumbnail layout: 1 focal subject + <=4 high-contrast words + clean breathing room; verify legibility at 120px wide.
+- **scenario:** 1280x720 YouTube documentary thumbnail on Dhaka Muslin.
+- **layout:** Left 55%: dramatic warm macro close-up of sheer woven cloth glowing against deep indigo shadow (AI keyframe). Right 40%: clean dark negative space + 3 bold high-contrast words 'THE LOST FABRIC' (bottom-right kept empty for timestamp). Readable at 120px wide.
 
-## Quality Gate
-Confirm that the graphic communicates the intended message, remains legible at its actual size, uses appropriately licensed assets, and satisfies its digital or print production requirements.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Generating the underlying photorealistic focal visual with AI -> load `ai-image-prompt-engineering`
+- If Pairing thumbnail concept with high-CTR YouTube titles and metadata -> load `video-thumbnail-title-and-metadata`
+
+## Verification Checklist
+- [ ] Passes 120px tiny-scale legibility check with 1 clear focal subject.
+- [ ] Platform safe zones (timestamps/crops/bleed) respected.
+- [ ] High text-to-background contrast; zero stretched assets.
+- [ ] Correct color profile (sRGB vs CMYK 300 DPI) and font/asset licenses verified.

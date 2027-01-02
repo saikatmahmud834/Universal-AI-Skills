@@ -1,135 +1,57 @@
 ---
-name: design-systems
-description: "Create, document, govern, and evolve reusable design systems, including design tokens, components, themes, accessibility, and design-to-code consistency."
+name: "design-systems"
+description: "Architect maintainable UI design systems using 2-tier semantic design tokens (primitive -> semantic), complete component state matrices, light/dark parity, and code-synced governance."
+license: "MIT"
 ---
 
-# Design Systems
-
-## Purpose
-Create a shared visual and interaction language that makes products consistent, accessible, scalable, and maintainable. A design system includes foundations, tokens, components, patterns, documentation, implementation rules, and governance.
+# Scalable Design Systems & Semantic Tokens
 
 ## When to Use
-- Building a reusable component library.
-- Standardizing inconsistent interfaces.
-- Defining design tokens and themes.
-- Connecting design specifications to code.
-- Establishing contribution and release processes.
+- Creating or scaling a UI token system, component library, theming/dark mode architecture, or cross-platform (Web/Android/iOS) UI parity.
 
-## 1. Discovery
-Identify product goals, users, platforms, existing components, brand rules, accessibility needs, localization requirements, and technical constraints. Inventory existing patterns before creating replacements.
+## When Not to Use
+- One-off marketing posters (use graphic-design) or solo single-page prototypes needing zero reuse.
 
-## 2. System Architecture
+## Purpose
+Keep product interfaces visually cohesive, fast to build, and effortlessly themeable across light/dark modes without rigid over-engineering.
 
-### Foundations
-Color, typography, spacing, sizing, grid, shape, elevation, motion, and iconography.
+## Decision Rules
+- **If** Naming design tokens for colors, typography, and spacing -> **Then** Use a 2-TIER TOKEN ARCHITECTURE: Primitive (`blue-600`, `space-4`) -> Semantic (`color.action.primary`, `color.surface.card`, `color.text.muted`)—NEVER hardcode raw hex or primitive names directly inside UI components.
+- **If** Defining ANY reusable interactive component (Button, Input, Card, Modal, Tab) -> **Then** Spec ALL 7 States upfront: Default, Hover, Focus-Visible, Active/Pressed, Disabled, Loading, and Error—plus short/long text overflow.
+- **If** Supporting Dark Mode or high-contrast themes -> **Then** Switch ONLY semantic token mappings (never invert colors blindly); verify >=4.5:1 text and >=3:1 border contrast in BOTH light and dark modes.
+- **If** Deciding whether a new pattern belongs in the Design System -> **Then** Rule of Three: keep one-off experiments local first; promote into the shared system once reused cleanly across >=2-3 real surfaces.
 
-### Semantic Tokens
-Use tokens that describe intent rather than isolated appearance. Examples:
-- `color.text.primary`
-- `color.surface.default`
-- `color.action.primary`
-- `color.status.error`
-- `spacing.component.padding`
-- `typography.heading.large`
+## Workflow
+1. 1. Audit Existing UI & Collapse redundant colors/fonts/radii into lean primitives.
+2. 2. Define Semantic Token Layer (W3C DTCG JSON / CSS vars / Compose MaterialTheme tokens).
+3. 3. Build Core Components First (Button, Input, Text, Card, Dialog, Banner, Nav) with full 7-state matrices and a11y contracts.
+4. 4. Sync Figma <-> Code naming 1-to-1 so zero translation guesswork exists.
+5. 5. Maintain Lean Docs & Deprecation Policy (version cleanly, never silently break consumers).
 
-Separate primitive values from semantic roles.
+## Output Contract
+- **design_system_spec:**
+  - 2-Tier Token Table (Primitive -> Semantic for Light & Dark)
+  - Component State Matrix (7 States + Overflow + A11y)
+  - Figma-to-Code Naming Contract
 
-### Components
-Examples include buttons, text fields, cards, dialogs, menus, navigation, tabs, notifications, and data displays.
+## Failure Recovery
+- **Failure:** Design system becomes so rigid that teams fork rogue copies everywhere -> **Recovery:** Add clean composable slots/variants for genuine use cases and prune unused bloated variants.
 
-### Patterns
-Document repeatable solutions such as authentication, search, filtering, empty states, form validation, and multi-step workflows.
+## Anti-Patterns
+- Hardcoding raw `#3B82F6` hex values inside 40 components instead of semantic tokens.
+- Shipping components that only define the Default happy state (zero focus/error/loading/long-text specs).
+- Building 60 speculative components nobody uses yet.
 
-## 3. Token Specifications
-Each token should have a unique name, value, type, semantic purpose, supported themes, and usage guidance.
+## Worked Example
+- **scenario:** Semantic token mapping for Light + Dark mode.
+- **tokens:** `color.surface.base`: Light `#FFFFFF` / Dark `#0B1120` | `color.text.primary`: Light `#0F172A` / Dark `#F8FAFC` | `color.action.primary`: Light `#1D4ED8` / Dark `#60A5FA` (all pairs verified >=4.5:1).
 
-Rules:
-- Avoid unexplained magic numbers.
-- Reference semantic tokens instead of duplicating literals.
-- Keep naming predictable.
-- Document token dependencies.
-- Validate contrast in every supported theme.
-- Document deprecated tokens and migration paths.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Organizing Figma variables, auto-layout, and dev handoff -> load `figma-workflow`
+- If Implementing Material 3 tokens in Jetpack Compose -> load `jetpack-compose`
 
-Example token:
-```json
-{
-  "color": {
-    "text": {
-      "primary": {
-        "$value": "#202124",
-        "$type": "color"
-      }
-    }
-  }
-}
-```
-This is illustrative, not a universal color recommendation.
-
-## 4. Component Specifications
-For every component document:
-1. Purpose and anatomy.
-2. Properties and variants.
-3. Interaction behavior.
-4. Applicable states.
-5. Responsive behavior.
-6. Accessibility semantics.
-7. Content rules.
-8. Usage examples and anti-patterns.
-9. Implementation notes.
-
-Do not add variants without a real use case.
-
-## 5. State Matrix
-Consider applicable states: default, hover, focus-visible, pressed, disabled, loading, selected, error, success, empty, and read-only. Document which states apply to each component.
-
-## 6. Accessibility
-- Define contrast requirements.
-- Document keyboard behavior and focus management.
-- Include accessible names and semantic roles.
-- Support text scaling.
-- Avoid color-only communication.
-- Respect reduced-motion preferences.
-- Document touch target expectations.
-- Test with assistive technologies.
-
-Accessibility belongs in component acceptance criteria, not a later cleanup phase.
-
-## 7. Themes and Platforms
-Plan for light and dark themes, responsive layouts, localization, RTL direction, different input methods, and platform conventions. Do not blindly copy web interaction patterns into native mobile applications.
-
-## 8. Design-to-Code Workflow
-1. Agree on the proposed change.
-2. Update the design specification.
-3. Update tokens or components in code.
-4. Add or update tests.
-5. Verify accessibility and visual behavior.
-6. Update documentation and examples.
-7. Communicate migration requirements.
-
-Never claim design and code are synchronized without checking both.
-
-## 9. Governance
-Define maintainers, contribution process, review requirements, naming conventions, versioning, release notes, deprecation policy, breaking-change policy, and migration instructions.
-
-## 10. Change Management
-For each change, identify affected consumers, determine compatibility impact, check accessibility and visual regression, document migration, update examples, test representative products, and communicate the release.
-
-## 11. Common Failure Modes
-Avoid building a huge library before validating demand, tokens without semantic meaning, duplicate components, undocumented exceptions, optional documentation, token changes without migration planning, designing for one viewport only, and postponing accessibility.
-
-## Deliverables
-- System architecture and token taxonomy.
-- Foundation and component specifications.
-- Component state matrix.
-- Accessibility standards.
-- Contribution guidelines.
-- Versioning and migration policy.
-
-## Anti-Patterns & Common Mistakes
-- Hardcoded hex codes duplicated across screens.
-- Shipping components missing error/empty/disabled states.
-- Over-abstracting one-off layouts too early.
-
-## Quality Gate
-The system is ready when tokens, components, documentation, implementation, accessibility expectations, and governance rules are consistent and independently testable.
+## Verification Checklist
+- [ ] 2-tier primitive -> semantic token hierarchy enforced (zero raw hex in components).
+- [ ] Every interactive component specifies all 7 states + overflow + accessibility.
+- [ ] Light and dark semantic pairs verified for WCAG AA contrast.
+- [ ] 1-to-1 naming parity between design files and code.

@@ -1,0 +1,78 @@
+{
+  "id": "design-fundamentals",
+  "name": "Visual Design Fundamentals & Craft Critique",
+  "description": "Apply timeless visual design laws—focal hierarchy, grid alignment, intentional whitespace, typography scale, contrast, proximity/Gestalt grouping, and restraint—to elevate any UI, slide, or graphic.",
+  "category": "11-design",
+  "license": "MIT",
+  "when_to_use": [
+    "Designing or critiquing any visual layout (UI, poster, thumbnail, slide, dashboard) where visual clarity, hierarchy, spacing, or balance feels off.",
+    "Diagnosing why a layout looks cluttered, amateur, or hard to scan."
+  ],
+  "when_not_to_use": [
+    "Pure backend code or detailed Figma component library tooling (use figma-workflow)."
+  ],
+  "purpose": "Guide the viewer's eye effortlessly in the intended reading order (1st -> 2nd -> 3rd) through disciplined hierarchy, alignment, spacing, and restraint.",
+  "decision_rules": [
+    {
+      "if": "A layout feels cluttered, loud, or confusing (Squint Test)",
+      "then": "Squint at the design: if 4+ elements scream for attention equally, pick ONE dominant focal point, mute secondary borders/colors, and double negative space around the hero."
+    },
+    {
+      "if": "Grouping related labels, metrics, or controls (Law of Proximity)",
+      "then": "Make spacing INSIDE a group strictly tighter than spacing BETWEEN groups (e.g., 8px label-to-value vs 24px between cards)—use whitespace before adding heavy divider boxes."
+    },
+    {
+      "if": "Choosing type hierarchy and spacing",
+      "then": "Use a disciplined modular scale (e.g., 4/8px spacing grid; max 3-4 distinct font sizes per screen; 1.4-1.6 body line-height; 45-75 char measure) instead of random 13px/15px/19px values."
+    },
+    {
+      "if": "Adding decorative icons, borders, gradients, or shadows",
+      "then": "Apply the Subtraction Test: remove every ornament that does not clarify hierarchy, grouping, or interactive state."
+    }
+  ],
+  "workflow": [
+    "1. Lock Communication Goal & Strict 1-2-3 Reading Order.",
+    "2. Establish Grid, Margins & 4/8px Spacing Rhythm.",
+    "3. Build Clear Contrast Hierarchy (size, weight, value, whitespace—not random colors).",
+    "4. Group via Proximity & Align Every Edge Cleanly.",
+    "5. Run Squint Test + Subtraction Pass (cut redundant boxes, lines, and competing accents)."
+  ],
+  "output_contract": {
+    "design_critique": [
+      "Intended 1-2-3 Focal Hierarchy",
+      "Spacing, Grid & Typography Scale Spec",
+      "Concrete Subtraction/Alignment Fixes"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Stakeholder keeps demanding 'make every button and banner bigger and brighter'",
+      "action": "Demonstrate side-by-side that when everything is bold red 24px, NOTHING stands out—prove higher click clarity via disciplined focal contrast."
+    }
+  ],
+  "anti_patterns": [
+    "Center-aligning long multi-line paragraphs or mixing random unaligned margins.",
+    "Putting heavy drop-shadows and thick borders around every single element ('boxitis').",
+    "Using 5 fonts and 6 competing accent colors on one view."
+  ],
+  "worked_example": {
+    "scenario": "Fixing a cluttered KPI card grid.",
+    "fix": "Removed 6 nested borders and colored card backgrounds; set 8px internal label-to-metric gap vs 24px inter-card gap; bold 28px metric + muted 12px uppercase label -> instant 1-second scannability."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Applying fundamentals specifically to thumbnails/posters",
+      "load_skill": "graphic-design"
+    },
+    {
+      "condition": "Translating visual craft into full UI/UX systems",
+      "load_skill": "ui-ux-pro-max"
+    }
+  ],
+  "verification_checklist": [
+    "Unmistakable 1-2-3 focal hierarchy passes the Squint Test.",
+    "Consistent 4/8px spacing grid and clean edge alignment throughout.",
+    "Proximity groups items naturally without redundant box clutter.",
+    "Typography scale, contrast, and restraint stay disciplined."
+  ]
+}

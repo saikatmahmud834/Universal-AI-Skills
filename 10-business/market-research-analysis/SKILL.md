@@ -1,169 +1,57 @@
 ---
-name: market-research-analysis
-description: Conduct structured market research to understand customers, demand, market size, competitors, trends, and business opportunities.
+name: "market-research-analysis"
+description: "Turn validated market research into segment attractiveness scores, reproducible bottom-up TAM/SAM/SOM commercial models, pricing insights, and crisp go/no-go market-entry recommendations."
+license: "MIT"
 ---
 
-# Market Research Analysis
+# Market Attractiveness & Commercial Decision Analysis
 
 ## When to Use
-When sizing segments, evaluating demand drivers, and turning validated inputs into go/no-go recommendations. **When not to use:** Gathering primary/secondary citations (`06-research/market-research`).
+- Evaluating which customer segment to enter, sizing commercial attractiveness, and translating validated market data into go/no-go business bets.
 
-## Scope & Disambiguation
-- **Use this skill for:** Analyzing market attractiveness, customer segments, demand drivers, and turning validated evidence into business decisions.
-- **Do not confuse with:** Primary/secondary web evidence collection and citation checks — instead use `06-research/market-research`.
+## When Not to Use
+- Collecting raw primary/secondary web citations (use 06-research/market-research first).
 
 ## Purpose
-Help businesses make informed decisions using reliable market evidence. Research should clarify customer needs, market opportunities, competitive conditions, and commercial risks.
+Bridge raw market data and commercial bets cleanly—ranking segments by willingness-to-pay, reachability, switching friction, and honest uncertainty bounds.
 
-## Core Principles
-- Define the research question before collecting information.
-- Prefer credible, current, and relevant sources.
-- Distinguish primary research from secondary research.
-- Separate observed facts from assumptions and estimates.
-- Disclose sampling limitations and uncertainty.
-- Avoid overstating market size or demand.
-- Protect research participants and personal information.
+## Decision Rules
+- **If** Comparing 2+ candidate customer segments -> **Then** Score each objectively across Pain Urgency, Budget/WTP, Reachable Distribution, Competition Intensity, and Time-to-Revenue—pick ONE beachhead segment first.
+- **If** Estimating commercial market size (TAM/SAM/SOM) -> **Then** Show reproducible bottom-up formulas with units, geography, time period, and Low/Base/High sensitivity—NEVER confuse global TAM with reachable 12-month SOM.
+- **If** Primary customer interviews show polite interest ('cool idea!') -> **Then** Discount compliments heavily—base go/no-go strictly on observed pain spend, workarounds, or paid-pilot commitments.
+- **If** Evidence is incomplete for a key variable -> **Then** Separate Verified Data vs `[Assumed]` inputs and define the cheapest next experiment that could flip the go/no-go verdict.
 
 ## Workflow
+1. 1. Lock Commercial Decision & Market Boundaries.
+2. 2. Profile Candidate Segments (pain, current spend, buyer vs user, switching barrier).
+3. 3. Model Reproducible Bottom-Up TAM/SAM/SOM (Low/Base/High).
+4. 4. Weigh Trends, Regulation & Competitive Intensity.
+5. 5. Issue Go / Pilot / No-Go Verdict + Revisit Triggers.
 
-### Step 1: Define the Research Objective
-Clarify:
-- The decision the research must support.
-- Product or service category.
-- Geographic market.
-- Target customer groups.
-- Research timeframe.
-- Required level of confidence.
+## Output Contract
+- **market_decision_brief:**
+  - Beachhead Segment Scorecard
+  - Reproducible Bottom-Up Sizing Table (Verified vs Assumed)
+  - Go / Pilot / No-Go Verdict & Key Uncertainties
 
-Turn broad questions into specific research questions.
+## Failure Recovery
+- **Failure:** All segments look huge on paper but lack a clear acquisition channel -> **Recovery:** Pick the smallest segment you can reach directly this week (communities, directories, partnerships) for a fast paid validation pilot.
 
-### Step 2: Establish Market Boundaries
-Define what is included and excluded from the market. Identify relevant customer segments, product categories, geographic boundaries, and substitutes.
-
-Avoid combining unrelated markets simply to produce a larger estimate.
-
-### Step 3: Evaluate Sources
-Use relevant sources such as:
-- Government statistics.
-- Regulatory publications.
-- Industry reports.
-- Company filings and public disclosures.
-- Academic research.
-- Trade associations.
-- Customer interviews and surveys.
-- Credible public market data.
-
-For every important source, record its publisher, publication date, methodology, geographic coverage, and limitations.
-
-### Step 4: Conduct Customer Research
-Investigate:
-- Customer needs and pain points.
-- Purchase frequency and behavior.
-- Existing alternatives.
-- Spending patterns and budgets.
-- Decision-makers and buying processes.
-- Adoption barriers.
-- Unmet needs and willingness to switch.
-
-Use interviews, surveys, observation, and behavioral evidence where appropriate.
-
-### Step 5: Analyze Market Demand
-Assess customer counts, purchasing frequency, average spending, adoption patterns, seasonality, and relevant growth drivers.
-
-Explain the calculation method and avoid unsupported demand forecasts.
-
-### Step 6: Estimate Market Size
-Use clearly defined measures:
-
-- TAM: Total Addressable Market.
-- SAM: Serviceable Available Market.
-- SOM: Serviceable Obtainable Market.
-
-Use a transparent calculation method. Show assumptions, source data, units, geographic limits, and time periods.
-
-Where possible, compare top-down estimates with bottom-up calculations.
-
-### Step 7: Analyze Competitors
-Identify direct competitors, indirect competitors, substitutes, and the option of doing nothing.
-
-Compare:
-- Customer segments.
-- Product and service offerings.
-- Pricing.
-- Positioning.
-- Distribution.
-- Customer experience.
-- Strengths and weaknesses.
-
-Use lawful public information and record the date of comparison.
-
-### Step 8: Identify Trends and Opportunities
-Assess relevant changes in technology, customer behavior, regulation, economic conditions, distribution, and industry structure.
-
-Separate established trends from early signals and speculation.
-
-### Step 9: Interpret Findings
-Connect research evidence to business decisions. Identify:
-- Attractive customer segments.
-- Unmet needs.
-- Competitive gaps.
-- Market-entry barriers.
-- Pricing opportunities.
-- Important uncertainties.
-- Further research requirements.
-
-### Step 10: Prepare Recommendations
-Present evidence-based conclusions, practical options, risks, and recommended next steps. Explain what additional evidence could change the recommendation.
-
-## Research Methods
-- Desk research.
-- Customer interviews.
-- Surveys.
-- Focus groups.
-- Observational research.
-- Competitor benchmarking.
-- Trend analysis.
-- Market sizing.
-- Pricing research.
-- Pilot and behavioral experiments.
-
-Select methods according to the research question, available resources, and required confidence.
-
-## Deliverables
-1. Research objective and scope.
-2. Market definition.
-3. Source register.
-4. Customer segment profiles.
-5. Customer needs and behavior analysis.
-6. Demand and market-size estimates.
-7. TAM, SAM, and SOM calculations.
-8. Competitor comparison.
-9. Market trends and opportunities.
-10. Findings, limitations, and recommendations.
+## Anti-Patterns
+- Double-counting overlapping segments to inflate TAM.
+- Treating survey 'yes' clicks as proven commercial revenue.
+- Ignoring regional pricing power or regulatory barriers.
 
 ## Worked Example
-**Illustrative Example — Bottom-Up Sizing (Illustrative):** 12,000 target clinics x 8% reachable annually x $1,200/yr ACV = $1.15M realistic SAM slice (assumptions labeled; verify conversion from pilot).
+- **scenario:** Beachhead sizing for clinic appointment SaaS.
+- **math:** 12,000 target clinics x 8% reachable yr1 [Assumed] x $1,200/yr ACV = $1.15M addressable slice -> Verdict: Run 30-day pilot with 15 clinics to verify conversion before scaling sales.
 
-## Quality Checklist
-- [ ] Research questions are clearly defined.
-- [ ] Market boundaries are explicit.
-- [ ] Sources are credible and dated.
-- [ ] Customer segments are evidence-based.
-- [ ] Sampling limitations are disclosed.
-- [ ] Market-size calculations are reproducible.
-- [ ] Competitor comparisons use consistent criteria.
-- [ ] Facts and assumptions are separated.
-- [ ] Recommendations follow from the evidence.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Gathering raw dated market citations first -> load `market-research`
+- If Validating demand with lean pre-build experiments -> load `startup-validation`
 
-## Common Mistakes
-- Using outdated market reports.
-- Treating survey responses as actual purchases.
-- Double-counting customer groups.
-- Confusing TAM with realistic obtainable revenue.
-- Ignoring indirect competitors.
-- Using inconsistent competitor pricing.
-- Presenting estimates as verified facts.
-- Ignoring geographic and regulatory differences.
-
-## Ethical Requirements
-Obtain appropriate consent for primary research. Do not fabricate responses, misrepresent research findings, misuse personal information, access restricted competitor information, or use deceptive research practices.
+## Verification Checklist
+- [ ] Beachhead segment chosen via transparent criteria.
+- [ ] Bottom-up TAM/SAM/SOM math is reproducible with Low/Base/High bounds.
+- [ ] Verified data separated cleanly from assumptions.
+- [ ] Go/Pilot/No-Go verdict includes what evidence would flip it.

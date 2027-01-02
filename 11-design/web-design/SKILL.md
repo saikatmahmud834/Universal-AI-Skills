@@ -1,113 +1,59 @@
 ---
-name: web-design
-description: "Design usable, accessible, responsive websites and web experiences, including information architecture, landing pages, navigation, responsive layouts, interactions, conversion flows, and design reviews."
+name: "web-design"
+description: "Design fast, accessible, responsive websites and landing pages with clean information architecture, semantic HTML, conversion-honest forms, Core Web Vitals stability, and detached Evidence-Grounded Review."
+license: "MIT"
 ---
 
-# Web Design
-
-## Purpose
-Design web experiences that help visitors understand a product, navigate information, and complete meaningful tasks across devices. Good web design combines content strategy, information architecture, visual design, accessibility, and technical feasibility.
+# Responsive Web Design & Independent EGM Critique
 
 ## When to Use
-- Designing or redesigning a website.
-- Creating landing pages.
-- Improving navigation.
-- Planning responsive layouts.
-- Reviewing website usability.
-- Designing conversion journeys.
-- Creating content-heavy or transactional websites.
+- Designing or reviewing websites, SaaS marketing pages, web apps, sitemaps, responsive grids, or conversion forms.
+- Running an independent post-build design critique across mobile, tablet, and desktop viewports.
 
-## 1. Discovery
-Identify website objectives, audience, user journeys, content inventory, business goals, required pages, search needs, supported browsers and devices, brand rules, and technical constraints. Define measurable outcomes.
+## When Not to Use
+- Native Android/iOS mobile app patterns (use mobile-app-design) or pure SEO keyword content drafting (use seo-writing).
 
-## 2. Information Architecture
-Organize content around user tasks. Create a sitemap, page hierarchy, navigation model, content categories, internal linking strategy, and search behavior where needed.
+## Purpose
+Build websites that clarify value within 3 seconds, work flawlessly across every viewport and keyboard/screen-reader, load fast without layout shift, and convert ethically.
 
-Use understandable labels, predictable navigation, limited nesting, clear page titles, and discoverable information.
+## Decision Rules
+- **If** Designing above-the-fold Hero & Page Structure -> **Then** Pass the 3-Second Clarity Test at BOTH 1440px and 390px: unmistakable value headline + 1-line subhead + 1 dominant primary CTA + calm visual proof—NEVER 2 competing loud CTAs.
+- **If** Implementing responsive layouts -> **Then** Design mobile-first using fluid grids/containers, intrinsic media aspect ratios (CLS < 0.1), zero horizontal overflow, readable line length (<=75ch), and NEVER disable browser pinch-zoom.
+- **If** Choosing HTML elements for interaction -> **Then** Links (`<a href>`) navigate; Buttons (`<button>`) trigger actions—NEVER build fake clickable `<div>` controls lacking keyboard focus/semantics.
+- **If** Running post-build Independent Design Review (EGM) -> **Then** Critique detached from coding across 4 checks—(1) 3-sec Clarity, (2) Viewports + Empty/Loading/Error/Long-Text/Focus states, (3) Anti-Slop Consistency, (4) A11y & Speed—ranking findings strictly as `Blocker` | `Should` | `Nit` (or `NO FINDINGS`).
 
-## 3. Page Structure
-For each page define its purpose, audience, primary action, main message, required and supporting content, trust evidence, and error, empty, and success states. Use wireframes before detailed styling when structure is uncertain.
+## Workflow
+1. 1. Lock Site Goal, Sitemap/IA, Audience Journeys & Technical Constraints.
+2. 2. Wireframe Page Hierarchy & Content Structure before styling.
+3. 3. Build Fluid Responsive System (390px / 768px / 1440px) with semantic HTML, WCAG AA contrast, and reserved media space (Core Web Vitals).
+4. 4. Harden Forms & Conversion (persistent labels, inline validation, honest claims, zero dark patterns).
+5. 5. Execute Detached EGM Critique across real viewports and states before shipping.
 
-## 4. Responsive Design
-Design for available space rather than device names alone. Consider narrow, intermediate, and wide layouts; touch and pointer input; variable text length; dynamic content; and orientation changes.
+## Output Contract
+- **web_design_pack:**
+  - Sitemap & Page IA
+  - Responsive Layout & Semantic HTML Spec (390px / 768px / 1440px)
+  - Form, State & Core Web Vitals Checklist
+  - Detached EGM Review (Blocker | Should | Nit | NO FINDINGS)
 
-Use flexible containers, fluid sizing where appropriate, responsive grids, intrinsic image dimensions, and content-driven breakpoints.
+## Failure Recovery
+- **Failure:** Mobile viewport develops horizontal overflow or clipped buttons -> **Recovery:** Inspect fixed pixel widths, overflowing code/tables, and unwrapping long strings; switch to fluid `min(100%, ...)`, `overflow-wrap: anywhere`, and stack flex/grid cleanly.
 
-Check for horizontal overflow, clipping, unusable navigation, overlapping controls, excessive line length, and unreadable text. Never disable browser zoom.
-
-## 5. Visual Design
-Establish content hierarchy, typography scale, semantic color tokens, spacing scale, layout grid, component styles, image direction, iconography, and interaction states. Maintain consistency while respecting page-specific needs.
-
-## 6. Navigation and Interaction
-Define link versus button behavior, navigation state, focus behavior, form validation, loading feedback, error recovery, confirmation, and browser history behavior. Prefer native semantic elements. Avoid non-semantic clickable containers when a real link or button is appropriate.
-
-## 7. Forms and Conversion
-For forms:
-- Provide persistent labels.
-- Explain required fields.
-- Use appropriate input types.
-- Validate at useful moments.
-- Preserve valid input after errors.
-- Place errors near relevant fields.
-- Explain recovery actions.
-- Avoid unnecessary fields.
-
-For conversion flows, make the primary action clear, substantiate important claims, explain costs and conditions, and avoid deceptive urgency or consent patterns.
-
-## 8. Accessibility
-- Use semantic HTML.
-- Support keyboard navigation.
-- Preserve visible focus.
-- Provide meaningful page titles and heading structure.
-- Label form controls.
-- Provide alternative text.
-- Announce important dynamic updates appropriately.
-- Ensure sufficient contrast.
-- Respect reduced-motion preferences.
-- Test with assistive technologies.
-
-Use WCAG 2.2 AA as a practical target unless the project requires another standard.
-
-## 9. Performance and Technical Collaboration
-Coordinate on responsive image delivery, appropriate formats, font loading, lazy loading where appropriate, layout stability, script weight, caching, and Core Web Vitals. Reserve space for media to reduce layout shifts.
-
-Do not sacrifice accessibility or essential functionality for superficial speed metrics.
-
-## 10. SEO and Content Structure
-Use descriptive page titles, clear headings, descriptive links, crawlable content, logical internal links, and accurate metadata. Add structured data only when appropriate. Never use hidden or misleading content to manipulate rankings.
-
-## 11. Testing and Review
-Test core user journeys, keyboard-only navigation, mobile and desktop layouts, representative browsers, long and short content, form errors and success, loading and empty states, accessibility, performance, and broken links.
-
-Review realistic viewport sizes with realistic content.
-
-## 12. Common Failure Modes
-Avoid desktop-only thinking, unclear navigation, generic placeholder content, unlabeled forms, hover-only interactions, excessive animation, unreadable text, layout shifts, fake testimonials, dark patterns, and unnecessarily long forms.
-
-## Deliverables
-- Sitemap and user journeys.
-- Page requirements and responsive wireframes.
-- Visual direction and component specifications.
-- Interaction and state descriptions.
-- Accessibility checklist.
-- Responsive and browser test plan.
-
-## Anti-Patterns & Common Mistakes
-- Competing dual CTAs with equal visual weight.
-- Hidden mobile horizontal scroll or clipping text.
-- Decorative animations blocking readability or speed.
+## Anti-Patterns
+- Competing dual primary CTAs with identical loud styling.
+- Desktop-only layouts causing hidden horizontal scroll on 390px mobile.
+- Clickable `<div>`s, disabled browser zoom, heavy auto-playing hero videos, or fake scarcity countdowns.
 
 ## Worked Example
-Hero block: clear value headline + 1-line subhead + 1 primary CTA + calm visual proof above fold at 1440px and 390px.
+- **scenario:** EGM review of a SaaS landing page hero.
+- **findings:** [Blocker] Mobile 390px overflows 28px horizontally due to fixed 420px pricing card width -> switch to `w-full max-w-[420px]`. [Should] Two identical solid primary buttons in hero compete -> demote secondary button to calm ghost/outline style.
 
-## Quality Gate
-Users must be able to understand the website's purpose, find essential information, complete core tasks, and access content across supported devices and input methods.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying full 10-tier UI/UX craft and design dials -> load `ui-ux-pro-max`
+- If Writing high-converting ethical hero and landing copy -> load `copywriting`
 
-## 13. Independent Design Review (EGM)
-
-Run a detached, **Evidence-Grounded** design critique as a separate pass after building (never while actively coding the layout):
-1. **First-Impression Clarity:** Within 3 seconds, is it clear what the page is, who it serves, and what the primary action is?
-2. **State & Viewport Audit:** Check mobile, tablet, and desktop widths plus empty, loading, error, long-text, and keyboard-focus states.
-3. **Visual Consistency & Anti-Slop Check:** Flag inconsistent spacing, weak contrast, redundant boxes/borders, cluttered copy, overcrowded hero sections, or distracting decoration.
-4. **Accessibility & Performance Check:** Confirm readable font sizes, tap target spacing, alt/ARIA essentials, and no heavy blocking media that slows mobile users.
-5. **Severity-Ranked Output:** Label each finding as `Blocker` (broken/unusable/inaccessible), `Should` (clear UX or visual craft defect), or `Nit` (minor polish). Report exact element/state evidence and concrete fixes—or state `NO FINDINGS` if the design genuinely passes.
+## Verification Checklist
+- [ ] Passes 3-second clarity test at both 1440px desktop and 390px mobile.
+- [ ] Zero horizontal overflow, zero disabled zoom, semantic `<a>`/`<button>` HTML.
+- [ ] Empty, loading, error, long-text, and keyboard-focus states verified.
+- [ ] Detached EGM critique run with severity-ranked findings or clean NO FINDINGS.
