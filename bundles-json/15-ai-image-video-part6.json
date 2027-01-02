@@ -2,180 +2,344 @@
   "bundle": "15-ai-image-video-part6.json",
   "category": "15-ai-image-video",
   "schema_version": "2.0",
-  "skill_count": 2,
+  "skill_count": 4,
   "skills": [
     {
-      "id": "video-project-and-shot-budgeting",
-      "name": "Video Project Planning & Shot/Credit Budgeting",
-      "description": "Plan realistic AI video timelines, exact shot counts, retry reserves, and smart hybrid asset mixes (I2V video vs animated 4K stills vs motion graphics) to maximize cinema quality per dollar or free-tier quota.",
+      "id": "image-quality-audit-and-regeneration-recovery",
+      "name": "Image Quality Audit Gate & Retry Recovery Matrix",
+      "description": "Enforce a strict 7-point visual QA gate before approving any AI image or video keyframe—detecting anatomy, physics, realism, text, background, and identity defects and routing failures through a 3-strike root-cause retry matrix.",
       "category": "15-ai-image-video",
       "license": "MIT",
       "when_to_use": [
-        "Before generating a single image or video clip—calculating exact shot count, clip lengths, credit/quota cost, and production milestones.",
-        "Cutting AI generation costs by 50-70% without losing cinematic quality."
+        "Mandatory QA Gate after generating ANY standalone AI image, thumbnail, character sheet, or video keyframe—BEFORE delivering or feeding into Image-to-Video.",
+        "Diagnosing WHY a generation failed and choosing the cheapest targeted fix instead of blind retries."
       ],
       "when_not_to_use": [
-        "Pure software sprint planning unrelated to media (use planning or project-management)."
+        "Auditing temporal video flicker, motion morphing, or audio sync across rendered video clips (use video-qa-defect-detection-and-delivery-gate)."
       ],
-      "purpose": "Prevent burning all free/paid credits on Scene 1 by locking exact shot budgets, hybrid visual tiers, and retry reserves upfront.",
+      "purpose": "Stop defective, plastic, or off-brand AI images from leaking into deliverables or poisoning downstream video generation—while cutting wasted credits via root-cause retry intelligence.",
       "decision_rules": [
         {
-          "if": "Estimating total shot count for a target runtime",
-          "then": "Use realistic pace math: Shorts/Reels (avg 2.5-3.5s/shot -> ~18-24 shots/min); YouTube Cinema/Documentary (avg 4.0-6.0s/shot -> ~10-15 shots/min) + mandatory 25-35% Retry Reserve."
+          "if": "Auditing ANY generated image before approval",
+          "then": "Run the Mandatory 7-Point Defect Sweep at 100% zoom: (1) Anatomy (5 fingers, natural limbs, aligned pupils, teeth), (2) Physics & Light (consistent shadow angles, grounded contact shadows, reflections), (3) Anti-Plastic Realism (pores/fabric/grain), (4) Text & Signage (zero alien glyphs), (5) Background Integrity (no melted faces/extra limbs), (6) Identity & Style Lock vs Visual Bible, (7) Composition & Safe Zones."
         },
         {
-          "if": "Budget or free-tier daily credits are limited",
-          "then": "Apply the Smart 40/40/20 Hybrid Rule: ~40% Hero AI Video (I2V for peak emotional/action beats), ~40% 4K AI Stills with smooth FFmpeg Ken-Burns pan/zoom (10x cheaper, 0% morphing!), and ~20% Clean Motion Graphics/Maps/Archival."
+          "if": "Image FAILS only 1-2 localized spots while framing/identity/lighting PASS",
+          "then": "Route to SURGICAL INPAINT via image-editing-inpainting-upscaling-and-restoration—never discard and re-roll blindly."
         },
         {
-          "if": "Planning clip durations",
-          "then": "Target reliable 4-to-5 second clips (peak temporal coherence) instead of risky 10-15s continuous takes that morph after second 5."
+          "if": "Image FAILS fundamentally (wrong face, broken composition, plastic skin)",
+          "then": "Diagnose root cause and change ONE targeted lever per retry: Plastic look -> strip buzzwords + add candid optics; Identity drift -> raise reference weight / use neutral turnaround; Prompt bleed -> shorten & separate spatial planes."
         },
         {
-          "if": "Quoting tool credit costs",
-          "then": "Consult 15-ai-image-video/tool-registry.md or user-confirmed live quotas—tag unverified quotas [VERIFY CURRENT QUOTA]."
+          "if": "Same shot fails 3 targeted attempts (3-Strike Circuit Breaker)",
+          "then": "STOP burning credits—switch model family, simplify staging (fewer hands/subjects), or choose a cleaner angle."
         }
       ],
       "workflow": [
-        "1. Lock Deliverables: Exact runtime(s), pace tier, and available free/paid/local GPU budget.",
-        "2. Compute Shot Budget: Base Shots + 30% Retry Reserve, assigning every shot an Asset Tier (HERO-I2V | STILL-KB | ARCHIVAL/GFX).",
-        "3. Plan Multi-Format Reuse: Identify 16:9 hero shots reusable in the 9:16 Short to avoid double spend.",
-        "4. Batch Production Order: Script -> Bible/Refs -> All Keyframes Batch -> Hero I2V Batch -> Audio -> Edit/QA.",
-        "5. Enforce Spend Caps: Hard 3-strike retry cap per shot before swapping to 4K animated still fallback."
+        "1. Inspect at Two Zooms: Thumbnail zoom (10-15% silhouette/clarity) + 100% pixel zoom (eyes, hands, teeth, text, background limbs).",
+        "2. Score All 7 QA Pillars: Tag each PASS | MINOR FIX (Inpaint) | CRITICAL FAIL (Regenerate).",
+        "3. Issue Clear Verdict: APPROVE | SURGICAL INPAINT | REGENERATE WITH DIAGNOSIS.",
+        "4. Apply Root-Cause Retry Matrix (if failed): Change specific diagnosed lever—never spam identical prompts.",
+        "5. Tag Approved Master: Save as _APPROVED_vN.png so downstream I2V never grabs a rejected draft."
       ],
       "output_contract": {
-        "shot_budget_sheet": [
-          "Target Runtime, Pace (avg sec/shot) & Base Shots + 30% Retry Reserve",
-          "Hybrid Tier Split (HERO-I2V | 4K STILL-KB | GFX/Archival)",
-          "Estimated Generation Units (Images + Video Clips) & Tool-Tier Map",
-          "Batch Schedule & Hard 3-Strike Spend Guardrail"
+        "image_qa_gate_card": [
+          "Asset ID & Inspection Mode (Visual Verified vs Text-Only Checklist Mode)",
+          "7-Point Defect Table (Anatomy | Physics/Light | Realism | Text | Background | Identity/Style | Safe Zones -> PASS/FAIL)",
+          "Verdict: APPROVE | SURGICAL INPAINT | REGENERATE (with exact lever change)",
+          "Retry Counter (Strike 1/3 -> 3/3 Circuit Breaker)"
         ]
       },
       "failure_recovery": [
         {
-          "failure": "Free credits run out mid-project",
-          "action": "Lock ALL 4K keyframes first, assemble full timed animatic with voiceover & music to prove pacing, then spend fresh credits strictly on the top 10 highest-impact hero shots."
+          "failure": "Operating in text-only Web AI without visual access to the user's rendered image",
+          "action": "Never claim visual inspection passed—ask user to upload/describe flaws or supply a crisp 7-point inspection checklist + exact fix recipes."
         }
       ],
       "anti_patterns": [
-        "Generating 100% full AI video for maps and establishing narration bridges where 4K stills look sharper and cost 1/10th.",
-        "Budgeting zero retry buffer and stalling at 60% completion.",
-        "Attempting risky 12-second continuous generations that waste 3x credits.",
-        "Generating randomly shot-by-shot instead of clean batch stages."
+        "Approving images at tiny phone-thumbnail size without checking 100% zoom on eyes, hands, and text.",
+        "Spamming Generate 8 times with the exact same broken prompt.",
+        "Feeding an un-audited 6-fingered keyframe into Image-to-Video (multiplies defect across 120 frames!).",
+        "Claiming an image passed QA when the AI could not visually see the file."
       ],
       "worked_example": {
-        "scenario": "Shot Budget for a 2-minute (120s) Science Explainer on free/low budget.",
-        "budget": "Pace 4.5s/shot -> 27 base shots = 10 Hero I2V clips + 12 4K Ken-Burns Stills + 5 Motion-Graphics diagrams. With 30% retry reserve: ~30 Still Images + ~14 Video Clips (saves >60% video credits)."
+        "scenario": "QA Gate audit on S02_SH03_keyframe_v1.png before I2V.",
+        "audit": "Anatomy: FAIL (fused left fingers) | Physics/Light: PASS | Realism: PASS | Text: PASS | Background: PASS | Identity: PASS | Framing: PASS. Verdict: SURGICAL INPAINT (6/7 PASS) -> Mask left hand + 20% border (0.65) -> Re-audit v2 -> APPROVE for I2V."
       },
       "auto_switch_triggers": [
         {
-          "condition": "Coordinating the master 7-stage loop",
-          "load_skill": "ai-video-director-orchestrator"
+          "condition": "Applying surgical inpainting for localized MINOR FIX verdicts",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
         },
         {
-          "condition": "Mapping budgeted shots into a numbered Storyboard",
-          "load_skill": "cinematic-storyboarding-and-shot-list"
+          "condition": "Rewriting fundamentally failed prompts cleanly",
+          "load_skill": "ai-image-prompt-engineering"
         },
         {
-          "condition": "Selecting optimal free/paid/local models per tier",
+          "condition": "Switching image model family after Strike 3",
           "load_skill": "ai-image-and-video-model-adapter"
+        },
+        {
+          "condition": "Animating APPROVED keyframe into video",
+          "load_skill": "image-to-video-and-keyframe-animation"
         }
       ],
       "verification_checklist": [
-        "Shot count matches target runtime and pace with 25-35% retry reserve.",
-        "Hybrid mix (Hero I2V vs 4K Still vs GFX) maximizes quality per credit.",
-        "Clips stay in reliable 4-5s coherence windows with a 3-strike retry cap.",
-        "Tool quotas are verified or explicitly tagged [VERIFY CURRENT QUOTA]."
+        "All 7 defect pillars checked at thumbnail + 100% zoom (or honest checklist mode).",
+        "Localized flaws routed to surgical inpainting instead of full regeneration.",
+        "Fundamental retries adjust a diagnosed lever (zero blind re-rolls).",
+        "3-strike circuit breaker respected; approved plates tagged cleanly."
       ]
     },
     {
-      "id": "visual-bible-and-continuity-lock",
-      "name": "Master Visual Bible & Shot-to-Shot Continuity Lock",
-      "description": "Maintain a single-source Visual Production Bible locking Character IDs, Wardrobe, Location Plates, Hero Props, Color/Style Lock, asset folder structure, and shot-to-shot continuity across an entire AI video project.",
+      "id": "image-to-video-and-keyframe-animation",
+      "name": "Image-to-Video (I2V) & Start/End-Frame Animation",
+      "description": "Animate approved high-res keyframes into cinematic video clips while locking facial identity, wardrobe, and architecture via First-Frame I2V, Start+End Keyframe Interpolation, and motion-strength tuning.",
       "category": "15-ai-image-video",
       "license": "MIT",
       "when_to_use": [
-        "Before generating scene keyframes or video clips for any multi-shot AI video, series, documentary, or animated short.",
-        "Auditing a video project to eliminate wardrobe shifts, flipped lighting direction, morphing props, or chaotic asset files."
+        "Animating locked Character/Location/Storyboard keyframes (primary recommended workflow for consistent AI cinema and documentaries).",
+        "Directing exact transitions or choreographed movements using First-Frame + Last-Frame keyframe bridges."
       ],
       "when_not_to_use": [
-        "Tracking narrative story plot-holes and character secrets (use 08-storytelling/continuity-canon-management).",
-        "Generating initial neutral turnaround sheets themselves (use character-sheet-and-visual-identity-lock)."
+        "Unanchored atmospheric B-roll with no locked character/location plate (use text-to-video-and-multi-shot-continuity)."
       ],
-      "purpose": "Make every shot look filmed on the exact same set with identical cast, wardrobe, props, and color science—zero unapproved visual drift.",
+      "purpose": "Preserve 100% of Pillar 01 still-image perfection while unlocking fluid, drift-free cinema motion.",
       "decision_rules": [
         {
-          "if": "Starting visual production on any multi-shot project (Reference Lock Rule)",
-          "then": "Freeze the Master Visual Bible BEFORE Shot 1 renders: every Character (CHAR_01), Outfit (OUT_01A), Location (LOC_01), Prop (PROP_01), and STYLE_LOCK gets a permanent ID + approved reference image—no prompt may mutate a locked attribute without a Bible Revision."
+          "if": "Feeding ANY image into an I2V generator",
+          "then": "Enforce Approved-Plate Precondition: image MUST have passed image-quality-audit-and-regeneration-recovery (clean fingers/eyes, zero plastic texture, exact aspect ratio 16:9 or 9:16)."
         },
         {
-          "if": "Transitioning between consecutive shots inside the same scene",
-          "then": "Verify the 6-Point Shot Continuity Contract: (1) Key-Light Direction (L vs R), (2) Screen Direction & 180-Degree Line, (3) Wardrobe/Wet/Damage State, (4) Prop Hand & Position, (5) Background Weather/Geography, (6) Lens Grain & Color Temp."
+          "if": "Shot needs exact start pose/framing AND exact end pose/framing",
+          "then": "Use First-Frame + Last-Frame Keyframe Interpolation (generate matching start & end stills from the same Visual Bible plate with identical light/wardrobe, then interpolate over 4-5s)."
         },
         {
-          "if": "Organizing generated assets across PC, Termux, or cloud",
-          "then": "Enforce deterministic naming (01_bible/, 02_keyframes/S01_SH01_v2_APPROVED.png, 03_clips/S01_SH01_i2v_v1.mp4, 04_audio/, 05_exports/) so FFmpeg/editors never grab rejected drafts."
+          "if": "Tuning motion intensity on I2V models",
+          "then": "Close-Up Faces -> LOW-MODERATE motion (protects identity); Medium Tracking -> MODERATE motion; Wide Landscapes/Weather -> MODERATE-HIGH motion."
         },
         {
-          "if": "Character changes outfit, gets rain-soaked, or suffers damage mid-story",
-          "then": "Register a new explicit sub-state (OUT_01B_RAIN_SOAKED) with exact Scene/Shot trigger point."
+          "if": "Animating a character head/face",
+          "then": "Avoid forcing a 180-degree back-to-front turn in one clip (invents a stranger's face)—start from a 3/4 or front-visible keyframe."
         }
       ],
       "workflow": [
-        "1. Lock Global Look: Define verbatim STYLE_LOCK, Master Color Palette, Lens/Grain Baseline, and Aspect Ratio(s).",
-        "2. Register Entity Plates: Catalog every CHAR_ID, OUT_ID, LOC_ID, and PROP_ID linking verbatim text tokens to approved reference PNGs.",
-        "3. Map Scene Continuity States: Record Time of Day, Weather, Key-Light Side, Active Wardrobe IDs, and Prop positions per scene.",
-        "4. Initialize Clean Project Tree: Create 01_bible/, 02_keyframes/, 03_clips/, 04_audio/, 05_exports/ + asset manifest.",
-        "5. Enforce Pre-Generation Check: Every keyframe and video prompt pulls verbatim tokens + plate IDs strictly from the Bible."
+        "1. Verify Input Plate(s): Confirm 16:9/9:16 aspect match, >=1080p/2K resolution, _APPROVED QA status, and matching lighting if using Start+End pairs.",
+        "2. Select I2V Strategy: First-Frame (open motion) vs Start+End Interpolation (controlled transition) vs Reference-Guided I2V.",
+        "3. Compile Motion-Only Prompt via cinematic-video-prompt-compiler.",
+        "4. Inspect Output Frame-by-Frame: Check full-speed playback AND final 3.5-5s frames where morphing usually starts.",
+        "5. Trim & Archive: Trim degraded start/end tail frames in editing and mark _APPROVED."
       ],
       "output_contract": {
-        "visual_bible_schema": [
-          "Global STYLE_LOCK, Palette, Aspect Ratio & Film/Grain Spec",
-          "Entity Registry (ID | Verbatim Prompt Token | Approved Reference File Path)",
-          "Scene Continuity Table (Scene | Time/Weather | Key-Light Side | Active CHAR/OUT/PROP IDs)",
-          "Deterministic Asset Folder & _APPROVED Naming Standard"
+        "i2v_run_sheet": [
+          "Shot ID | Strategy (First-Frame | Start+End | Ref-Guided) | Input Plate Path(s)",
+          "Motion-Only Prompt + Motion/Camera Settings",
+          "End-Frame Drift Verdict (PASS | TRIM | RETRY)"
         ]
       },
       "failure_recovery": [
         {
-          "failure": "Shot 9 shifted jacket color or flipped light direction from left to right",
-          "action": "Reject at QA Gate; regenerate anchored directly to LOC_ID + CHAR_ID plate (or flip horizontally ONLY if zero asymmetric text/scars exist and axis stays valid)."
+          "failure": "Face stays locked 0-3.2s then begins melting in 3.5-5.0s",
+          "action": "If 3.0s fits the edit cut, KEEP and trim cleanly at 3.2s instead of wasting credits; otherwise lower motion strength or add a matching End Keyframe."
         }
       ],
       "anti_patterns": [
-        "Writing fresh improvised character/room descriptions in every shot prompt.",
-        "Saving 40 files named final_clip2_new_REAL.mp4 in one flat Downloads folder.",
-        "Letting rain, injuries, or dusk lighting vanish randomly in the next shot.",
-        "Mixing photorealistic 35mm clips with glossy 3D Pixar-like clips unintentionally."
+        "Revealing an unseen face from behind inside one unanchored I2V shot.",
+        "Interpolating Start and End frames with mismatched lighting direction or wardrobe.",
+        "Setting maximum motion strength on tight facial close-ups.",
+        "Animating defective 6-fingered or un-audited keyframes."
       ],
       "worked_example": {
-        "scenario": "Visual Bible header for 2-min short 'THE LAST SEAT'.",
-        "bible": [
-          "STYLE_LOCK: '35mm Kodak Vision3 500T film still, warm tungsten train interior vs cool indigo night window reflections, candid realism, subtle film grain'.",
-          "CHAR_01 (Nurse): 01_bible/CHAR_01_turnaround_APPROVED.png | OUT_01A: faded teal scrub top under wrinkled beige cardigan.",
-          "PROP_01: hand-folded white notebook-paper origami crane (01_bible/PROP_01_bird.png).",
-          "Scene 01 Continuity: Train moves L->R; warm overhead key; Nurse wears scarf until S01-SH11 when she wraps it around Boy."
-        ]
+        "scenario": "Start+End Keyframe Interpolation revealing Bengal muslin inside a wooden chest.",
+        "setup": "Start Frame: Hands resting on closed carved teak box (left sunlight). End Frame: Exact same angle/light with lid open revealing glowing white muslin. Prompt (5s): 'Slow steady camera hold. Weathered hands smoothly lift the teak lid open revealing folded white muslin glowing softly in warm left sunlight, fine dust motes rising.'"
       },
       "auto_switch_triggers": [
         {
-          "condition": "Generating neutral character turnarounds and prop plates",
-          "load_skill": "character-sheet-and-visual-identity-lock"
+          "condition": "Repairing keyframe defects before animating",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
         },
         {
-          "condition": "Tracking plot timeline, secrets, and narrative canon",
-          "load_skill": "continuity-canon-management"
+          "condition": "Extending clips beyond 5s via last-frame extraction",
+          "load_skill": "text-to-video-and-multi-shot-continuity"
         },
         {
-          "condition": "Checking continuity breaks during final video QA",
-          "load_skill": "video-qa-defect-detection-and-delivery-gate"
+          "condition": "Diagnosing morphing or frozen I2V clips",
+          "load_skill": "video-generation-failure-recovery"
         }
       ],
       "verification_checklist": [
-        "Global STYLE_LOCK, palette, and lens/grain baseline are frozen verbatim.",
-        "Every recurring character, outfit state, location, and prop has an ID and locked plate.",
-        "Scene table locks lighting side, weather, and wardrobe/prop transitions.",
-        "Deterministic folder and _APPROVED naming prevent asset mix-ups."
+        "Input keyframe(s) passed Image QA and match target aspect ratio.",
+        "Start+End frame pairs share identical light direction, angle, and wardrobe.",
+        "Prompt describes motion/camera/atmosphere without repeating static pixels.",
+        "Final seconds (3s-5s) inspected explicitly for identity or background drift."
+      ]
+    },
+    {
+      "id": "motion-action-and-physics-control",
+      "name": "Motion Trajectory, Action & AI Physics Control",
+      "description": "Direct believable weight, speed, camera/subject motion paths, and physical interactions while preventing classic AI physics glitches (moonwalking feet, rubber limbs, backward liquid/smoke, melted hands).",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Directing action shots, walking/running, water/fire/cloth physics, motion-brush region control, or slow-motion beats in AI video.",
+        "Diagnosing and fixing unnatural floaty speed, sliding feet, morphing hands, or broken gravity."
+      ],
+      "when_not_to_use": [
+        "Static 4K stills with digital FFmpeg Ken-Burns pan/zoom (use video-assembly-and-ffmpeg-rendering)."
+      ],
+      "purpose": "Make AI video movement obey real physical mass, momentum, and anatomical limits—steering clear of uncanny physics traps through smart framing and motion control.",
+      "decision_rules": [
+        {
+          "if": "Directing walking, running, or full-body action",
+          "then": "Use Strategic Framing Masking when footwork glitches: frame knee-up or waist-up with steady tracking parallax (hides sliding feet!), keep pacing deliberate, and keep limbs uncrossed against clean backgrounds."
+        },
+        {
+          "if": "Shot involves AI-hostile physics (pouring liquid into small cup, rapid typing, hand-to-hand grappling, juggling)",
+          "then": "Break into SAFE CINEMA INSERTS: (1) dramatic backlit silhouette, (2) macro detail holding steady prop, (3) reaction face + impact SFX."
+        },
+        {
+          "if": "Using Motion Brush / Regional Control",
+          "then": "Isolate ONLY 1-2 active motion regions (sail/river ripples, hair/lantern sway) and leave solid architecture unbrushed/locked so walls and horizons never wobble like jelly."
+        },
+        {
+          "if": "Prompting Slow Motion vs Real-Time speed",
+          "then": "Specify exact shutter/physics cues ('120fps smooth slow motion, heavy water droplets suspended in air, crisp edges')—never mix 'fast frantic dash' with 'slow motion'."
+        }
+      ],
+      "workflow": [
+        "1. Audit Physics Risk: Flag high-risk elements upfront (feet, intersecting hands, pouring water, fire/smoke, vehicle wheels, dense crowds).",
+        "2. Choose Safe Framing & Trajectory: Protect fragile anatomy, lock static structural zones, specify clear directional vectors.",
+        "3. Specify Weight & Material Physics: Describe real momentum, fabric/hair drag, splash gravity, and firm contact points.",
+        "4. Apply Motion Controls (if supported): Map Motion Brush masks or Camera Trajectory paths cleanly.",
+        "5. Inspect Playback: Watch at 1x speed for floaty timing, backward smoke/water, extra limbs, or wheel reversal."
+      ],
+      "output_contract": {
+        "motion_control_spec": [
+          "Physics Risk Audit & Framing Safeguard",
+          "Motion Brush Regions / Trajectory Vectors (Active Zones vs Locked Static Zones)",
+          "Speed, Weight & Physics Prompt Cues",
+          "Playback Glitch Checklist (Feet | Hands | Gravity | Background Stability)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Fast running or fighting clip turns into rubber-limb soup after 2 tries",
+          "action": "Replace continuous action with two crisp 2.5s high-impact cuts (wind-up -> silhouette impact + dust burst + punchy SFX) which looks MORE cinematic and never breaks anatomy."
+        }
+      ],
+      "anti_patterns": [
+        "Asking for 'fast martial arts backflip with 5 attackers in full-body wide shot' in one 5s clip.",
+        "Brushing Motion Control across buildings and horizons (causes jelly-warping walls).",
+        "Leaving hands waving rapidly in front of patterned shirts or faces.",
+        "Confusing chaotic fast motion with cinematic energy."
+      ],
+      "worked_example": {
+        "scenario": "Controlling a stormy wooden ferry scene without rubber-wall warping.",
+        "control": "Locked Static Mask: horizon & distant shore lights. Motion Brush 1 (River): directional chop flowing R->L. Motion Brush 2 (Boat + Lantern): gentle heavy pitch matching wave weight + swinging brass lantern. Boatman framed chest-up gripping heavy oar cleanly -> zero sliding-feet glitch."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Selecting clean single camera moves and 180-degree blocking",
+          "load_skill": "cinematic-camera-movement-and-blocking"
+        },
+        {
+          "condition": "Compiling motion cues into final video prompts",
+          "load_skill": "cinematic-video-prompt-compiler"
+        },
+        {
+          "condition": "Switching model or fallback after physics failures",
+          "load_skill": "video-generation-failure-recovery"
+        }
+      ],
+      "verification_checklist": [
+        "High-risk physics (feet, intersecting hands, pouring, combat) mitigated by framing or inserts.",
+        "Solid architecture/horizons remain locked while only target zones carry motion.",
+        "Prompt specifies natural physical weight, momentum, and coherent speed cues.",
+        "Playback inspected for sliding feet, jelly walls, backward smoke/wheels, or morphing limbs."
+      ]
+    },
+    {
+      "id": "motion-graphics-vfx-and-upscaling",
+      "name": "Motion Graphics, Clean VFX Polish & Video Upscaling",
+      "description": "Elevate AI videos with crisp typography callouts, animated maps/lower thirds, flicker repair, subtle optical overlays, clean frame interpolation, and artifact-free 1080p/4K upscaling.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Adding title cards, documentary lower thirds, animated maps, data callouts, kinetic highlights, or clean Bangla/English on-screen text over video.",
+        "Repairing AI clip flicker, low 720p resolution, or choppy 16fps output via interpolation and upscaling."
+      ],
+      "when_not_to_use": [
+        "Full dialogue subtitle/SRT captioning pipelines (use subtitles-captions-and-localization)."
+      ],
+      "purpose": "Add broadcast-grade polish and clear visual storytelling overlays—handling crisp text, data, and resolution upgrades cleanly in post instead of forcing AI video models to hallucinate them.",
+      "decision_rules": [
+        {
+          "if": "A documentary, explainer, or ad needs readable dates, names, locations, stats, or maps on screen",
+          "then": "NEVER ask an AI video generator to bake readable text/maps inside raw video—generate a clean uncluttered AI background plate and render razor-sharp vector Motion Graphics / Lower Thirds in post (FFmpeg `drawtext`/Pillow/CapCut/Resolve/Remotion)."
+        },
+        {
+          "if": "Designing Lower Thirds, Title Cards, or Data Callouts",
+          "then": "Follow strict Broadcast Polish: max 2 lines of text, readable high contrast (>=4.5:1 via subtle dark scrim if over bright video), smooth 0.25-0.4s ease-out entry/exit, consistent brand fonts (Noto Sans Bengali for crisp Bangla), and strict safe-margin inset (>=8% from edges, clear of Shorts UI!)."
+        },
+        {
+          "if": "Upgrading a choppy 16fps or soft 720p local/free AI video clip",
+          "then": "Apply gentle motion-compensated interpolation (RIFE -> 24fps, NEVER push 24fps cinema to soap-opera 60fps unless game/sports!) and restrained 2x upscaling (Real-ESRGAN / Topaz / Lanczos + light unsharp) WITHOUT over-sharpening halos or waxy faces."
+        },
+        {
+          "if": "Adding atmospheric VFX overlays (film dust, light leaks, subtle rain, vignette)",
+          "then": "Keep blend opacity restrained (10-25% Screen/Overlay) strictly matching scene lighting—heavy cheesy overlays scream amateur."
+        }
+      ],
+      "workflow": [
+        "1. Map Graphic Beats: Pull exact timestamps, text strings, locations, and data points directly from the locked AV Script.",
+        "2. Design Cohesive Graphic Kit: Lock 1 Title Card style, 1 Lower-Third template, and 1 Callout/Highlight style matching the project's brand/color script.",
+        "3. Fix Technical Clip Flaws First: Apply deflicker, clean 24fps interpolation (for 16fps local clips), and 2x upscaling BEFORE burning in crisp vector graphics so text stays razor sharp.",
+        "4. Animate with Restraint: Smooth ease-out entries (250-400ms), sufficient reading hold time (`word_count / 2.5 + 1.2s` minimum!), clean exits.",
+        "5. Safe-Zone & Bangla Glyph Check: Verify zero clipped edges, crisp Bangla juktakkhor rendering (use HarfBuzz/libass/Pillow-raqm/Resolve—watch for broken Bangla shaping in raw FFmpeg drawtext!), and clean mobile legibility."
+      ],
+      "output_contract": {
+        "vfx_mograph_pack": [
+          "Graphic Cue Sheet (Timecode | Element Type | Exact Text | Safe-Zone Placement | Hold Duration)",
+          "Upscale / Deflicker / FPS Interpolation Pipeline Spec",
+          "Bangla/Unicode Text-Shaping & Legibility Verification Note"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Raw FFmpeg `drawtext` breaks Bangla complex script/juktakkhor shaping",
+          "action": "Render crisp transparent PNG text/lower-third cards using HTML/CSS headless browser, Pillow+HarfBuzz/raqm, or Figma/Canva, then composite cleanly with FFmpeg `overlay` filter—guarantees 100% flawless Bangla typography!"
+        }
+      ],
+      "anti_patterns": [
+        "Using raw unshaped FFmpeg `drawtext` on Bangla script without verifying juktakkhor rendering.",
+        "Over-upscaling soft faces until eyes look glassy/alien and edges glow with white sharpen halos.",
+        "Flashing data callouts for 0.8 seconds—far too fast for humans to read.",
+        "Covering faces or Shorts right-side buttons with cluttered bouncing text graphics."
+      ],
+      "worked_example": {
+        "scenario": "Compositing a crisp transparent Bangla/English Lower-Third PNG cleanly over 1080p video via FFmpeg with smooth fade.",
+        "command": "ffmpeg -y -i scene01.mp4 -loop 1 -i lower_third_sonargaon.png -filter_complex \"[1:v]format=rgba,fade=t=in:st=1.0:d=0.35:alpha=1,fade=t=out:st=4.5:d=0.35:alpha=1[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -crf 17 -c:a copy scene01_gfx.mp4"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying brand typography and color rules to graphic overlays",
+          "load_skill": "brand-identity"
+        },
+        {
+          "condition": "Handling full dialogue subtitles and burned-in Shorts captions",
+          "load_skill": "subtitles-captions-and-localization"
+        },
+        {
+          "condition": "Checking safe zones across 16:9 and 9:16 exports",
+          "load_skill": "multi-format-mastering-and-reframing"
+        }
+      ],
+      "verification_checklist": [
+        "All readable text, dates, and maps are crisp post-production overlays (not blurry AI video text).",
+        "Graphics stay strictly inside safe zones with >=4.5:1 contrast and enough hold time to read.",
+        "Bangla/complex Unicode glyphs verified shaped cleanly (PNG overlay fallback used if drawtext breaks).",
+        "Upscaling and interpolation add sharpness cleanly without waxy faces or soap-opera stutter."
       ]
     }
   ]

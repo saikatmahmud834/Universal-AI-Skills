@@ -1,0 +1,263 @@
+{
+  "bundle": "15-ai-image-video-part7.json",
+  "category": "15-ai-image-video",
+  "schema_version": "2.0",
+  "skill_count": 3,
+  "skills": [
+    {
+      "id": "music-scoring-and-audio-mixing",
+      "name": "Music Scoring, Auto-Ducking & -14 LUFS Broadcast Audio Mixing",
+      "description": "Score videos with emotionally aligned licensed/AI music and mix Voice, SFX, Ambience, and Music to clean broadcast standards (-14 LUFS, -1 dBTP) using EQ voice-pocket carving, smooth sidechain ducking, and reproducible FFmpeg loudnorm pipelines.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Selecting/prompting background music, balancing voiceover clarity over music/SFX, and mastering final stereo audio for YouTube 16:9, Shorts/Reels 9:16, or podcasts.",
+        "Fixing muddy audio, overpowering background music drowning out narration, harsh clipping, or too-quiet exports."
+      ],
+      "when_not_to_use": [
+        "Recording/generating voiceover takes themselves (use ai-voiceover-dialogue-and-lipsync) or spotting foley (use cinematic-sound-design-and-foley)."
+      ],
+      "purpose": "Make every final video sound crisp, balanced, warm, and loud-enough on both cheap phone speakers and headphones—with 100% intelligible dialogue and zero distortion.",
+      "decision_rules": [
+        {
+          "if": "Setting final integrated loudness targets for online video delivery",
+          "then": "Master strictly to **-14 LUFS integrated** (tolerance +-1 LU) with **True Peak <= -1.0 dBTP** at **48 kHz Stereo** for YouTube, Shorts, Reels, and TikTok (use -16 LUFS for stereo podcasts)—NEVER leave audio un-normalized at -28 LUFS (whisper quiet) or brickwall-clipped at 0 dBFS."
+        },
+        {
+          "if": "Balancing Music under spoken Narration/Dialogue",
+          "then": "Keep voice 100% king: duck music smoothly by 12-18 dB underneath speech (typical music bed sits ~-20 to -26 dB below peak voice) using gentle `sidechaincompress` or manual volume automation (150-300ms smooth release), AND carve a subtle -2 to -3 dB EQ dip around 1.5-3.5 kHz in the music track so voice clarity cuts right through without turning music completely off."
+        },
+        {
+          "if": "Choosing or prompting background music for narrated videos",
+          "then": "ALWAYS choose **INSTRUMENTAL ONLY** music (zero competing lead vocals under narration!) matching scene tempo and emotional shifts; swell music briefly (+4-6 dB) during intentional silent visual breath beats."
+        },
+        {
+          "if": "Running FFmpeg `loudnorm` for final master export",
+          "then": "Explicitly add `-ar 48000` after `loudnorm` (because `loudnorm` internally upsamples to 192 kHz!) and verify final measured LUFS/True Peak on the exported file."
+        }
+      ],
+      "workflow": [
+        "1. Score Emotionally & Clear Rights: Pick or generate instrumental tracks matching Act 1/2/3 emotional shifts; verify commercial copyright clearance (log track license/AI tier terms).",
+        "2. Prep Clean Stems: Align 48kHz stereo `VO_STEM.wav`, `AMB_STEM.wav`, `SFX_STEM.wav`, and `MUSIC_STEM.wav` to exact locked video timeline.",
+        "3. Carve & Duck for Voice Clarity: High-pass voice (80Hz), dip music slightly in vocal clarity band (2-3kHz), apply smooth sidechain ducking triggered by VO stem so music breathes naturally during pauses.",
+        "4. Check Mono & Phone-Speaker Translation: Collapse mix briefly to mono/small speaker check—confirm voice stays crystal clear and bass never buzzes.",
+        "5. Master to -14 LUFS / -1 dBTP: Run FFmpeg `loudnorm=I=-14:TP=-1.0:LRA=11` (2-pass preferred for broadcast precision) + `-ar 48000` -> export `04_audio/FINAL_MASTER_14LUFS.wav`."
+      ],
+      "output_contract": {
+        "mix_master_sheet": [
+          "Music Cue Sheet (Timecode | Mood/BPM | Instrumental Track | License Status)",
+          "Stem Hierarchy Levels (VO Peak | SFX | Ambience | Ducked Music Bed)",
+          "Executable FFmpeg Sidechain-Duck + Loudnorm (-14 LUFS / -1 dBTP / 48kHz) Pipeline",
+          "Loudness & Phone-Speaker Check Status (PASS / NOT RUN)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Music pumps awkwardly up and down between every single syllable (harsh sidechain pumping)",
+          "action": "Increase `sidechaincompress` release time to 450-800ms and lower ratio to 3:1-4:1 (or automate smooth manual -16dB fader rides per sentence block) so ducking feels invisible."
+        }
+      ],
+      "anti_patterns": [
+        "Playing loud vocal pop songs underneath narration so words clash unintelligibly.",
+        "Mixing solely on bass-heavy headphones and never checking how muffled the voice sounds on a phone speaker.",
+        "Leaving sudden abrupt cuts in background music instead of clean 0.5-1.5s fade-outs or musical phrase endings.",
+        "Skipping `-14 LUFS` normalization so your video plays half as loud as every neighboring YouTube video."
+      ],
+      "worked_example": {
+        "scenario": "Executable FFmpeg mix: auto-duck music under clean VO + add ambience + master to -14 LUFS.",
+        "command": "ffmpeg -y -i VO_STEM.wav -i MUSIC_STEM.wav -i AMB_STEM.wav -filter_complex \"[0:a]asplit=2[vo_main][vo_sc];[1:a]volume=-14dB,equalizer=f=2500:t=q:w=1.2:g=-3[mus_eq];[mus_eq][vo_sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=500[mus_duck];[2:a]volume=-26dB[amb];[vo_main][mus_duck][amb]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=11\" -ar 48000 -ac 2 FINAL_MASTER_14LUFS.wav"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Muxing the mastered -14 LUFS audio track cleanly into final MP4",
+          "load_skill": "video-assembly-and-ffmpeg-rendering"
+        },
+        {
+          "condition": "Auditing music/AI audio commercial copyright and Content ID safety",
+          "load_skill": "ai-media-copyright-license-and-disclosure"
+        },
+        {
+          "condition": "Verifying final audio sync, clipping, and LUFS in Delivery QA",
+          "load_skill": "video-qa-defect-detection-and-delivery-gate"
+        }
+      ],
+      "verification_checklist": [
+        "All music under narration is instrumental-only with cleared commercial rights.",
+        "Voice remains 100% intelligible via smooth ducking and subtle vocal-band EQ space.",
+        "Final stereo master hits -14 LUFS (+-1 LU), True Peak <= -1.0 dBTP, 48kHz.",
+        "Zero harsh music cuts, clipping distortion, or jarring pumping artifacts remain."
+      ]
+    },
+    {
+      "id": "photorealism-optics-and-studio-lighting",
+      "name": "Photorealism, Camera Optics & Studio Lighting Mastery",
+      "description": "Eliminate the synthetic 'plastic/waxy AI look' completely by engineering true-to-life camera optics, focal-length perspective, physical lighting setups, natural micro-imperfections, and authentic film/sensor texture.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Generating indistinguishable-from-real photographs, human portraits, documentary stills, architectural photography, or commercial product shots.",
+        "Fixing overly smooth airbrushed faces, neon/teal-orange AI clichés, or flat shadowless lighting."
+      ],
+      "when_not_to_use": [
+        "Stylized 2D anime, flat vector art, or cel-shaded illustrations (use image-composition-framing-and-style-direction)."
+      ],
+      "purpose": "Make every photorealistic AI image look captured through real glass optics under physically plausible light—complete with believable skin texture, real shadow falloff, and authentic material response.",
+      "decision_rules": [
+        {
+          "if": "Generated portraits look waxy, airbrushed, overly symmetrical, or AI-glossy",
+          "then": "Inject NATURAL MICRO-IMPERFECTIONS explicitly: natural skin pores, fine laugh lines, subtle skin-tone variation, stray flyaway hairs, realistic eye catchlights matching light source, candid micro-expression, and subtle film/ISO grain—delete 'flawless, perfect skin, beauty lighting'."
+        },
+        {
+          "if": "Selecting focal length and aperture for visual psychology",
+          "then": "Match real optics: 24mm f/4-f/8 = sweeping architectural depth; 35mm f/2.0 = grounded cinema/street documentary; 50mm f/1.8 = human-eye candid; 85mm f/1.4-f/2.0 = flattering portrait compression + creamy bokeh; 100mm macro = crisp fabric/product detail."
+        },
+        {
+          "if": "Designing physically believable lighting",
+          "then": "Always name ONE primary MOTIVATED Light Source + Direction + Quality (Hard vs Soft) + Shadow Falloff + Rim/Practical accent—never vague 'epic cinematic lighting'."
+        },
+        {
+          "if": "Shooting reflective products (glass, metal, watches) or wet night streets",
+          "then": "Specify exact specular reflections (softbox gradient strips on brushed metal, wet asphalt streetlight reflections, grounded contact shadows)."
+        }
+      ],
+      "workflow": [
+        "1. Pick Authentic Capture Medium: Candid 35mm film still, editorial medium-format portrait, gritty photojournalism, or clean studio commercial rig.",
+        "2. Lock Lens & Exposure Physics: Exact focal length (24/35/50/85/100mm), aperture depth-of-field, and shutter cue.",
+        "3. Engineer Motivated Light Setup: Rembrandt, Split, Chiaroscuro, Soft Window Overcast, Golden-Hour Backlight, Practical Tungsten+Cool Night, or Studio Key+Rim.",
+        "4. Add Authentic Surface & Imperfection Cues: Pores, fabric weave, minor dust/wear, grounded contact shadows, natural color balance.",
+        "5. Verify Optical Coherence: Confirm eye catchlights, shadow angles, and depth-of-field falloff obey one real camera."
+      ],
+      "output_contract": {
+        "optics_lighting_block": [
+          "Camera & Lens Spec (Focal Length | Aperture | Medium/Film Stock)",
+          "Motivated Lighting Blueprint (Key Direction & Quality | Shadow Falloff | Rim/Practical)",
+          "Anti-Plastic Micro-Texture Cues (Skin/Material/Environment Imperfections)",
+          "Color-Temperature & Contrast Calibration"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Image still exhibits artificial HDR glow or doll-like eyes",
+          "action": "Switch lighting cue to 'overcast diffused natural daylight, unretouched editorial documentary photograph, natural muted Kodak Portra 400 tonal curve, candid off-camera gaze'."
+        }
+      ],
+      "anti_patterns": [
+        "Writing 'hyperrealistic, ultra detailed, 8k HDR, symmetrical perfect face' (guarantees waxy plastic skin).",
+        "Using vague 'cinematic volumetric lighting' on every prompt so everything turns into foggy purple sci-fi.",
+        "Forgetting grounded contact shadows so subjects/products look pasted onto the background.",
+        "Mixing incompatible optical physics (24mm wide perspective with extreme 200mm telephoto bokeh)."
+      ],
+      "worked_example": {
+        "scenario": "Turning a synthetic AI portrait prompt into candid documentary photorealism.",
+        "before": "Photorealistic 8k masterpiece portrait of a young South Asian man in Dhaka, perfect skin, epic cinematic lighting, bokeh.",
+        "after": "Unretouched candid 35mm documentary portrait of a 28-year-old Bangladeshi architect standing under a shaded brick veranda in Dhaka during overcast monsoon afternoon light. Natural skin texture with subtle pores, light stubble, and stray damp hair; wrinkled navy cotton shirt. Soft directional courtyard daylight from camera-right creates gentle facial modeling and natural eye catchlights. 85mm prime at f/2.0, Kodak Portra 400 subtle grain, candid off-camera glance."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Assembling the full 8-slot still-image prompt",
+          "load_skill": "ai-image-prompt-engineering"
+        },
+        {
+          "condition": "Setting framing geometry, negative space, and artistic style",
+          "load_skill": "image-composition-framing-and-style-direction"
+        },
+        {
+          "condition": "Translating still lighting moods into multi-shot film atmosphere",
+          "load_skill": "cinematic-lighting-color-and-atmosphere"
+        }
+      ],
+      "verification_checklist": [
+        "Focal length, aperture depth-of-field, and capture medium are optically consistent.",
+        "Primary light source has physical motivation, direction, quality, and matching shadows.",
+        "Natural micro-imperfections eliminate the waxy/plastic AI look.",
+        "Zero synthetic HDR/oversaturated buzzwords contaminate the prompt."
+      ]
+    },
+    {
+      "id": "text-to-video-and-multi-shot-continuity",
+      "name": "Text-to-Video (T2V) & Multi-Shot Chaining Continuity",
+      "description": "Select T2V vs I2V intentionally, chain continuous shots beyond 5s via FFmpeg last-frame extraction and cleanup without generational blur decay, and coordinate multi-shot native sequences.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Generating pure atmospheric/nature/abstract B-roll via Text-to-Video (T2V) or extending an action cleanly across 2+ chained clips.",
+        "Orchestrating native multi-shot video models while preventing color shift, softening, and continuity breaks."
+      ],
+      "when_not_to_use": [
+        "Character-centric hero scenes where locked faces/wardrobe are required (use image-to-video-and-keyframe-animation first)."
+      ],
+      "purpose": "Avoid generational mush when extending clips and choose the right generation strategy (T2V vs I2V vs Multi-Shot) per shot for crisp continuity.",
+      "decision_rules": [
+        {
+          "if": "Deciding between T2V and Image-First I2V for a shot",
+          "then": "Use T2V ONLY for pure environment/weather/abstract shots with zero locked recurring characters; default to Image-First I2V for ANY shot containing a Visual Bible character, hero prop, or exact architecture."
+        },
+        {
+          "if": "Extending a clip past 5s via Last-Frame Extraction chaining",
+          "then": "NEVER feed a blurry/smeared final frame straight into I2V—extract the sharpest clean frame from the last 0.5s (ffmpeg -sseof -0.4 -i clip1.mp4 -frames:v 1), inspect/clean any warp first, THEN chain Clip 2; cap chains at 2-3 hops max before cutting to a fresh angle."
+        },
+        {
+          "if": "Using a native Multi-Shot video generator",
+          "then": "Separate shots cleanly with explicit timestamps ([0s-2.5s] Wide... [2.5s-5s] Cut to CU...), limit to 2-3 related angles in one location, and anchor shared Bible tokens."
+        },
+        {
+          "if": "Chained Clip 2 shows brightness/color shift at splice frame",
+          "then": "Match exposure/grade in post (cinematic-color-grading-and-shot-matching) or hide unavoidable seams behind a rhythmic action cut."
+        }
+      ],
+      "workflow": [
+        "1. Route Strategy: Tag each shot T2V (unanchored B-roll) | Native Multi-Shot | Last-Frame I2V Chain.",
+        "2. Anchor T2V Prompts: Include all 6 prompt slots (framing, Bible subject/env, single motion, 0-5s beat, lighting/style lock, stability cues).",
+        "3. Execute Clean Frame-Chaining: Extract sharp tail frame via FFmpeg -> repair/sharpen if softened -> animate Clip 2 preserving exact camera direction vector.",
+        "4. Audit Seam Frame: Scrub across Clip1->Clip2 join at 100% zoom for luminance pop, direction reversal, or blur."
+      ],
+      "output_contract": {
+        "multi_shot_plan": [
+          "Strategy Choice (T2V | Multi-Shot | Last-Frame Chain) + Rationale",
+          "FFmpeg Last-Frame Extraction & Pre-Chain Cleanup Command",
+          "Compiled Shot Prompts with continuous motion vector & seam audit"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "3-hop chained sequence looks muddy/soft by Hop 3",
+          "action": "Cut cleanly at Hop 1 or Hop 2 to a fresh camera angle (insert/reverse CU) generated from a crisp untouched 4K keyframe instead of chaining endlessly."
+        }
+      ],
+      "anti_patterns": [
+        "Using T2V for recurring protagonist scenes and wondering why faces change every clip.",
+        "Chaining 6 sequential last-frame generations until pixels turn to watercolor mush.",
+        "Extracting a motion-blurred tail frame to start the next I2V shot.",
+        "Reversing camera pan direction abruptly across a continuous splice."
+      ],
+      "worked_example": {
+        "scenario": "Clean 8-second continuous river-boat tracking extension (2-hop FFmpeg chain).",
+        "commands": [
+          "1. Generate 4.5s Clip 1 (I2V from 4K boat keyframe): steady right-to-left riverbank pan.",
+          "2. Extract sharp tail frame: ffmpeg -sseof -0.25 -i S01_SH01_v1.mp4 -frames:v 1 -q:v 2 S01_SH01_tail.png.",
+          "3. Audit tail frame -> generate 4.5s Clip 2 I2V continuing the exact right-to-left speed -> cut cleanly at overlap."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Fixing tail-frame softness before chaining",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
+        },
+        {
+          "condition": "Matching color shift across chained splices",
+          "load_skill": "cinematic-color-grading-and-shot-matching"
+        },
+        {
+          "condition": "Choosing editorial J/L cuts over forced continuous chaining",
+          "load_skill": "ai-video-editing-and-pacing"
+        }
+      ],
+      "verification_checklist": [
+        "T2V is reserved for shots without locked recurring protagonist identity.",
+        "Last-frame chains extract sharp clean frames and cap at 2-3 hops.",
+        "Camera motion direction and lighting stay continuous across splices.",
+        "Native multi-shot prompts use clear timestamped cuts in one coherent scene."
+      ]
+    }
+  ]
+}

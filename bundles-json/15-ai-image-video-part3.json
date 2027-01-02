@@ -2,350 +2,263 @@
   "bundle": "15-ai-image-video-part3.json",
   "category": "15-ai-image-video",
   "schema_version": "2.0",
-  "skill_count": 4,
+  "skill_count": 3,
   "skills": [
     {
-      "id": "cinematic-lighting-color-and-atmosphere",
-      "name": "Cinematic Lighting, Color Scripts & Atmospheric Depth",
-      "description": "Design scene-by-scene film color scripts, physically motivated flicker-free lighting, and living atmospheric depth (mist, dust motes, rain, practical glow) that make AI video sequences feel like theatrical cinema.",
+      "id": "character-sheet-and-visual-identity-lock",
+      "name": "Character Turnaround Sheets & Visual Identity Lock",
+      "description": "Guarantee rock-solid face, hair, costume, prop, and location consistency across dozens of AI images and video keyframes using immutable Character Token Blocks, neutral multi-angle turnaround sheets, and reference-anchor workflows.",
       "category": "15-ai-image-video",
       "license": "MIT",
       "when_to_use": [
-        "Planning the lighting mood, color palette progression (Color Script), and living atmospheric cues across scenes of an AI video or short film.",
-        "Preventing lighting jumps, exposure flickering, or sterile flat CGI atmosphere between consecutive video shots."
+        "Creating recurring protagonists, hosts, mascots, products, or locations that MUST look identical across multiple AI images, storyboards, or video shots.",
+        "Building master Character Reference Plates, Expression Sheets, and Environment Anchor Plates before launching I2V generation."
       ],
       "when_not_to_use": [
-        "Post-production LUT/color-matching adjustments across already-rendered clips (use cinematic-color-grading-and-shot-matching)."
+        "Developing internal character psychology, backstory, and plot arcs first (use 08-storytelling/character-development)."
       ],
-      "purpose": "Use light, shadow contrast, color evolution, and subtle air texture to steer viewer emotion unconsciously while locking physical light stability across every shot of a scene.",
+      "purpose": "Eliminate AI identity drift (changing faces, shifting clothes, morphing hairstyles/props) by locking visual identity BEFORE rendering scene shots.",
       "decision_rules": [
         {
-          "if": "Designing color across a full short film, documentary, or YouTube story",
-          "then": "Build a 3-to-4 beat **Color Script** mapping emotional shifts (e.g., Act 1: warm amber nostalgia -> Act 2: desaturated cool slate tension -> Climax: stark high-contrast chiaroscuro + single practical warm accent -> Resolution: soft natural dawn gold)—never stay monotonously one tint OR shift colors chaotically."
+          "if": "A character appears in >=2 images or video shots",
+          "then": "BUILD MASTER IDENTITY PACK FIRST before scene shots: (1) Immutable CHAR_ID Text Token Block (exact age, face geometry, brow/eye/nose/skin tone, specific hairstyle, 1-2 memorable anchors), (2) Clean Neutral Turnaround Reference Sheet, (3) Key Expression Sheet."
         },
         {
-          "if": "Preventing AI video exposure flicker and lighting jumps during motion",
-          "then": "Lock ONE stable motivated light direction and exposure per scene (`consistent steady warm tungsten overhead practical key, stable exposure, zero lighting flicker`)—AVOID rapid strobing lights, lightning flashes, or wild neon shifts unless intentionally isolated to a 1-2s cut."
+          "if": "Generating a Master Turnaround Sheet (Front / 3-Quarter / Side / Back) for reference locking (IP-Adapter, Kontext, Omni-Ref, FaceID, LoRA, I2V)",
+          "then": "Use flat even studio lighting, plain neutral mid-gray #808080 background, neutral expression, unobstructed clothing, and zero dramatic colored tinting."
         },
         {
-          "if": "Making static or slow AI video shots feel genuinely alive and theatrical",
-          "then": "Layer subtle **Living Atmosphere** (slowly drifting dust motes in a sunbeam, gentle rising tea steam, fine rain streaks catching backlight, subtle curtain/foliage breeze)—atmospheric micro-motion sells realism 10x better than exaggerated character gestures."
+          "if": "Giving a character memorable visual continuity hooks",
+          "then": "Lock 2-3 unmistakable, easy-for-AI-to-hold VISUAL ANCHORS (distinct scarf/jacket color, silhouette hairstyle, round brass glasses, subtle scar)—avoid tiny intricate micro-plaid patterns that flicker across renders."
         },
         {
-          "if": "Balancing light contrast for dark/night scenes in AI video",
-          "then": "Always anchor dark scenes with at least ONE motivated practical highlight (lantern, streetlamp, monitor glow, moonlit wet reflection) so shadow detail stays rich instead of crushing into muddy noisy black."
+          "if": "Same character enters a new shot with different lighting, pose, or emotion",
+          "then": "Keep verbatim CHAR_ID Token Block + Master Reference Image LOCKED and modify ONLY Pose, Expression, Environment, and Lighting slots."
         }
       ],
       "workflow": [
-        "1. Author Project Color Script: Lock dominant + accent color palettes for each Act/Chapter matching the emotional arc.",
-        "2. Lock Per-Scene Lighting Rig: Define Key Direction, Hard/Soft Quality, Shadow Contrast Ratio (Low-Key moody vs High-Key clean), Practical Sources, and Exposure Stability.",
-        "3. Add Living Atmospheric Cues: Assign 1-2 subtle physical air/weather textures matching the environment (dust, mist, rain, heat shimmer, embers).",
-        "4. Sync with Visual Bible: Record exact lighting/atmosphere strings per Scene inside `visual-bible-and-continuity-lock` so Keyframe Images and Video Prompts inherit identical look.",
-        "5. Pre-Check Post-Grade Compatibility: Leave clean highlight/shadow headroom (avoid baked extreme oversaturation or crushed blacks so post color-matching works cleanly)."
+        "1. Author Immutable CHAR_ID Token Block: Crisp 35-55 word physical & wardrobe descriptor using concrete geometry.",
+        "2. Generate Hero Portrait Anchor: Crisp neutral front-3/4 portrait under clean even light; pass Image QA strictly.",
+        "3. Build Turnaround & Expression Sheets: Generate matching Front / 3-Quarter / Side / Back turnaround + 4 core expressions on neutral gray using Hero Portrait reference.",
+        "4. Lock Hero Props & Location Plates: Generate 1 wide + 1 reverse establishing plate per recurring location plus isolated prop plates.",
+        "5. Register in Master Visual Bible with deterministic IDs (assets/CHAR_01_turnaround_v1.png)."
       ],
       "output_contract": {
-        "color_lighting_script": [
-          "Act-by-Act Color Script (Emotional Beat | Dominant Hue | Accent | Contrast Ratio)",
-          "Per-Scene Motivated Lighting Lock (Key Side | Practical Sources | Exposure Stability Cue)",
-          "Living Atmosphere Layer (1-2 Subtle Micro-Motion Cues per Scene)"
+        "identity_lock_pack": [
+          "Immutable CHAR_ID Text Token Block (verbatim reuse string)",
+          "Master Turnaround Sheet Prompt (Front / 3-Quarter / Side / Back on neutral gray)",
+          "Expression Sheet Prompt (4 core emotions)",
+          "Recurring Prop & Environment Anchor Plate Prompts + Asset Naming Map"
         ]
       },
       "failure_recovery": [
         {
-          "failure": "Rendered AI video clip pumps brightness/flickers mid-shot when camera pans across a window",
-          "action": "Anchor prompt with 'locked manual exposure, steady consistent lighting throughout clip', reduce camera pan angle away from direct glare, or stabilize mild exposure flicker in post grading."
+          "failure": "Character face drifts slightly on distant wide shots or side profiles",
+          "action": "Anchor wide shots to Full-Body Turnaround Sheet for silhouette/wardrobe lock, use Face-Reference/Inpaint with Hero Portrait on medium/close-ups, and avoid unreferenced back-to-front reveals."
         }
       ],
       "anti_patterns": [
-        "Applying cliché hyper-saturated cyan-and-orange neon lighting to every genre including grounded documentaries.",
-        "Crushing night scenes into pitch-black darkness with zero motivated rim or practical separation.",
-        "Changing sun direction or daylight-to-night mood accidentally between two shots of the same 30-second scene.",
-        "Overdoing thick artificial fog until faces turn washed-out and gray."
+        "Re-describing the character with shifting synonyms across prompts ('green coat' vs 'olive parka').",
+        "Using a heavily neon-lit shadowed shot as primary reference plate (causes color bleed into daylight scenes).",
+        "Putting tiny intricate patterns or complex jewelry text on recurring characters.",
+        "Skipping master turnaround plates and hoping text alone keeps a face identical across 20 shots."
       ],
       "worked_example": {
-        "scenario": "3-Act Color & Atmosphere Script for a 3-minute historical documentary.",
-        "script": [
-          "Act 1 (Golden Heritage): Warm sunlit ivory & golden ochre; directional late-afternoon slatted-window key; drifting cotton dust motes.",
-          "Act 2 (Colonial Decline): Muted cool monsoon slate & wet charcoal; overcast diffused gray sky + lone warm oil-lantern practical; fine diagonal rain mist.",
-          "Act 3 (Modern Revival): Crisp natural morning daylight with clean terracotta & warm white balance; soft open-courtyard bounce."
+        "scenario": "Immutable CHAR_01 Token Block + Turnaround Prompt for an investigative journalist.",
+        "pack": [
+          "CHAR_01_TOKEN: '30-year-old Bangladeshi woman with warm medium-brown skin, oval face, defined dark eyebrows, expressive dark brown eyes, shoulder-length wavy black hair tied loosely back with a few stray strands, small silver stud earrings, wearing a crisp dark terracotta cotton kurta under a tailored charcoal linen blazer and carrying a worn tan leather satchel.'",
+          "Turnaround Prompt: 'Character model turnaround sheet showing three full-body views (front view, three-quarter view, side profile) of [CHAR_01_TOKEN], relaxed neutral posture, neutral expression, flat even soft studio lighting, seamless neutral mid-gray background, sharp photographic focus, identical clothing across all three views, 16:9.'"
         ]
       },
       "auto_switch_triggers": [
         {
-          "condition": "Matching color and exposure across rendered clips in post-production",
-          "load_skill": "cinematic-color-grading-and-shot-matching"
-        },
-        {
-          "condition": "Locking per-scene lighting inside the Master Visual Bible",
+          "condition": "Registering locked character/prop/location plates into full video continuity bible",
           "load_skill": "visual-bible-and-continuity-lock"
         },
         {
-          "condition": "Compiling lighting and atmosphere into still keyframes first",
-          "load_skill": "photorealism-optics-and-studio-lighting"
-        }
-      ],
-      "verification_checklist": [
-        "Project Color Script evolves intentionally with the story's emotional arc.",
-        "Every scene locks consistent motivated light direction, contrast, and steady exposure.",
-        "Subtle living atmospheric elements add natural realism without washing out faces.",
-        "Highlights and shadows preserve clean headroom for post-production color matching."
-      ]
-    },
-    {
-      "id": "cinematic-storyboarding-and-shot-list",
-      "name": "Cinematic Storyboarding & Shot-List Pre-Visualization",
-      "description": "Translate AV scripts or screenplays into numbered, director-grade Storyboards and Shot Lists locking Shot IDs, 3-5.5s clip durations, shot sizes, angles, keyframe dependencies, Visual Bible references, and planned edit transitions.",
-      "category": "15-ai-image-video",
-      "license": "MIT",
-      "when_to_use": [
-        "Pre-visualizing a scene or complete video right after AV script/screenplay lock—BEFORE generating keyframes or video clips.",
-        "Ensuring visual rhythm, shot-size variety, clean cuts, and exact reference-asset dependencies across every shot."
-      ],
-      "when_not_to_use": [
-        "Writing final diffusion model syntax strings (use ai-image-prompt-engineering and cinematic-video-prompt-compiler after shot list lock)."
-      ],
-      "purpose": "Give the production a crystal-clear visual blueprint where every shot has a dramatic purpose, readable framing progression, and traceable asset links.",
-      "decision_rules": [
-        {
-          "if": "Breaking a scene into consecutive shots",
-          "then": "Enforce SHOT-SIZE VARIETY: never stack 4 identical Medium Shots—alternate intentionally across EWS/WS (space) -> MS/OTS (interaction) -> MCU/CU (emotion) -> ECU/Insert (detail/tension)."
-        },
-        {
-          "if": "Assigning duration to each AI video shot",
-          "then": "Keep each discrete generated shot inside the 3.0s to 5.5s AI coherence sweet spot (split any 10s beat into 2 complementary angles or a shot + reaction insert)."
-        },
-        {
-          "if": "Linking shots to upstream Visual Bible & Keyframes",
-          "then": "Every row MUST specify: Shot ID, Asset Tier (HERO-I2V / STILL-KB / GFX), Bible Refs (CHAR_ID, LOC_ID, PROP_ID), Keyframe File ID, and ONE Clear Action."
-        },
-        {
-          "if": "Planning transitions between shots",
-          "then": "Default to crisp STRAIGHT CUTS and J/L audio overlaps; reserve Match Cuts, Whip Pans, or Dissolves strictly for intentional time/space/thematic shifts."
-        }
-      ],
-      "workflow": [
-        "1. Assign Stable Shot IDs (S01-SH01, S01-SH02...) matching AV Script timecodes 1-to-1.",
-        "2. Design Coverage & Rhythm: Choose Shot Size, Camera Angle/Height, and Emotional Purpose per shot.",
-        "3. Lock Single Action & Reference Links: 1 physical motion per shot + exact Visual Bible IDs + Keyframe ID.",
-        "4. Plan Cuts & Continuity: Note screen direction, eyeline match, and planned cut type (Straight / Match / J-Cut).",
-        "5. Audit vs Shot Budget: Confirm total count fits budget and zero repetitive flat runs exist."
-      ],
-      "output_contract": {
-        "master_shot_list_columns": [
-          "Shot ID & Timecode / Duration (3-5.5s)",
-          "Asset Tier (HERO-I2V | 4K-STILL-KB | MOTION-GFX | ARCHIVAL)",
-          "Shot Size, Angle & Camera Movement Intent",
-          "Bible Refs (CHAR / LOC / PROP) & Keyframe ID (KF_S01_SH01)",
-          "Single Clear Visual Action + Planned Edit Transition + Audio Beat"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "Script asks for a complex 12s continuous sequence (enter, open safe, read letter, turn to guard)",
-          "action": "Break into three 4s shots: WS enters & kneels -> ECU hands crack dial & lift letter -> MCU freezes as shadow falls across door (3x better cinema, 5x higher AI reliability)."
-        }
-      ],
-      "anti_patterns": [
-        "Cramming 4 sequential actions into one 5-second AI video shot.",
-        "Repeating eye-level Medium Shots across 8 consecutive cuts.",
-        "Omitting Visual Bible IDs or Keyframe links from the shot list.",
-        "Spamming gimmicky dissolves and wipes between normal cuts."
-      ],
-      "worked_example": {
-        "scenario": "3-shot storyboard progression for a 13-second dramatic discovery.",
-        "shots": [
-          "S02-SH01 (4.5s) | HERO-I2V | WS Low-Angle | Refs: CHAR_01, LOC_02 | KF_S02_SH01 | Slow push-in as Maya enters dark archive aisle with flashlight | Cut: J-Cut guard footsteps.",
-          "S02-SH02 (4.0s) | HERO-I2V | ECU Insert | Refs: PROP_02 | KF_S02_SH02 | Static macro: gloved fingers slide cracked drive into terminal | Cut: Hard cut on beep.",
-          "S02-SH03 (4.5s) | 4K-STILL-KB | CU Eye-Level | Refs: CHAR_01 | KF_S02_SH03 | Slow 4% push-in on Maya's eyes freezing in shock | Cut: Smash cut to black."
-        ]
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Specifying exact camera trajectory and 180-degree blocking",
-          "load_skill": "cinematic-camera-movement-and-blocking"
-        },
-        {
-          "condition": "Designing scene lighting mood and color scripts",
-          "load_skill": "cinematic-lighting-color-and-atmosphere"
-        },
-        {
-          "condition": "Generating locked keyframe stills from the shot table",
-          "load_skill": "ai-image-prompt-engineering"
-        }
-      ],
-      "verification_checklist": [
-        "Every shot carries stable ID, 3-5.5s duration, Asset Tier, Bible Refs, and Keyframe ID.",
-        "Shot sizes and angles vary intentionally for cinematic rhythm.",
-        "Each generated shot focuses on ONE clear filmable action.",
-        "Total count aligns cleanly with approved Shot Budget."
-      ]
-    },
-    {
-      "id": "cinematic-video-prompt-compiler",
-      "name": "Cinematic Video Prompt Compiler (Temporal Shot Engine)",
-      "description": "Compile storyboard rows into precision temporal video prompts structured around Single Clear Motion, Camera Trajectory, 0s->5s Progression, Secondary Environmental Motion, and Stability Constraints.",
-      "category": "15-ai-image-video",
-      "license": "MIT",
-      "when_to_use": [
-        "Converting approved Storyboard rows and Visual Bible locks into ready-to-run prompts for AI video models (I2V, T2V, Start/End-Frame).",
-        "Rewriting vague static video prompts that produce frozen slideshows or chaotic morphing."
-      ],
-      "when_not_to_use": [
-        "Generating still keyframe images before animating (use ai-image-prompt-engineering)."
-      ],
-      "purpose": "Turn story beats into unambiguous physical-motion blueprints that video models render with smooth temporal coherence, crisp camera control, and zero identity drift.",
-      "decision_rules": [
-        {
-          "if": "Compiling an Image-to-Video (I2V) prompt from a locked Keyframe Image",
-          "then": "OBEY THE GOLDEN I2V RULE: never waste 100 words re-describing static clothes or room details already visible in the keyframe—focus 85% strictly on (1) Subject Motion, (2) Single Camera Move + Speed, (3) 0s->5s Progression, (4) Subtle Secondary Motion."
-        },
-        {
-          "if": "Compiling a Text-to-Video (T2V) prompt with NO starting image",
-          "then": "Fill all 6 slots: Shot Size & Camera Move, Verbatim Bible Subject/Environment, Single Clear Action, 0s->5s Beat, Lighting/Style Lock, and Physics/Stability Constraints."
-        },
-        {
-          "if": "A shot prompt packs 2-3 sequential plot events into one 5-second clip",
-          "then": "STRIP to ONE continuous physical action + subtle micro-reaction to avoid melting morphs."
-        },
-        {
-          "if": "Specifying tempo and motion realism",
-          "then": "Use explicit physical tempo phrases ('slowly raises', 'steady unhurried stride', 'subtle blink and breathing') + 'natural physical weight, locked facial identity, smooth 24fps cinematic motion'."
-        }
-      ],
-      "workflow": [
-        "1. Pull Shot Inputs: Read Shot ID, Duration (4-5s), Mode (I2V/T2V/START-END), Camera Move, and Visual Bible locks.",
-        "2. Isolate ONE Core Motion: Define Start State -> Mid-Clip Motion -> End State across 4-5s.",
-        "3. Layer Secondary Motion: Add 1-2 micro-motions (hair breeze, drifting dust, flickering lamp, steam) so clips feel alive.",
-        "4. Lock Camera & Stability Cues: State single clean camera move + speed + steady exposure constraint.",
-        "5. Adapt Dialect: Format cleanly for the target model via ai-image-and-video-model-adapter (45-95 crisp words)."
-      ],
-      "output_contract": {
-        "compiled_video_prompt_card": [
-          "Shot ID | Mode (I2V / T2V / START-END) | Duration (4-5s) | Input Plate Path",
-          "Compiled Ready-to-Paste Video Prompt (45-95 crisp words)",
-          "Temporal Beat Breakdown (0s -> 2.5s -> 5s)",
-          "Model Params / Negative Constraints"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "Video output stays nearly frozen like a slightly breathing JPEG",
-          "action": "Increase explicit physical verb energy ('turns head deliberately toward window and exhales visibly'), add camera parallax, or raise motion strength slightly."
-        }
-      ],
-      "anti_patterns": [
-        "Pasting a 140-word static image prompt verbatim into I2V with zero motion verbs.",
-        "Writing unfilmable inner thoughts ('she realizes her mistake') instead of visible facial/body motion.",
-        "Using negative phrasing ('do not morph, no shake') inside positive-only prompt boxes.",
-        "Cramming 3 camera moves and 3 story events into one 5s clip."
-      ],
-      "worked_example": {
-        "scenario": "Compiling S01-SH01 I2V prompt from KF_S01_SH01_APPROVED.png.",
-        "prompt": "Very slow smooth dolly push-in toward the elderly weaver. His weathered hands gently draw fine white cotton thread across the bamboo loom shuttle with steady precision. Subtle blinking and quiet focus in his eyes. Fine cotton dust motes drift lazily through the warm left-window sunbeam. Steady consistent lighting, authentic 24fps cinematic motion, locked facial identity and wardrobe."
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Tuning I2V motion strength and Start/End keyframe locking",
+          "condition": "Animating locked still keyframes into motion cleanly via I2V",
           "load_skill": "image-to-video-and-keyframe-animation"
         },
         {
-          "condition": "Adapting prompt dialect to a specific video model",
-          "load_skill": "ai-image-and-video-model-adapter"
-        },
-        {
-          "condition": "Diagnosing and fixing failed video clips",
-          "load_skill": "video-generation-failure-recovery"
+          "condition": "Repairing minor face or wardrobe drift via surgical inpainting",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
         }
       ],
       "verification_checklist": [
-        "I2V prompts focus on motion/camera/atmosphere rather than static description.",
-        "Max ONE clear physical action and ONE motivated camera move per 4-5s clip.",
-        "Explicit 0s->5s progression and subtle secondary ambient motion included.",
-        "Zero buzzword spam, inner-thought prose, or contradictory physics."
+        "Character traits and wardrobe are locked in one verbatim reusable Token Block.",
+        "Master turnaround sheet uses flat neutral lighting on neutral gray background.",
+        "2-3 clear visual anchors exist without flicker-prone micro-patterns.",
+        "Recurring props and location plates carry deterministic asset IDs."
       ]
     },
     {
-      "id": "hook-retention-and-emotional-pacing",
-      "name": "Video Hook, Retention & Emotional Pacing Engineering",
-      "description": "Engineer high watch-time retention across YouTube 16:9 and Shorts/Reels 9:16 using 0-3s visual+audio hooks, click-promise alignment, open curiosity loops, rhythmic pattern interrupts, and earned emotional peaks.",
+      "id": "cinematic-camera-movement-and-blocking",
+      "name": "Cinematic Camera Movement, Blocking & Axis Continuity",
+      "description": "Direct purposeful camera movement, 3D spatial blocking, parallax depth, eyeline matches, and 180-degree axis rules tailored for both real cinematography and stable, morph-free AI video generation.",
       "category": "15-ai-image-video",
       "license": "MIT",
       "when_to_use": [
-        "Crafting or auditing the opening 3-30 seconds and full retention curve of a YouTube video, Short/Reel, documentary, explainer, or ad.",
-        "Fixing steep intro drop-offs, flat middles, or abrupt unrewarding endings."
+        "Choosing exact camera movements, lens dynamics, and character/subject spatial blocking for every shot in a storyboard or AI video prompt.",
+        "Fixing dizzy, erratic, disorienting, or static-boring AI video camera behavior."
       ],
       "when_not_to_use": [
-        "Slow meditative ambient background art with no retention arc."
+        "Static single-frame still optics with zero movement (use photorealism-optics-and-studio-lighting)."
       ],
-      "purpose": "Hold viewer attention honestly from frame 1 to the final second by fulfilling the title/thumbnail promise instantly, pacing novelty cleanly, and landing real emotional payoff.",
+      "purpose": "Make every camera movement serve an unmistakable emotional purpose while obeying spatial continuity (180-degree rule, eyelines) and staying within AI video models' clean motion physics.",
       "decision_rules": [
         {
-          "if": "Crafting 0-3s (Shorts/Reels) or 0-15s (YouTube Long-Form)",
-          "then": "Enforce ALL 3 Hook Rules: (1) INSTANTLY confirm Title/Thumbnail promise (zero clickbait betrayal), (2) Open in active visual motion + sharp audio cue, (3) Open ONE unmistakable Curiosity Gap—FORBID logo stingers or 'Hey guys welcome back!'."
+          "if": "Specifying camera motion inside a 4-to-5 second AI video shot",
+          "then": "Enforce the **One-Motivated-Move Rule**: pick ONLY ONE clean camera motion per clip (e.g., slow dolly push-in OR smooth lateral truck left OR locked tripod)—NEVER stack 3 simultaneous moves ('zoom in while orbiting 360 and tilting up with handheld shake'), which triggers warping and melted backgrounds."
         },
         {
-          "if": "Preventing mid-video fatigue and drop-offs",
-          "then": "Place intentional PATTERN INTERRUPTS (shot scale shift, music drop/silence, surprise reveal, diagram cut, tonal shift) every 3-6s in Shorts/Reels and every 15-25s in YouTube long-form."
+          "if": "Matching camera move to exact emotional subtext",
+          "then": "Use deliberate film grammar: Slow Push-In = rising intimacy/realization/dread; Slow Pull-Back = isolation/scale reveal; Lateral Tracking = momentum/journey with strong foreground parallax; Locked Static Tripod = observational tension/comedy/quiet power; Subtle Handheld = documentary urgency; Slow Tilt/Crane Up = awe/reveal."
         },
         {
-          "if": "Structuring 2-to-15 minute YouTube retention",
-          "then": "Use Nested Open Loops: close Mini-Loop 1 early (builds trust) while opening deeper Stakes Loop 2 -> Peak Reveal at 75-85% -> crisp payoff."
+          "if": "Cutting between two characters in dialogue or a chase across consecutive shots",
+          "then": "Enforce the **180-Degree Axis & Eyeline Match**: keep Character A consistently looking left-to-right and Character B right-to-left across reverse angles, and keep movement direction consistent (left->right) across cuts unless a visible neutral bridge shot resets the axis."
         },
         {
-          "if": "Ending a Short/Reel vs Long-Form YouTube video",
-          "then": "Shorts: cut dead-sharp on punchline or seamless loop to Frame 1 (zero subscribe begging). Long-Form: deliver core payoff cleanly and bridge in 1 sentence to the exact next video."
+          "if": "Creating dramatic cinematic depth during lateral or dolly movement",
+          "then": "Place a clear FOREGROUND element (doorframe, misty leaves, railing, shoulder silhouette) closer to the lens so genuine 3D parallax sells real physical camera movement."
         }
       ],
       "workflow": [
-        "1. Audit Click-to-Hook Alignment: Frame 1 + Spoken Line 1 must confirm and escalate Title+Thumbnail immediately.",
-        "2. Draft 3 Hook Variants: Visual-Paradox Hook, In-Media-Res Story Hook, and Myth-Busting Contrarian Hook.",
-        "3. Map Retention & Emotion Curve: Hook (0-10%) -> Stakes (10-25%) -> Escalating Discovery + Pattern Interrupts (25-75%) -> Climax Payoff (75-90%) -> Clean Close (90-100%).",
-        "4. Cut Dead Air: Strip filler transitions ('Now let's talk about...', 'In conclusion...') and use brief intentional silence before peaks.",
-        "5. Run Flatline Audit: Flag any stretch >20s (long) or >5s (Short) lacking visual or emotional shift."
+        "1. Assign Emotional Motivation: State WHY the camera moves (or deliberately stays still) on each shot.",
+        "2. Lock Spatial Blocking & Axis: Sketch subject positions, facing direction (L->R / R->L), eyeline height, and foreground/background depth planes.",
+        "3. Pick 1 Clean Camera Trajectory + Speed: Specify direction, speed ('very slow', 'steady medium'), and lens stability ('smooth gimbal/dolly' vs 'subtle handheld micro-sway').",
+        "4. Check Cross-Cut Continuity: Verify incoming and outgoing motion directions, eyelines, and focal-length transitions feel seamless across cuts.",
+        "5. Translate to Prompt-Safe Language: Convert technical direction into concrete motion phrases AI video generators interpret accurately."
       ],
       "output_contract": {
-        "retention_blueprint": [
-          "3 Opening Hook Options (Frame-1 Visual + Line-1 Audio + SFX)",
-          "Time-Stamped Retention & Emotional Intensity Curve (0% -> 100%)",
-          "Pattern-Interrupt Schedule & Nested Open-Loop Map",
-          "Ending Payoff / Loop / Next-Video Bridge"
+        "camera_blocking_spec": [
+          "Shot ID & Emotional Intent of Motion",
+          "Exact Single Camera Move + Speed + Stability Cue",
+          "Spatial Blocking & 180-Degree Screen Direction (`L->R` / `R->L` / Center)",
+          "Foreground Parallax Anchor & Eyeline Continuity Note"
         ]
       },
       "failure_recovery": [
         {
-          "failure": "Retention drops sharply in seconds 10-20",
-          "action": "Cut slow intro context by 60% and jump immediately into central visual proof, mystery, or character conflict."
+          "failure": "AI video model ignores subtle dolly move or hallucinates wild spinning camera orbits",
+          "action": "Switch to explicit camera-control sliders/parameters if supported, simplify prompt motion to 'locked tripod with subtle subject motion' (or use First-Frame + Last-Frame zoomed keyframe interpolation for rock-solid push-ins)."
         }
       ],
       "anti_patterns": [
-        "Opening with a 6-second spinning channel logo or 'Welcome back, smash subscribe!'.",
-        "Hyper-frantic random whoosh/zoom spam every 0.8s with zero narrative substance.",
-        "Dishonest clickbait hooks that fail to pay off (kills returning viewers).",
-        "Announcing 'So in conclusion...' 45 seconds before the end."
+        "Stacking pan + tilt + orbit + zoom inside one 4-second clip.",
+        "Crossing the 180-degree line randomly so characters appear to look the same direction instead of at each other.",
+        "Using frantic unmotivated drone orbits on quiet intimate emotional scenes.",
+        "Prompting ambiguous camera terms ('cool dynamic cinematic camera movement') that cause random AI swooping."
       ],
       "worked_example": {
-        "scenario": "0-7s Hook for a 55s vertical Short on Bengal Muslin.",
-        "hook": "0:00-0:03 VISUAL: Macro golden light—6 yards of translucent white cloth gliding cleanly through a gold finger ring. SFX: crisp silk whisper + bass swell. VO: 'This 200-year-old fabric from Dhaka was so fine, an entire sari fit inside a ring.' | 0:03-0:07 OPEN LOOP: Dark colonial harbor. VO: 'Then the secret vanished completely—until scientists tried one wild experiment.'"
+        "scenario": "2-shot dialogue reverse cut obeying 180-degree axis and foreground parallax.",
+        "shots": [
+          "S03-SH01 (4s): Medium close-up over Character B's blurred right shoulder (foreground parallax); Character A positioned left-third facing screen-right; very slow smooth dolly push-in on A's face as she hesitates.",
+          "S03-SH02 (4s): Matching reverse MCU over Character A's blurred left shoulder; Character B positioned right-third facing screen-left; locked static tripod holding B's cold stare."
+        ]
       },
       "auto_switch_triggers": [
         {
-          "condition": "Deepening earned emotional beats without melodrama",
-          "load_skill": "emotional-storytelling"
+          "condition": "Compiling camera moves into full temporal video prompts",
+          "load_skill": "cinematic-video-prompt-compiler"
         },
         {
-          "condition": "Turning retention arc into a timed 2-column AV script",
-          "load_skill": "av-script-narration-and-fact-citation-bridge"
+          "condition": "Controlling complex action and avoiding AI motion-physics glitches",
+          "load_skill": "motion-action-and-physics-control"
         },
         {
-          "condition": "Aligning thumbnail and title CTR promise with hook",
-          "load_skill": "video-thumbnail-title-and-metadata"
+          "condition": "Laying out full scene shot progression",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
         }
       ],
       "verification_checklist": [
-        "Opening 0-3s/0-15s fulfills and escalates Title+Thumbnail with zero filler.",
-        "Open curiosity loop hooks attention honestly without clickbait betrayal.",
-        "Pattern interrupts and emotional contrast eliminate flat stretches.",
-        "Ending lands cleanly without premature 'In conclusion...' signposting."
+        "Each 4-5s shot uses at most ONE clear, emotionally motivated camera movement.",
+        "Screen direction (180-degree axis) and eyelines hold cleanly across cuts.",
+        "Foreground/midground/background depth layers support real parallax where camera moves.",
+        "Camera instructions use unambiguous concrete phrasing (no vague 'epic dynamic camera')."
+      ]
+    },
+    {
+      "id": "cinematic-color-grading-and-shot-matching",
+      "name": "Cinematic Color Grading & Cross-Clip Shot Matching",
+      "description": "Unify disparate AI clips into one cohesive film look through primary exposure/white-balance shot matching, natural skin-tone protection, restrained film LUT grading, and subtle uniform grain glue.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "When clips from different AI generations or models shift slightly in warmth, contrast, saturation, or black levels between consecutive cuts.",
+        "Applying a clean theatrical film finish (DaVinci Resolve / CapCut / FFmpeg eq+curves+lut3d) without crushing shadows or turning skin orange."
+      ],
+      "when_not_to_use": [
+        "Planning pre-production scene lighting palettes before generating images (use cinematic-lighting-color-and-atmosphere)."
+      ],
+      "purpose": "Erase the telltale 'stitched AI clips' look by matching every shot's exposure, black point, white balance, and grain texture into one continuous optical film stock.",
+      "decision_rules": [
+        {
+          "if": "Grading a multi-shot AI video sequence",
+          "then": "ALWAYS execute in strict 2-Pass Order: Pass 1 = SHOT MATCHING (pick 1 Hero Reference Shot per scene -> match all neighbor clips' black point, midtone exposure, white balance, and saturation to the Hero FIRST); Pass 2 = CREATIVE LOOK/LUT applied UNIFORMLY across the whole matched scene—never slap a heavy LUT on unmatched clips!"
+        },
+        {
+          "if": "Grading scenes with human faces (especially warm South Asian / diverse skin tones)",
+          "then": "Protect natural skin tones on the vectorscope skin-tone line—NEVER push teal-orange split toning or high saturation so far that faces turn neon orange, gray, or bruised magenta."
+        },
+        {
+          "if": "Unifying sharp 4K stills alongside slightly softer AI video clips",
+          "then": "Add ONE subtle, uniform 35mm fine film grain pass (e.g., FFmpeg `noise=alls=4:allf=t+u` or subtle Resolve grain) + light halation/sharpen match across the ENTIRE assembled timeline—uniform grain glues mixed AI textures together magically."
+        },
+        {
+          "if": "Using a Creative LUT (.cube)",
+          "then": "Dial LUT intensity down to **25% to 55%** (never 100% raw crushing!) and verify Rec.709 broadcast-safe highlights/shadows (no clipped white blobs or muddy crushed blacks)."
+        }
+      ],
+      "workflow": [
+        "1. Pick 1 Hero Anchor Clip per Scene: Choose the cleanest, best-exposed clip in each scene as the visual target.",
+        "2. Pass 1 — Primary Shot Match: Match Lift (shadows), Gamma (midtones), Gain (highlights), White Balance (temp/tint), and Saturation of every clip in the scene to the Hero Anchor.",
+        "3. Fix Exposure Flicker (if any): Apply gentle deflicker on clips with mild brightness pumping.",
+        "4. Pass 2 — Cohesive Creative Look: Apply restrained scene Color Script tint/LUT (25-55% blend) protecting natural skin tones.",
+        "5. Final Texture Glue & Scope Check: Apply subtle uniform grain across all clips + stills; check consistency across adjacent cuts on both phone OLED and standard displays."
+      ],
+      "output_contract": {
+        "color_grade_pack": [
+          "Hero Anchor Shot per Scene & Per-Clip Primary Match Adjustments",
+          "Creative Look / LUT Spec (Strength %, Shadow/Highlight Tint, Skin-Tone Guard)",
+          "Uniform Grain & Texture Glue Filter (DaVinci/CapCut spec + FFmpeg eq/lut3d/noise filterchain)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "One clip is wildly over-saturated or has a baked neon magenta tint compared to its scene neighbors",
+          "action": "Neutralize its white balance and drop its saturation by 25-40% in Pass 1 BEFORE applying the shared scene grade; if still jarring, lower contrast slightly and match black lift cleanly."
+        }
+      ],
+      "anti_patterns": [
+        "Dropping a 100% heavy teal-orange LUT over unmatched clips (amplifies color jumps between cuts!).",
+        "Leaving 4K stills razor-clean while adjacent I2V clips look slightly softer with different grain (instant visual seam).",
+        "Crushing dark shadows into solid #000000 blocks or blowing out faces to harsh clipped white.",
+        "Over-saturating greens and skin tones so realistic footage looks like a cheap mobile filter."
+      ],
+      "worked_example": {
+        "scenario": "FFmpeg subtle shot-match + LUT + uniform 35mm grain glue command.",
+        "command": "ffmpeg -y -i matched_timeline.mp4 -vf \"eq=contrast=1.04:brightness=-0.01:saturation=0.95,curves=preset=vintage,noise=alls=4:allf=t+u,format=yuv420p\" -c:v libx264 -crf 17 -c:a copy graded_master.mp4"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Planning act-by-act pre-production color scripts",
+          "load_skill": "cinematic-lighting-color-and-atmosphere"
+        },
+        {
+          "condition": "Fixing clip flicker, upscaling, or adding clean motion graphics",
+          "load_skill": "motion-graphics-vfx-and-upscaling"
+        },
+        {
+          "condition": "Auditing cross-cut color consistency in final QA",
+          "load_skill": "video-qa-defect-detection-and-delivery-gate"
+        }
+      ],
+      "verification_checklist": [
+        "Pass 1 Shot Matching unified exposure, black levels, and white balance BEFORE creative LUT.",
+        "Human skin tones remain natural and un-clipped across all lighting scenes.",
+        "Uniform subtle grain/sharpness glues 4K stills and I2V clips cleanly together.",
+        "Verified Rec.709 legibility on both bright mobile screens and dark viewing rooms."
       ]
     }
   ]
