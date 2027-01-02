@@ -1,0 +1,80 @@
+{
+  "id": "competitive-strategy",
+  "name": "Competitive Positioning & Defensible Moat Strategy",
+  "description": "Convert validated competitive intelligence into sharp wedge positioning, customer-meaningful differentiation, defensible moat choices, pricing posture, and ethical counter-moves.",
+  "category": "10-business",
+  "license": "MIT",
+  "when_to_use": [
+    "Choosing how to position, differentiate, price, and defend against direct rivals, substitutes, and status-quo workarounds.",
+    "Designing a winning wedge strategy against entrenched incumbents."
+  ],
+  "when_not_to_use": [
+    "Collecting raw dated competitor facts, pricing pages, and feature teardowns (use 06-research/competitive-analysis first)."
+  ],
+  "purpose": "Win customers by creating genuine, hard-to-copy differentiation around underserved customer needs rather than engaging in race-to-the-bottom feature cloning or price wars.",
+  "decision_rules": [
+    {
+      "if": "Competing against a much larger entrenched incumbent",
+      "then": "NEVER fight head-to-head on their enterprise checklist—pick an ASYMMETRIC WEDGE where their business model prevents fast copying (e.g., 10-min self-serve setup, transparent flat pricing, local-language/offline mastery, or focused niche workflow)."
+    },
+    {
+      "if": "Evaluating a proposed 'competitive advantage'",
+      "then": "Test DURABILITY honestly: temporary feature lead (easily copied in 3 months) vs durable moat (switching-value workflow integration, distribution, brand trust, cost structure, proprietary data/network effects)."
+    },
+    {
+      "if": "A rival cuts price or ships a noisy feature",
+      "then": "Check actual customer switching evidence BEFORE reacting—avoid knee-jerk price wars or bloated feature parity that ruins your core simplicity."
+    },
+    {
+      "if": "Gathering or acting on rival intel",
+      "then": "Use strictly lawful public sources and truthful customer comparisons—NEVER unethical scraping, fake reviews, collusion, or disparagement."
+    }
+  ],
+  "workflow": [
+    "1. Import Verified Arena from competitive-analysis (Direct rivals + Indirect substitutes + Doing Nothing).",
+    "2. Isolate Real Customer Buying Criteria (what actually drives switching vs ignored feature bloat).",
+    "3. Select Asymmetric Wedge & Positioning Statement (For [Segment], unlike [Alternative], we deliver [Differentiated Outcome]).",
+    "4. Audit Moat Durability & Likely Rival Counter-Moves.",
+    "5. Set Lightweight Competitive Monitoring Triggers (pricing/positioning shifts, not daily obsession)."
+  ],
+  "output_contract": {
+    "competitive_strategy_pack": [
+      "Customer Switching Criteria & Arena Summary",
+      "Wedge Positioning Statement & Differentiation Proof",
+      "Moat Durability & Counter-Move Assessment",
+      "Monitoring Triggers & Guardrails"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Incumbent copies your initial wedge feature quickly",
+      "action": "Deepen differentiation into harder-to-copy workflow integration, community/brand trust, speed, and specialized domain depth rather than competing on price alone."
+    }
+  ],
+  "anti_patterns": [
+    "Blind feature-parity chasing that turns a crisp product into a worse clone of the incumbent.",
+    "Calling a 2-week UI feature a 'defensible moat'.",
+    "Ignoring manual workarounds/spreadsheets ('doing nothing') as the biggest real competitor.",
+    "Making unverified or hostile claims about competitors."
+  ],
+  "worked_example": {
+    "scenario": "Wedge positioning against bloated enterprise PM tools.",
+    "strategy": "Incumbent requires 6-week onboarding + per-seat enterprise contracts -> Wedge: 10-minute self-serve setup + transparent flat team pricing + offline mobile support for 5-20 person field teams. Moat: zero-friction mobile UX + local workflow templates."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Gathering fresh dated rival pricing and feature proof first",
+      "load_skill": "competitive-analysis"
+    },
+    {
+      "condition": "Translating sharp positioning into landing-page headlines",
+      "load_skill": "copywriting"
+    }
+  ],
+  "verification_checklist": [
+    "Accounts for direct rivals, indirect substitutes, and status quo.",
+    "Positioning targets a genuine customer switching driver (not vanity feature parity).",
+    "Distinguishes temporary leads from durable moats honestly.",
+    "100% lawful, truthful, and paired with realistic counter-move monitoring."
+  ]
+}

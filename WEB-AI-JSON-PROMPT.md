@@ -85,8 +85,16 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/08-storytelling-part2.json
 - **09-scriptwriting-part1.json** (18.8 KB) | Skills: action-thriller-writing, animation-scriptwriting, comedy-writing, documentary-scriptwriting
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part1.json
-- **09-scriptwriting-part2.json** (5.1 KB) | Skills: game-narrative-writing
+- **09-scriptwriting-part2.json** (18.7 KB) | Skills: game-narrative-writing, podcast-audio-drama, scene-construction, screenplay-formatting
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part2.json
+- **09-scriptwriting-part3.json** (18.2 KB) | Skills: screenwriting-fundamentals, script-treatment-pitch, short-film-writing, tv-web-series-writing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part3.json
+- **09-scriptwriting-part4.json** (4.9 KB) | Skills: visual-storytelling
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part4.json
+- **10-business-part1.json** (18.0 KB) | Skills: business-growth-scaling, business-model-design, business-planning, business-strategy
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/10-business-part1.json
+- **10-business-part2.json** (4.8 KB) | Skills: competitive-strategy
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/10-business-part2.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync

@@ -1,0 +1,78 @@
+{
+  "id": "short-film-writing",
+  "name": "High-Impact Short Film Scriptwriting (1–15 Min)",
+  "description": "Write punchy, festival- and YouTube-ready short films built around ONE razor-sharp dramatic premise, minimal cast/locations, instant visual hooks, and an unforgettable ending twist or emotional gut-punch.",
+  "category": "09-scriptwriting",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing 1-15 minute narrative short films, AI cinematic shorts, YouTube narrative films, or festival scripts.",
+    "Compressing sprawling feature-sized ideas into tight, producible single-premise gems."
+  ],
+  "when_not_to_use": [
+    "90-120 min multi-subplot features (use screenwriting-fundamentals) or episodic shows (use tv-web-series-writing)."
+  ],
+  "purpose": "Deliver maximum emotional or ironic punch in minimal runtime by focusing ruthlessly on one character, one urgent dilemma, one escalation, and one unforgettable payoff.",
+  "decision_rules": [
+    {
+      "if": "Scoping a short film (especially 1-5 min or AI-produced)",
+      "then": "Enforce strict ECONOMY: 1-2 core characters, 1-2 locations, 1 continuous time window, and ZERO B-plots—a short film is a punch, not a shrunk feature."
+    },
+    {
+      "if": "Opening the first 10-20 seconds (Page 1)",
+      "then": "Hook immediately in media res with a striking visual question, urgent task, or unsettling contrast—zero slow morning-routine montages."
+    },
+    {
+      "if": "Designing the ending",
+      "then": "Build toward ONE sharp reversal, ironic payoff, or quiet emotional gut-punch that reframes everything seen earlier—and CUT TO BLACK immediately on the resonance beat."
+    },
+    {
+      "if": "Dialogue threatens to eat over 50% of a 3-min short",
+      "then": "Cut half the lines and tell the core turn visually—the best shorts travel globally across languages."
+    }
+  ],
+  "workflow": [
+    "1. Lock Single Premise: 1 Protagonist + 1 Urgent Goal/Dilemma + 1 Sharp Turn/Ending.",
+    "2. Constrain Scope: 1-2 locations, 1-2 main actors, tight shot/runtime budget.",
+    "3. Build Compact 4-Beat Arc: Instant Hook (10%) -> Escalating Obstacle (45%) -> Irreversible Choice/Reveal (30%) -> Punchy Payoff & Cut (15%).",
+    "4. Maximize Visual Storytelling (passes mute test).",
+    "5. Trim Ruthlessly: Cut every line, beat, or scene that doesn't sharpen the final punch."
+  ],
+  "output_contract": {
+    "short_film_pack": [
+      "Single-Premise Hook & Runtime/Asset Cap",
+      "4-Beat Compact Arc",
+      "Formatted Short Script (Visual-First + Unforgettable Ending)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Idea keeps needing 6 scenes of backstory to make sense",
+      "action": "It is a feature premise—either start strictly at the final 5-minute crisis or pick a cleaner single-dilemma hook."
+    }
+  ],
+  "anti_patterns": [
+    "Cramming a 2-hour movie plot (with 10 locations and 3 subplots) into 4 rushed minutes.",
+    "Wasting the first 45 seconds on someone waking up, brushing teeth, and commuting.",
+    "Trailing off with no decisive ending turn, or over-explaining a twist after it lands."
+  ],
+  "worked_example": {
+    "scenario": "2-minute sci-fi/emotional short 'Battery 2%'.",
+    "arc": "Hook (0:00-0:15): Power outage city; woman guards an old phone at 2% battery playing a looping 6-second voice note of her late mother -> Escalation (0:15-1:15): Neighbor bangs needing flashlight/emergency call for sick child -> Choice (1:15-1:45): She hesitates, then dials emergency; screen drops to 1% as ambulance confirms -> Payoff (1:45-2:00): Screen goes black; she holds the dead phone to her ear and quietly recites her mother's 6 words herself from memory. Cut."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Turning the short script into an AI-feasible shot list and storyboard",
+      "load_skill": "cinematic-storyboarding-and-shot-list"
+    },
+    {
+      "condition": "Locking visual story economy and mute-test clarity",
+      "load_skill": "visual-storytelling"
+    }
+  ],
+  "verification_checklist": [
+    "Built on ONE crisp dramatic premise with zero B-plot clutter.",
+    "Cast (1-2) and locations (1-2) stay tightly producible.",
+    "Hooks within the first 10-20 seconds and plays cleanly on mute.",
+    "Ends on an earned reversal or emotional punch and cuts immediately."
+  ]
+}

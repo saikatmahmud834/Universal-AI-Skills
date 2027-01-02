@@ -1,0 +1,324 @@
+{
+  "bundle": "09-scriptwriting-part3.json",
+  "category": "09-scriptwriting",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "screenwriting-fundamentals",
+      "name": "Screenwriting Architecture & Visual Drama",
+      "description": "Architect compelling feature, pilot, or short screenplays from logline to FADE OUT using externalized conflict, visual storytelling, crisp 3-act/sequence escalation, and thematic unity.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Developing a screenplay concept from scratch: logline -> beat sheet -> sequence outline -> scene pages.",
+        "Diagnosing macro structural issues (weak Act 1 hook, drifting Act 2, passive climax, flat character arc)."
+      ],
+      "when_not_to_use": [
+        "Formatting polish alone (use screenplay-formatting) or 1-5 min ultra-compact shorts (use short-film-writing)."
+      ],
+      "purpose": "Build cinema-native scripts where visual action externalizes character psychology, every sequence escalates stakes, and runtime pacing stays taut.",
+      "decision_rules": [
+        {
+          "if": "Starting a screenplay before writing page 1",
+          "then": "Lock a 1-sentence Logline (Flawed Protagonist + Inciting Incident + Active Goal + Antagonist/Obstacle + Personal Stakes) and test whether it promises clear visual scenes."
+        },
+        {
+          "if": "Act 2 drags between pages 30 and 90 (or middle 50% of runtime)",
+          "then": "Divide Act 2 into 4 escalating mini-sequences pivoting around a game-changing Midpoint and a devastating All-Is-Lost low point."
+        },
+        {
+          "if": "A scene explains character motive purely through talking",
+          "then": "Ask: 'What visible action, prop, or dilemma can PROVE this motive silently?'—cinema is visual behavior under pressure."
+        },
+        {
+          "if": "Ending feels abrupt or preachy",
+          "then": "Ensure the climax forces a costly choice proving (or tragically failing) the protagonist's internal arc, followed by a brief crisp resonant final image mirroring the opening."
+        }
+      ],
+      "workflow": [
+        "1. Lock Logline, Genre Promise, Theme-as-Question & Opening/Closing Image Pair.",
+        "2. Build Beat Sheet: Opening Image -> Inciting Incident -> Break into Act 2 -> Fun & Games/Complications -> Midpoint Shift -> Escalation -> All-Is-Lost -> Active Climax -> Final Image.",
+        "3. Expand into Scene Cards (every card checked for a Value Polarity Flip).",
+        "4. Draft Screenplay Pages in lean visual present tense.",
+        "5. Rewrite Pass: Cut 15% fat, sharpen character voices, verify setup-to-payoff links."
+      ],
+      "output_contract": {
+        "screenplay_package": [
+          "1-Sentence Visual Logline & Genre Promise",
+          "Full Beat Sheet with Midpoint & Climax",
+          "Scene-Card Spine (Start/End Polarity)",
+          "Drafted Formatted Script Pages"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Protagonist only reacts passively through Act 1 and Act 2",
+          "action": "Give them a concrete proactive decision at the Act 1 turn AND a bolder counter-plan at the Midpoint."
+        }
+      ],
+      "anti_patterns": [
+        "Starting page 1 without knowing the Midpoint, Climax, or Protagonist's flaw.",
+        "Writing 'talky radio plays' where characters sit in rooms discussing off-screen drama.",
+        "Inciting incident arriving too late (past first 12-15% of runtime)."
+      ],
+      "worked_example": {
+        "scenario": "Opening vs Closing Image mirror for a courier thriller.",
+        "mirror": "Opening Image: Lone courier locks himself inside his cramped dark room ignoring a neighbor's knock. Closing Image: Same courier opens his door to daylight, handing over the stolen medicine box despite the sirens approaching."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying strict industry formatting",
+          "load_skill": "screenplay-formatting"
+        },
+        {
+          "condition": "Designing individual high-impact scenes",
+          "load_skill": "scene-construction"
+        }
+      ],
+      "verification_checklist": [
+        "Logline carries active protagonist, clear goal, strong opposition, and personal stakes.",
+        "Inciting incident, Act 1 turn, Midpoint, All-Is-Lost, and active Climax land on rhythm.",
+        "Story communicates visually via behavior under pressure rather than talky exposition.",
+        "Opening and closing images reflect meaningful character transformation."
+      ]
+    },
+    {
+      "id": "script-treatment-pitch",
+      "name": "Script Treatments, Pitch Decks & Series Bibles",
+      "description": "Write irresistible loglines, 1-page synopses, vivid present-tense script treatments, and producer/client pitch decks that sell tone, visual world, character hooks, and commercial clarity fast.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Pitching a film, short film, web series, documentary, or AI video project to producers, clients, collaborators, or funders.",
+        "Writing a tight 1-5 page story treatment before investing weeks in a full script."
+      ],
+      "when_not_to_use": [
+        "Formatting full scene-by-scene screenplay pages (use screenplay-formatting)."
+      ],
+      "purpose": "Make readers FEEL the movie's tone, visual hook, stakes, and emotional payoff in 3 minutes so they eagerly greenlight the script or production.",
+      "decision_rules": [
+        {
+          "if": "Writing a Treatment vs a Synopsis",
+          "then": "Use active PRESENT TENSE narrative prose capturing tone, visual atmosphere, and key dramatic turns—NEVER write dry bullet lists ('Then they fight. Then he wins.') and NEVER hide the ending (producers MUST see how you stick the landing!)."
+        },
+        {
+          "if": "Building a Pitch Deck or Series Bible",
+          "then": "Cover 7 crisp pillars: (1) Title + Hook Logline, (2) Comp Titles & Tone ('X meets Y with a fresh twist'), (3) World & Visual Style, (4) Core Characters (Want/Flaw), (5) Story Arc / Season Engine, (6) Why Now / Target Audience, (7) Production Scope & Feasibility."
+        },
+        {
+          "if": "Naming Comparable Titles ('Comps')",
+          "then": "Choose 2 accurate, recent, audience-relevant comps showing Tone + Commercial Hook—never claim 'Bigger than Avatar meets Titanic'."
+        },
+        {
+          "if": "Pitching an indie or AI-assisted project",
+          "then": "Include realistic runtime, location/cast discipline, and delivery format (YouTube 16:9 + Shorts 9:16) so feasibility inspires instant confidence."
+        }
+      ],
+      "workflow": [
+        "1. Nail the 1-Sentence Logline + 1-Line Emotional/Visual Hook.",
+        "2. Define Tone, Genre Promise, Accurate Comps & Audience.",
+        "3. Write Vivid Present-Tense Treatment (Act 1 -> Midpoint -> Climax -> Final Resonance — spoil the ending!).",
+        "4. Add Crisp Character Thumbnails (2-3 lines each: Want, Flaw, Visual Energy) + Visual/Audio Mood Notes.",
+        "5. Close with Scope/Feasibility & Next Step."
+      ],
+      "output_contract": {
+        "pitch_package": [
+          "Title, Logline & Accurate Comps",
+          "Tone & Visual World Brief",
+          "Character Thumbnails",
+          "Present-Tense Treatment (Full Arc Including Ending)",
+          "Target Audience & Production Scope"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Treatment reads like a vague movie-trailer blurb ('Will he survive? Tune in to find out!')",
+          "action": "Delete teaser questions immediately—state the actual concrete Act 2 reversals and exact Climax payoff cleanly."
+        }
+      ],
+      "anti_patterns": [
+        "Withholding the ending in a treatment like a marketing blurb (instant red flag for producers).",
+        "Overstuffing a 2-page treatment with 20 minor character names and sub-scene trivia.",
+        "Delusional comps or promising impossible $100M VFX on a tiny budget."
+      ],
+      "worked_example": {
+        "scenario": "Pitching a 3-min AI-animated historical sci-fi short 'The Last Muslin Loom'.",
+        "hook": "Logline: In a flooded 2090 Dhaka, a blind weaver's granddaughter races a rising storm to salvage the last living Phuti Karpas seed from a sunken colonial vault. Tone: Love, Death & Robots meets warm South Asian magical realism. Scope: 1 hero, 3 locked locations, 28 shots."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Developing the full multi-episode series structure",
+          "load_skill": "tv-web-series-writing"
+        },
+        {
+          "condition": "Turning the approved pitch into a visual style & art direction guide",
+          "load_skill": "visual-style-and-art-direction"
+        }
+      ],
+      "verification_checklist": [
+        "Logline immediately hooks with protagonist, conflict, stakes, and genre.",
+        "Treatment uses vivid present tense and reveals the complete arc including ending.",
+        "Comps, visual tone, and production scope are grounded and realistic.",
+        "Character summaries highlight dramatic engine (Want/Flaw), not trivia."
+      ]
+    },
+    {
+      "id": "short-film-writing",
+      "name": "High-Impact Short Film Scriptwriting (1–15 Min)",
+      "description": "Write punchy, festival- and YouTube-ready short films built around ONE razor-sharp dramatic premise, minimal cast/locations, instant visual hooks, and an unforgettable ending twist or emotional gut-punch.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing 1-15 minute narrative short films, AI cinematic shorts, YouTube narrative films, or festival scripts.",
+        "Compressing sprawling feature-sized ideas into tight, producible single-premise gems."
+      ],
+      "when_not_to_use": [
+        "90-120 min multi-subplot features (use screenwriting-fundamentals) or episodic shows (use tv-web-series-writing)."
+      ],
+      "purpose": "Deliver maximum emotional or ironic punch in minimal runtime by focusing ruthlessly on one character, one urgent dilemma, one escalation, and one unforgettable payoff.",
+      "decision_rules": [
+        {
+          "if": "Scoping a short film (especially 1-5 min or AI-produced)",
+          "then": "Enforce strict ECONOMY: 1-2 core characters, 1-2 locations, 1 continuous time window, and ZERO B-plots—a short film is a punch, not a shrunk feature."
+        },
+        {
+          "if": "Opening the first 10-20 seconds (Page 1)",
+          "then": "Hook immediately in media res with a striking visual question, urgent task, or unsettling contrast—zero slow morning-routine montages."
+        },
+        {
+          "if": "Designing the ending",
+          "then": "Build toward ONE sharp reversal, ironic payoff, or quiet emotional gut-punch that reframes everything seen earlier—and CUT TO BLACK immediately on the resonance beat."
+        },
+        {
+          "if": "Dialogue threatens to eat over 50% of a 3-min short",
+          "then": "Cut half the lines and tell the core turn visually—the best shorts travel globally across languages."
+        }
+      ],
+      "workflow": [
+        "1. Lock Single Premise: 1 Protagonist + 1 Urgent Goal/Dilemma + 1 Sharp Turn/Ending.",
+        "2. Constrain Scope: 1-2 locations, 1-2 main actors, tight shot/runtime budget.",
+        "3. Build Compact 4-Beat Arc: Instant Hook (10%) -> Escalating Obstacle (45%) -> Irreversible Choice/Reveal (30%) -> Punchy Payoff & Cut (15%).",
+        "4. Maximize Visual Storytelling (passes mute test).",
+        "5. Trim Ruthlessly: Cut every line, beat, or scene that doesn't sharpen the final punch."
+      ],
+      "output_contract": {
+        "short_film_pack": [
+          "Single-Premise Hook & Runtime/Asset Cap",
+          "4-Beat Compact Arc",
+          "Formatted Short Script (Visual-First + Unforgettable Ending)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Idea keeps needing 6 scenes of backstory to make sense",
+          "action": "It is a feature premise—either start strictly at the final 5-minute crisis or pick a cleaner single-dilemma hook."
+        }
+      ],
+      "anti_patterns": [
+        "Cramming a 2-hour movie plot (with 10 locations and 3 subplots) into 4 rushed minutes.",
+        "Wasting the first 45 seconds on someone waking up, brushing teeth, and commuting.",
+        "Trailing off with no decisive ending turn, or over-explaining a twist after it lands."
+      ],
+      "worked_example": {
+        "scenario": "2-minute sci-fi/emotional short 'Battery 2%'.",
+        "arc": "Hook (0:00-0:15): Power outage city; woman guards an old phone at 2% battery playing a looping 6-second voice note of her late mother -> Escalation (0:15-1:15): Neighbor bangs needing flashlight/emergency call for sick child -> Choice (1:15-1:45): She hesitates, then dials emergency; screen drops to 1% as ambulance confirms -> Payoff (1:45-2:00): Screen goes black; she holds the dead phone to her ear and quietly recites her mother's 6 words herself from memory. Cut."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Turning the short script into an AI-feasible shot list and storyboard",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
+        },
+        {
+          "condition": "Locking visual story economy and mute-test clarity",
+          "load_skill": "visual-storytelling"
+        }
+      ],
+      "verification_checklist": [
+        "Built on ONE crisp dramatic premise with zero B-plot clutter.",
+        "Cast (1-2) and locations (1-2) stay tightly producible.",
+        "Hooks within the first 10-20 seconds and plays cleanly on mute.",
+        "Ends on an earned reversal or emotional punch and cuts immediately."
+      ]
+    },
+    {
+      "id": "tv-web-series-writing",
+      "name": "TV & Web Series Episodic Architecture",
+      "description": "Design binge-worthy TV and YouTube/web series with repeatable story engines, strong Pilot setups, balanced A/B/C storylines, crisp episode hooks/cliffhangers, and season-long character arcs.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Creating a TV pilot, multi-episode web series, animated serial, or recurring YouTube narrative channel.",
+        "Balancing standalone episodic satisfaction with serialized season-long hooks."
+      ],
+      "when_not_to_use": [
+        "Standalone single short films (use short-film-writing) or one-off features (use screenwriting-fundamentals)."
+      ],
+      "purpose": "Build a sustainable Series Engine capable of generating fresh, escalating episodes week after week while keeping audiences eager to click 'Next Episode'.",
+      "decision_rules": [
+        {
+          "if": "Designing a new series concept",
+          "then": "Verify the SERIES ENGINE first: can this core cast + central friction cleanly power 10-30 distinct episodes without exhausting the premise in Episode 2?"
+        },
+        {
+          "if": "Writing Episode 1 (The Pilot)",
+          "then": "Deliver ALL 4 Pilot jobs cleanly: (1) Hook tone/world in first 2 min (Cold Open), (2) Establish core protagonist Want/Flaw + key ensemble dynamic, (3) Deliver a satisfying Episode-1 mini-story, (4) Ignite the Season-Long Question/Twist at the end."
+        },
+        {
+          "if": "Structuring episodes for Web/YouTube (5-15 min) vs Streaming/TV (30-60 min)",
+          "then": "Web/YouTube = tight A-plot + tiny B-beat (zero bloat, fast 15s Cold Open); TV/Streaming = A-plot (main conflict) + B-plot (emotional/relationship mirror) + optional C-runner weaving thematically."
+        },
+        {
+          "if": "Ending an episode with a cliffhanger",
+          "then": "Resolve the episode's immediate A-goal FIRST (so viewers feel satisfied, not cheated), THEN drop a sharp new revelation or complication pulling straight into Ep N+1."
+        }
+      ],
+      "workflow": [
+        "1. Lock Series Engine, Format Runtime & Standalone-vs-Serialized Ratio.",
+        "2. Design Ensemble Friction Matrix (every character pair has a built-in spark or value clash).",
+        "3. Map Season Arc (Ep 1 Pilot -> Mid-Season Reversal -> Penultimate Crisis -> Season Finale + Season 2 seed).",
+        "4. Build Episode Beat Sheet (Cold Open -> A/B Intercut -> Act Turns -> Satisfying Resolution + Next-Ep Hook).",
+        "5. Log Canon & Continuity Checkpoints across episodes."
+      ],
+      "output_contract": {
+        "series_pack": [
+          "Series Engine & Tone Statement",
+          "Ensemble Friction Matrix",
+          "Season Episode-by-Episode Arc Map",
+          "Pilot Cold Open + A/B Beat Sheet"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Premise feels like a stretched 2-hour movie with no repeatable engine",
+          "action": "Introduce an ongoing arena, rotating case/dilemma engine, or deep multi-faction power struggle that continuously produces new weekly conflicts."
+        }
+      ],
+      "anti_patterns": [
+        "Spending the entire Pilot on slow setup with zero standalone payoff until Episode 4.",
+        "Cheap fake-out cliffhangers that cheat viewers and resolve trivially in 5 seconds next episode.",
+        "B-plots totally unrelated thematically to the episode's A-plot."
+      ],
+      "worked_example": {
+        "scenario": "6-episode 8-min YouTube thriller web series 'Night Shift Dispatch'.",
+        "engine": "Arena: 1 overnight emergency dispatcher + 1 rookie field courier -> Every episode = 1 high-stakes standalone midnight call (A-plot) while slowly uncovering a connected citywide smuggling conspiracy (Serialized Season Arc)."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Tracking secrets, clues, and canon across episodes",
+          "load_skill": "continuity-canon-management"
+        },
+        {
+          "condition": "Packaging the series into a producer pitch bible",
+          "load_skill": "script-treatment-pitch"
+        }
+      ],
+      "verification_checklist": [
+        "Series Engine clearly sustains multiple distinct episodes.",
+        "Pilot delivers tone, cast friction, standalone Ep-1 payoff, and season hook.",
+        "A/B plots intercut smoothly and reinforce theme.",
+        "Episode endings satisfy immediate tension before launching the next hook."
+      ]
+    }
+  ]
+}

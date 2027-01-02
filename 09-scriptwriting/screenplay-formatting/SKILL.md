@@ -1,75 +1,64 @@
 ---
-name: screenplay-formatting
-description: Create, format, and validate professional screenplays using standard screenplay conventions. Use when writing or editing film, television, or short-film scripts.
+name: "screenplay-formatting"
+description: "Format spec scripts and shooting drafts cleanly using industry-standard sluglines, present-tense visual action, character cues, extensions (V.O./O.S.), transitions, and Fountain-compatible syntax."
+license: "MIT"
 ---
 
-# Screenplay Formatting
+# Industry Screenplay Formatting & Fountain Standards
 
-## 1. Purpose
+## When to Use
+- Formatting a screenplay properly for readers, contests, Fountain/Final Draft import, or AI video script handoff.
+- Auditing an existing draft to fix broken sluglines, past-tense prose, or amateur camera-direction clutter.
 
-Create readable, production-friendly screenplays using consistent industry-standard formatting. Prioritize clarity, visual storytelling, and correct screenplay structure.
+## When Not to Use
+- 2-column YouTube/documentary AV scripts (use av-script-narration-and-fact-citation-bridge) or novel prose.
 
-## 2. Standard Elements
+## Purpose
+Ensure every script page reads effortlessly at the ~1-page-per-minute industry rhythm with clean, professional formatting and zero amateur errors.
 
-- Scene heading (slugline): INT. or EXT., location, and time of day.
-- Action: Present-tense descriptions of visible or audible events.
-- Character cue: Character name in uppercase above dialogue.
-- Dialogue: Spoken words beneath the character cue.
-- Parenthetical: Brief performance clarification, used sparingly.
-- Transition: CUT TO:, FADE IN:, FADE OUT: when necessary.
+## Decision Rules
+- **If** Writing ANY Scene Heading (Slugline) -> **Then** Use strict `INT./EXT. SPECIFIC LOCATION - DAY/NIGHT` (all caps); use `CONTINUOUS`, `LATER`, or `MOMENTS LATER` only when exact continuity demands it.
+- **If** Writing Action/Description lines -> **Then** ALWAYS use active PRESENT TENSE (`He grabs the key`, NEVER `He grabbed` or `He is grabbing`), describe ONLY what camera sees and mic hears, keep paragraphs <=3-4 lines, and ALL-CAPS character names ONLY on their first speaking/major introduction (plus age/1-line visual impression).
+- **If** Specifying off-camera speech -> **Then** Use `(O.S.)` when character is physically in the scene location but out of frame; use `(V.O.)` for narrator, phone voice, memory, or non-present voice.
+- **If** Writing a spec script vs a shooting/production script -> **Then** In a spec script, omit scene numbers and avoid spamming `CUT TO:` or `CLOSE ON:`—imply visual focus naturally through crisp action lines; add scene numbers/shot specs ONLY in shooting drafts or shot lists.
 
-## 3. Example
+## Workflow
+1. 1. Validate Sluglines (INT./EXT., exact location, lighting time DAY/NIGHT).
+2. 2. Convert all Action lines to crisp present-tense visual/auditory beats (<=4 lines/block).
+3. 3. Enforce Character Introductions (ALL CAPS first appearance + brief visual impression) and exact `(O.S.)`/`(V.O.)`/`(CONT'D)` usage.
+4. 4. Strip Amateur Clutter (excessive camera angles, unfilmable internal thoughts, redundant `CUT TO:`).
+5. 5. Output Clean Plaintext/Fountain-Ready Pages (~1 page = ~1 minute runtime).
 
-INT. SMALL APARTMENT - NIGHT
+## Output Contract
+- **formatted_script:**
+  - Valid Sluglines (INT./EXT. - LOCATION - TIME)
+  - Present-Tense <=4-Line Action Blocks
+  - Accurate Character Cues & (O.S.)/(V.O.) Tags
+  - Fountain/Final-Draft Ready Layout
 
-Rain taps against the window. RAHIM studies an unopened letter.
+## Failure Recovery
+- **Failure:** User provides prose story with internal monologue and past tense -> **Recovery:** Convert past tense to active present tense, externalize internal thoughts into visible physical beats, and insert proper sluglines cleanly.
 
-                         RAHIM
-             You knew about this?
+## Anti-Patterns
+- Writing unfilmable prose ('Tariq secretly remembers his uncle's warning from 1998').
+- Using past tense or progressive tense ('He was running') in action lines.
+- Capitalizing character names in action lines on every single page instead of first intro only.
+- Spamming `CUT TO:` after every scene or directing camera lenses inside a spec script.
 
-MAYA looks away.
+## Worked Example
+- **scenario:** Proper Fountain-ready opening scene.
+- **sample:** EXT. SADARGHAT FERRY PIER - NIGHT
+Monsoon rain hammers rusted iron roofs. KABIR (30s, drenched jacket, sharp eyes) scans the empty ticket gate.
+A launch horn groans across the dark river.
+STRANGER (O.S.)
+You brought the ledger?
 
-                         MAYA
-             I was trying to protect you.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Breaking formatted scenes into camera shot lists for AI video -> load `cinematic-storyboarding-and-shot-list`
+- If Sharpening spoken screen dialogue inside formatted pages -> load `screen-character-dialogue`
 
-## 4. Formatting Rules
-
-1. Use INT. for interior and EXT. for exterior scenes.
-2. Write scene headings in uppercase.
-3. Include a clear location and time of day in every new scene heading.
-4. Keep action descriptions in present tense.
-5. Capitalize a character's name when first introduced.
-6. Place character cues consistently above dialogue.
-7. Keep dialogue natural and avoid unnecessary parentheticals.
-8. Use transitions only when they improve readability.
-9. Avoid directing camera shots unless essential to the story.
-10. Maintain consistent character names and scene locations.
-
-## 5. Page and Scene Discipline
-
-- Use consistent screenplay spacing and indentation.
-- Keep action paragraphs concise and visually readable.
-- Avoid excessively long dialogue blocks.
-- Start new scenes with clear scene headings.
-- Use page breaks deliberately when preparing a production draft.
-- Do not claim exact runtime from page count alone.
-
-## Anti-Patterns & Common Mistakes
-- Camera direction spam (`ZOOM IN`, `PAN LEFT`) in spec scripts.
-- Dense 8-line action walls instead of 2–4 line beats.
-
-## 6. Quality Checklist
-
-Before delivering a screenplay:
-
-- Check every scene heading.
-- Check character cue and dialogue alignment.
-- Verify spelling and consistent character names.
-- Remove unnecessary camera directions.
-- Check action descriptions for present tense.
-- Confirm scene transitions are understandable.
-- Preserve the writer's intended story and dialogue.
-
-## Core Rule
-
-Formatting must support the story, not distract from it. Never change the meaning of a scene merely to satisfy a formatting preference.
+## Verification Checklist
+- [ ] Every slugline has INT./EXT., specific location, and DAY/NIGHT.
+- [ ] Action lines stay present-tense, strictly visual/auditory, and <=4 lines.
+- [ ] First character intros use ALL CAPS; (O.S.) and (V.O.) used accurately.
+- [ ] Zero unfilmable interior thoughts or redundant spec-script camera clutter.

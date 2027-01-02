@@ -1,91 +1,59 @@
 ---
-name: screenwriting-fundamentals
-description: Develop original film, television, and short-film screenplays using professional dramatic structure and cinematic storytelling principles.
+name: "screenwriting-fundamentals"
+description: "Architect compelling feature, pilot, or short screenplays from logline to FADE OUT using externalized conflict, visual storytelling, crisp 3-act/sequence escalation, and thematic unity."
+license: "MIT"
 ---
 
-# Screenwriting Fundamentals
+# Screenwriting Architecture & Visual Drama
 
 ## When to Use
-When shaping loglines, act structure, character wants, and visual-first film/series stories.
+- Developing a screenplay concept from scratch: logline -> beat sheet -> sequence outline -> scene pages.
+- Diagnosing macro structural issues (weak Act 1 hook, drifting Act 2, passive climax, flat character arc).
 
-## 1. Purpose
+## When Not to Use
+- Formatting polish alone (use screenplay-formatting) or 1-5 min ultra-compact shorts (use short-film-writing).
 
-Help writers develop compelling screenplays from initial concepts through complete drafts.
+## Purpose
+Build cinema-native scripts where visual action externalizes character psychology, every sequence escalates stakes, and runtime pacing stays taut.
 
-## 2. Core Principles
+## Decision Rules
+- **If** Starting a screenplay before writing page 1 -> **Then** Lock a 1-sentence Logline (Flawed Protagonist + Inciting Incident + Active Goal + Antagonist/Obstacle + Personal Stakes) and test whether it promises clear visual scenes.
+- **If** Act 2 drags between pages 30 and 90 (or middle 50% of runtime) -> **Then** Divide Act 2 into 4 escalating mini-sequences pivoting around a game-changing Midpoint and a devastating All-Is-Lost low point.
+- **If** A scene explains character motive purely through talking -> **Then** Ask: 'What visible action, prop, or dilemma can PROVE this motive silently?'—cinema is visual behavior under pressure.
+- **If** Ending feels abrupt or preachy -> **Then** Ensure the climax forces a costly choice proving (or tragically failing) the protagonist's internal arc, followed by a brief crisp resonant final image mirroring the opening.
 
-- Tell stories through observable action and dialogue.
-- Give the protagonist a clear objective.
-- Establish meaningful obstacles and consequences.
-- Build conflict through opposing goals.
-- Make character choices drive the plot.
-- Prefer showing over explaining.
-- Keep scenes relevant to the central story.
+## Workflow
+1. 1. Lock Logline, Genre Promise, Theme-as-Question & Opening/Closing Image Pair.
+2. 2. Build Beat Sheet: Opening Image -> Inciting Incident -> Break into Act 2 -> Fun & Games/Complications -> Midpoint Shift -> Escalation -> All-Is-Lost -> Active Climax -> Final Image.
+3. 3. Expand into Scene Cards (every card checked for a Value Polarity Flip).
+4. 4. Draft Screenplay Pages in lean visual present tense.
+5. 5. Rewrite Pass: Cut 15% fat, sharpen character voices, verify setup-to-payoff links.
 
-## 3. Story Development
+## Output Contract
+- **screenplay_package:**
+  - 1-Sentence Visual Logline & Genre Promise
+  - Full Beat Sheet with Midpoint & Climax
+  - Scene-Card Spine (Start/End Polarity)
+  - Drafted Formatted Script Pages
 
-Before drafting, identify:
+## Failure Recovery
+- **Failure:** Protagonist only reacts passively through Act 1 and Act 2 -> **Recovery:** Give them a concrete proactive decision at the Act 1 turn AND a bolder counter-plan at the Midpoint.
 
-1. Premise: What is the story about?
-2. Protagonist: Who drives the story?
-3. Goal: What do they want?
-4. Motivation: Why does it matter?
-5. Opposition: What prevents success?
-6. Stakes: What happens if they fail?
-7. Change: How will the experience affect them?
-
-## 4. Dramatic Structure
-
-Use a structure appropriate to the story:
-
-- Beginning: Establish the world, protagonist, and central conflict.
-- Development: Complicate the goal and increase pressure.
-- Turning points: Introduce events that change the direction of the story.
-- Climax: Force a decisive confrontation or choice.
-- Resolution: Show the meaningful consequences.
-
-Do not force every story into a rigid three-act formula.
-
-## 5. Scene Purpose
-
-Every important scene should accomplish at least one meaningful task:
-
-- Advance the plot.
-- Reveal character.
-- Increase conflict.
-- Deliver necessary information.
-- Change a relationship.
-- Establish atmosphere.
-- Create anticipation or surprise.
-
-## 6. Drafting Workflow
-
-1. Develop the premise.
-2. Write a concise logline.
-3. Define principal characters.
-4. Build a story outline.
-5. Organize scenes.
-6. Write the first draft.
-7. Review structure and character motivation.
-8. Revise dialogue and action.
-9. Perform a continuity and formatting review.
-
-## Anti-Patterns & Common Mistakes
-- Passive protagonist reacting only until Act 3.
-- Plot driven by speeches instead of visible choices.
+## Anti-Patterns
+- Starting page 1 without knowing the Midpoint, Climax, or Protagonist's flaw.
+- Writing 'talky radio plays' where characters sit in rooms discussing off-screen drama.
+- Inciting incident arriving too late (past first 12-15% of runtime).
 
 ## Worked Example
-Logline: 'When a fired ferry mechanic spots a smuggling rig, she must hijack her own boat before dawn to clear her crew.'
+- **scenario:** Opening vs Closing Image mirror for a courier thriller.
+- **mirror:** Opening Image: Lone courier locks himself inside his cramped dark room ignoring a neighbor's knock. Closing Image: Same courier opens his door to daylight, handing over the stolen medicine box despite the sirens approaching.
 
-## 7. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying strict industry formatting -> load `screenplay-formatting`
+- If Designing individual high-impact scenes -> load `scene-construction`
 
-- Is the central conflict understandable?
-- Does the protagonist make meaningful choices?
-- Are the stakes clear?
-- Does the story progress logically?
-- Are turning points earned?
-- Does the ending resolve the central dramatic question?
-
-## Core Rule
-
-Use structure as a storytelling tool, not a formula. Originality, emotional truth, and coherent cause-and-effect matter more than rigid conventions.
+## Verification Checklist
+- [ ] Logline carries active protagonist, clear goal, strong opposition, and personal stakes.
+- [ ] Inciting incident, Act 1 turn, Midpoint, All-Is-Lost, and active Climax land on rhythm.
+- [ ] Story communicates visually via behavior under pressure rather than talky exposition.
+- [ ] Opening and closing images reflect meaningful character transformation.

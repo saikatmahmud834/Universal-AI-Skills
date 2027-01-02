@@ -1,0 +1,324 @@
+{
+  "bundle": "10-business-part1.json",
+  "category": "10-business",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "business-growth-scaling",
+      "name": "Sustainable Business Growth & Scaling",
+      "description": "Scale customer acquisition, retention, pricing, and operational capacity past product-market fit using cohort retention gates, payback thresholds, scenario forecasts, and stop-loss controls.",
+      "category": "10-business",
+      "license": "MIT",
+      "when_to_use": [
+        "Scaling marketing channels, team capacity, geography, or pricing AFTER initial repeatable product-market fit exists.",
+        "Diagnosing leaky retention, rising CAC, or operational bottlenecks before pouring budget into growth."
+      ],
+      "when_not_to_use": [
+        "Pre-PMF early idea testing (use startup-validation) or designing initial revenue structure (use business-model-design)."
+      ],
+      "purpose": "Scale revenue profitably and durably by gating spend on retention, unit economics, and operational capacity rather than burning cash on leaky funnels.",
+      "decision_rules": [
+        {
+          "if": "Considering scaling paid acquisition spend or hiring rapidly",
+          "then": "Enforce the PRE-SCALE GATE first: verify stable/flat cohort retention, positive contribution margin, acceptable CAC payback (<6-12m), and onboarding/support capacity—NEVER scale a leaky bucket."
+        },
+        {
+          "if": "Evaluating acquisition channels",
+          "then": "Compare channels by LTV:CAC, payback period, cohort retention quality, and saturation ceiling—NOT raw cheap clicks or vanity signups."
+        },
+        {
+          "if": "Forecasting expansion",
+          "then": "Build Downside / Base / Upside scenarios with explicit cash-runway impact and hard STOP-LOSS triggers ('pause spend if Day-30 churn exceeds X% or payback exceeds Y months')."
+        },
+        {
+          "if": "Single channel drives >80% of growth (e.g., one algorithm or ad network)",
+          "then": "Flag platform concentration risk and build a second repeatable channel before over-committing fixed overhead."
+        }
+      ],
+      "workflow": [
+        "1. Run Scaling-Readiness Gate: Cohort retention, unit economics, support/ops capacity, cash runway.",
+        "2. Map Growth Engine & Biggest Leak (Acquisition -> Activation -> Retention -> Referral -> Revenue).",
+        "3. Fix Retention/Onboarding Leaks BEFORE increasing top-of-funnel spend.",
+        "4. Stage Controlled Pilots with explicit Downside/Base/Upside scenarios and stop-loss gates.",
+        "5. Monitor Growth Quality (cohort churn, support load, net margin, cash conversion)."
+      ],
+      "output_contract": {
+        "growth_plan": [
+          "Scaling-Readiness Gate (PASS/HOLD + Leaks)",
+          "Channel Unit-Economics Table (CAC | Payback | Cohort Retention)",
+          "3-Scenario Forecast & Cash Runway",
+          "Staged Rollout Milestones + Stop-Loss Triggers"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "CAC spikes or churn rises right after scaling spend",
+          "action": "Trip stop-loss gate immediately, roll spend back to profitable baseline, and diagnose channel-segment mismatch or onboarding breakdown."
+        }
+      ],
+      "anti_patterns": [
+        "Pouring paid ad budget into a product with high Day-30 churn.",
+        "Celebrating vanity signups/downloads while contribution margin is negative.",
+        "Hiring ahead of repeatable demand or using deceptive dark-pattern growth hacks."
+      ],
+      "worked_example": {
+        "scenario": "Channel scaling gate for a B2B SaaS moving ad spend $2k -> $15k/mo.",
+        "gate": "Verify CAC payback <6m AND Day-30 retention flat/rising on current cohorts. Stage 1: test $5k/mo for 30 days; Stop-Loss: pause immediately if payback >8m or support backlog >24h."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Testing pre-PMF demand before scaling",
+          "load_skill": "startup-validation"
+        },
+        {
+          "condition": "Designing A/B tests to improve activation and retention",
+          "load_skill": "experimentation-ab-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Scaling readiness verified (retention, margins, ops capacity, cash runway).",
+        "Channels evaluated on LTV/CAC, payback, and cohort quality (zero vanity metrics).",
+        "Downside/Base/Upside scenarios and explicit stop-loss gates defined.",
+        "Zero deceptive dark patterns or unverified financial promises."
+      ]
+    },
+    {
+      "id": "business-model-design",
+      "name": "Business Model & Unit Economics Design",
+      "description": "Design and stress-test customer value creation, transparent pricing/revenue models, cost structure, and consistent unit economics (ARPU, contribution margin, CAC, LTV, payback) with validation tests.",
+      "category": "10-business",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing a new business model, pricing structure, monetization mix, or stress-testing margin sustainability.",
+        "Mapping Business Model / Lean Canvas and unit-economics assumptions."
+      ],
+      "when_not_to_use": [
+        "Multi-year competitive moat positioning (use business-strategy) or detailed operational SOPs (use operations-management)."
+      ],
+      "purpose": "Turn a product idea into a financially plausible, customer-aligned value engine with transparent unit economics and clear tests for riskiest pricing assumptions.",
+      "decision_rules": [
+        {
+          "if": "Choosing a pricing/revenue model (one-time, subscription, usage-based, freemium, licensing, services)",
+          "then": "Align pricing metric directly with how customers experience value AND match their cash-flow/purchasing habits (e.g., local mobile affordability vs B2B annual invoicing)."
+        },
+        {
+          "if": "Calculating unit economics (ARPU, gross/contribution margin, CAC, LTV, payback)",
+          "then": "Use strictly CONSISTENT time periods, include ALL variable costs (AI API/GPU tokens, payment fees, hosting, support), and tag every unmeasured number explicitly as [Assumed]."
+        },
+        {
+          "if": "A model relies on 'freemium + massive scale' with high variable AI/compute cost per user",
+          "then": "Cap free-tier variable cost strictly (rate limits, smaller models, BYOK, or local execution) so free users cannot bankrupt unit economics."
+        },
+        {
+          "if": "Willingness-to-pay is unverified",
+          "then": "Design a real pricing/pre-order/pilot test before building complex billing tiers—never treat hypothetical estimates as facts."
+        }
+      ],
+      "workflow": [
+        "1. Lock Specific Customer Segment, Urgent Problem & Current Paid Alternative.",
+        "2. Map 9-Block Value Engine (Segments, Value Prop, Channels, Revenue, Variable/Fixed Costs, Key Ops/Partners).",
+        "3. Build Transparent Unit-Economics Sheet (ARPU, Variable Cost, Contribution Margin, CAC, Payback, Sensitivity).",
+        "4. Audit Operational Feasibility & Platform/Supplier Dependencies.",
+        "5. Rank Top 3 Riskiest Assumptions + Concrete Validation Experiments."
+      ],
+      "output_contract": {
+        "model_blueprint": [
+          "Customer & Value Proposition Summary",
+          "Revenue & Pricing Architecture",
+          "Unit Economics Table (Verified vs [Assumed] + Variable Costs)",
+          "Top Risks & Pricing Validation Tests"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Contribution margin turns negative under realistic variable API/support costs",
+          "action": "Raise price tier, shift to usage/credit packs, cut variable compute cost per task, or refocus on higher-WTP segment BEFORE launching."
+        }
+      ],
+      "anti_patterns": [
+        "Confusing a cool product feature with a viable business model.",
+        "Ignoring variable AI/hosting/payment/support costs in gross margin math.",
+        "Calculating fantasy LTV with zero cohort retention evidence or using hidden-fee dark patterns."
+      ],
+      "worked_example": {
+        "scenario": "Unit economics sanity check for a $10/mo AI Video Toolkit.",
+        "math": "ARPU $10/mo - $0.60 payment fee - $4.50 avg API render cost [Assumed] = $4.90 contribution/mo (49%). If CAC is $25 -> 5.1-month payback. Lever: cap heavy cloud renders by credit pack + offer local/BYOK mode to lift margin >75%."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Testing willingness-to-pay before full build",
+          "load_skill": "startup-validation"
+        },
+        {
+          "condition": "Turning the validated model into a 90-day financial & execution plan",
+          "load_skill": "business-planning"
+        }
+      ],
+      "verification_checklist": [
+        "Customer segment, problem, and differentiated value prop are specific.",
+        "All variable costs (including compute/API/fees/support) included in margin math.",
+        "Unit economics use consistent periods and tag assumptions transparently.",
+        "Zero hidden fees, manipulative cancellations, or fabricated revenue claims."
+      ]
+    },
+    {
+      "id": "business-planning",
+      "name": "Practical Business Planning & 90-Day Roadmaps",
+      "description": "Build realistic, evidence-based business plans connecting objectives, market realities, operational capacity, cash-flow/break-even projections (3 scenarios), risk registers, and accountable 90-day milestones.",
+      "category": "10-business",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing a structured business plan, annual operating plan, funding/budget brief, or 90-day execution roadmap.",
+        "Connecting revenue/cost assumptions directly to cash runway, break-even math, and owners."
+      ],
+      "when_not_to_use": [
+        "Single software/feature sprint scheduling (use project-management) or high-level moat strategy alone (use business-strategy)."
+      ],
+      "purpose": "Create grounded, living execution plans where every objective ties to realistic cash flow, verified assumptions, risk owners, and concrete 30/60/90-day deliverables.",
+      "decision_rules": [
+        {
+          "if": "Building financial projections",
+          "then": "Separate Revenue, Gross Profit, Operating Profit, and Cash Flow explicitly; model Downside / Base / Upside scenarios, calculate break-even, and label ALL forecasts `[Estimate]`—never guaranteed returns."
+        },
+        {
+          "if": "Linking goals to execution",
+          "then": "Every major milestone MUST have 4 fields: Measurable Outcome, Single Accountable Owner, Budget/Resource Cap, and Exact Review Date."
+        },
+        {
+          "if": "Legal structure, registrations, market stats, or customer commitments are unknown",
+          "then": "Leave explicit `[INSERT VERIFIED DATA]` slots—NEVER fabricate licenses, partnerships, or market numbers."
+        },
+        {
+          "if": "Cash-flow timing lags revenue (B2B invoicing, inventory, upfront build costs)",
+          "then": "Model working capital and runway trough explicitly so a 'profitable on paper' plan does not run out of cash."
+        }
+      ],
+      "workflow": [
+        "1. Lock Stage, Planning Horizon, Core Objectives & Audience (founder, bank, investor, team).",
+        "2. Ground Market, Customer & Offering in dated evidence (verified vs assumed).",
+        "3. Map Go-to-Market, Operations, Staffing & Key Dependencies.",
+        "4. Build 3-Scenario Financial Plan (startup costs, COGS, OpEx, cash flow, break-even, runway).",
+        "5. Attach Risk Register + Accountable 30/60/90-Day Milestone Table."
+      ],
+      "output_contract": {
+        "business_plan_pack": [
+          "Executive Summary & Measurable Objectives",
+          "Market, Offering & GTM/Ops Overview",
+          "3-Scenario Financial & Cash-Flow Summary (Assumptions Explicit)",
+          "Risk Register (Owner + Mitigation) & 30/60/90-Day Roadmap"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Downside scenario hits cash exhaustion before break-even",
+          "action": "Trim fixed overhead, narrow launch scope to faster-payback wedge, or quantify exact minimum funding gap before committing."
+        }
+      ],
+      "anti_patterns": [
+        "Hockey-stick 'optimistic only' revenue charts with zero downside cash-flow check.",
+        "Confusing gross revenue with profit or ignoring working-capital timing.",
+        "Goals with zero owners, zero budgets, or fabricated customer traction."
+      ],
+      "worked_example": {
+        "scenario": "90-Day Launch Plan for a solo SaaS tool.",
+        "roadmap": "Days 1-30: Ship MVP + onboard 10 pilot teams (Metric: >=6 weekly active; Risk: slow setup) | Days 31-60: Launch paid tier (Metric: 3 paying teams, verify margin; Risk: price objection) | Days 61-90: Cut churn & optimize 1 organic channel (Break-even check at $X MRR)."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Stress-testing revenue model and unit economics first",
+          "load_skill": "business-model-design"
+        },
+        {
+          "condition": "Breaking quarterly plans into tracked project schedules",
+          "load_skill": "project-management"
+        }
+      ],
+      "verification_checklist": [
+        "Facts, verified sources, and `[Estimate]` assumptions cleanly separated.",
+        "Revenue, profit, cash flow, and break-even modeled across scenarios.",
+        "Zero fabricated traction, partnerships, or market numbers.",
+        "Every milestone and top risk has an accountable owner and metric."
+      ]
+    },
+    {
+      "id": "business-strategy",
+      "name": "Business Strategy & Trade-Off Architecture",
+      "description": "Define winning strategic choices—Where to Play, How to Win, Explicit Non-Goals, Capabilities, Resource Allocation, and Downside Stress Tests—grounded in customer value and execution reality.",
+      "category": "10-business",
+      "license": "MIT",
+      "when_to_use": [
+        "Choosing target markets, core differentiation, multi-quarter bets, resource trade-offs, and explicit 'what we will NOT pursue' boundaries.",
+        "Evaluating strategic pivots, expansion bets, or focus conflicts."
+      ],
+      "when_not_to_use": [
+        "Raw competitor web scraping (use 06-research/competitive-analysis) or sprint task tracking (use project-management)."
+      ],
+      "purpose": "Replace vague aspirational slogans ('be the #1 leader!') with sharp, falsifiable strategic choices that concentrate limited resources where you can genuinely win.",
+      "decision_rules": [
+        {
+          "if": "Testing whether a document is a real STRATEGY vs a wishlist",
+          "then": "Run the Opposite-Choice Test: if the opposite of your choice sounds ridiculous ('deliver bad quality'), it is NOT strategy. Real strategy makes painful explicit TRADE-OFFS ('Serve B2B clinics with 10-min setup; explicitly DECLINE enterprise custom ERP')."
+        },
+        {
+          "if": "Evaluating strategic options",
+          "then": "Compare 2-3 genuinely distinct strategic paths across Customer Value, Defensibility, Required Capabilities, Resource Cost, and Downside Risk before choosing."
+        },
+        {
+          "if": "Applying SWOT / PESTLE / Five Forces / Ansoff",
+          "then": "Use ONLY the 1 framework that sharpens the actual decision—never dump generic textbook matrices that change nothing."
+        },
+        {
+          "if": "Finalizing a strategy",
+          "then": "Pair every strategic pillar with concrete resource reallocation, accountable owners, outcome KPIs, and an explicit 'what would invalidate this strategy' check."
+        }
+      ],
+      "workflow": [
+        "1. Frame Strategic Diagnosis (the single hardest obstacle or highest-leverage opportunity right now).",
+        "2. Assess Internal Capabilities & External Dynamics honestly (Facts vs Assumptions).",
+        "3. Generate 2-3 Mutually Exclusive Strategic Options (Where to Play + How to Win + Explicit Non-Goals).",
+        "4. Stress-Test Downside: Competitor response, execution bottlenecks, assumption breaks.",
+        "5. Lock Chosen Strategy + Resource Shifts + Outcome KPIs + Quarterly Review Trigger."
+      ],
+      "output_contract": {
+        "strategy_memo": [
+          "Core Diagnosis (The Crux)",
+          "Where to Play / How to Win / Explicit Non-Goals",
+          "Alternatives Considered & Trade-Offs",
+          "Resource Allocation, Outcome KPIs & Invalidation Triggers"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Team refuses to pick non-goals and tries to chase 5 segments at once",
+          "action": "Force resource-capacity math explicitly (hours/budget available vs required per bet) to prove focus is mandatory."
+        }
+      ],
+      "anti_patterns": [
+        "Confusing a vision statement or wishful revenue goal with an actual strategy.",
+        "Zero explicit non-goals (trying to serve everyone equally poorly).",
+        "Copying a market leader's playbook without their budget or distribution moat."
+      ],
+      "worked_example": {
+        "scenario": "Strategic trade-off for a regional delivery startup.",
+        "choice": "Where to Play: Scheduled same-day B2B pharmacy/clinic drops (high reliability SLA, predictable routes). Explicit Non-Goal: Decline on-demand consumer food delivery (thin margin, peak volatility). How to Win: 99.2% on-time chain-of-custody tracking."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Crafting specific positioning and moat counter-moves against rivals",
+          "load_skill": "competitive-strategy"
+        },
+        {
+          "condition": "Translating chosen strategy into 90-day budgets and milestones",
+          "load_skill": "business-planning"
+        }
+      ],
+      "verification_checklist": [
+        "Includes clear diagnosis, Where to Play, How to Win, and explicit Non-Goals.",
+        "Passes Opposite-Choice Test (real trade-offs, not vague slogans).",
+        "Supported by evidence with realistic capability/resource checks.",
+        "Downside stress-test, outcome KPIs, and invalidation triggers defined."
+      ]
+    }
+  ]
+}

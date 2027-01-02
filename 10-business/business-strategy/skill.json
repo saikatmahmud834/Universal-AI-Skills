@@ -1,0 +1,79 @@
+{
+  "id": "business-strategy",
+  "name": "Business Strategy & Trade-Off Architecture",
+  "description": "Define winning strategic choices—Where to Play, How to Win, Explicit Non-Goals, Capabilities, Resource Allocation, and Downside Stress Tests—grounded in customer value and execution reality.",
+  "category": "10-business",
+  "license": "MIT",
+  "when_to_use": [
+    "Choosing target markets, core differentiation, multi-quarter bets, resource trade-offs, and explicit 'what we will NOT pursue' boundaries.",
+    "Evaluating strategic pivots, expansion bets, or focus conflicts."
+  ],
+  "when_not_to_use": [
+    "Raw competitor web scraping (use 06-research/competitive-analysis) or sprint task tracking (use project-management)."
+  ],
+  "purpose": "Replace vague aspirational slogans ('be the #1 leader!') with sharp, falsifiable strategic choices that concentrate limited resources where you can genuinely win.",
+  "decision_rules": [
+    {
+      "if": "Testing whether a document is a real STRATEGY vs a wishlist",
+      "then": "Run the Opposite-Choice Test: if the opposite of your choice sounds ridiculous ('deliver bad quality'), it is NOT strategy. Real strategy makes painful explicit TRADE-OFFS ('Serve B2B clinics with 10-min setup; explicitly DECLINE enterprise custom ERP')."
+    },
+    {
+      "if": "Evaluating strategic options",
+      "then": "Compare 2-3 genuinely distinct strategic paths across Customer Value, Defensibility, Required Capabilities, Resource Cost, and Downside Risk before choosing."
+    },
+    {
+      "if": "Applying SWOT / PESTLE / Five Forces / Ansoff",
+      "then": "Use ONLY the 1 framework that sharpens the actual decision—never dump generic textbook matrices that change nothing."
+    },
+    {
+      "if": "Finalizing a strategy",
+      "then": "Pair every strategic pillar with concrete resource reallocation, accountable owners, outcome KPIs, and an explicit 'what would invalidate this strategy' check."
+    }
+  ],
+  "workflow": [
+    "1. Frame Strategic Diagnosis (the single hardest obstacle or highest-leverage opportunity right now).",
+    "2. Assess Internal Capabilities & External Dynamics honestly (Facts vs Assumptions).",
+    "3. Generate 2-3 Mutually Exclusive Strategic Options (Where to Play + How to Win + Explicit Non-Goals).",
+    "4. Stress-Test Downside: Competitor response, execution bottlenecks, assumption breaks.",
+    "5. Lock Chosen Strategy + Resource Shifts + Outcome KPIs + Quarterly Review Trigger."
+  ],
+  "output_contract": {
+    "strategy_memo": [
+      "Core Diagnosis (The Crux)",
+      "Where to Play / How to Win / Explicit Non-Goals",
+      "Alternatives Considered & Trade-Offs",
+      "Resource Allocation, Outcome KPIs & Invalidation Triggers"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Team refuses to pick non-goals and tries to chase 5 segments at once",
+      "action": "Force resource-capacity math explicitly (hours/budget available vs required per bet) to prove focus is mandatory."
+    }
+  ],
+  "anti_patterns": [
+    "Confusing a vision statement or wishful revenue goal with an actual strategy.",
+    "Zero explicit non-goals (trying to serve everyone equally poorly).",
+    "Copying a market leader's playbook without their budget or distribution moat."
+  ],
+  "worked_example": {
+    "scenario": "Strategic trade-off for a regional delivery startup.",
+    "choice": "Where to Play: Scheduled same-day B2B pharmacy/clinic drops (high reliability SLA, predictable routes). Explicit Non-Goal: Decline on-demand consumer food delivery (thin margin, peak volatility). How to Win: 99.2% on-time chain-of-custody tracking."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Crafting specific positioning and moat counter-moves against rivals",
+      "load_skill": "competitive-strategy"
+    },
+    {
+      "condition": "Translating chosen strategy into 90-day budgets and milestones",
+      "load_skill": "business-planning"
+    }
+  ],
+  "verification_checklist": [
+    "Includes clear diagnosis, Where to Play, How to Win, and explicit Non-Goals.",
+    "Passes Opposite-Choice Test (real trade-offs, not vague slogans).",
+    "Supported by evidence with realistic capability/resource checks.",
+    "Downside stress-test, outcome KPIs, and invalidation triggers defined."
+  ]
+}

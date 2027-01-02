@@ -2,7 +2,7 @@
   "bundle": "09-scriptwriting-part2.json",
   "category": "09-scriptwriting",
   "schema_version": "2.0",
-  "skill_count": 1,
+  "skill_count": 4,
   "skills": [
     {
       "id": "game-narrative-writing",
@@ -82,6 +82,243 @@
         "Branching uses sustainable Branch-and-Bottleneck / state-flag reactivity.",
         "Player choice labels accurately preview tone and produce felt reactions.",
         "Barks, dialogue turns, and quest logs obey strict brevity limits."
+      ]
+    },
+    {
+      "id": "podcast-audio-drama",
+      "name": "Podcast & Fiction Audio Drama Scriptwriting",
+      "description": "Write immersive audio-only fiction dramas and narrative podcasts using 3D acoustic geography (SFX, AMBIENCE, MUSIC, PAUSE cues), distinct voice differentiation, and ear-first storytelling.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing audio dramas, narrative podcasts, radio plays, or voice-driven story scripts where listeners have zero visuals.",
+        "Structuring SFX, ambience, perspective distance (ON/OFF-MIC), and spoken pacing cleanly."
+      ],
+      "when_not_to_use": [
+        "Visual-first film/video screenplays (use visual-storytelling or screenwriting-fundamentals)."
+      ],
+      "purpose": "Paint vivid worlds entirely in the listener's ear using clear acoustic cues, lean cast differentiation, and natural spoken rhythm without clunky 'I see you holding a knife' narration.",
+      "decision_rules": [
+        {
+          "if": "Establishing a new scene location in audio-only",
+          "then": "Lead with 2-3 seconds of unmistakable AMBIENCE + signature SFX BEFORE dialogue starts so the listener immediately 'sees' the room."
+        },
+        {
+          "if": "Multiple characters speak in one scene",
+          "then": "Cap simultaneous speakers to 2-4 max with sharply distinct pitch/rhythm/cadence—drop natural name anchors early without awkward 'Hello brother John!' repetition."
+        },
+        {
+          "if": "A physical action matters to the plot",
+          "then": "Convey it through crisp concrete SFX (`[SFX: HEAVY IRON BOLT SLAMS SHUT]`) + vocal reaction rather than unnatural verbal narration ('Oh no, you locked the door!')."
+        },
+        {
+          "if": "Directing vocal distance or emotional beats",
+          "then": "Use explicit `[ON-MIC]`, `[OFF-MIC]`, `[WHISPER]`, `[BEAT / 2s SILENCE]`, and `[MUSIC: SWELL / CUT]` tags so actors and sound designers align 100%."
+        }
+      ],
+      "workflow": [
+        "1. Lock Format (narrative podcast vs full-cast audio drama), Episode Runtime & Sonic Palette.",
+        "2. Build Acoustic Geography: Define room tone, ambient bed, and perspective cues per scene.",
+        "3. Write Ear-First Scenes: Short breathable spoken lines, clear sound transitions (sound bridges between scenes), purposeful silence.",
+        "4. Cap Simultaneous Voices and verify speaker identity on ear-only read-through.",
+        "5. Deliver Clean Production Script ready for voice actors, TTS, and SFX mixing."
+      ],
+      "output_contract": {
+        "audio_script_elements": [
+          "Episode Sonic Palette & Cast Voice Notes",
+          "Formatted Cue Tags ([AMBIENCE], [SFX], [MUSIC], [ON/OFF-MIC], [BEAT])",
+          "Clean Spoken-Word Dialogue / Narration"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Listener gets confused about who is speaking or what just happened physically",
+          "action": "Trim cast in scene to <=3 speakers, swap vague SFX for unmistakable concrete sound, and add one natural reactive line."
+        }
+      ],
+      "anti_patterns": [
+        "Clunky blind-narration dialogue ('Look, you are pulling a red envelope from your jacket!').",
+        "6 similar-sounding characters arguing simultaneously in audio-only.",
+        "Wall-of-noise overlapping SFX + loud music drowning spoken lines."
+      ],
+      "worked_example": {
+        "scenario": "Opening 15s of a monsoon thriller audio drama.",
+        "script": "[AMBIENCE: HEAVY MONSOON RAIN ON TIN ROOF, DISTANT LAUNCH HORN] / [SFX: WET FOOTSTEPS STOP ABRUPTLY] / KABIR (ON-MIC, breathless): 'You said alone.' / [SFX: MATCH STRIKES, FLAME HISS] / STRANGER (OFF-MIC, calm): 'I lied about the rain too.'"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Producing AI voiceover/dialogue timing and lip-sync",
+          "load_skill": "ai-voiceover-dialogue-and-lipsync"
+        },
+        {
+          "condition": "Designing cinematic foley, ambience, and SFX layers",
+          "load_skill": "cinematic-sound-design-and-foley"
+        }
+      ],
+      "verification_checklist": [
+        "Every scene establishes location through clear [AMBIENCE]/[SFX] cues.",
+        "Speakers stay <=4 per scene with distinct voice/cadence.",
+        "Zero clunky 'seeing-eye' narration dialogue; silence and sound bridges used intentionally.",
+        "Formatted cues are ready for voice direction and mixing."
+      ]
+    },
+    {
+      "id": "scene-construction",
+      "name": "Dramatic Scene Construction & Polarity Turns",
+      "description": "Architect gripping individual scenes driven by competing character objectives, escalating tactical shifts, an irreversible polarity turn (+ to - or - to +), and late-entry/early-exit discipline.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing or diagnosing individual scenes in screenplays, novels, web series, or narrative short videos.",
+        "Fixing flat, talky, aimless scenes where nothing actually changes from start to finish."
+      ],
+      "when_not_to_use": [
+        "Macro multi-act story outlining (use plot-development) or screenplay margin formatting rules (use screenplay-formatting)."
+      ],
+      "purpose": "Ensure every single scene earns its screen time by forcing a measurable change in power, knowledge, relationship, or stakes before cutting out.",
+      "decision_rules": [
+        {
+          "if": "Auditing whether a scene deserves to exist (Value-Polarity Test)",
+          "then": "Check start state vs end state (Trust -> Betrayal, Hope -> Trap, Ignorance -> Dread). If NOTHING irreversibly changes, cut or merge the scene immediately."
+        },
+        {
+          "if": "Drafting scene opening and ending",
+          "then": "ENTER LATE (after greetings/walking in, right where tension ignites) and EXIT EARLY (on the sharpest emotional/plot turn—never linger for polite goodbyes)."
+        },
+        {
+          "if": "Middle of a scene feels static or repetitive",
+          "then": "Give characters 2-3 shifting TACTICS to pursue their scene objective (charm -> bargain -> threaten -> reveal leverage) until the turning point breaks the deadlock."
+        },
+        {
+          "if": "Scene exists only to deliver exposition",
+          "then": "Hide the exposition inside an active conflict, deadline, or power struggle so information lands as a weapon."
+        }
+      ],
+      "workflow": [
+        "1. Lock Scene Engine: Character A Objective vs Character B Obstacle + Start Polarity -> End Polarity.",
+        "2. Anchor Physical Setting & Activity (characters doing something concrete while clashing).",
+        "3. Build 3-Beat Escalation: Opening Hook -> Tactical Shift -> Irreversible Turning Point (Value Flip).",
+        "4. Trim Entrance & Exit: Cut first 20% throat-clearing and last 15% wind-down.",
+        "5. Verify Bridge: Confirm end-state causally launches the next scene."
+      ],
+      "output_contract": {
+        "scene_blueprint": [
+          "Scene Objective vs Obstacle",
+          "Start Value -> End Value Flip",
+          "3-Beat Tactical Escalation",
+          "Late-Entry / Early-Exit Script Draft"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Two characters agree too quickly and the scene dies flat",
+          "action": "Raise the personal cost of saying 'yes' for Character B or inject a sudden external interruption/secret."
+        }
+      ],
+      "anti_patterns": [
+        "Hanging-out scenes where characters chat pleasantly and end in the exact same state they started.",
+        "Starting every scene with characters walking through doors, ordering coffee, and saying hello.",
+        "Static talking heads with zero physical activity or tactical shifts."
+      ],
+      "worked_example": {
+        "scenario": "Value-flip scene: Student asks professor for a deadline extension.",
+        "turn": "Start: Hope (+) -> Tactic 1 (apology fails) -> Tactic 2 (shows hospital slip) -> Turn: Professor notices the date on the slip is from last year -> End: Caught in lie / expulsion risk (-). Cuts immediately on the professor closing the folder."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Polishing spoken subtext inside the scene",
+          "load_skill": "screen-character-dialogue"
+        },
+        {
+          "condition": "Breaking the finished scene into camera shots",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
+        }
+      ],
+      "verification_checklist": [
+        "Clear Start -> End polarity flip occurs (status, trust, danger, or truth changes).",
+        "Competing objectives and shifting tactics drive momentum.",
+        "Scene enters late and exits early with zero greeting/goodbye filler.",
+        "Physical activity/blocking grounds the conflict."
+      ]
+    },
+    {
+      "id": "screenplay-formatting",
+      "name": "Industry Screenplay Formatting & Fountain Standards",
+      "description": "Format spec scripts and shooting drafts cleanly using industry-standard sluglines, present-tense visual action, character cues, extensions (V.O./O.S.), transitions, and Fountain-compatible syntax.",
+      "category": "09-scriptwriting",
+      "license": "MIT",
+      "when_to_use": [
+        "Formatting a screenplay properly for readers, contests, Fountain/Final Draft import, or AI video script handoff.",
+        "Auditing an existing draft to fix broken sluglines, past-tense prose, or amateur camera-direction clutter."
+      ],
+      "when_not_to_use": [
+        "2-column YouTube/documentary AV scripts (use av-script-narration-and-fact-citation-bridge) or novel prose."
+      ],
+      "purpose": "Ensure every script page reads effortlessly at the ~1-page-per-minute industry rhythm with clean, professional formatting and zero amateur errors.",
+      "decision_rules": [
+        {
+          "if": "Writing ANY Scene Heading (Slugline)",
+          "then": "Use strict `INT./EXT. SPECIFIC LOCATION - DAY/NIGHT` (all caps); use `CONTINUOUS`, `LATER`, or `MOMENTS LATER` only when exact continuity demands it."
+        },
+        {
+          "if": "Writing Action/Description lines",
+          "then": "ALWAYS use active PRESENT TENSE (`He grabs the key`, NEVER `He grabbed` or `He is grabbing`), describe ONLY what camera sees and mic hears, keep paragraphs <=3-4 lines, and ALL-CAPS character names ONLY on their first speaking/major introduction (plus age/1-line visual impression)."
+        },
+        {
+          "if": "Specifying off-camera speech",
+          "then": "Use `(O.S.)` when character is physically in the scene location but out of frame; use `(V.O.)` for narrator, phone voice, memory, or non-present voice."
+        },
+        {
+          "if": "Writing a spec script vs a shooting/production script",
+          "then": "In a spec script, omit scene numbers and avoid spamming `CUT TO:` or `CLOSE ON:`—imply visual focus naturally through crisp action lines; add scene numbers/shot specs ONLY in shooting drafts or shot lists."
+        }
+      ],
+      "workflow": [
+        "1. Validate Sluglines (INT./EXT., exact location, lighting time DAY/NIGHT).",
+        "2. Convert all Action lines to crisp present-tense visual/auditory beats (<=4 lines/block).",
+        "3. Enforce Character Introductions (ALL CAPS first appearance + brief visual impression) and exact `(O.S.)`/`(V.O.)`/`(CONT'D)` usage.",
+        "4. Strip Amateur Clutter (excessive camera angles, unfilmable internal thoughts, redundant `CUT TO:`).",
+        "5. Output Clean Plaintext/Fountain-Ready Pages (~1 page = ~1 minute runtime)."
+      ],
+      "output_contract": {
+        "formatted_script": [
+          "Valid Sluglines (INT./EXT. - LOCATION - TIME)",
+          "Present-Tense <=4-Line Action Blocks",
+          "Accurate Character Cues & (O.S.)/(V.O.) Tags",
+          "Fountain/Final-Draft Ready Layout"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "User provides prose story with internal monologue and past tense",
+          "action": "Convert past tense to active present tense, externalize internal thoughts into visible physical beats, and insert proper sluglines cleanly."
+        }
+      ],
+      "anti_patterns": [
+        "Writing unfilmable prose ('Tariq secretly remembers his uncle's warning from 1998').",
+        "Using past tense or progressive tense ('He was running') in action lines.",
+        "Capitalizing character names in action lines on every single page instead of first intro only.",
+        "Spamming `CUT TO:` after every scene or directing camera lenses inside a spec script."
+      ],
+      "worked_example": {
+        "scenario": "Proper Fountain-ready opening scene.",
+        "sample": "EXT. SADARGHAT FERRY PIER - NIGHT\nMonsoon rain hammers rusted iron roofs. KABIR (30s, drenched jacket, sharp eyes) scans the empty ticket gate.\nA launch horn groans across the dark river.\nSTRANGER (O.S.)\nYou brought the ledger?"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Breaking formatted scenes into camera shot lists for AI video",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
+        },
+        {
+          "condition": "Sharpening spoken screen dialogue inside formatted pages",
+          "load_skill": "screen-character-dialogue"
+        }
+      ],
+      "verification_checklist": [
+        "Every slugline has INT./EXT., specific location, and DAY/NIGHT.",
+        "Action lines stay present-tense, strictly visual/auditory, and <=4 lines.",
+        "First character intros use ALL CAPS; (O.S.) and (V.O.) used accurately.",
+        "Zero unfilmable interior thoughts or redundant spec-script camera clutter."
       ]
     }
   ]
