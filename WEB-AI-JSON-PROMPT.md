@@ -103,6 +103,14 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part2.json
 - **11-design-part3.json** (4.8 KB) | Skills: web-design
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part3.json
+- **12-data-science-part1.json** (22.4 KB) | Skills: data-analysis-fundamentals, data-cleaning-wrangling, data-visualization, experimentation-ab-testing, feature-engineering
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part1.json
+- **12-data-science-part2.json** (18.8 KB) | Skills: machine-learning-workflows, model-evaluation-monitoring, sql-data-workflows, statistics-inference
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part2.json
+- **12-data-science-part3.json** (5.2 KB) | Skills: time-series-forecasting
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part3.json
+- **13-productivity-part1.json** (21.8 KB) | Skills: decision-making-frameworks, goal-setting-execution, habit-energy-systems, meeting-communication-efficiency, personal-knowledge-management
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part1.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync

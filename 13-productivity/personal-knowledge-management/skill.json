@@ -1,0 +1,79 @@
+{
+  "id": "personal-knowledge-management",
+  "name": "Actionable Personal Knowledge Management (PKM)",
+  "description": "Build a lean, retrieval-first personal knowledge system (PARA + atomic notes + fast capture + synthesis) that fuels real output instead of turning into a bloated collector's graveyard.",
+  "category": "13-productivity",
+  "license": "MIT",
+  "when_to_use": [
+    "Organizing study/research notes, code snippets, prompt libraries, creator research, or Obsidian/Notion/Markdown vaults for rapid reuse."
+  ],
+  "when_not_to_use": [
+    "Team engineering repo ADRs (use documentation-and-adrs) or daily deadline lists (use task-management)."
+  ],
+  "purpose": "Ensure every note you save can be found in <15 seconds and reused directly to write, code, decide, or create—zero hoarding or endless folder-tweaking.",
+  "decision_rules": [
+    {
+      "if": "Organizing a personal vault or folder tree (PARA Principle)",
+      "then": "Organize primarily by ACTIONABILITY, not abstract academic taxonomy: `01-Projects` (active deadline), `02-Areas` (ongoing roles), `03-Resources` (topics/snippets), `04-Archives` (inactive)—keep folder depth <=2-3 levels."
+    },
+    {
+      "if": "Capturing an article, video, or idea",
+      "then": "NEVER copy-paste full articles unread ('collector's fallacy')—capture ONLY key excerpts + 2-3 lines in YOUR OWN WORDS explaining why it matters + source URL/date."
+    },
+    {
+      "if": "Designing note titles and links",
+      "then": "Use clear searchable titles (`ffmpeg-youtube-14lufs-loudnorm` instead of `notes-3`), minimal consistent tags (<=5-10 core tags), and link only genuinely related concepts."
+    },
+    {
+      "if": "Spending >10% of time tweaking plugins, themes, or nested folder taxonomies",
+      "then": "STOP tool-fiddling immediately—measure PKM strictly by real outputs shipped (articles, code, videos, decisions)."
+    }
+  ],
+  "workflow": [
+    "1. Single Low-Friction Inbox (one quick capture spot on phone/PC).",
+    "2. Process Weekly (delete 70% noise, distill 30% into atomic own-words notes with source links).",
+    "3. File by Actionability (PARA) with clean searchable filenames and minimal tags.",
+    "4. Synthesize Evergreen Index Notes (MOCs) only once a topic accumulates >=5 useful notes.",
+    "5. Archive Finished Projects & Keep Plain Portable Markdown/JSON Files."
+  ],
+  "output_contract": {
+    "pkm_blueprint": [
+      "Lean Capture Inbox & Weekly Triage Cadence",
+      "PARA Folder & Naming Standard (depth <=3)",
+      "Atomic Note Template (Own-Words Summary + Source + Action Link)",
+      "Retrieval & Archive Hygiene Rules"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Existing vault has 1,500 messy unread bookmarks and orphan notes",
+      "action": "Declare 'Note Bankruptcy': move everything into `04-Archives/legacy-dump` today, start fresh with clean PARA for active projects, and pull old notes forward ONLY when you actually search and need them."
+    }
+  ],
+  "anti_patterns": [
+    "Hoarding 500 unread PDFs/bookmarks and calling it 'learning'.",
+    "Spending weekends customizing Obsidian plugins/graph colors instead of creating output.",
+    "Deep 7-level nested folders where notes disappear forever.",
+    "Saving quotes with zero source URL, date, or own-words context."
+  ],
+  "worked_example": {
+    "scenario": "Creator + Developer PKM Vault layout.",
+    "tree": "`00-Inbox/` (daily quick capture) | `01-Projects/youtube-muslin-doc/` | `02-Areas/android-dev/` | `03-Resources/ffmpeg-recipes/` (atomic note: `ffmpeg-loudnorm-youtube.md` with exact tested cmd + date) | `04-Archives/`."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Processing inbox notes during a weekly cadence",
+      "load_skill": "weekly-review-reflection"
+    },
+    {
+      "condition": "Managing active project action items cleanly",
+      "load_skill": "task-management"
+    }
+  ],
+  "verification_checklist": [
+    "Organizes notes by actionability (PARA) with shallow <=3 folder depth.",
+    "Notes distilled into own words with source URLs/dates (zero raw hoarding).",
+    "Portable plain Markdown/JSON with clean searchable naming.",
+    "Measured by fast retrieval (<15s) and real creative/engineering output."
+  ]
+}

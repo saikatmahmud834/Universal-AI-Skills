@@ -1,79 +1,58 @@
 ---
-name: goal-setting-execution
-description: "Turn broad ambitions into concrete outcomes, measurable milestones, controllable lead indicators, accountability loops, and adaptive execution plans."
+name: "goal-setting-execution"
+description: "Turn ambitious aspirations into shipped results by capping active goals (<=3), pairing outcome lag metrics with controllable weekly lead behaviors, pre-committing obstacles (WOOP), and weekly scorecards."
+license: "MIT"
 ---
 
-# Goal Setting and Execution
+# Goal Setting & Lead-Indicator Execution
 
 ## When to Use
-When turning vague ambitions into measurable outcomes, milestones, and review cadence. **When not to use:** Daily to-do triage (`task-management`).
+- Setting quarterly/annual OKRs, personal/creator/career milestones, or rescuing stalled goals that stay stuck on wishlists.
 
-Use this skill when defining quarterly/yearly/project goals, converting vague ambitions into concrete milestones, designing tracking indicators, or getting stalled goals moving again.
+## When Not to Use
+- Day-to-day inbox triage (use task-management) or multi-team software delivery schedules (use project-management).
 
-## Core Principles
+## Purpose
+Close the gap between wishing and shipping by linking a tiny number of crystal-clear outcomes to controllable daily/weekly lead actions and regular cadence reviews.
 
-- **Focus beats breadth:** Pursue 1–3 meaningful goals per cycle; too many parallel goals dilute execution to zero.
-- **Pair lag outcomes with lead behaviors:** You can steer weekly actions (lead), not force end results directly (lag).
-- **Make success unambiguous:** Replace fuzzy wishes ("get better at X") with observable criteria and a timeframe.
-- **Review drives adaptation:** A goal written once and never reviewed is just a wish.
+## Decision Rules
+- **If** User lists 8-12 simultaneous 'top priority' goals for one quarter -> **Then** Enforce FOCUS CAP immediately: pick at most 1-3 Active Goals (and explicitly park the rest in a 'Not This Quarter' list)—chasing 10 goals guarantees finishing 0.
+- **If** A goal is purely an outcome you cannot directly command ('Get 100k YouTube subscribers') -> **Then** Pair the Lag Outcome with 1-2 CONTROLLABLE LEAD BEHAVIORS ('Publish 1 high-QA video + 3 Shorts/week with verified hooks & CTR review for 12 weeks').
+- **If** Planning execution obstacles (WOOP / If-Then Plan) -> **Then** Pre-commit exact recovery rules ('IF work runs late on Tuesday -> THEN execute 20-min minimum-viable script edit at 9 PM instead of skipping the whole week').
+- **If** Mid-quarter progress falls behind pace -> **Then** Diagnose honestly during weekly review: fix bottleneck OR deliberately descope—never quietly abandon the tracker out of guilt.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Cap to 1-3 Meaningful Goals + Explicit Not-Now List.
+2. 2. Define Exact Outcome (Lag) + 1-2 Controllable Weekly Lead Indicators + Finish Date.
+3. 3. Break into 2-Week Shippable Milestones (first milestone starts within 48h).
+4. 4. Write 2-3 Concrete If-Then Obstacle Recovery Rules (WOOP).
+5. 5. Track Binary Weekly Scorecard (Green/Yellow/Red) during Weekly Review.
 
-### 1. Clarify Why & Define the Outcome
-For each candidate goal, state:
-- **Outcome (Lag Indicator):** What concrete, observable result exists by the target date?
-- **Why it matters:** What problem it solves or leverage it unlocks.
-- **Non-goals / guardrails:** What you will NOT sacrifice to hit this goal (e.g., sleep, code quality, security, budget).
+## Output Contract
+- **goal_execution_card:**
+  - Active Goal (<=3 max) & Explicit Not-Now List
+  - Lag Outcome vs Controllable Weekly Lead Behaviors
+  - Milestones & 48-Hour First Action
+  - If-Then Obstacle Plans & Weekly Scorecard
 
-### 2. Limit Active Goals
-Choose **at most 1–3 primary goals** for a 4–12 week cycle. Rank them clearly so when time gets tight, priority order is already decided.
+## Failure Recovery
+- **Failure:** Missed 2 consecutive weeks on a goal -> **Recovery:** Trigger 'Never Miss Twice' reset—shrink the weekly lead behavior by 50% to rebuild momentum immediately rather than quitting all-or-nothing.
 
-### 3. Translate Into Lead Indicators & Milestones
-1. **Milestones:** Break the cycle into dated checkpoints (e.g., Week 2, Week 4, Week 8) showing tangible proof of progress.
-2. **Controllable lead actions:** Define the repeatable weekly inputs most likely to drive the outcome (e.g., "ship 2 tested modules/week", "3 focused 45-min practice sessions/week").
-3. **Minimum floor vs stretch:** Define a realistic baseline commitment for busy weeks so momentum never breaks completely.
+## Anti-Patterns
+- Vague wishes ('get better at AI', 'grow channel') with zero measurable lead behavior or finish date.
+- Tracking 10 parallel goals at once.
+- All-or-nothing perfectionism where one missed day kills the whole month.
 
-### 4. Identify Obstacles & Pre-Commit Fixes
-Use quick *"If–Then"* planning for predictable failure modes:
-- *What usually derails goals like this?* (Unclear scope, competing requests, fatigue, missing tools, perfectionism.)
-- *If [obstacle] happens, then I will [specific fallback action].*
+## Worked Example
+- **scenario:** Quarter Goal: Ship Universal-AI-Skills V2 + Launch 8 AI Cinema Videos.
+- **card:** Lag: 195 JSON skills live + 8 published videos by Day 90 | Lead: Complete 2 domains/day until repo ships, then 1 full pipeline video/week | If-Then: If phone/Termux time is short -> finish 1 small 2-skill block so streak never breaks.
 
-### 5. Run a Lightweight Tracking Cadence
-- **Weekly check-in (10 min):** Did lead actions happen? Are milestones on track, at risk, or off track? What is the single adjustment for next week?
-- **Mid-cycle checkpoint:** Keep, adjust scope, or kill honestly if assumptions changed.
-- **End-of-cycle retro:** Capture what worked, what blocked progress, and whether the goal itself is still worth continuing.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Turning weekly lead behaviors into daily sustainable habits -> load `habit-energy-systems`
+- If Reviewing weekly progress and adjusting bottlenecks -> load `weekly-review-reflection`
 
-### 6. Recover Stalled Goals Cleanly
-When progress stops for 2+ weeks, diagnose the root cause instead of relying on guilt:
-- **Scope too large:** Shrink the next milestone to fit one session.
-- **Wrong priority:** Pause or drop it formally if another commitment matters more now.
-- **Missing clarity/skill:** Identify the exact question, resource, or help needed next.
-- **Too much friction:** Simplify tools, environment, or workflow steps.
-
-## Common Pitfalls
-
-- Tracking only lag outcomes and feeling helpless until the deadline arrives.
-- Setting 8+ simultaneous "top goals."
-- Treating milestones as binary pass/fail without learning from missed assumptions.
-- Refusing to drop an obsolete goal because of sunk-cost bias.
-
-## Output Template
-
-```markdown
-## Goal: [Clear Outcome Statement]
-- **Target Date:** [Date]
-- **Why / Leverage:** [1 sentence]
-- **Guardrail (Won't Sacrifice):** [Constraint]
-- **Lag Indicator (Success Check):** [Observable metric/deliverable]
-- **Lead Indicators (Weekly Inputs):** [1–3 controllable actions]
-- **Milestones:** [W2 / W4 / W8 deliverables]
-- **Key Risk & If–Then Mitigation:** [Plan]
-```
-
-## Completion Checklist
-
-- [ ] Active goals are limited (1–3) and ranked.
-- [ ] Every goal pairs a clear lag outcome with controllable lead behaviors.
-- [ ] Guardrails protect quality, health, or critical constraints.
-- [ ] Dated milestones and predictable obstacle plans are defined.
-- [ ] A short weekly review cadence is set.
+## Verification Checklist
+- [ ] Active goals capped at <=3 with an explicit Not-Now list.
+- [ ] Every lag outcome paired with controllable weekly lead actions.
+- [ ] Concrete If-Then obstacle plans and 48-hour first step defined.
+- [ ] Connected to a simple weekly review scorecard.

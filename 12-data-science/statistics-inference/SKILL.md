@@ -1,83 +1,58 @@
 ---
-name: statistics-inference
-description: "Descriptive statistics, probability distributions, confidence intervals, hypothesis testing, effect sizes, multiple-testing corrections, and statistical pitfall review."
+name: "statistics-inference"
+description: "Select valid statistical tests, quantify effect sizes and confidence intervals honestly, verify parametric assumptions, adjust for multiple comparisons, and prevent p-value misinterpretation."
+license: "MIT"
 ---
 
-# Statistics and Inference
+# Applied Statistics & Rigorous Inference
 
 ## When to Use
-When selecting hypothesis tests, computing confidence intervals/effect sizes, correcting multiple comparisons, and stating uncertainty honestly. **When not to use:** Production SQL ETL engineering (`sql-data-workflows`).
+- Choosing hypothesis tests, computing confidence intervals, checking power/sample size, interpreting p-values, or auditing statistical claims in research/business.
 
-Use this skill when summarizing quantitative data, choosing a statistical test, interpreting p-values or confidence intervals, estimating uncertainty, or auditing statistical claims for validity.
+## When Not to Use
+- Running full online product A/B rollout operations (use experimentation-ab-testing) or forecasting sequential time series (use time-series-forecasting).
 
-## Core Principles
+## Purpose
+Ensure every statistical conclusion states real effect size, uncertainty bounds, assumption validity, and exact scope of inference—never 'p < 0.05 = proven truth'.
 
-- **Effect size and uncertainty matter more than p-values alone:** Always report the estimated magnitude, direction, and interval alongside any test result.
-- **Match the method to the data:** Distribution shape, independence, sample size, and variable types dictate valid tests.
-- **Statistical significance != practical significance:** Large samples turn tiny, irrelevant differences into "significant" p-values.
-- **Absence of evidence is not evidence of absence:** An insignificant result with a wide interval means inconclusive, not "no effect."
+## Decision Rules
+- **If** Reporting ANY statistical test result -> **Then** ALWAYS report 4 numbers together: (1) Point Estimate / Effect Size (in real units), (2) Confidence/Credible Interval (e.g., 95% CI), (3) Sample Size `n`, and (4) p-value—NEVER report a bare p-value alone.
+- **If** Choosing a test between groups -> **Then** Check distribution, independence, and variance FIRST: skewed continuous / outliers -> Mann-Whitney U, bootstrap CI, or Welch's t-test (prefer Welch's over equal-variance Student's t); binary proportions -> Fisher exact (small n) or two-proportion z/chi-square; clustered/repeated measures -> paired or mixed/clustered SE.
+- **If** Running multiple subgroup tests or testing 10+ metrics simultaneously -> **Then** Apply explicit multiple-testing adjustment (Bonferroni / Holm / Benjamini-Hochberg FDR) OR label unadjusted findings strictly [Exploratory — Needs Confirmation].
+- **If** Observed `p = 0.24` on a small sample (`n = 30`) -> **Then** NEVER conclude 'there is no effect!'—inspect the 95% CI width and power; absence of evidence is NOT evidence of absence.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Lock Exact Question, Estimand (mean diff, median diff, odds ratio) & Independence Unit.
+2. 2. Inspect Data & Check Assumptions (skew, clustering, missingness, sample size).
+3. 3. Pick Valid Parametric / Non-Parametric / Bootstrap Method + Multiple-Testing Correction.
+4. 4. Compute Effect Size, 95% CI & Practical Significance.
+5. 5. Translate Plainly for Decision-Makers (what is proven vs uncertain vs non-causal).
 
-### 1. Choose Appropriate Descriptive Summaries
-- **Symmetric / continuous:** Mean and standard deviation (SD).
-- **Skewed / outlier-heavy (revenue, latency, session length):** Median and interquartile range (IQR), plus key percentiles (`p90`, `p95`, `p99`).
-- **Categorical / binary:** Counts, proportions, and denominators (`k / n`).
-- **Uncertainty of an estimate:** Standard error (SE) or confidence interval (CI)—do not confuse SD (spread of data) with SE (uncertainty of the mean).
+## Output Contract
+- **stats_report:**
+  - Estimand, Independence Unit & Assumptions Checked
+  - Method Chosen & Why (incl. Multiple-Testing Correction)
+  - Effect Size + 95% CI + n + p-value
+  - Plain-English Practical Verdict & Scope Limits
 
-### 2. Formulate Hypotheses Clearly
-Before computing a test:
-- State the null (`H0`) and alternative (`H1`) hypotheses.
-- Default to **two-sided tests** unless a one-sided hypothesis is strictly justified beforehand.
-- Define the significance threshold (`alpha`, commonly `0.05`) and the minimum practically meaningful effect.
-- Verify independence of observations (clustered/repeated data by user or account requires clustered SE, aggregation to the independent unit, or mixed/hierarchical models).
+## Failure Recovery
+- **Failure:** Heavy skew or non-standard metric (e.g., ratio of sums / p95 latency) violates textbook formulas -> **Recovery:** Use cluster-aware non-parametric Bootstrap confidence intervals (at the true independent user/entity level) instead of invalid normal-theory shortcuts.
 
-### 3. Select the Right Test or Estimator
-
-| Question / Data Type | Independent Groups | Paired / Repeated |
-|---|---|---|
-| Continuous, approx. normal or large `n` | Welch's t-test (prefer over equal-var t-test) | Paired t-test |
-| Continuous, heavily skewed / ordinal | Mann-Whitney U (rank difference) or bootstrap CI | Wilcoxon signed-rank |
-| Binary / proportion | Two-proportion z-test, Fisher's exact (small `n`), Wilson CI | McNemar's test |
-| Count / categorical contingency | Chi-square test (Fisher's exact for low expected counts) | Conditional / log-linear |
-| 3+ groups (continuous) | Welch's ANOVA / Kruskal-Wallis + post-hoc correction | Repeated-measures / Friedman |
-| Relationship between variables | Pearson (linear), Spearman (monotonic), regression with controls | Mixed effects / clustered regression |
-
-Note: For ratios of sums (e.g., revenue per session randomized by user), use the **delta method** or **cluster bootstrap** rather than naive observation-level t-tests.
-
-### 4. Check Assumptions & Diagnostics
-- Independence and sampling mechanism (representative vs convenience sample).
-- Expected cell counts for chi-square (typically >= 5 per cell).
-- Severe skewness, outliers, or multimodality in small samples.
-- Equal vs unequal variances (use Welch's correction by default).
-- Regression assumptions where relevant: linearity, residual patterns, leverage/influential points, multicollinearity.
-
-### 5. Control Multiple Testing
-When testing `m` hypotheses simultaneously:
-- **Confirmatory / high-stakes family-wise control:** Holm-Bonferroni (preferred over plain Bonferroni; less conservative).
-- **Exploratory / large-scale screening:** Benjamini-Hochberg (False Discovery Rate, FDR).
-- Always disclose how many tests/slices were run, including non-significant ones.
-
-### 6. Interpret Results Correctly
-- **P-value:** Probability of observing a test statistic at least as extreme *assuming H0 and all model assumptions hold*. It is NOT the probability that `H0` is true.
-- **95% CI:** Under repeated identical sampling, 95% of intervals constructed this way contain the true parameter. Check both bounds against practical thresholds.
-- **Power:** Low-power studies frequently miss real effects and exaggerate the magnitude of detected significant effects ("winner's curse").
-
-## Common Pitfalls
-
-- Interpreting `p > 0.05` as proof of equivalence (use equivalence/non-inferiority margins instead).
-- Treating repeated observations from the same user as independent rows.
-- Cherry-picking subgroups after viewing results ("p-hacking" / HARKing).
-- Confusing relative lift (`+20%`) with absolute lift (`+0.4 percentage points`) without reporting the baseline.
-- Applying parametric normality tests blindly on huge samples where trivial deviations look significant.
+## Anti-Patterns
+- Interpreting p < 0.05 as '95% chance the hypothesis is true' or 'large practical impact'.
+- Treating repeated events from the same user as independent rows (inflates false positives massively).
+- Concluding 'zero effect' from an underpowered tiny sample.
 
 ## Worked Example
-**Illustrative Example — Reporting Template:** Report effect size + CI alongside p-value: "Mean latency decreased by 18 ms (95% CI: 9 to 27 ms, p < 0.001); practical win exceeds the 10 ms target." 
+- **scenario:** Comparing skewed order values across 2 campaigns (n=400 vs 410).
+- **analysis:** Heavy right skew detected -> Used Welch's t-test + 10,000-resample user-level Bootstrap CI -> Mean diff +$2.40 (95% CI [-$0.35, +$5.15], p=0.09); Median diff +$1.10 -> Verdict: inconclusive; wide CI includes meaningful upside and tiny loss, needs larger sample or clearer test.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Designing randomized product A/B tests and SRM checks -> load `experimentation-ab-testing`
+- If Auditing study designs in peer-reviewed papers -> load `scientific-literature-review`
 
-- [ ] Summary metrics fit the distribution (median/IQR for skew).
-- [ ] Unit of independence is verified (no naive clustering violation).
-- [ ] Test choice and key assumptions are explicitly justified.
-- [ ] Effect size, baseline, and CI are reported—not just p-values.
-- [ ] Multiple comparisons and practical significance are addressed.
+## Verification Checklist
+- [ ] Effect size, 95% CI, sample size n, and test method reported together.
+- [ ] Independence unit, skew, and test assumptions checked before applying formulas.
+- [ ] Multiple comparisons corrected or flagged [Exploratory].
+- [ ] Statistical vs practical significance and observational causality limits stated honestly.

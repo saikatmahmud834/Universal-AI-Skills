@@ -1,74 +1,58 @@
 ---
-name: data-analysis-fundamentals
-description: "Structured exploratory data analysis (EDA), metric framing, segmentation, anomaly investigation, and decision-ready analytical reporting."
+name: "data-analysis-fundamentals"
+description: "Analyze tabular and business datasets rigorously using exact metric definitions, grain/denominator audits, segmented EDA, Simpson's-paradox checks, and strict correlation-vs-causation discipline."
+license: "MIT"
 ---
 
-# Data Analysis Fundamentals
+# Evidence-First Data Analysis & EDA
 
 ## When to Use
-When framing analytical questions, exploring datasets (EDA), checking data quality, and summarizing findings. **When not to use:** Causal A/B tests (`experimentation-ab-testing`) or predictive ML (`machine-learning-workflows`).
+- Exploring a dataset (EDA), investigating KPI drops/spikes, building analytical summaries, or auditing stakeholder numbers.
 
-Use this skill when exploring an unfamiliar dataset, answering an open-ended analytical question, investigating a metric drop or spike, or turning raw numbers into decision-ready insights.
+## When Not to Use
+- Sourcing external public datasets from the web (use 06-research/data-research) or heavy SQL warehouse pipeline engineering (use sql-data-workflows).
 
-## Core Principles
+## Purpose
+Deliver reproducible, decision-ready analytical insights where row grain, missingness, skew, outliers, and confounding segments are checked before drawing conclusions.
 
-- Start with the decision, not the chart: clarify what action depends on the answer.
-- Separate **observation** (what changed in the data), **interpretation** (plausible reasons), and **recommendation** (what to do next).
-- Always check data quality, denominator definitions, and time windows before interpreting trends.
-- Prefer simple, transparent comparisons (baselines, rates, medians, segments) over complex models until complexity is justified.
+## Decision Rules
+- **If** Receiving a new table or CSV for analysis -> **Then** Audit ROW GRAIN, date range, row count, primary-key uniqueness, null rates, units, and exact denominator BEFORE computing a single KPI.
+- **If** Distribution is skewed or contains extreme outliers (income, latency, order size) -> **Then** Report MEDIAN + IQR (or p50/p95/p99) alongside Mean—never summarize heavy-tailed data with Mean alone.
+- **If** An aggregate KPI shifts sharply -> **Then** Segment immediately by key cohorts (geo, device, channel, new vs returning) to check for mix-shift or Simpson's Paradox before blaming product quality.
+- **If** Data is observational (no randomized experiment) -> **Then** NEVER claim causal impact ('X caused Y')—report associations transparently with alternative confounders and propose a controlled check.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Lock Decision Question & Exact Metric Formulas (numerator, denominator, cohort, window).
+2. 2. Run Data Audit (grain, duplicates, nulls, timezones, units).
+3. 3. Exploratory & Segmented Analysis (distributions, medians/percentiles, cohort slices, outliers).
+4. 4. Sanity-Check Totals & Confounders (cross-check against authoritative source counts).
+5. 5. Deliver Decision Brief: Headline Finding -> Evidence Table -> Caveats/Limitations -> Next Action.
 
-### 1. Frame the Question
-Define explicitly:
-- **Decision/Goal:** What decision or hypothesis is being evaluated?
-- **Unit of analysis:** User, session, order, account, day, or transaction?
-- **Primary metric & denominator:** Exact formula, numerator, denominator, and filters.
-- **Comparison baseline:** Prior period, YoY, target, control group, or benchmark.
-- **Time window & granularity:** Date range, timezone, and lag/maturity window (e.g., 7-day conversion).
+## Output Contract
+- **analysis_brief:**
+  - Decision Question & Exact Metric Definitions
+  - Data Audit Summary (Grain, Window, Caveats)
+  - Segmented Findings (Medians/Percentiles + Sample Sizes)
+  - Limitations & Recommended Next Step
 
-### 2. Inspect Data Scope & Grain
-Before aggregating:
-- Confirm row count, unique entity count, and expected grain (e.g., 1 row per order).
-- Check date min/max, timezone, missing periods, and late-arriving data.
-- Audit null rates, sentinel values (`-1`, `0`, `9999`, `"N/A"`), and obvious duplicates.
-- Verify joins do not silently drop rows or multiply counts (fan-out).
+## Failure Recovery
+- **Failure:** Source data has silent duplicate joins or missing recent days -> **Recovery:** Stop analysis immediately, isolate raw vs cleaned row counts via data-cleaning-wrangling, and exclude incomplete trailing periods.
 
-### 3. Perform Exploratory Analysis
-1. **Univariate checks:** Distribution shape, mean vs median, min/max, percentiles (`p10`, `p50`, `p90`, `p99`), top categories.
-2. **Temporal trends:** Trend, seasonality, step changes, weekday/weekend effects, and missingness over time.
-3. **Segmentation & mix shift:** Slice by key dimensions (channel, region, device, cohort, plan). Check whether aggregate change is driven by *within-segment change* or *composition/mix shift* (Simpson's paradox).
-4. **Cohort & funnel views:** For lifecycle questions, compare aligned cohorts instead of mixing new and mature entities.
-5. **Anomaly checks:** Distinguish tracking bugs/outages from real behavioral shifts.
-
-### 4. Validate Findings
-- Recompute headline numbers a second way (e.g., sum of segments equals total).
-- Check sensitivity to outliers (compare with and without extreme values).
-- Explicitly check for survivorship bias, selection bias, censoring, and confounding.
-- Quantify uncertainty (sample size, range, or confidence interval) before generalizing.
-
-### 5. Present Decision-Ready Insights
-Structure the final output as:
-1. **Executive summary:** 2–4 bullets answering the core question with exact numbers and timeframes.
-2. **Key drivers & evidence:** Ranked findings backed by baseline comparisons and segment breakdowns.
-3. **Caveats & limitations:** Data gaps, assumptions, censoring, or alternative explanations.
-4. **Recommended next steps:** Specific, testable actions or follow-up analyses.
-
-## Common Pitfalls
-
-- Comparing an incomplete current period to a full prior period.
-- Reporting averages on heavily skewed data without median or percentiles.
-- Mistaking correlation or post-hoc patterns for causation.
-- Filtering out failed/churned records and accidentally analyzing only survivors.
-- Optimizing a vanity metric while ignoring guardrail metrics.
+## Anti-Patterns
+- Reporting percentages without sample size `n` or baseline counts.
+- Using Mean alone on skewed latency/revenue data.
+- Claiming causation from observational correlations or slicing 20 subgroups to cherry-pick noise.
 
 ## Worked Example
-**Illustrative Example — Metric Slice Check:** Overall conversion rose 12%, but segmenting by device shows mobile dropped 4% while desktop jumped 22% after checkout redesign—always check Simpson's paradox before reporting headline totals.
+- **scenario:** Overall conversion fell 12% -> 9.6% week-over-week.
+- **audit:** Segmented by platform: Web stayed 12.1%, Android stayed 11.9%, but a new low-intent ad campaign tripled unqualified mobile traffic (mix-shift / Simpson's Paradox)—product funnel was NOT broken.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Repairing messy raw files, duplicates, or mixed types first -> load `data-cleaning-wrangling`
+- If Validating formal hypothesis tests and confidence intervals -> load `statistics-inference`
 
-- [ ] Metric formula, grain, and timeframe are stated explicitly.
-- [ ] Data completeness, nulls, duplicates, and join fan-out were checked.
-- [ ] Both aggregate and segmented views were reviewed (checked for mix shift).
-- [ ] Findings distinguish facts, assumptions, and open uncertainties.
-- [ ] Recommendations tie directly to the evidence.
+## Verification Checklist
+- [ ] Exact metric definitions, row grain, units, and sample sizes stated.
+- [ ] Skewed data summarized with median/percentiles alongside mean.
+- [ ] Key segments checked for mix-shift / Simpson's Paradox.
+- [ ] Observational findings strictly avoid false causal claims.

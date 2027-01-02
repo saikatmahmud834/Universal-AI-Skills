@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 44,
-  "total_skills": 165,
+  "total_bundles": 48,
+  "total_skills": 180,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -432,6 +432,57 @@
         "web-design"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part3.json"
+    },
+    {
+      "bundle": "12-data-science-part1.json",
+      "category": "12-data-science",
+      "bytes": 22951,
+      "kb": 22.4,
+      "skills": [
+        "data-analysis-fundamentals",
+        "data-cleaning-wrangling",
+        "data-visualization",
+        "experimentation-ab-testing",
+        "feature-engineering"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part1.json"
+    },
+    {
+      "bundle": "12-data-science-part2.json",
+      "category": "12-data-science",
+      "bytes": 19249,
+      "kb": 18.8,
+      "skills": [
+        "machine-learning-workflows",
+        "model-evaluation-monitoring",
+        "sql-data-workflows",
+        "statistics-inference"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part2.json"
+    },
+    {
+      "bundle": "12-data-science-part3.json",
+      "category": "12-data-science",
+      "bytes": 5325,
+      "kb": 5.2,
+      "skills": [
+        "time-series-forecasting"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part3.json"
+    },
+    {
+      "bundle": "13-productivity-part1.json",
+      "category": "13-productivity",
+      "bytes": 22321,
+      "kb": 21.8,
+      "skills": [
+        "decision-making-frameworks",
+        "goal-setting-execution",
+        "habit-energy-systems",
+        "meeting-communication-efficiency",
+        "personal-knowledge-management"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part1.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",

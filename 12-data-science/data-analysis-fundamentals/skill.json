@@ -1,0 +1,78 @@
+{
+  "id": "data-analysis-fundamentals",
+  "name": "Evidence-First Data Analysis & EDA",
+  "description": "Analyze tabular and business datasets rigorously using exact metric definitions, grain/denominator audits, segmented EDA, Simpson's-paradox checks, and strict correlation-vs-causation discipline.",
+  "category": "12-data-science",
+  "license": "MIT",
+  "when_to_use": [
+    "Exploring a dataset (EDA), investigating KPI drops/spikes, building analytical summaries, or auditing stakeholder numbers."
+  ],
+  "when_not_to_use": [
+    "Sourcing external public datasets from the web (use 06-research/data-research) or heavy SQL warehouse pipeline engineering (use sql-data-workflows)."
+  ],
+  "purpose": "Deliver reproducible, decision-ready analytical insights where row grain, missingness, skew, outliers, and confounding segments are checked before drawing conclusions.",
+  "decision_rules": [
+    {
+      "if": "Receiving a new table or CSV for analysis",
+      "then": "Audit ROW GRAIN, date range, row count, primary-key uniqueness, null rates, units, and exact denominator BEFORE computing a single KPI."
+    },
+    {
+      "if": "Distribution is skewed or contains extreme outliers (income, latency, order size)",
+      "then": "Report MEDIAN + IQR (or p50/p95/p99) alongside Mean—never summarize heavy-tailed data with Mean alone."
+    },
+    {
+      "if": "An aggregate KPI shifts sharply",
+      "then": "Segment immediately by key cohorts (geo, device, channel, new vs returning) to check for mix-shift or Simpson's Paradox before blaming product quality."
+    },
+    {
+      "if": "Data is observational (no randomized experiment)",
+      "then": "NEVER claim causal impact ('X caused Y')—report associations transparently with alternative confounders and propose a controlled check."
+    }
+  ],
+  "workflow": [
+    "1. Lock Decision Question & Exact Metric Formulas (numerator, denominator, cohort, window).",
+    "2. Run Data Audit (grain, duplicates, nulls, timezones, units).",
+    "3. Exploratory & Segmented Analysis (distributions, medians/percentiles, cohort slices, outliers).",
+    "4. Sanity-Check Totals & Confounders (cross-check against authoritative source counts).",
+    "5. Deliver Decision Brief: Headline Finding -> Evidence Table -> Caveats/Limitations -> Next Action."
+  ],
+  "output_contract": {
+    "analysis_brief": [
+      "Decision Question & Exact Metric Definitions",
+      "Data Audit Summary (Grain, Window, Caveats)",
+      "Segmented Findings (Medians/Percentiles + Sample Sizes)",
+      "Limitations & Recommended Next Step"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Source data has silent duplicate joins or missing recent days",
+      "action": "Stop analysis immediately, isolate raw vs cleaned row counts via data-cleaning-wrangling, and exclude incomplete trailing periods."
+    }
+  ],
+  "anti_patterns": [
+    "Reporting percentages without sample size `n` or baseline counts.",
+    "Using Mean alone on skewed latency/revenue data.",
+    "Claiming causation from observational correlations or slicing 20 subgroups to cherry-pick noise."
+  ],
+  "worked_example": {
+    "scenario": "Overall conversion fell 12% -> 9.6% week-over-week.",
+    "audit": "Segmented by platform: Web stayed 12.1%, Android stayed 11.9%, but a new low-intent ad campaign tripled unqualified mobile traffic (mix-shift / Simpson's Paradox)—product funnel was NOT broken."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Repairing messy raw files, duplicates, or mixed types first",
+      "load_skill": "data-cleaning-wrangling"
+    },
+    {
+      "condition": "Validating formal hypothesis tests and confidence intervals",
+      "load_skill": "statistics-inference"
+    }
+  ],
+  "verification_checklist": [
+    "Exact metric definitions, row grain, units, and sample sizes stated.",
+    "Skewed data summarized with median/percentiles alongside mean.",
+    "Key segments checked for mix-shift / Simpson's Paradox.",
+    "Observational findings strictly avoid false causal claims."
+  ]
+}
