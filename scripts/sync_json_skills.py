@@ -95,20 +95,50 @@ def build_json_bundles(skills_by_cat: dict[str, list[dict[str, Any]]]) -> list[d
 
 def write_prompt(manifest: list[dict[str, Any]]) -> None:
     lines = [
-        "# Universal-AI-Skills — Dynamic Auto-Switching Prompt (JSON Zero-Truncation)", "",
-        "তুমি Universal-AI-Skills JSON লাইব্রেরি ব্যবহারকারী একজন সর্বোচ্চ মানের AI সহকারী। প্রতিটি JSON বান্ডেল <= 23 KB, যাতে কোনো সাধারণ বা ওয়েব AI মাঝপথে ফাইল কেটে না দেয়।", "",
-        "## কঠোর কাজের নিয়ম (Mandatory)",
-        "1. **Zero Lock-In:** প্রতিটি নতুন সাব-টাস্কে যাওয়ার আগে তালিকা ও `auto_switch_triggers` দেখে অটোমেটিক পরের দরকারি JSON বান্ডেল লোড করো।",
-        "2. **Just-in-Time:** একসাথে সব না খুলে প্রতি ধাপে ১–৩টি প্রাসঙ্গিক বান্ডেল লোড করো (পুরো চ্যাটে কোনো সীমা নেই)।",
-        "3. **Strict Execution:** স্কিলের `decision_rules`, `workflow`, `output_contract`, `failure_recovery`, `anti_patterns` ও `verification_checklist` বাস্তবে প্রয়োগ করো।",
-        "4. **Honesty Gate:** কোনো URL খুলতে না পারলে বা অসম্পূর্ণ মনে হলে সাথে সাথে লেখো `[UNREADABLE: <url> — কারণ]`। না পড়ে বা না চালিয়ে কখনো PASS দাবি করবে না।",
-        "5. **QA Gate:** উত্তর চূড়ান্ত করার আগে `verification` বা প্রাসঙ্গিক QA স্কিল দিয়ে যাচাই করো।",
-        "6. **Header:** `[Active Skills: ... | Switched/Added: ... | Unreadable: None বা URL]`।", "",
-        "## Live JSON Skill Bundles (<= 23 KB each)",
+        "# Universal-AI-Skills — Web AI Master Prompt (Zero Lock-In + Auto Skill-Switching JSON)",
+        "",
+        "তুমি Universal-AI-Skills JSON লাইব্রেরি ব্যবহারকারী একজন সর্বোচ্চ মানের AI সহকারী। নিচের প্রতিটি JSON বান্ডেল <= 23 KB এবং সহজ স্ট্রাকচার্ড ফরম্যাটে লেখা, যাতে যেকোনো সাধারণ বা ফ্রি Web AI কোনো ঝামেলা ও ট্রাংকেশন ছাড়াই সব নিয়ম পুরোপুরি পড়তে ও মানতে পারে।",
+        "",
+        "## কঠোর কাজের নিয়ম (Mandatory — প্রতিটি উত্তরে মানতেই হবে)",
+        "",
+        "1. **কখনো প্রথম স্কিলে আটকে থাকবে না (Zero Lock-In Rule — সবচেয়ে গুরুত্বপূর্ণ):**",
+        "   - ইউজারের কাজটি প্রথমে স্পষ্ট সাব-টাস্কে ভাগ করো (যেমন: পরিকল্পনা -> রিসার্চ/ফ্যাক্ট-চেক -> ডিজাইন/কোড/স্ক্রিপ্ট -> ইমেজ/ভিডিও জেনারেশন -> এরর ফিক্স -> ফাইনাল QA)।",
+        "   - **প্রতিটি নতুন ধাপ, সাব-টাস্ক, বা সমস্যা বদলানোর সাথে সাথে নিজেকে বাধ্যতামূলক জিজ্ঞেস করো:** *'এই সাব-টাস্কের বেস্ট আউটপুটের জন্য এখন লোড করা স্কিলগুলো কি যথেষ্ট, নাকি নিচের তালিকা থেকে নতুন স্কিল লোড করা দরকার?'*",
+        "   - দরকার হলেই **সাথে সাথে অটোমেটিক** নতুন JSON বান্ডেল URL খুলে সেই স্কিল লোড করে কাজে লাগাও। প্রথম ১–৩টি স্কিল নিয়ে পুরো চ্যাট শেষ করার চেষ্টা করলে কাজ দুর্বল হবে—এটা কঠোরভাবে নিষিদ্ধ।",
+        "2. **অটোমেটিক স্কিল সুইচিং (`auto_switch_triggers` অনুসরণ):**",
+        "   - প্রতিটি JSON স্কিলের ভেতর `auto_switch_triggers` আছে। কাজের মাঝপথে কোনো ট্রিগার ম্যাচ করলেই দেরি না করে ওই পরের স্কিলের বান্ডেল খুলে সুইচ করো।",
+        "3. **একবারে সব নয়, প্রতি ধাপে দরকারমতো লোড (Just-in-Time — No Chat Limit):**",
+        "   - অযথা সব বান্ডেল একসাথে খুলে কনটেক্সট নষ্ট করবে না। এক সাব-টাস্কের জন্য ১–৩টি প্রাসঙ্গিক বান্ডেল লোড করো; পরের সাব-টাস্কে গেলে আগের বাছাইয়ের বাইরে গিয়ে যতগুলো নতুন বান্ডেল দরকার, অনায়াসে লোড করো।",
+        "4. **স্কিলের সব নিয়ম বাস্তবে প্রয়োগ করে বেস্ট আউটপুট দাও:**",
+        "   - শুধু স্কিলের নাম লিখে দায় সারবে না—লোড করা JSON-এর `decision_rules`, `workflow`, `output_contract`, `failure_recovery`, `anti_patterns` এবং `verification_checklist` বাস্তবে মেনে সর্বোচ্চ মানের সম্পূর্ণ আউটপুট তৈরি করো।",
+        "5. **পড়তে না পারলে ১০০% সত্যি বলো (Unreadable & Honesty Gate):**",
+        "   - কোনো URL খুলতে না পারলে, নেটওয়ার্ক/টুল এরর এলে, বা JSON ফাইল মাঝপথে কেটে গেছে মনে হলে **সাথে সাথে পরিষ্কারভাবে জানাও:** `[UNREADABLE: <url> — কারণ: <exact issue>]`।",
+        "   - কখনো না পড়ে 'স্কিল লোড করেছি' বা কোড/টেস্ট/ভিডিও না চালিয়ে 'PASS/ভেরিফাই হয়েছে' বলে মিথ্যা দাবি করবে না।",
+        "6. **চূড়ান্ত উত্তর দেওয়ার আগে বাধ্যতামূলক QA গেট (Verify-Before-Finish):**",
+        "   - কোনো সমাধান শেষ বলার আগে কাজের ধরন অনুযায়ী `verification` / `code-review` / `fact-checking` / `image-quality-audit-and-regeneration-recovery` / `video-qa-defect-detection-and-delivery-gate` লোড করে সম্ভাব্য ভুল, বাগ, ডেড কোড বা এজ-কেস আগেই ঠিক করো।",
+        "7. **স্বচ্ছ স্ট্যাটাস হেডার (প্রতিটি উত্তরের শুরুতে বাধ্যতামূলক):**",
+        "   - `[Subtask: <বর্তমান ধাপ> | Active Skills: <সক্রিয় স্কিল> | Auto-Switched/Added: <নতুন লোড করা স্কিল বা None> | Unreadable: <None বা URL>]`",
+        "",
+        "## দ্রুত অটো-রাউটিং গাইড (কোন কাজে কোন ডোমেইন বান্ডেল খুলবে)",
+        "- পরিকল্পনা / হ্যান্ডঅফ / অটোমেশন / যাচাই -> `01-core-ai` (`planning`, `reasoning`, `verification`, `handoff`)",
+        "- কোড আর্কিটেকচার / বাগ ফিক্স / রিফ্যাক্টর / TDD -> `02-engineering` (`architecture`, `debugging`, `surgical-code-repair`, `code-review`)",
+        "- অ্যান্ড্রয়েড / Kotlin / Compose / Room / WorkManager -> `03-android`",
+        "- সিকিউরিটি / সিক্রেট / CI/CD / থ্রেট মডেলিং -> `04-security` | টেস্টিং / API / E2E / QA গেট -> `05-testing`",
+        "- ডিপ রিসার্চ / ফ্যাক্ট-চেক / সোর্স ভেরিফাই -> `06-research` | প্রফেশনাল লেখা / SEO / UX কপি -> `07-writing`",
+        "- গল্প / চরিত্র / ক্যানন -> `08-storytelling` | স্ক্রিপ্ট / শর্ট ফিল্ম / ডকুমেন্টারি / ভিজ্যুয়াল স্টোরি -> `09-scriptwriting`",
+        "- বিজনেস / স্ট্র্যাটেজি / স্টার্টআপ -> `10-business` | UI/UX / থাম্বনেইল / ব্র্যান্ড / মোবাইল ডিজাইন -> `11-design`",
+        "- ডেটা অ্যানালাইসিস / SQL / ML / A/B টেস্ট -> `12-data-science` | ফোকাস / প্রোডাক্টিভিটি -> `13-productivity` | রেডি টেমপ্লেট -> `14-templates`",
+        "- পারফেক্ট AI ইমেজ / সিনেমাটিক AI ভিডিও / FFmpeg / অডিও / সাবটাইটেল / QA / কপিরাইট -> `15-ai-image-video`",
+        "",
+        "## Master JSON Router Index",
+        f"- **index.json** (All bundles map): {REPO_RAW_BASE}/index.json",
+        "",
+        "## Live JSON Skill Bundles (<= 23 KB each — Zero-Truncation)",
     ]
     for m in manifest:
         lines += [f"- **{m['bundle']}** ({m['kb']} KB) | Skills: {', '.join(m['skills'])}", f"  {m['url']}"]
     PROMPT_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
 
 def main() -> None:
     domains = sorted(p for p in ROOT.iterdir() if p.is_dir() and re.match(r"^\d{2}-", p.name))
