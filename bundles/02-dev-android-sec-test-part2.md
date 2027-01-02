@@ -10,55 +10,65 @@
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Domain Modeling
+# Domain Modeling & Invariant Design
+
+## When to Use
+- Designing core business models, workflows, status lifecycles, or pricing/permission rules.
+- Fixing 'anemic' or bug-prone models plagued by primitive obsession, invalid flag combos, or leaked DB/JSON schemas.
+
+## When Not to Use
+- Simple pass-through CRUD forms with zero invariants or state transitions.
+- Low-level infrastructure plumbing unrelated to business rules.
 
 ## Purpose
+Encode business rules and valid state transitions directly into types and aggregates so bugs become compile-time or boundary errors instead of silent data corruption.
 
-Represent business rules accurately in software so invalid states are hard to express, naming matches how users think, and future changes stay localized. Distinct from business-strategy modeling (`10-business/business-model-design`).
+## Decision Rules
+- **If** A concept has no identity of its own and is defined purely by its value (Money, Email, DateRange, ShotId) -> **Then** Model it as an immutable Value Object validating invariants on construction—never pass raw String/Int/Double everywhere.
+- **If** Two boolean flags can form an impossible state (e.g., isPaid=true AND isCancelled=true) -> **Then** Replace booleans with an explicit State Machine / Sealed Type (Pending | Paid | Cancelled | Refunded) carrying only state-valid fields.
+- **If** Multiple entities must change atomically to preserve an invariant -> **Then** Group them inside one Aggregate with a single Aggregate Root enforcing all mutations; reference other aggregates by ID only.
+- **If** External API JSON or SQL/Room table shape differs from clean business logic -> **Then** Keep explicit DTO/Entity mappers at the boundary—never leak persistence or third-party JSON quirks into core domain models.
 
-## 1. Establish Ubiquitous Language
+## Workflow
+1. Capture exact Ubiquitous Language (terms domain experts actually use) and list hard business invariants.
+2. Separate Entities (stable ID over time), Value Objects (immutable validated values), and Domain Events (facts that happened).
+3. Design explicit State Machines / Sealed Types so illegal states cannot be constructed.
+4. Define Aggregate boundaries around strict transactional consistency; keep aggregates small.
+5. Place DTO/DB mappers strictly at infrastructure boundaries and write pure unit tests proving every invariant rejects invalid inputs.
 
-- Collect core terms from domain experts, specs, and existing code.
-- Create a brief glossary resolving synonyms and overloaded words (e.g., `Account` vs `User` vs `Customer`).
-- Use the same terms consistently across code, database schemas, API payloads, tests, and docs.
+## Output Contract
+- **model_spec_fields:**
+  - Ubiquitous Terms & Hard Invariants
+  - Entities, Value Objects & Sealed State Transitions
+  - Aggregate Boundaries & Ownership
+  - Boundary Mappers (Domain <-> DB/API DTO)
 
-## 2. Identify Boundaries and Building Blocks
+## Failure Recovery
+- **Failure:** An Aggregate grows huge and causes lock contention or slow loads -> **Recovery:** Split along true transactional invariants; keep only what MUST change atomically together and synchronize the rest via IDs or domain events.
 
-- **Bounded Contexts:** Separate subsystems where the same word has different meanings (e.g., Billing `Order` vs Shipping `Order`).
-- **Entities:** Objects defined by stable identity over time (e.g., `Invoice`, `Ticket`).
-- **Value Objects:** Immutable concepts defined purely by their attributes (e.g., `Money`, `DateRange`, `EmailAddress`).
-- **Aggregates:** Small consistency boundaries ensuring related data changes atomically.
-- **Domain Events:** Meaningful past-tense facts that trigger side effects across boundaries (e.g., `OrderPaid`).
-
-## 3. Capture Invariants and State Transitions
-
-- List rules that must **always** hold (e.g., balance cannot go negative without credit; end date >= start date).
-- Express lifecycles as explicit state machines rather than loosely coupled boolean flags (`isPending`, `isCancelled`, `isDone`).
-- List forbidden transitions explicitly and define how violations fail (validation error, conflict error, compensation).
-- Represent currency, units, and timestamps explicitly (avoid bare floats for money or ambiguous local timestamps).
-
-## 4. Translate Carefully to Storage and APIs
-
-- Enforce critical invariants at the domain boundary (and reinforce with DB constraints where appropriate).
-- Keep persistence models and external DTOs decoupled from core domain logic when their lifecycles diverge.
-- Avoid over-modeling: start with the simplest model that enforces real invariants—do not invent abstractions for hypothetical future rules.
-
-## 5. Validation Tests
-
-- Write focused tests for invalid states, boundary values, duplicate operations (idempotency), and illegal state transitions.
-- Walk through 2–3 real-world edge scenarios (refund after partial shipment, concurrent update, timezone rollover) to stress-test the model.
-
-## Anti-Patterns & Common Mistakes
-- Primitive obsession (bare strings/ints everywhere).
-- Allowing impossible states via loose independent booleans.
+## Anti-Patterns
+- Primitive obsession (using raw Double for currency or raw String for status/IDs everywhere).
+- Boolean explosion (isDraft, isPublished, isArchived, isDeleted all independent).
+- Letting Room/SQL annotations or third-party API JSON fields dictate core business types.
+- Mega-aggregates that load entire object graphs for a single field update.
 
 ## Worked Example
-Invariant: `OrderStatus` allows `Draft -> Paid -> Shipped` only; `Money(amount, currency)` blocks adding USD + BDT.
+- **scenario:** Modeling an Order lifecycle in Kotlin.
+- **design:**
+  - Value Objects: Money(minorUnits: Long, currency: CurrencyCode) prevents float rounding; OrderId(value: String).
+  - Sealed State: sealed interface OrderState { data object Draft; data class Paid(val txId: String, val paidAt: Instant); data class Refunded(val txId: String, val reason: String) }.
+  - Invariant: Cannot refund a Draft order—impossible to represent at compile time.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Mapping modeled aggregates into SQLite/Room tables -> load `room-database`
+- If Validating module boundaries around bounded contexts -> load `architecture`
+- If Writing pure invariant unit tests first -> load `tdd`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] Domain terms match real business language (not DB table jargon).
+- [ ] Illegal flag combinations are eliminated via sealed types/state machines.
+- [ ] Critical values (money, IDs, ranges) are validated immutable Value Objects.
+- [ ] Persistence/API DTOs are cleanly separated from core domain types.
 
 ---
 
@@ -67,62 +77,64 @@ Invariant: `OrderStatus` allows `Draft -> Paid -> Shipped` only; `Money(amount, 
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Multi-File Code Editing
+# Coordinated Multi-File Code Editing
 
 ## When to Use
-When applying coordinated changes across types, callers, migrations, configs, and tests without drift.
+- Updating an interface, function signature, schema, or shared type that ripples across 3+ files.
+- Wiring a new feature across data, domain, UI, config, and test layers cleanly.
+
+## When Not to Use
+- Isolated single-file bugfixes (use surgical-code-repair).
+- Unplanned exploratory rewrites without knowing all callers first (use codebase-exploration-mapping).
 
 ## Purpose
+Eliminate half-migrated states, missed callers, broken imports, and tangled diffs by editing in strict dependency order with verified checkpoints.
 
-Perform coordinated changes across multiple files safely without leaving broken imports, partial migrations, or mixed conventions. For isolated single-bug fixes, prefer `02-engineering/surgical-code-repair`.
+## Decision Rules
+- **If** Renaming or changing the signature of a shared symbol/API -> **Then** Run an exhaustive repo-wide search (including tests, configs, DI modules, scripts, and docs) BEFORE editing a single line.
+- **If** Editing across architectural layers -> **Then** Follow strict dependency order: (1) Contract/Types/Schema -> (2) Core Implementation -> (3) Callers/Adapters -> (4) Tests -> (5) Docs.
+- **If** Change touches >10 files or spans multiple modules -> **Then** Prefer backward-compatible expand-and-contract steps (add new -> migrate callers -> delete old) so the build stays green at every checkpoint.
+- **If** Build or compile check fails halfway through a multi-file change -> **Then** Fix the current layer cleanly before touching more files; never pile edits on top of a broken compile state.
 
-## 1. Pre-Edit Impact Analysis
+## Workflow
+1. 1. Exhaustive Impact Map: Find every definition, caller, test, DI binding, and config reference for all target symbols.
+2. 2. Order the Edits: Sequence files strictly bottom-up by dependency (contracts -> implementation -> callers -> tests).
+3. 3. Apply Minimal Consistent Edits: Keep edits uniform and avoid unrelated style reformatting in touched files.
+4. 4. Checkpoint Verify: Run compile/typecheck + targeted tests covering every modified module.
+5. 5. Full Diff Audit: Run git diff --stat and inspect every file for orphaned imports, dead references, or missed callers.
 
-- Confirm a clean working tree (`git status`) or create a safe checkpoint branch/commit before large edits.
-- Search **all** references to the changed symbol, contract, config key, or file path:
-  - Implementation files and re-exports
-  - Unit, integration, and fixture tests
-  - Docs, schemas, migrations, CI configs, and templates
-- Classify consumers as **internal** (can update atomically) vs **external/public** (may need compatibility shims or deprecation).
+## Output Contract
+- **change_manifest_fields:**
+  - Ordered File Touch List (Contract -> Impl -> Callers -> Tests)
+  - Search Query proving zero leftover stale references
+  - Compile/Test Verification Status per affected module
 
-## 2. Choose the Safest Change Strategy
+## Failure Recovery
+- **Failure:** Unexpected dynamic/reflection/string-based reference breaks at runtime -> **Recovery:** Search raw string literals, XML/JSON configs, and serialization names—not just typed symbol references—then add an integration test.
 
-- **Small atomic change (≤ 5 tightly coupled files):** Update definition and all callers together, then verify immediately.
-- **Large cross-cutting change:** Use **expand -> migrate -> contract**:
-  1. **Expand:** Add the new interface/field while keeping the old one working.
-  2. **Migrate:** Update callers in small, verifiable batches.
-  3. **Contract:** Remove the old interface only after zero remaining references are confirmed.
-- Avoid mixing behavioral changes with pure formatting/rename commits—keep diffs reviewable.
-
-## 3. Execution Discipline
-
-- Edit definitions and schemas first, then callers, then tests/docs—keeping types/contracts coherent.
-- Respect existing formatting, naming, and import conventions in each file.
-- Do not perform blind global regex find-and-replace without inspecting matched lines and word boundaries.
-- Leave unrelated files untouched even if minor improvements look tempting.
-
-## Anti-Patterns & Common Mistakes
-- Updating a function signature and forgetting indirect callers/mocks.
-- Mixing unrelated style reformats into functional diffs.
+## Anti-Patterns
+- Editing callers before finalizing the core interface/contract, causing repeated rework.
+- Forgetting tests, DI wiring, serialization keys, or CI scripts during a rename.
+- Leaving half the codebase on old API and half on new API without an intentional expand-contract plan.
+- Mixing formatting cleanup across 15 files into a behavioral multi-file change.
 
 ## Worked Example
-Plan: rename `userId -> accountId` -> update schema, repo, API DTO, callers, tests -> grep leftover refs -> run suite.
+- **scenario:** Changing UserRepo.getUser(id: Int) to getUser(id: UserId) across 6 files.
+- **sequence:**
+  - Impact Search: rg 'getUser\(' -> found 1 interface, 1 impl, 2 ViewModels, 2 tests.
+  - Edit Order: (1) UserId value class + UserRepo.kt -> (2) UserRepoImpl.kt -> (3) ProfileViewModel.kt & SettingsViewModel.kt -> (4) UserRepoTest.kt & ProfileVmTest.kt.
+  - Verify: rg 'getUser\([0-9]' returns 0 matches; ./gradlew :app:testDebugUnitTest -> PASS.
 
-## 4. Verification and Diff Audit
+## Auto-Switch Triggers (Load Next Skill When)
+- If Need to locate all callers and module dependencies first -> load `codebase-exploration-mapping`
+- If Restructuring code purely for clarity without changing behavior -> load `refactoring`
+- If Auditing the complete multi-file diff before commit -> load `code-review`
 
-1. Re-run the exact symbol search to confirm no stale references remain.
-2. Run type-check/compile, linter, and targeted tests covering every affected boundary.
-3. Inspect `git diff --stat` and review the full diff line by line for accidental edits, stray files, or logic drift.
-4. Confirm rollback path (`git checkout -- <path>` or revert commit) if verification fails unexpectedly.
-
-## 5. Checklist
-
-- [ ] Clean baseline or checkpoint recorded
-- [ ] All callers, tests, configs, and docs searched
-- [ ] Strategy chosen (atomic vs expand-migrate-contract)
-- [ ] No stale references left
-- [ ] Relevant checks passed after final edit
-- [ ] Diff reviewed for scope discipline
+## Verification Checklist
+- [ ] Repo-wide search (including tests, configs, strings) completed before editing.
+- [ ] Edits applied in dependency order with zero half-migrated leftovers.
+- [ ] No orphaned imports, dead symbols, or unrelated formatting noise in git diff.
+- [ ] Compile/typecheck and tests pass across all affected modules (or honestly marked NOT RUN).
 
 ---
 
@@ -131,54 +143,60 @@ Plan: rename `userId -> accountId` -> update schema, repo, API DTO, callers, tes
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# General Performance Optimization
+# Evidence-Driven Performance Optimization
 
 ## When to Use
-When diagnosing measured latency, CPU, memory, N+1 query, or bundle bottlenecks and verifying gains.
+- Fixing measured slow latency, high CPU/RAM usage, N+1 DB queries, UI jank, or throughput ceilings.
+- Meeting a concrete p95 latency, memory, or query-count SLA.
+
+## When Not to Use
+- Speculative micro-optimizations on cold paths with zero profiling evidence.
+- Android startup/Compose/battery profiling (pair with android-performance).
 
 ## Purpose
+Achieve real 2x-100x speedups by profiling first, fixing algorithmic/I/O/query bottlenecks before syntax tweaks, and proving gains numerically.
 
-Improve speed, memory, battery, throughput, or cost based on **evidence rather than guesses**. Complements `03-android/android-performance` (Android-specific) and `05-testing/performance-load-testing` (load-testing methodology).
+## Decision Rules
+- **If** No baseline measurement or profiler trace exists -> **Then** STOP—measure baseline (p50/p95, RAM, query count) on a realistic workload before editing.
+- **If** Bottleneck is algorithmic (O(n^2)) or I/O-bound (N+1 queries, unindexed scans, sequential calls) -> **Then** Fix algorithm/index/batching FIRST before micro-tuning code syntax.
+- **If** Adding a cache -> **Then** Define cache key, TTL/invalidation rule, max size/eviction policy, and stampede handling upfront.
+- **If** Optimization adds heavy complexity for <5% measured gain -> **Then** Revert it unless that 5% protects a hard SLA or major cost.
 
-## 1. Golden Rule: Measure Before Changing
+## Workflow
+1. 1. Lock Target: Exact metric + goal (e.g., p95 < 150ms, <=2 SQL queries).
+2. 2. Profile Baseline: Measure realistic data volume and concurrency.
+3. 3. Fix #1 Hotspot: Optimize algorithm, DB index/join, streaming, or bounded caching.
+4. 4. Prove Gain & Correctness: Re-run identical benchmark + full tests; record BEFORE vs AFTER.
+5. 5. Add Regression Guard: Add query-count check or benchmark threshold for hot paths.
 
-- Define the exact metric and target (e.g., p95 latency, startup time, peak RAM, bundle size, query count, build duration).
-- Capture a reproducible **baseline** using realistic data volume and environment—never optimize purely on tiny toy inputs.
-- Confirm the optimization actually matters to users or costs before adding complexity.
+## Output Contract
+- **optimization_report:**
+  - Workload & Metric Target
+  - BEFORE vs AFTER Numbers
+  - Root Hotspot Fixed
+  - Correctness & Cache-Bound Verification
 
-## 2. Locate the Real Bottleneck
+## Failure Recovery
+- **Failure:** Change yields no measurable speedup -> **Recovery:** Revert immediately and re-profile—the true bottleneck lies elsewhere.
 
-Check the highest-leverage layers first:
-- **Algorithmic / Work elimination:** Redundant loops, N+1 queries, repeated parsing, unnecessary serialization, missing early exits.
-- **I/O & Network:** Chatty requests, missing batching, unbounded payloads, synchronous blocking on hot paths, unindexed DB queries.
-- **Memory & Allocation:** Unbounded caches, huge full-file reads instead of streaming, object churn causing GC pauses.
-- **Concurrency & Contention:** Lock contention, oversubscribed thread pools, uncancelled background work.
-- **Frontend / Payload:** Oversized assets, unnecessary re-renders, blocking scripts, layout thrashing.
+## Anti-Patterns
+- Guessing hotspots and micro-optimizing readable code with zero profiling data.
+- Unbounded in-memory caches with no TTL or eviction cap (causes OOM).
+- Benchmarking on tiny 10-row toy datasets that hide O(n^2) or full table scans.
 
-## 3. Apply One Targeted Change at a Time
+## Worked Example
+- **scenario:** GET /orders p95 takes 1.8s for 50 orders.
+- **fix:** Baseline showed 1+50 N+1 queries and missing index on line_items(order_id). Added index + batch WHERE order_id IN (...) -> p95 dropped 1.8s to 42ms (42x faster), 2 queries total, 28 tests PASS.
 
-1. Form a falsifiable hypothesis: *"Changing X should reduce Y because Z."*
-2. Make **one isolated optimization** without mixing unrelated refactors.
-3. Re-measure under identical conditions (watch out for cold vs warm cache bias).
-4. Keep the change only if the measured gain justifies the added complexity and maintenance cost.
-5. Verify correctness—faster wrong answers are regressions.
-
-## 4. Guard Against Regressions
-
-- Add a lightweight benchmark, query-count assertion, bundle-size budget, or CI check where practical.
-- Document trade-offs clearly (e.g., memory used to buy latency, cache invalidation rules, TTL limits).
-- Revisit optimizations when dependencies, hardware, or traffic patterns change.
-
-## 5. Optimization Anti-Patterns
-
-- Micro-optimizing cold paths while ignoring I/O or N+1 queries.
-- Adding caching without defining invalidation, memory bounds, and staleness tolerance.
-- Dropping validation, error handling, or security checks just to gain speed.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Profiling Android startup, Compose jank, or leaks -> load `android-performance`
+- If Testing throughput under concurrent traffic -> load `performance-load-testing`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] BEFORE and AFTER measured on identical realistic workload.
+- [ ] Top algorithmic/I/O/query bottleneck fixed before micro-tuning.
+- [ ] Any added cache has explicit max size, eviction, and invalidation rules.
+- [ ] All correctness and regression tests pass.
 
 ---
 
@@ -187,93 +205,58 @@ Check the highest-leverage layers first:
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Refactoring
+# Behavior-Preserving Refactoring
 
 ## When to Use
-When improving readability, cohesion, and changeability while preserving exact external behavior.
+- Simplifying tangled functions, removing harmful duplication, or preparing a module for an upcoming feature.
+- Paying down targeted technical debt in active code.
 
-## 1. Purpose
-Improve internal code quality without changing externally observable behavior unless explicitly requested.
+## When Not to Use
+- Fixing an active production bug with tightest diff (use surgical-code-repair).
+- Mixing new features or API changes into the same commit.
 
-## 2. Understand Before Changing
-- Inspect the target code and its callers.
-- Understand existing architecture, interfaces, and dependencies.
-- Identify current behavior and relevant tests.
-- Check for uncommitted user changes.
-- Establish a clear reason for every proposed refactor.
+## Purpose
+Make code dramatically cleaner and easier to extend while keeping external behavior 100% identical and tests green at every small step.
 
-## 3. Scope Control
-- Refactor only the requested or demonstrably problematic area.
-- Prefer small, incremental changes.
-- Preserve unrelated working code.
-- Avoid rewriting entire files or modules without strong justification.
-- Do not combine unrelated cleanup with a bug fix.
-- Avoid unnecessary dependencies, abstractions, and new configuration.
+## Decision Rules
+- **If** Target code has missing or weak test coverage -> **Then** Write characterization tests locking current behavior BEFORE refactoring a single line.
+- **If** Request needs both refactor and new feature -> **Then** Split into 2 separate green commits: (1) behavior-preserving refactor, (2) feature addition.
+- **If** Code is repeated only twice with diverging futures -> **Then** Wait—premature wrong abstraction is worse than two clear copies.
+- **If** A refactor step breaks tests or cascades -> **Then** Revert to last green checkpoint and break into smaller mechanical moves.
 
-## 4. Preserve Behavior
-- Preserve public APIs and compatibility unless a change is authorized.
-- Preserve data formats, persistence behavior, and error semantics.
-- Preserve security checks and permission boundaries.
-- Do not silently remove features or edge-case handling.
-- Treat existing tests and documented behavior as compatibility constraints.
+## Workflow
+1. 1. Lock Safety Net: Run existing tests + add characterization tests for uncovered branches.
+2. 2. Target One Smell: Isolate exact structural flaw (deep nesting, god function, mixed side-effects).
+3. 3. Small Mechanical Steps: Guard clauses, extract pure helpers, clean naming—one move at a time.
+4. 4. Green-to-Green Verify: Run tests after each step.
+5. 5. Diff Audit: Confirm zero behavioral drift or leftover dead helpers.
 
-## Anti-Patterns & Common Mistakes
-- Mixing bug fixes and feature changes inside a refactor PR.
-- Over-abstracting tiny code used in only one place.
+## Output Contract
+- **refactor_summary:**
+  - Smell Addressed
+  - Behavior-Preservation Test Proof
+  - Small Steps Applied
 
-## 5. Improve Code Quality
-Where justified:
-- Remove genuine duplication.
-- Clarify naming and control flow.
-- Reduce unnecessary complexity.
-- Improve cohesion and separation of responsibilities.
-- Simplify error handling without hiding failures.
-- Improve testability and maintainability.
-- Keep abstractions proportionate to actual needs.
+## Failure Recovery
+- **Failure:** Found a latent bug while refactoring -> **Recovery:** Do NOT fix it silently inside the refactor commit—finish clean refactor, then fix the bug in its own commit with a regression test.
 
-## 6. Safe Refactoring Process
-1. Identify the specific improvement.
-2. Inspect affected code and dependencies.
-3. Confirm baseline behavior with relevant tests where practical.
-4. Make one logical change at a time.
-5. Run targeted tests after each meaningful change.
-6. Inspect the diff for unintended modifications.
-7. Run relevant regression and build checks.
+## Anti-Patterns
+- Bundling feature changes, bugfixes, and wide refactors into one mega-commit.
+- Refactoring untested legacy code blindly.
+- Splitting one clear 30-line function into 10 tiny unreadable pass-through wrappers.
 
-## 7. Prohibited Shortcuts
-- Do not remove failing tests to obtain a green build.
-- Do not disable lint, validation, or security checks to hide problems.
-- Do not change behavior under the label of refactoring.
-- Do not perform speculative large-scale rewrites.
-- Do not overwrite user modifications.
-- Do not claim behavior is preserved without appropriate verification.
+## Worked Example
+- **scenario:** Simplifying a 120-line nested checkout discount function.
+- **steps:** Added 6 characterization tests -> replaced 5 nested ifs with early guard clauses -> extracted pure calculateTierDiscount() + applyCoupon() -> all 6 tests stayed green.
 
-## 8. When Broader Changes Are Justified
-A broader refactor may be appropriate when:
-- The existing structure prevents a safe correction.
-- Repeated defects demonstrate a systemic design problem.
-- The user explicitly requests architectural restructuring.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Renaming shared symbols across 3+ files -> load `multi-file-code-editing`
+- If Fixing a bug with minimal diff -> load `surgical-code-repair`
 
-Explain the reason, scope, risks, and verification plan. Obtain approval when the change is substantial or destructive.
-
-## 9. Final Report
-Report:
-- Why the refactor was necessary.
-- Which files and components changed.
-- What structural improvements were made.
-- Whether observable behavior was intended to remain unchanged.
-- Tests, builds, and checks actually completed.
-- Any remaining risks or unverified behavior.
-
-## Core Rule
-Improve structure without unnecessary behavior changes. Make the smallest maintainable refactor and verify that existing functionality still works.
-
-## 10. Code Simplification and Complexity Reduction
-
-- **Subtract Before Adding:** Look for dead code, unused flags, duplicate helpers, and redundant wrappers to remove before introducing new abstractions.
-- **Flatten Complexity:** Replace deep nesting with early returns, clear guard clauses, and cohesive named steps—only extract a helper when it genuinely improves clarity or removes real duplication.
-- **Strict Behavior Parity:** Keep refactoring separate from feature or bug-fix edits whenever possible so diffs stay easy to verify and revert.
-- **Readability Over Cleverness:** Favor explicit, boring code that future humans and AI agents can trace accurately over terse one-liners or premature generic frameworks.
+## Verification Checklist
+- [ ] Tests ran green before and after refactoring.
+- [ ] Zero observable behavior or feature changes mixed into refactor commit.
+- [ ] Nesting/coupling visibly reduced with zero dead helpers remaining.
 
 ---
 
@@ -282,88 +265,61 @@ Improve structure without unnecessary behavior changes. Make the smallest mainta
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Root Cause Analysis
+# Deep Root Cause Analysis (RCA)
 
-## 1. Define the Problem
-- Describe the observed failure precisely.
-- Identify expected versus actual behavior.
-- Record the affected component, environment, and conditions.
-- Separate confirmed facts from assumptions.
+## When to Use
+- When live debugging hits the 2-failure circuit breaker or a bug recurs after quick fixes.
+- Post-incident investigations, outages, data corruption, or cross-service failures.
 
-## 2. Collect Evidence
-- Inspect relevant logs, error messages, stack traces, and test results.
-- Identify the earliest meaningful failure.
-- Review recent code, dependency, configuration, and environment changes.
-- Inspect the failing execution path and its dependencies.
-- Protect sensitive values; never expose credentials in evidence.
+## When Not to Use
+- Simple localized crash with an obvious immediate fix (use debugging or surgical-code-repair).
 
-## 3. Trace Causal Dependencies
-- Follow the failure through the relevant components.
-- Identify which conditions must be true for the failure to occur.
-- Distinguish direct causes, contributing factors, and unrelated symptoms.
-- Check whether multiple failures share one underlying cause.
-- Do not assume temporal sequence proves causation.
+## Purpose
+Uncover the true systemic technical and process causes so fixes eliminate the entire failure class permanently rather than patching symptoms.
 
-## 4. Test Root-Cause Hypotheses
-- Form explicit hypotheses supported by evidence.
-- Prefer the simplest explanation consistent with the observations.
-- Test hypotheses with targeted, reversible checks.
-- Change one relevant variable at a time where practical.
-- Reject hypotheses that fail to explain the evidence.
-- Do not invent certainty when evidence is incomplete.
+## Decision Rules
+- **If** Only one hypothesis is being considered -> **Then** Force 2-3 competing hypotheses and list evidence that would falsify each before concluding.
+- **If** Analysis stops at 'human error' or 'bad config' -> **Then** Apply 5-Whys—ask why the system lacked validation, hooks, or rollback to stop that error causing harm.
+- **If** Incident is still active and harming users -> **Then** Stabilize blast radius FIRST (rollback/kill-switch), preserve logs/evidence, THEN run full RCA.
+- **If** Root cause is confirmed in one spot -> **Then** Sweep sibling modules/endpoints/scripts for the exact same failure pattern.
 
-## 5. Identify the Correct Fix
-- Address the verified underlying cause, not merely its visible symptom.
-- Prefer the smallest change that resolves the cause.
-- Preserve working code, user modifications, interfaces, and architecture.
-- Avoid broad rewrites for localized problems.
-- Do not suppress errors, weaken tests, or disable safeguards.
-- Request approval before destructive or irreversible remediation.
+## Workflow
+1. 1. Preserve Evidence & Timeline: Exact timestamps, logs, deploys, metrics, and blast radius.
+2. 2. Separate Symptom -> Proximate Trigger -> Underlying Root Cause (5-Whys).
+3. 3. Test Competing Hypotheses: Prove causal chain with primary evidence and rule out alternatives.
+4. 4. Plan 3-Layer Fixes: Containment + permanent root fix + automated guardrail (test/hook/monitor).
+5. 5. Blameless Report: Output factual timeline, proven cause, sibling audit, and owned preventions.
 
-## Anti-Patterns & Common Mistakes
-- Blaming individuals instead of fixing missing guardrails.
-- Stopping at the first symptom ('restarted pod, closed').
+## Output Contract
+- **rca_report:**
+  - Impact & Blast Radius
+  - UTC Timeline
+  - Proximate vs Root Cause (Evidence)
+  - Ruled-Out Hypotheses
+  - Fix + Automated Guardrail + Sibling Audit
+
+## Failure Recovery
+- **Failure:** Logs lack proof for definitive root cause -> **Recovery:** Separate Proven vs Inferred clearly, add safe targeted logging, and mark cause provisional until confirmed.
+
+## Anti-Patterns
+- Stopping at surface symptom ('OOM crash') without asking why memory grew unbounded.
+- Blaming a person instead of fixing missing guardrails.
+- Writing vague follow-ups ('be careful') instead of concrete automated checks.
 
 ## Worked Example
-5-Whys: Job failed -> OOM -> loaded full CSV -> no stream limit -> missing batch test; Fix: streaming + memory alert.
+- **scenario:** Recurring silent JSON truncation when Web AI fetched large skill bundles.
+- **rca:** Symptom: missed QA checklists -> Proximate: 40KB bundle clipped mid-fetch -> Root: no hard byte cap in builder -> Guardrail: fail-closed MAX_BUNDLE_BYTES=23000 in sync_json_skills.py.
 
-## 6. Verify Causality
-- Confirm the proposed cause explains the original failure.
-- Apply the minimal correction.
-- Re-run the failing test or reproduce the original scenario.
-- Run relevant regression checks.
-- Confirm that the fix does not introduce new failures.
-- Distinguish verified outcomes from assumptions or untested scenarios.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Active security breach or live outage containment -> load `incident-response`
+- If Applying minimal verified code patch once cause is proven -> load `surgical-code-repair`
+- If Adding automated hook/CI prevention -> load `hooks-and-automation`
 
-## 7. Prevent Recurrence
-When useful, recommend proportionate prevention:
-- Regression tests.
-- Input validation and error handling.
-- Monitoring and diagnostic logging without secrets.
-- Configuration or dependency safeguards.
-- Documentation of important operational assumptions.
-
-Do not add unnecessary systems or complexity.
-
-## 8. Final Analysis
-Report:
-1. Observed symptoms.
-2. Evidence collected.
-3. Verified root cause or remaining uncertainty.
-4. Contributing factors.
-5. Minimal corrective change.
-6. Verification results.
-7. Practical prevention measures, if justified.
-
-## Core Rule
-Follow evidence from symptom to cause. Verify the cause before changing code. Fix only what is necessary and preserve what works.
-
-## 9. Symptom, Trigger, and Blast-Radius Check
-
-- **Distinguish Three Layers:** Clearly separate the *symptom* (what broke visually/in logs), the *trigger* (the input/sequence that activated it), and the *root cause* (the flawed invariant or assumption that allowed it).
-- **Regression Proof First:** Capture a failing test or minimal deterministic reproduction before applying the fix whenever feasible.
-- **Blast-Radius Sweep:** After finding the root cause, search for sibling locations sharing the same flawed pattern, helper, or assumption.
-- **Preserve Falsified Hypotheses:** Note ruled-out causes briefly in the report so future engineers do not re-investigate dead ends.
+## Verification Checklist
+- [ ] Timeline and root cause backed by primary evidence (zero speculation).
+- [ ] At least 2 competing hypotheses evaluated honestly.
+- [ ] Proximate trigger separated from systemic root cause.
+- [ ] Automated preventive guardrail and sibling audit included.
 
 ---
 
@@ -372,85 +328,57 @@ Follow evidence from symptom to cause. Verify the cause before changing code. Fi
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Structured Software Development
+# Spec-Driven Disciplined Delivery
 
 ## When to Use
-When running disciplined spec -> plan -> TDD -> verification engineering workflows on complex tasks.
+- Building complete non-trivial features or subsystems where zero requirement drift and high testability matter most.
+- When maximum end-to-end engineering rigor is needed beyond quick hotfixes.
 
-## 1. Understand the Task
-- Restate the requested outcome.
-- Identify acceptance criteria and constraints.
-- Inspect the existing repository before proposing changes.
-- Identify relevant project instructions and existing conventions.
-- Ask only for essential missing information.
+## When Not to Use
+- Trivial 1-file fixes or urgent hotfixes (use claude-code-master-workflow or surgical-code-repair).
 
-## 2. Plan Before Implementation
-- Break complex work into small verifiable tasks.
-- Identify dependencies, risks, and affected components.
-- Define the verification strategy.
-- Prefer incremental delivery over large unverified changes.
+## Purpose
+Unite crisp specs, vertical slices, Red-Green-Refactor TDD, and two-stage review (Spec Compliance + Code Quality) into one airtight delivery loop.
 
-## 3. Inspect Existing Code
-- Read relevant source files and configuration.
-- Understand interfaces and dependency relationships.
-- Check Git status before editing.
-- Preserve unrelated user modifications.
-- Do not assume a repository is clean.
+## Decision Rules
+- **If** Requirements have ambiguity or unstated edge cases -> **Then** Resolve upfront with focused questions BEFORE designing or coding.
+- **If** Implementing any planned slice -> **Then** Follow strict TDD: failing test FIRST (Red) -> minimal passing code (Green) -> clean Refactor.
+- **If** Reviewing a completed slice -> **Then** Run Two-Stage Review: Stage 1 = Spec Compliance (all requirements built, zero unrequested extras); Stage 2 = Code Quality/Security/Perf.
+- **If** Slice grows past one clean reviewable unit -> **Then** Split into smaller vertical checkpoints rather than shipping one unverified mega-diff.
 
-## 4. Implement Carefully
-- Make the smallest complete change.
-- Follow established project conventions.
-- Avoid unnecessary dependencies and abstractions.
-- Keep security, privacy, and compatibility requirements intact.
-- Do not replace working code without evidence and justification.
+## Workflow
+1. 1. Lock Spec & Non-Goals -> 2. Concise Design & Tradeoffs -> 3. Vertical Slice Plan with verify commands.
+2. 4. Execute each slice via strict Red-Green-Refactor TDD.
+3. 5. Run Stage 1 Spec Review, then Stage 2 Code Quality/Security Review.
+4. 6. Run fresh post-edit verification gate and report PASS/FAIL/NOT RUN honestly.
 
-## 5. Debug Systematically
-- Inspect the first meaningful error.
-- Reproduce the failure where practical.
-- Identify the root cause before editing.
-- Apply a targeted correction.
-- Never hide errors by disabling validation or tests.
+## Output Contract
+- **delivery_gates:**
+  - Locked Spec & Non-Goals
+  - Vertical Slice Plan
+  - TDD Red->Green Proof
+  - Two-Stage Review Sign-Off
+  - Final Verification Report
 
-## Anti-Patterns & Common Mistakes
-- Jumping straight to big edits skipping plan/verification.
-- Reporting 'done' before running checks on the final diff.
+## Failure Recovery
+- **Failure:** Stage 1 Spec Review detects missing requirement or scope creep -> **Recovery:** Fix spec mismatch BEFORE Stage 2 polish to prevent wasted rework.
 
-## 6. Verify Continuously
-- Run focused tests after relevant changes.
-- Run regression tests and applicable static checks.
-- Build the affected target.
-- Inspect the final diff.
-- Distinguish local success from remote CI success.
+## Anti-Patterns
+- Jumping into code before locking edge cases and non-goals.
+- Writing production code first and adding hollow afterthought tests.
+- Skipping Spec Compliance check and only reviewing code style.
 
-## 7. Git and Delivery
-- Keep changes organized and reviewable.
-- Never commit or push without authorization.
-- Never include secrets or signing credentials.
-- Do not bypass branch protection or required checks.
-- Report the exact commit or CI state only when verified.
+## Worked Example
+- **scenario:** Offline CSV Note Exporter feature.
+- **pipeline:** Locked RFC-4180 + Bangla UTF-8 + SAF spec -> Slice 1 TDD pure writer -> Slice 2 TDD SAF launcher -> Stage 1 verified zero extra permissions, Stage 2 verified IO streaming OOM safety -> PASS.
 
-## 8. Failure Recovery
-- Stop when evidence indicates an unsafe or destructive operation.
-- Preserve logs and relevant diagnostic evidence without secrets.
-- Fix the actual cause instead of repeatedly retrying unchanged failures.
-- Explain blockers and request approval when necessary.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running Red-Green-Refactor test steps -> load `tdd`
+- If Executing Stage 2 code/security review -> load `code-review`
+- If Final post-edit truth gate -> load `verification`
 
-## 9. User Control
-- Do not make irreversible changes without approval.
-- Do not silently expand task scope.
-- Explain important trade-offs.
-- Keep progress reports concise and factual.
-
-## 10. Completion Criteria
-A task is complete only when its acceptance criteria are met and the required verification has actually succeeded. Clearly identify anything not verified.
-
-## Core Rule
-Understand, plan, inspect, implement, verify, and report. Preserve working code throughout.
-
-## 11. Spec-Driven and Incremental Agentic Delivery
-
-- **Spec -> Acceptance Criteria First:** Before coding from a spec or feature prompt, extract explicit acceptance criteria, edge cases, and non-goals (pair with `14-templates/technical-spec-template`). Call out contradictions or missing constraints before writing code.
-- **Incremental Vertical Delivery:** Implement one small, testable slice at a time instead of generating large unverified batches across many files.
-- **Per-Slice Verification:** Compile/lint/test each slice before starting the next. Keep working tree diffs small enough to inspect line by line.
-- **Checkpoint Discipline:** Summarize completed slices cleanly with verified evidence so progress survives session resets or handoffs.
-- **Spec Sync:** If implementation uncovers a necessary change to the original spec, pause, flag the trade-off, and update the spec/plan rather than diverging silently.
+## Verification Checklist
+- [ ] Spec, edge cases, and non-goals locked before implementation.
+- [ ] Every slice followed Red-Green-Refactor TDD.
+- [ ] Both Stage 1 (Spec) and Stage 2 (Quality/Security) reviews passed.
+- [ ] Fresh post-edit verification backs completion.

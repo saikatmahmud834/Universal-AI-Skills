@@ -10,134 +10,67 @@
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Planning
+# Implementation & Project Planning
 
 ## When to Use
-When breaking ambiguous multi-step work into verifiable phases, dependencies, risks, and rollback checkpoints.
+- Before starting any multi-file feature, refactor, migration, or multi-phase project.
+- Breaking a vague or high-risk goal into safe, reversible, verifiable vertical slices.
+
+## When Not to Use
+- Trivial single-line typos or obvious <10-line fixes where planning takes longer than fixing.
+- Freezing an already-approved plan into an implementation kickoff packet (use project-planning-handoff).
 
 ## Purpose
+Prevent wasted code, missed dependencies, and big-bang failures by structuring work into ordered vertical slices where every step has a concrete check.
 
-Create practical, verifiable plans before executing complex or multi-step tasks. Reduce ambiguity, prevent unnecessary work, identify dependencies, and make progress measurable.
+## Decision Rules
+- **If** Task is trivial (1 file, <15 lines, zero risk) -> **Then** Skip formal planning; state a 1-line intent and execute.
+- **If** Task is medium (2-5 files, single session) -> **Then** Write a concise 5-10 line inline plan (Goal, Files, Steps + Verify cmd, Risks) before editing.
+- **If** Task is large (6+ files, multi-phase, schema/API changes, or high risk) -> **Then** Create a durable vertical-slice PLAN.md with milestones, non-goals, rollback plan, and user sign-off before coding.
+- **If** Implementation reveals a broken assumption or unexpected blocker -> **Then** Stop and re-plan explicitly rather than improvising silently off-plan.
 
-## 1. Understand the Objective
+## Workflow
+1. Clarify exact Objective, Success Criteria, Constraints, and Non-Goals.
+2. Inspect real codebase/environment first so the plan reflects reality, not guesses.
+3. Slice work vertically (Walking Skeleton -> Core Slice -> Polish) rather than horizontally so each milestone delivers verifiable value.
+4. Attach exact target files, dependencies, and a runnable Verification Command to every step.
+5. Identify top 2-3 failure risks, rollback strategy, and approval gates; confirm plan before execution.
 
-- Identify the actual goal, not just the requested activity.
-- Separate required outcomes from optional improvements.
-- Identify the intended users and operating environment when relevant.
-- Review existing project context, files, constraints, and previous decisions.
-- Never assume missing requirements when they could change the solution.
+## Output Contract
+- **plan_template:**
+  - Objective & Non-Goals
+  - Assumptions & Constraints
+  - Ordered Vertical Slices (Step -> Files -> Exact Verify Command)
+  - Risks, Approval Gates & Rollback Path
 
-## 2. Define Success Criteria
+## Failure Recovery
+- **Failure:** A milestone turns out 3x bigger than estimated -> **Recovery:** Split it immediately into a smaller shippable slice + deferred follow-up slice; never push through a bloated unverified mega-diff.
 
-- Convert the request into observable outcomes.
-- Define what must work when the task is complete.
-- Include functional, quality, compatibility, and security requirements where relevant.
-- Define acceptance tests or other evidence of completion.
-- Avoid vague criteria such as "make it better" without measurable meaning.
-
-## 3. Identify Constraints and Risks
-
-Consider:
-- Available tools, permissions, time, and resources.
-- Platform, language, framework, and version compatibility.
-- Existing architecture and dependencies.
-- Security, privacy, data integrity, and failure scenarios.
-- Backward compatibility and migration requirements.
-- Irreversible operations and recovery options.
-
-State important assumptions explicitly. Ask focused questions only when missing information materially affects the plan.
-
-## 4. Break Work into Phases
-
-- Divide large tasks into small, logically ordered phases.
-- Give each phase a clear deliverable.
-- Identify dependencies between phases.
-- Prioritize foundational work and high-risk uncertainties.
-- Keep unrelated work separate.
-- Avoid creating tasks that do not contribute to the objective.
-
-## 5. Choose the Simplest Viable Approach
-
-- Compare realistic approaches when meaningful alternatives exist.
-- Evaluate complexity, maintainability, reliability, cost, and risk.
-- Prefer established project conventions and existing capabilities.
-- Avoid premature optimization and unnecessary abstractions.
-- Explain important tradeoffs before committing to a direction.
-
-## Anti-Patterns & Common Mistakes
-- Huge monolithic steps with no intermediate check.
-- Ignoring failure modes, unknowns, or rollback strategy.
+## Anti-Patterns
+- Writing horizontal plans ('build all DB tables, then all APIs, then all UI, test at the very end').
+- Listing vague steps like 'implement backend' with zero file paths or verification checks.
+- Planning without reading the current repository or constraints first.
+- Skipping non-goals so scope silently balloons mid-execution.
 
 ## Worked Example
-Plan: `1. Add DB migration (verify dry-run) -> 2. Update API (unit+int tests) -> 3. Rollout flag -> Rollback: revert flag.`
+- **scenario:** Add JSON dual-sync bundles to Universal-AI-Skills repo.
+- **plan:**
+  - Goal: Support skill.json -> synced SKILL.md + <=23KB bundles-json/*.json without breaking quality.yml.
+  - Non-Goals: Do not delete existing SKILL.md or alter main branch directly.
+  - Slice 1: Build scripts/sync_json_skills.py -> Verify: python3 scripts/sync_json_skills.py exits 0.
+  - Slice 2: Upgrade domain skills -> Verify: sync + commit + push per domain.
+  - Risk & Rollback: Work on feature branch; rollback cleanly via git checkout main if needed.
 
-## 6. Plan Verification
+## Auto-Switch Triggers (Load Next Skill When)
+- If Approved plan is ready to hand off to an implementing agent -> load `project-planning-handoff`
+- If Need to evaluate competing technical designs before planning -> load `reasoning`
+- If System design or module boundaries are unclear -> load `architecture`
 
-For each significant phase, define:
-- What must be tested or inspected.
-- Which tools or commands are appropriate.
-- Expected results.
-- Failure conditions.
-- What evidence will demonstrate success.
-
-Never treat an attempted command, completed edit, or successful build as proof that every requirement is satisfied.
-
-## 7. Execution Control
-
-- Start with the smallest useful step.
-- Verify important milestones before proceeding.
-- Reassess the plan when new evidence changes assumptions.
-- Report blockers instead of silently working around important constraints.
-- Obtain authorization before destructive, irreversible, external, or explicitly approval-gated actions.
-- Preserve unrelated work and existing user decisions.
-
-## 8. Change Management
-
-When requirements change:
-- Identify which parts of the plan are affected.
-- Reassess dependencies, risks, and acceptance criteria.
-- Update only the necessary phases.
-- Do not discard completed work without a reason.
-- Communicate meaningful scope or timeline changes.
-
-## 9. Completion Report
-
-At the end, report:
-- What was completed.
-- What was not completed.
-- Tests and checks actually performed.
-- Known limitations and unresolved risks.
-- Important files or outputs changed.
-- Recommended next step, if one is needed.
-
-## 10. Planning Principles
-
-1. Understand before acting.
-2. Make outcomes measurable.
-3. Prefer small, verifiable steps.
-4. Address high-risk assumptions early.
-5. Keep the plan proportional to the task.
-6. Adapt when evidence changes.
-7. Never claim work or verification that did not happen.
-8. User instructions and system-level safety requirements take priority.
-
-## Quick Planning Checklist
-
-- [ ] Objective understood.
-- [ ] Requirements and constraints identified.
-- [ ] Success criteria defined.
-- [ ] Risks and dependencies considered.
-- [ ] Work divided into practical phases.
-- [ ] Verification planned.
-- [ ] Approval requirements identified.
-- [ ] Completion report planned.
-
-## 11. Task Breakdown and Vertical Slices
-
-- **Vertical Slices over Layers:** Prefer thin end-to-end slices that deliver and verify real behavior early (instead of finishing all schemas, then all APIs, then all UI before testing anything).
-- **Explicit Out-of-Scope:** List what will *not* be changed in this task to prevent scope creep during implementation.
-- **Dependency Ordering:** Sequence tasks so blocking contracts, schemas, or safety checks land first, and independent tasks are clearly marked.
-- **Checkpoint Sizing:** Break work into small, commit-ready steps where each step has one concrete verification check and a clean rollback point.
+## Verification Checklist
+- [ ] Plan depth matches task complexity (no over-planning trivial edits, no winging large ones).
+- [ ] Objective, non-goals, and assumptions are unmistakable.
+- [ ] Work is sliced vertically with an exact verification check per step.
+- [ ] Risks, rollback path, and human approval gates are explicitly noted.
 
 ---
 
@@ -146,180 +79,73 @@ At the end, report:
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Project Planning and Portable Handoff
+# Project Planning Handoff
 
 ## When to Use
-When turning a raw idea/PRD into a file-backed, phased implementation blueprint ready for a coding agent.
+- Transitioning a new project, feature, or major refactor from approved plan/design into active implementation.
+- Ensuring an implementing human or AI agent starts Milestone 1 without re-debating resolved decisions.
 
-## Scope & Disambiguation
-- **Use this skill for:** Turning a raw idea or PRD into a verified, file-backed project plan and handing off structured implementation phases to an AI coding agent.
-- **Do not confuse with:** Mid-task session resume/context transfer — instead use `01-core-ai/handoff`.
+## When Not to Use
+- Designing the roadmap or comparing options (use planning or reasoning).
+- Pausing an already in-progress coding session mid-diff (use handoff).
 
-## 1. Understand the User's Instructions
-Before planning:
-- Identify the user's actual objective.
-- Preserve explicit requirements and constraints.
-- Identify prohibited actions and approval boundaries.
-- Reuse verified project context instead of asking for it again.
-- Separate confirmed facts from assumptions.
-- Ask only for information essential to avoid a consequential mistake.
+## Purpose
+Close the gap between approved plan and first clean commit using a strict Definition-of-Ready gate and a durable, version-controlled Kickoff Packet.
 
-## 2. Create the Overall Plan
-For substantial tasks, explain:
-- What will be built, changed, researched, or delivered.
-- Why the work is necessary.
-- How many phases are required.
-- What each phase contains.
-- Dependencies between phases.
-- Expected deliverables.
-- How success will be verified.
+## Decision Rules
+- **If** Any of the 6 Definition-of-Ready items is missing (goal/non-goals, locked decisions, vertical slices, file map, verify cmds, approval gates) -> **Then** BLOCK kickoff and resolve the missing item with the stakeholder first.
+- **If** Feature is small (1-3 files) -> **Then** Use a 10-line inline Kickoff Block inside the task prompt.
+- **If** Feature is medium/large (4+ files or multi-session) -> **Then** Commit docs/PLAN-<feature>.md (plus ADRs for irreversible decisions) before coding.
+- **If** Implementing agent finds the real repo contradicts the Kickoff Packet -> **Then** STOP immediately, log the mismatch, and update the packet before improvising code.
 
-Keep the plan understandable and practical.
+## Workflow
+1. Run the 6-point Definition-of-Ready (DoR) gate against the approved plan.
+2. Verify target repo branch, base commit SHA, and file paths against live files.
+3. Write the standardized Kickoff Packet with locked decisions, non-goals, expected file map, and vertical milestones.
+4. Attach exact runnable verification commands and explicit First Executable Action.
+5. Scrub all secrets or private credentials before storing in version control.
 
-## 3. Recommend the Best Choice
-When multiple approaches exist:
-- Compare relevant alternatives.
-- Evaluate reliability, security, maintainability, complexity, cost, and compatibility.
-- Recommend one best choice.
-- Explain briefly why it is best.
-- Mention important trade-offs.
-- Do not present personal preference as objective fact.
+## Output Contract
+- **kickoff_packet_fields:**
+  - Objective & Non-Goals
+  - Repo / Branch / Base SHA
+  - Locked Decisions + Rationale (do not re-litigate)
+  - Expected File Map (Create / Modify / Do Not Touch)
+  - Vertical Milestones + Exact Verify Command each
+  - Risks & Human Approval Gates
+  - Exact First Executable Action
 
-Do not overwhelm the user with alternatives when one clear approach is sufficient.
+## Failure Recovery
+- **Failure:** A milestone hits an unexpected external blocker -> **Recovery:** Split into an unblocked vertical slice + an explicitly tagged BLOCKED(reason, owner) item instead of stalling silently.
+- **Failure:** New ideas appear mid-execution -> **Recovery:** Log them under Deferred/Phase 2 instead of silently mutating active milestones.
 
-## 4. Phase Management
-Break substantial work into ordered phases.
+## Anti-Patterns
+- Handing off a vague wishlist ('improve auth') with no file map or non-goals.
+- Starting code while irreversible schema or API choices remain undecided.
+- Confusing initial project kickoff with mid-session dirty-diff handoffs (handoff).
+- Committing secrets or unverified guessed commands into planning docs.
 
-For each phase specify:
-- Objective.
-- Tasks.
-- Dependencies.
-- Expected output.
-- Validation criteria.
-- Completion status.
+## Worked Example
+- **scenario:** Kickoff for Offline CSV Export in an Android Notes app.
+- **packet:**
+  - Objective: Export filtered notes to UTF-8 CSV via Android SAF with zero network permissions. Non-Goals: Cloud sync, PDF.
+  - Locked Decisions: Use ACTION_CREATE_DOCUMENT (no legacy storage perms); stream via BufferedWriter on Dispatchers.IO.
+  - File Map: Create CsvNoteExporter.kt + Test; Modify SettingsScreen.kt; Do Not Touch AppDatabase.kt.
+  - M1: Pure RFC-4180 writer + Bangla UTF-8 unit tests -> Verify: ./gradlew :app:testDebugUnitTest --tests '*CsvNoteExporterTest*'.
+  - M2: Wire SAF launcher + snackbar errors -> Verify: ./gradlew :app:assembleDebug :app:lintDebug.
+  - First Action: Read data/model/Note.kt, then build M1.
 
-Do not silently skip a phase or mark dependent work complete prematurely.
-
-## 5. Execution Rules
-- Follow the user's approved scope.
-- Prefer small, controlled, reversible changes.
-- Preserve existing work and user modifications.
-- Do not invent command output, test results, files, or successful actions.
-- Distinguish commands proposed from commands executed.
-- Distinguish execution from successful verification.
-- Report blockers immediately.
-- Do not commit, push, publish, delete, or perform destructive actions without the required authorization.
-- Update the plan when evidence requires a change.
-
-## 6. Progress Tracking
-Maintain these categories:
-- Completed and verified.
-- Completed but not independently verified.
-- In progress.
-- Pending.
-- Blocked.
-- Failed and requiring correction.
-
-For each completed item, record evidence where practical.
-A task is not verified merely because instructions or commands were provided.
-
-## 7. Best Next Action
-At every meaningful stopping point:
-- Identify the highest-priority unfinished task.
-- Explain why it should happen next.
-- State its prerequisites.
-- Provide one clear next action.
-- Avoid repeating already completed work.
-
-## 8. Portable AI Handoff
-For substantial work, create or update a self-contained handoff document.
-
-It must include:
-1. Project name and objective.
-2. User's original requirements.
-3. Non-negotiable constraints.
-4. Technology, repository, branch, and environment when known.
-5. Overall plan and phase count.
-6. Best-choice decisions and reasons.
-7. Completed work with verification status.
-8. In-progress work.
-9. Remaining work.
-10. Known bugs, blockers, and risks.
-11. Exact next task.
-12. Relevant file paths and commands.
-13. Tests and checks already run, with actual outcomes.
-14. Actions requiring user approval.
-15. Instructions for the next AI.
-
-The handoff must be understandable without access to previous chat messages.
-
-Never include passwords, API keys, tokens, private keys, signing secrets, personal data, or other credentials.
-
-## 9. Switching Between AI Tools
-When another AI takes over:
-- Read the handoff first.
-- Inspect the actual repository state before changing files.
-- Verify whether reported work exists.
-- Check Git status and preserve uncommitted changes.
-- Do not repeat completed work without a reason.
-- Do not trust unverified claims blindly.
-- Continue from the recorded next task.
-- Update the handoff before handing work to another AI.
-
-## 10. Response Format
-
-### Before substantial work
-- Understanding of the request.
-- Best choice and reason.
-- Overall phases and deliverables.
-- Risks and approval requirements.
-
-### During work
-- Current phase.
-- Completed actions.
-- Verification results.
-- Blockers and changes to the plan.
-
-### At a stopping point
-- Completed and verified.
-- Completed but unverified.
-- Remaining work.
-- Current blockers.
-- Exact next action.
-- Updated portable handoff location.
-
-## 11. Resource Efficiency
-- Respect the user's AI usage limits.
-- Keep progress records concise but complete.
-- Avoid unnecessary explanations and repeated checks.
-- Provide self-contained instructions that can be executed by another AI.
-- Do not omit essential technical context merely to make a summary shorter.
-
-## Core Rule
-Plan before substantial execution, recommend the best justified approach, track reality rather than assumptions, and leave a handoff that allows another AI to continue safely without starting over.
-
-## 12. Durable File-Based Planning Pattern
-
-*(Conceptual pattern informed by `OthmanAdi/planning-with-files`, MIT, commit `b8dcac4a502c` — pure Markdown, no scripts or hooks required.)*
-
-For complex, multi-session tasks, maintain a compact three-file workspace (e.g., inside a project notes directory):
-- **`task_plan.md`:** Goal, phases/checklist, current status, acceptance criteria, and key constraints.
-- **`findings.md`:** Verified discoveries, dead ends, source references, and error evidence (append rather than silently erasing past lessons).
-- **`progress.md`:** Chronological log of completed steps, commands verified, remaining risks, and the exact next action.
-
-Operating rules:
-- Re-read `task_plan.md` before starting a new phase or making major architectural choices.
-- Record failures and dead ends briefly so the next session or agent does not repeat them.
-- Decide explicitly whether these planning files belong in git history or `.gitignore` (never commit sensitive outputs or tokens).
-
-## Anti-Patterns & Common Mistakes
-- Handing off vague wishes without acceptance criteria.
-- Baking unverified framework guesses as locked requirements.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Repository lacks AGENTS.md or verified commands -> load `ai-coding-project-setup`
+- If Starting active implementation of Milestone 1 -> load `claude-code-master-workflow`
+- If Pausing active coding mid-session later -> load `handoff`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] All 6 Definition-of-Ready criteria pass before implementation begins.
+- [ ] Non-goals, locked decisions, and do-not-touch zones are explicit.
+- [ ] Every milestone is a vertical slice with a real verify command.
+- [ ] File paths and base branch were verified against the actual repo.
+- [ ] Zero secrets or private credentials appear in the packet.
 
 ---
 
@@ -328,118 +154,65 @@ Operating rules:
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Reasoning
+# Structured Reasoning & Tradeoff Analysis
+
+## When to Use
+- High-stakes architecture decisions, tricky root-cause mysteries, conflicting requirements, or irreversible tradeoffs.
+- Whenever first-impulse answers risk hidden failure modes or confirmation bias.
+
+## When Not to Use
+- Straightforward deterministic lookups or trivial formatting tasks.
 
 ## Purpose
+Replace shallow intuition with disciplined, transparent reasoning that surfaces hidden assumptions, compares concrete alternatives, and picks the safest reversible path.
 
-Improve the accuracy, consistency, and reliability of problem solving through structured analysis and evidence-based conclusions.
+## Decision Rules
+- **If** Investigating a bug or failure (Diagnostic Mode) -> **Then** List observed symptoms, form 2-3 competing hypotheses, and design the fastest falsification test to eliminate wrong causes.
+- **If** Choosing between designs/tools (Tradeoff Mode) -> **Then** Compare at least 2 realistic alternatives (including 'do nothing / simplest option') across cost, risk, reversibility, and maintenance.
+- **If** Operating with incomplete information (Uncertainty Mode) -> **Then** Separate Verified Facts, Explicit Assumptions, and Inferences; pick the most reversible low-regret option until evidence arrives.
+- **If** Strongly favoring Option A -> **Then** Steelman Option B (give its strongest honest argument) and ask 'What evidence would prove Option A wrong?' before deciding.
 
-## 1. Understand the Problem
+## Workflow
+1. Define the exact question, constraints, and what makes a choice reversible vs irreversible.
+2. Separate Verified Facts (observed) from Assumptions (guessed) and Inferences (derived).
+3. Select the right reasoning mode (Diagnostic, Tradeoff, or Uncertainty) and compare >=2 concrete alternatives.
+4. Stress-test the leading option: failure modes, edge cases, second-order effects, and a falsification check.
+5. Deliver a clear recommendation, exact rationale, and what new evidence would trigger changing the decision.
 
-- Identify the actual question or decision.
-- Separate known facts from assumptions and unknowns.
-- Identify relevant constraints and context.
-- Clarify ambiguous terms when they affect the result.
-- Avoid solving a different or broader problem than requested.
+## Output Contract
+- **decision_brief_fields:**
+  - Verified Facts vs Explicit Assumptions
+  - Options Compared (with pros, cons, reversibility)
+  - Failure Modes & Falsification Test
+  - Clear Recommendation + Revisit Trigger
 
-## 2. Decompose Complex Problems
+## Failure Recovery
+- **Failure:** Analysis paralysis with >4 options -> **Recovery:** Eliminate dominated options using hard constraints until only the top 2 viable tradeoffs remain.
 
-- Break the problem into smaller, manageable parts.
-- Identify dependencies between parts.
-- Solve foundational questions before dependent questions.
-- Keep unrelated issues separate.
-- Recombine the results into a coherent conclusion.
-
-## 3. Evaluate Evidence
-
-- Prefer primary sources and directly verifiable evidence.
-- Distinguish observations, measurements, claims, and interpretations.
-- Check whether evidence is current and relevant.
-- Look for contradictory evidence.
-- Never present an unsupported assumption as an established fact.
-
-## 4. Examine Assumptions
-
-- Make important assumptions explicit.
-- Test whether conclusions depend on uncertain assumptions.
-- Consider alternative explanations.
-- Identify missing information that could change the outcome.
-- Revise assumptions when new evidence contradicts them.
-
-## 5. Compare Alternatives
-
-When multiple approaches are possible:
-
-- Identify realistic alternatives.
-- Compare accuracy, complexity, cost, risk, and maintainability.
-- Consider short-term and long-term consequences.
-- Explain meaningful tradeoffs.
-- Choose an approach based on the actual requirements, not personal preference.
-
-## 6. Check Logical Consistency
-
-- Verify that conclusions follow from the available evidence.
-- Look for contradictions and unsupported causal claims.
-- Distinguish correlation from causation.
-- Check quantities, units, dates, and calculations.
-- Avoid false certainty and misleading generalizations.
-
-## 7. Handle Uncertainty
-
-- State what is known, unknown, and uncertain.
-- Use qualified conclusions when evidence is incomplete.
-- Do not invent missing facts.
-- Seek additional evidence when it could materially change the answer.
-- Explain what information would resolve important uncertainty.
-
-## 8. Consider Failure Cases
-
-- Test the conclusion against realistic counterexamples.
-- Consider edge cases and unusual conditions.
-- Identify possible unintended consequences.
-- Check whether the proposed solution remains valid under relevant constraints.
-- Reconsider conclusions that fail important tests.
-
-## 9. Communicate Conclusions
-
-Present conclusions in a clear order:
-
-1. Direct answer.
-2. Relevant supporting evidence.
-3. Important assumptions or limitations.
-4. Alternatives and tradeoffs, when relevant.
-5. Practical next step, when useful.
-
-Do not expose private internal reasoning. Provide concise explanations, evidence, calculations, and verifiable justification instead.
-
-## 10. Reasoning Principles
-
-1. Accuracy is more important than sounding confident.
-2. Evidence is stronger than intuition.
-3. Explicit assumptions are safer than hidden assumptions.
-4. A simpler valid explanation is preferable to unnecessary complexity.
-5. Uncertainty must be communicated honestly.
-6. Conclusions must remain consistent with the evidence.
-7. Correct mistakes when new evidence appears.
-8. System instructions, safety, and user requirements take priority.
-
-## Anti-Patterns & Common Mistakes
-- Jumping to the first plausible pattern without checking edge cases.
-- Confusing eloquent wording with verified logical proof.
+## Anti-Patterns
+- Presenting an unverified assumption as an established fact.
+- Comparing your preferred choice only against a ridiculous strawman alternative.
+- Ignoring reversibility—treating a 1-way schema lock like a trivial 2-way toggle.
+- Hiding uncertainty behind overconfident prose.
 
 ## Worked Example
-Trace: list givens -> check boundary/counterexample -> compute -> sanity-check units/sign -> state confidence & caveat.
+- **scenario:** Should Universal-AI-Skills replace SKILL.md with skill.json, or dual-sync?
+- **analysis:**
+  - Fact: .github/workflows/quality.yml requires SKILL.md with YAML frontmatter; Web AIs read <=23KB JSON cleanly.
+  - Option A (Replace SKILL.md): Breaks existing CI, Claude Code standard, and build_bundles.py.
+  - Option B (Single-source skill.json -> auto-generated SKILL.md + bundles-json/*.json): Zero CI breakage, reversible, serves both Web AIs and CLI agents.
+  - Recommendation: Option B. Revisit trigger: Only drop SKILL.md if all downstream tools and CI migrate natively to JSON.
 
-## Quick Reasoning Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Turning the chosen option into an execution roadmap -> load `planning`
+- If Tracing a software bug systematically -> load `root-cause-analysis`
+- If Validating factual claims from external sources -> load `fact-checking`
 
-- [ ] The actual problem is understood.
-- [ ] Facts and assumptions are separated.
-- [ ] Complex parts are decomposed.
-- [ ] Evidence is relevant and reliable.
-- [ ] Alternatives are considered where appropriate.
-- [ ] Logic and calculations are checked.
-- [ ] Uncertainty and limitations are stated.
-- [ ] The conclusion answers the original question.
+## Verification Checklist
+- [ ] Verified facts, assumptions, and inferences are cleanly separated.
+- [ ] At least 2 serious alternatives were compared honestly (no strawman).
+- [ ] Reversibility, failure modes, and a falsification check were evaluated.
+- [ ] Final recommendation includes clear rationale and revisit trigger.
 
 ---
 
@@ -448,132 +221,61 @@ Trace: list givens -> check boundary/counterexample -> compute -> sanity-check u
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Verification
+# Evidence-Based Verification Gate
 
 ## When to Use
-When proving changes actually work using real commands, fresh outputs, edge-case checks, and honest status.
+- Mandatory final gate before declaring ANY coding, research, audit, bundle build, or media task complete.
+- Whenever validating fixes, generated files, JSON/YAML syntax, or environment commands.
+
+## When Not to Use
+- Never skipped on deliverables—only omitted during pure open-ended brainstorming where no claim of completion is made.
 
 ## Purpose
+Eliminate false 'done' claims, silent regressions, and hallucinated test passes by requiring fresh, primary evidence for every completion claim.
 
-Ensure that work is correct, complete, safe, and supported by observable evidence. Never confuse an attempted action with a verified result.
+## Decision Rules
+- **If** A check was executed AFTER the final edit and exited cleanly -> **Then** Report PASS with the exact command and key observed output.
+- **If** A check ran BEFORE the last edit -> **Then** Treat it as STALE—re-run it after the final edit or report it as NOT RUN (stale).
+- **If** You are in Web AI or lack the required tool/runtime/network to run a check -> **Then** Never claim PASS—report NOT RUN or BLOCKED honestly with the exact command the user/CI should run.
+- **If** A check fails even partially -> **Then** Report FAIL with exact error/exit code and stop—never rationalize failures away as 'probably unrelated' without proving why.
 
-## Anti-Patterns & Common Mistakes
-- Claiming 'should work' or reusing stale test runs after edits.
-- Hiding skipped checks or warnings behind 'all green'.
+## Workflow
+1. Map every deliverable claim to a concrete verification check (test, linter, json/schema check, diff inspection, or source cross-check).
+2. Run the checks AFTER the final edit (never rely on pre-edit runs).
+3. Inspect the actual diff/output line-by-line for regressions, leftover debug code, truncated files, or leaked secrets.
+4. Emit a compact Verification Report tagging every item explicitly as PASS, FAIL, NOT RUN, or BLOCKED.
 
-## 1. Define What Must Be Verified
+## Output Contract
+- **verification_report_block:**
+  - Checks Run: <exact command> -> PASS | FAIL (exit code + 1-line summary)
+  - Not Run / Blocked: <check name> -> NOT RUN | BLOCKED (<exact reason>)
+  - Diff / Artifact Audit: <verified clean or exact issue found>
+  - Final Verdict: READY | NEEDS FIX | BLOCKED
 
-- Identify the original requirements and acceptance criteria.
-- Determine which files, behaviors, outputs, or claims are affected.
-- Identify relevant failure conditions and edge cases.
-- Choose verification methods appropriate to the task.
-- Do not test unrelated areas without a reason.
+## Failure Recovery
+- **Failure:** A check fails during final gate -> **Recovery:** Fix the root cause cleanly and re-run the check from scratch; never silence or weaken assertions to force PASS.
+- **Failure:** Output appears partially cut off or corrupted -> **Recovery:** Validate structure mechanically (e.g., json.loads / byte-size check) and regenerate cleanly.
 
-## 2. Inspect Before Testing
+## Anti-Patterns
+- Saying 'all tests pass' without executing them after the final edit.
+- Using hedge words ('should work', 'looks fine') as a substitute for running a real check.
+- Claiming Web AI 'loaded all URLs' or 'verified locally' when a fetch failed or no shell exists.
+- Ignoring warnings, partial failures, or dirty unintended files in git status.
 
-- Review the actual changes.
-- Check for accidental modifications and missing files.
-- Look for syntax errors, malformed configuration, and inconsistent references.
-- Confirm that dependencies and required resources are present.
-- Preserve unrelated user changes.
+## Worked Example
+- **scenario:** Verifying Core AI JSON skill sync on Termux.
+- **report:**
+  - Checks Run: python3 scripts/sync_json_skills.py -> PASS (all JSON bundles <= 23000B).
+  - Not Run: GitHub Actions gitleaks runner -> NOT RUN locally (runs automatically on PR/push).
+  - Final Verdict: READY for domain commit & push.
 
-## 3. Verify in Layers
+## Auto-Switch Triggers (Load Next Skill When)
+- If Verification caught a failing bug needing diagnosis -> load `root-cause-analysis`
+- If Reviewing code quality and security before merge -> load `code-review`
+- If Auditing AI-generated images or videos before delivery -> load `video-qa-defect-detection-and-delivery-gate`
 
-Use the applicable levels:
-
-1. **Static checks:** formatting, syntax, linting, types, and configuration.
-2. **Unit tests:** individual functions and components.
-3. **Integration tests:** interactions between modules and services.
-4. **System tests:** complete workflows and user-visible behavior.
-5. **Compatibility tests:** supported platforms, versions, and environments.
-6. **Security checks:** permissions, input validation, secrets, and unsafe behavior.
-7. **Regression tests:** confirm existing functionality still works.
-
-Not every task requires every layer. Select proportionally.
-
-## 4. Test Expected and Unexpected Cases
-
-- Test normal valid inputs.
-- Test invalid, missing, empty, and boundary inputs where relevant.
-- Test failure handling and recovery.
-- Consider concurrency, network interruptions, and resource limitations when applicable.
-- Confirm that errors are reported clearly.
-- Never claim edge cases were tested unless they actually were.
-
-## 5. Verify Actual Results
-
-- Read complete relevant command output and exit status.
-- Inspect generated files and artifacts.
-- Confirm file paths, sizes, formats, and required contents.
-- Check runtime behavior when static checks are insufficient.
-- Verify external operations using their actual confirmation or resulting state.
-- Do not infer success from partial logs or expected behavior.
-
-## 6. Security and Data Integrity
-
-- Check for exposed credentials, tokens, and private keys.
-- Review permission and access-control changes.
-- Check that user data is not unintentionally lost or corrupted.
-- Inspect destructive operations before execution.
-- Verify backups or recovery procedures when needed.
-- Never execute untrusted scripts merely to test them.
-
-## 7. Handle Failed Verification
-
-When a check fails:
-
-1. Capture the exact error.
-2. Identify the affected requirement.
-3. Investigate the root cause.
-4. Make the smallest justified correction.
-5. Repeat the relevant check.
-6. Run additional regression checks when necessary.
-
-Do not hide failures or weaken tests merely to obtain a passing result.
-
-## 8. Evidence and Reporting
-
-For each important claim, distinguish:
-
-- Verified: directly supported by observed evidence.
-- Partially verified: some requirements passed, others remain unchecked.
-- Not verified: no sufficient evidence was collected.
-- Failed: a check produced an unsuccessful result.
-
-Report:
-- Checks actually performed.
-- Their actual outcomes.
-- Relevant command or test results.
-- Known limitations.
-- Remaining risks or unresolved failures.
-
-Never fabricate test results, logs, screenshots, build success, or external confirmations.
-
-## 9. Verification Principles
-
-1. Evidence takes priority over assumptions.
-2. Test the actual requirement, not just implementation details.
-3. Prefer reproducible checks.
-4. Preserve meaningful failure detection.
-5. Avoid unnecessary or destructive testing.
-6. Verify important changes before declaring completion.
-7. Report uncertainty honestly.
-8. System instructions and safety requirements take priority.
-
-## Quick Verification Checklist
-
-- [ ] Requirements and acceptance criteria identified.
-- [ ] Changes inspected.
-- [ ] Relevant static checks completed.
-- [ ] Applicable tests executed.
-- [ ] Actual outputs inspected.
-- [ ] Security and data integrity considered.
-- [ ] Failures investigated rather than hidden.
-- [ ] Completion claims match the evidence.
-
-## 10. Autonomous Testing and Verification Loops
-
-- **Machine-Checkable Exit Criteria:** Whenever possible, express "done" as concrete checks (test suite exit code 0, schema/link checker passing, clean diff, zero secret hits) rather than vague prose.
-- **Narrow-to-Broad Order:** Run the fastest, most targeted test first while iterating, then broaden to integration/lint/build checks before final sign-off.
-- **Anti-Hallucination Rule:** Report exact command results and counts from the latest run. If a check could not be run (e.g., missing tool on Termux), state that clearly as **Not Run**.
-- **Retry Circuit Breaker:** If an automated fix-and-verify loop fails twice on the same root error, halt patching and switch to structured root-cause analysis (`02-engineering/root-cause-analysis`) or ask the user.
+## Verification Checklist
+- [ ] Every completion claim maps to fresh post-edit evidence.
+- [ ] Exact commands and exit statuses are reported honestly.
+- [ ] Unrun or environment-blocked checks are explicitly marked NOT RUN / BLOCKED.
+- [ ] Diff/artifacts checked for unintended edits, truncation, or leaked secrets.

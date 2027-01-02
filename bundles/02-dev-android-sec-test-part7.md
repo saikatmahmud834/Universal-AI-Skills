@@ -1,153 +1,7 @@
 # Universal-AI-Skills Bundle: Engineering, Android, Security & Testing (Part 7/8)
 
-> Auto-generated copyright-safe bundle. Contains 7 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 5 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
-
----
-
-## Skill: `04-security/taint-analysis-code-audit/SKILL.md`
-- **License:** `Apache-2.0`
-- **Attribution:** Conceptual adaptation for read-only taint-analysis code review (inspired by BitterSecurity/Decepticon, Apache-2.0)
-- **Source:** https://github.com/BitterSecurity/Decepticon
-
-# Taint Analysis Code Audit
-
-## When to Use
-When auditing source code (backend, Android/Kotlin, CLI, or AI apps) to verify whether untrusted data can reach sensitive operations without effective validation or authorization.
-
-## 1. Enumerate Untrusted Sources
-- List external entry points: HTTP params/headers/bodies, deep links, Intent extras, ContentResolver/SAF URIs, IPC boundaries, webhooks, and LLM user prompts.
-- Mark third-party API responses and persisted user-generated fields as untrusted when reused in privileged contexts.
-
-## 2. Trace Data Propagation
-- Follow assignments, wrapper helpers, DTO mappers, serialization, background workers, and local caches.
-- Note transformations that preserve risk (string formatting, partial filtering, lossy decoding).
-
-## 3. Inspect Sensitive Sinks
-- Review database queries, filesystem path joins, outbound HTTP clients, dynamic code/shell execution, crypto routines, WebView/HTML renderers, and privilege-bearing state changes.
-
-## 4. Verify Boundary Controls
-- Confirm allowlists, parameterized bindings, canonical path checks, authz enforcement, or context-aware encoding execute on *every* code branch reaching the sink.
-- Check fail-closed behavior when validation errors or returns null/empty.
-
-## 5. Eliminate False Positives
-- Discard or downgrade findings when input is strictly constant, unreachable, gated by an unbypassable upstream check, or lacks realistic impact in context.
-- Separate real control gaps from stylistic warnings.
-
-## 6. Calibrate Severity
-- Classify findings at a high level (Critical / High / Medium / Low / Informational) based on exposure, required privileges, and confidentiality/integrity/availability impact.
-
-## Anti-Patterns & Common Mistakes
-- Flagging every sink keyword via regex without tracing whether untrusted data actually reaches it.
-- Treating regex blocklists or client-side checks as sufficient sanitization.
-- Reporting theoretical issues without checking authorization and deployment context.
-
-## Worked Example
-During an Android review, trace `intent.getStringExtra("name")` → helper `buildTarget(baseDir, name)` → file write sink. If `buildTarget` lacks canonical root-directory verification, report a Path Boundary flaw with exact `file:line`, and fix it using filename sanitization plus `canonicalPath.startsWith(baseDir.canonicalPath)`.
-
-## Core Rule
-Trace source to sink across every branch, verify real boundary controls, eliminate false positives, and recommend minimal root-cause fixes.
-
----
-
-## Skill: `04-security/threat-modeling/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Threat Modeling
-
-## When to Use
-When mapping trust boundaries, assets, attacker paths (STRIDE), abuse cases, and mitigations before coding.
-
-## 1. Define the System
-- Identify system boundaries and major components.
-- Map users, services, external systems, and data flows.
-- Identify deployment and execution environments.
-- Record assumptions and exclusions.
-
-## 2. Identify Assets
-Consider:
-- Credentials and cryptographic keys.
-- Personal and confidential data.
-- User accounts and authorization state.
-- Source code and build pipelines.
-- Release artifacts.
-- Critical business operations.
-
-## 3. Identify Trust Boundaries
-- Locate transitions between trusted and untrusted components.
-- Identify external inputs and outputs.
-- Examine client-server boundaries.
-- Review privileged operations and administrative interfaces.
-- Identify where data changes trust level.
-
-## 4. Identify Threat Actors and Capabilities
-Consider realistic capabilities and access:
-- Unauthenticated external users.
-- Authenticated but malicious users.
-- Compromised dependencies or services.
-- Malicious insiders.
-- Compromised automation credentials.
-
-Avoid speculative assumptions about specific individuals.
-
-## 5. Analyze Threats
-Use suitable frameworks such as STRIDE:
-- Spoofing.
-- Tampering.
-- Repudiation.
-- Information disclosure.
-- Denial of service.
-- Elevation of privilege.
-
-Also consider abuse cases and business-specific threats.
-
-## 6. Evaluate Risk
-Assess:
-- Likelihood.
-- Impact.
-- Exploit prerequisites.
-- Exposure.
-- Existing mitigations.
-- Potential consequences to users and systems.
-
-Explain uncertainty instead of inventing precise risk values.
-
-## 7. Select Mitigations
-- Apply least privilege.
-- Validate untrusted input.
-- Enforce authorization at trusted boundaries.
-- Protect secrets and sensitive data.
-- Add monitoring and safe failure behavior.
-- Prefer established security mechanisms.
-
-## 8. Validate Mitigations
-- Create tests for important threats.
-- Review whether controls actually enforce the intended boundary.
-- Test failure and abuse scenarios safely.
-- Reassess residual risk.
-
-## 9. Maintain the Model
-Update the threat model when architecture, dependencies, permissions, data flows, or deployment environments change.
-
-## 10. Final Report
-Document system scope, assets, trust boundaries, threats, mitigations, residual risks, and validation evidence.
-
-## Core Rule
-Model realistic threats around valuable assets and trust boundaries, then verify that mitigations actually work.
-
-## Anti-Patterns & Common Mistakes
-- Drawing pretty diagrams with no trust boundaries or abuse cases.
-- Treating threat modeling as a post-launch paperwork checkbox.
-
-## Worked Example
-Boundary: Mobile client -> Public API (untrusted). Threat: token theft/IDOR -> Control: short TTL JWT + server ownership check.
-
-## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
 
 ---
 
@@ -156,40 +10,57 @@ Boundary: Mobile client -> Public API (untrusted). Threat: token theft/IDOR -> C
 - **Attribution:** Conceptual adaptation for defensive vulnerability checklist reviews (inspired by BitterSecurity/Decepticon, Apache-2.0)
 - **Source:** https://github.com/BitterSecurity/Decepticon
 
-# Vulnerability Class Review Checklist
+# Vulnerability Class Sweep & Sibling Audit
 
 ## When to Use
-When conducting systematic security reviews of pull requests, new features, APIs, mobile modules, or AI agent integrations.
+- Running a broad defensive security review of a PR, feature, mobile app, or API with zero blind spots.
+- After finding ONE bug, sweeping all sibling endpoints/handlers so the entire class is closed at once.
 
-## 1. Injection (SQL / Command / Markup / Prompt)
-- Check for untrusted strings concatenated into DB queries, shell commands, templates, WebView markup, or privileged LLM instructions.
-- Mitigate with parameterized queries, avoiding shell wrappers, context-aware output encoding, and strict instruction/data separation.
+## When Not to Use
+- Unauthorized external targets (confirm scope via authorized-scope-evidence).
 
-## 2. Broken Access Control & Authentication
-- Check for missing per-resource ownership checks, client-only authorization, overly broad exported interfaces, or stale session tokens.
-- Mitigate with boundary-level authz on every sensitive action, least privilege, session revocation on logout/wipe, and device/MFA gating where needed.
+## Purpose
+Prevent tunnel vision in security reviews by sweeping all 7 parent classes and expanding every confirmed flaw to sibling code paths.
 
-## 3. Resource & Path Boundaries (SSRF / Traversal)
-- Check for unvalidated outbound URLs, unsafe redirects, or raw filenames joined onto storage paths and multipart headers.
-- Mitigate with HTTPS + host allowlists, strict redirect rules, path canonicalization inside a fixed base directory, and CRLF/control-char stripping.
+## Decision Rules
+- **If** Starting a feature or code security review -> **Then** Sweep all 7 classes: (1) Access Control/IDOR, (2) Injection/Traversal/SSRF, (3) Auth/Session, (4) Crypto/Secrets, (5) Config/Headers/Exposure, (6) Business Logic/State/Race, (7) Supply Chain/Deserialization.
+- **If** ONE bug is confirmed in a route (e.g., missing owner check on GET /orders/{id}) -> **Then** IMMEDIATELY sweep EVERY sibling route (PUT/DELETE /orders/{id}, /invoices/{id}, /exports/{id}) for the same gap.
+- **If** Auditing business logic and concurrency -> **Then** Explicitly test negative/zero amounts, skipped workflow steps, coupon/balance TOCTOU races, and mass assignment of privileged fields (`role`, `isAdmin`, `balance`).
+- **If** A class does not apply (e.g., no SQL DB in a static CLI) -> **Then** Mark N/A with 1-line reason instead of padding the report.
 
-## 4. Cryptography & Data Handling
-- Check for unauthenticated encryption, reused nonces/IVs, weak KDF settings, committed secrets, or unsafe deserialization.
-- Mitigate with AEAD (e.g., AES-GCM) using unique nonces, strong salted KDFs, platform keystores, CI secret scanning, and strict schema validation.
+## Workflow
+1. 1. Confirm Scope via authorized-scope-evidence.
+2. 2. Execute the 7-Class Sweep across target code and configs.
+3. 3. Expand Siblings: Grep all sibling handlers/sinks sharing any confirmed anti-pattern.
+4. 4. Prioritize by Exploitability x Blast Radius and attach minimal fixes + regression tests.
 
-## 5. Sensitive Data & Lifecycle Exposure
-- Check for plaintext temp artifacts left on disk, secrets written to logs/analytics, or private scopes leaking into shared views/caches.
-- Mitigate with streaming crypto where feasible, guaranteed cleanup in `finally`/teardown hooks, isolated vault queries, and minimal release logging.
+## Output Contract
+- **class_sweep_report:**
+  - 7-Class Coverage Summary (Class | Checked/N/A | Count)
+  - Confirmed Findings (Severity | Class | file:line | Siblings | Fix)
+  - Regression Tests
 
-## Anti-Patterns & Common Mistakes
-- Relying on a generic checklist without inspecting actual repository trust boundaries and runtime platforms.
-- Fixing one endpoint while leaving sibling helpers with the same insecure pattern.
+## Failure Recovery
+- **Failure:** Scope is too large for full repo sweep in one session -> **Recovery:** Prioritize internet-facing, auth, payment/export, and file-handling modules first; mark unchecked modules explicitly as Not Checked.
+
+## Anti-Patterns
+- Looking only for SQLi/XSS while missing IDOR, mass assignment, or race conditions.
+- Patching one endpoint while leaving 4 sibling routes vulnerable.
+- Skipping business-logic abuse tests (negative amounts, double-spend races).
 
 ## Worked Example
-While reviewing a temporary file-share helper, verify three controls: (1) filename strips `\r\n"` to prevent header injection, (2) returned URL passes `https://` + valid host validation, and (3) temporary decrypted file is deleted inside `finally` and UI teardown.
+- **scenario:** 7-Class sweep of a Wallet Transfer API.
+- **finding:** Class 6 (Business Logic/Race): [CRITICAL] `WalletService.kt:64` reads balance then updates in two non-transactional queries (double-spend TOCTOU); sibling `redeemVoucher()` had same bug. Fix: atomic SQL `UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?` inside transaction.
 
-## Core Rule
-Audit the highest-impact parent vulnerability classes systematically, verify real mitigations in code, and close sister gaps consistently.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Deep Source->Sink taint tracing for Class 2 flaws -> load `taint-analysis-code-audit`
+- If Scoring and prioritizing multi-system remediation backlogs -> load `vulnerability-assessment`
+
+## Verification Checklist
+- [ ] All 7 parent vulnerability classes evaluated or marked N/A with reason.
+- [ ] Every confirmed bug triggered a sibling-endpoint sweep.
+- [ ] Business-logic and concurrency race abuse cases explicitly checked.
+- [ ] Findings cite file:line, severity, minimal fix, and regression check.
 
 ---
 
@@ -198,82 +69,58 @@ Audit the highest-impact parent vulnerability classes systematically, verify rea
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Vulnerability Assessment
+# Risk-Based Vulnerability Assessment & Triage
 
 ## When to Use
-When triaging CVEs/findings by real exploitability, exposure, asset criticality, and remediation priority.
+- Consolidating findings from SAST, SCA/Dependabot, config audits, and manual reviews into one prioritized remediation plan.
+- Deciding which security issues must block release immediately versus scheduled patching.
 
-## 1. Authorization and Scope
-- Assess only systems within the user's authorized scope.
-- Identify assets, environments, and exclusions.
-- Avoid destructive or disruptive testing.
-- Protect personal data and confidential information.
+## When Not to Use
+- Active breach containment (use incident-response) or unauthorized external scanning (confirm scope via authorized-scope-evidence).
 
-## 2. Asset and Attack Surface Review
-- Inventory exposed interfaces and components.
-- Identify dependencies and external services.
-- Review authentication, authorization, storage, and network boundaries.
-- Identify sensitive data and privileged operations.
+## Purpose
+Turn noisy raw vulnerability lists into accurate, reachability-verified risk priorities so engineering fixes the flaws that truly threaten users first.
 
-## 3. Vulnerability Discovery
-- Review source code and configuration.
-- Use appropriate static and dependency scanners.
-- Inspect platform permissions and exposed services.
-- Review relevant security advisories.
-- Record evidence without exposing secrets.
+## Decision Rules
+- **If** A scanner assigns CVSS 9.8 Critical to a library CVE -> **Then** Do NOT blindly panic or ignore—adjust effective priority by ACTUAL context: internet exposure, auth required, code reachability, data sensitivity, and active compensating controls.
+- **If** Multiple tools flag the same underlying root issue in 12 places -> **Then** Deduplicate into ONE parent finding listing all 12 affected locations and ONE systemic fix.
+- **If** Assigning remediation windows -> **Then** P0/Critical (actively exploitable / exposed secret / auth bypass) = Immediate block; P1/High = 7-14 days; P2/Medium = 30 days; P3/Low = next maintenance cycle.
+- **If** An issue cannot be patched immediately (upstream fix pending) -> **Then** Document concrete temporary compensating controls (WAF/rate-limit/feature-disable/network isolation) plus a fixed re-check date.
 
-## 4. Validate Findings
-- Reproduce suspected issues safely where authorized.
-- Distinguish confirmed vulnerabilities from scanner warnings.
-- Identify affected versions and configurations.
-- Determine realistic exploitability and impact.
-- Do not claim a vulnerability is confirmed without sufficient evidence.
+## Workflow
+1. 1. Lock Authorized Scope & Asset Criticality (crown jewels, internet-facing vs internal).
+2. 2. Collect & Deduplicate findings across code, dependencies, configs, and CI.
+3. 3. Verify Reachability & Context: Separate Confirmed Exploitable from Theoretical/Dev-Only/False Positive.
+4. 4. Rank & Assign Ownership: Output risk-scored backlog with minimal fixes, compensating controls, and verification checks.
+5. 5. Track Closure: Require fresh post-fix re-test evidence before closing any Critical/High item.
 
-## 5. Risk Prioritization
-Evaluate:
-- Potential confidentiality impact.
-- Potential integrity impact.
-- Potential availability impact.
-- Exploitability and attack prerequisites.
-- Exposure and affected users.
-- Existing mitigations.
+## Output Contract
+- **risk_register:**
+  - Scope & Asset Criticality
+  - Deduplicated Prioritized Table (ID | Effective Risk | Raw vs Contextual Rationale | Locations | Fix | SLA | Verify Check)
+  - Compensating Controls & Accepted Risks
 
-Use a recognized severity framework such as CVSS when appropriate. Explain contextual adjustments.
+## Failure Recovery
+- **Failure:** Backlog has 100+ legacy low/medium alerts overwhelming the team -> **Recovery:** Freeze new regressions via CI gate first, fix all reachable Critical/High items immediately, and burn down legacy debt by highest-exposure module.
 
-## 6. Remediation
-- Prioritize critical and high-risk verified issues.
-- Apply the smallest effective correction.
-- Preserve unrelated working functionality.
-- Avoid disabling security checks or features to hide findings.
-- Coordinate disruptive changes with the system owner.
-
-## Anti-Patterns & Common Mistakes
-- Panicking over raw CVSS scores while ignoring reachability.
-- Claiming 'fixed' without verifying patched version + repro test.
+## Anti-Patterns
+- Sorting remediation strictly by raw CVSS score without checking exposure or reachability.
+- Handing engineers an undeduplicated 200-row scanner dump with zero fix guidance.
+- Closing vulnerabilities as 'fixed' without verifying a post-patch re-scan or regression test.
 
 ## Worked Example
-Triage: Critical RCE on public endpoint = P0 patch now; low CVE in dev-only unused test helper = P3 tracked upgrade.
+- **scenario:** Triaging 3 pre-release findings on an Android + API project.
+- **triage:** 1. Exposed IDOR on `/api/invoices/{id}` -> Effective [CRITICAL / Release Blocker]. 2. Dev-only linter ReDoS CVE (CVSS 7.5) -> Downgraded to [LOW / Next Sprint] (unreachable in prod). 3. Missing HSTS header -> [MEDIUM / 14d].
 
-## 7. Verification
-- Re-test the original vulnerability.
-- Run relevant regression tests.
-- Confirm the correction does not create new weaknesses.
-- Document remaining exposure and limitations.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Confirming authorization scope and reporting hygiene -> load `authorized-scope-evidence`
+- If Auditing dependency lockfiles and transitive CVEs -> load `dependency-supply-chain`
 
-## 8. Reporting
-For each finding include:
-- Identifier and title.
-- Affected component and version.
-- Severity and rationale.
-- Evidence and impact.
-- Recommended remediation.
-- Verification status.
-- Remaining uncertainty.
-
-Never include working credentials or sensitive personal data in reports.
-
-## Core Rule
-Assess within authorization, validate before classifying, prioritize by evidence, and verify remediation.
+## Verification Checklist
+- [ ] Findings deduplicated and adjusted for real reachability, exposure, and data impact.
+- [ ] Confirmed flaws clearly separated from false positives and dev-only alerts.
+- [ ] Every P0/P1 item has concrete fix, SLA/blocker status, and post-fix verification check.
+- [ ] Any unpatched risk has documented compensating controls and owner.
 
 ---
 
@@ -282,87 +129,58 @@ Assess within authorization, validate before classifying, prioritize by evidence
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# API Testing
+# API Contract, Negative & Reliability Testing
 
 ## When to Use
-When testing REST/GraphQL endpoints for status codes, schemas, authz, edge inputs, and error contracts.
+- Writing or auditing automated HTTP/REST/GraphQL API test suites before shipping backend changes.
+- Verifying response contracts, error envelopes, auth boundaries, and retry/idempotency safety.
 
-## 1. Understand the Contract
-- Inspect API documentation and schemas.
-- Identify methods, paths, parameters, headers, and response formats.
-- Understand authentication and authorization requirements.
-- Identify versioning and compatibility expectations.
+## When Not to Use
+- Pure in-memory single-function logic tests (use unit-testing) or high-concurrency stress tests (use performance-load-testing).
 
-## 2. Positive Testing
-- Verify valid requests.
-- Check response status codes and schemas.
-- Validate returned data and side effects.
-- Confirm expected persistence and state transitions.
+## Purpose
+Catch breaking API contracts, missing authz checks, inconsistent error formats, and duplicate-write bugs automatically without brittle test data.
 
-## 3. Negative Testing
-- Test missing and malformed parameters.
-- Test invalid data types and boundary values.
-- Test unsupported methods and content types.
-- Verify consistent and safe error responses.
-- Ensure internal secrets and stack traces are not exposed.
+## Decision Rules
+- **If** Testing any API endpoint -> **Then** Cover ALL 5 categories: (1) Happy path + schema/type check, (2) Validation errors (400/422 missing/wrong/boundary fields), (3) Auth & AuthZ (no token -> 401, non-owner/wrong role -> 403/404), (4) Missing resource -> 404, (5) Idempotency/duplicate write safety.
+- **If** Testing endpoints with side effects (POST/PUT/PATCH/DELETE) -> **Then** Assert BOTH HTTP response body/headers AND actual persisted DB/state change (and verify invalid writes leave state unchanged).
+- **If** Tests depend on pre-existing shared database rows or execution order -> **Then** Refactor immediately—each API test must seed its own isolated fixture data and clean up or run inside a rolled-back transaction/fresh test DB.
+- **If** Checking error responses -> **Then** Assert consistent machine-readable error envelope AND confirm zero raw SQL errors or stack traces leak to clients.
 
-## 4. Authentication and Authorization
-- Test missing, invalid, expired, and revoked credentials.
-- Verify role and resource ownership restrictions.
-- Test unauthorized access to protected operations.
-- Confirm authorization is enforced by the trusted service.
+## Workflow
+1. 1. Lock Contract Matrix: Enumerate endpoints, HTTP methods, schemas, status codes, auth rules, and pagination/filter params.
+2. 2. Isolate Test Fixtures: Seed deterministic synthetic data per test; mock/stub unstable external third-party APIs at HTTP boundary.
+3. 3. Implement Positive & Negative Suites: Happy path, boundary values, malformed JSON, 401/403/IDOR, 404, 409/idempotency, and pagination edges.
+4. 4. Assert Full Invariants: Verify status, Content-Type, schema fields, side-effect persistence, and zero leaked internals.
+5. 5. Run Independently & Twice: Confirm tests pass in random order and across repeated runs with zero state leakage.
 
-## 5. Security Testing
-- Test input validation and injection defenses.
-- Check rate limiting and abuse controls.
-- Validate redirect and URL handling.
-- Ensure sensitive fields are not leaked.
-- Never use real credentials in test fixtures.
+## Output Contract
+- **api_test_matrix:**
+  - Endpoint | Positive Contract | Validation 400/422 | Auth/IDOR 401/403 | Idempotency/Edge
+  - Exact Runner Command & PASS/FAIL/NOT RUN
 
-## 6. Reliability
-- Test timeouts and unavailable services.
-- Verify retry and idempotency behavior.
-- Test duplicate requests where relevant.
-- Check pagination and large responses.
-- Verify appropriate error handling for partial failures.
+## Failure Recovery
+- **Failure:** API test flakes intermittently when run in parallel -> **Recovery:** Eliminate shared hardcoded emails/IDs/ports—generate unique per-test IDs and isolate DB schemas/transactions.
 
-## 7. Compatibility
-- Validate documented API versions.
-- Check backward compatibility for existing clients.
-- Review schema changes.
-- Verify serialization and date/time formats.
-- Do not silently break established contracts.
-
-## 8. Automation
-- Use repeatable test collections or contract tests.
-- Keep environments and test data isolated.
-- Avoid arbitrary sleeps.
-- Store test credentials securely.
-- Redact tokens and personal information from logs.
-
-## 9. Diagnosis and Repair
-- Locate the failing request-response boundary.
-- Separate server defects, client defects, and environment issues.
-- Fix only the verified cause.
-- Preserve unrelated code and API behavior.
-
-## 10. Reporting
-Record endpoint, scenario, expected response, actual response, evidence, security impact, and verification status.
-
-## Core Rule
-Test API contracts, access boundaries, errors, and compatibility with repeatable requests and evidence.
-
-## Anti-Patterns & Common Mistakes
-- Testing only HTTP 200 happy paths.
-- Skipping negative authz, pagination, and rate-limit cases.
+## Anti-Patterns
+- Asserting only `assert response.status_code == 200` without verifying response schema or DB state.
+- Testing only happy paths while skipping 401, 403/IDOR, malformed payloads, and duplicate retries.
+- Hitting live third-party paid/production APIs inside automated test runs.
+- Chaining tests where Test 2 silently relies on a record created by Test 1.
 
 ## Worked Example
-Assert `POST /orders` without auth -> `401`; with user A token on user B ID -> `403/404`; invalid qty `-1` -> `400` + schema check.
+- **scenario:** API test matrix for POST /api/v1/orders.
+- **cases:** 201 valid order (persisted + exact JSON schema) | 400 negative qty (0 rows written) | 401 missing JWT | 403 using another user's cartId | 200/201 replay with same Idempotency-Key returns original order without double-charging.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening auth/JWT/RBAC logic uncovered during negative tests -> load `authentication-authorization`
+- If Stress-testing API throughput and latency under load -> load `performance-load-testing`
 
 ## Verification Checklist
-- [ ] Scope, inputs, and pass/fail criteria are explicit.
-- [ ] Edge cases and failure paths are verified.
-- [ ] Output/test evidence is reported honestly (never claim unrun checks passed).
+- [ ] Positive schema, validation errors, 401/403/IDOR, 404, and idempotency cases covered.
+- [ ] Tests verify both HTTP response AND persisted state changes.
+- [ ] Error responses contain zero raw stack traces or SQL leaks.
+- [ ] Each test owns isolated fixtures and passes cleanly in any order.
 
 ---
 
@@ -371,77 +189,60 @@ Assert `POST /orders` without auth -> `401`; with user A token on user B ID -> `
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# End-to-End Testing
+# Lean, Flake-Free End-to-End (E2E) Testing
 
 ## When to Use
-When verifying critical user journeys across UI, API, and DB in a browser/device harness.
+- Verifying critical full-stack user journeys (signup/login, core create-edit-export flow, checkout, permissions) across real UI + API + DB.
+- Fixing slow, brittle, flaky Playwright/Cypress/Espresso/Compose E2E suites.
 
-## 1. Objective
-Verify that complete user workflows behave as expected from entry point to final outcome.
+## When Not to Use
+- Testing exhaustive permutations, math edge cases, or error codes (push those down to fast unit-testing and api-testing).
 
-## 2. Define User Journeys
-- Identify critical user workflows.
-- Define expected starting conditions and final states.
-- Include important success and failure paths.
-- Prioritize workflows based on user impact.
+## Purpose
+Catch real cross-layer integration and UI wiring failures on critical user journeys without creating a slow, flaky E2E maintenance nightmare.
 
-## 3. Environment Preparation
-- Use dedicated test environments.
-- Use synthetic accounts and data.
-- Control external dependencies where possible.
-- Avoid production credentials and personal data.
-- Ensure test environments can be reset safely.
+## Decision Rules
+- **If** Deciding what belongs in E2E vs Unit/API tests -> **Then** Keep E2E strictly to the top 5-15 highest-value user journeys (the 'smoke & critical path' tip of the pyramid)—NEVER duplicate 50 input-validation permutations in slow E2E browsers/emulators.
+- **If** Selecting UI elements in E2E tests -> **Then** Use user-visible accessible locators first (role, label, text, contentDescription), then stable explicit `data-testid`/`testTag`—NEVER brittle CSS classes, deep XPaths, or nth-child indexes.
+- **If** Waiting for async UI or network updates -> **Then** Use deterministic condition waits (element visible, network response completed, idling resource)—FORBID hardcoded `sleep(3000)` waits.
+- **If** An E2E test fails in CI -> **Then** Capture screenshot, DOM/accessibility trace, console errors, and network logs automatically on failure so diagnosis takes seconds.
 
-## 4. Test Execution
-- Exercise workflows through realistic interfaces.
-- Verify visible state and persisted outcomes.
-- Validate navigation and transitions.
-- Check loading, empty, error, and success states.
-- Verify permissions and authentication boundaries.
+## Workflow
+1. 1. Pick Critical Journeys Only: Auth, core user value flow, critical write/export, and key error recovery.
+2. 2. Isolate Clean State: Seed fresh synthetic test account/data via API/fixture before each test (skip slow UI login setup when testing downstream flows).
+3. 3. Use Resilient Selectors & Waits: Accessible role/label selectors + explicit condition waits (zero arbitrary sleeps).
+4. 4. Assert Real User Outcomes: Visible confirmation, persisted state after reload, and zero uncaught console/crash errors.
+5. 5. Quarantine & Fix Flakes Immediately: Never leave a flaky E2E test silently eroding CI trust.
 
-## 5. Reliability
-- Avoid arbitrary timing delays.
-- Prefer explicit state and condition waits.
-- Make test setup and cleanup repeatable.
-- Prevent tests from depending on execution order.
-- Handle external service instability explicitly.
+## Output Contract
+- **e2e_suite_spec:**
+  - Critical User Journeys Covered (5-15 max)
+  - Locator & Deterministic Wait Standards
+  - Failure Artifacts Enabled (Trace/Screenshot/Logs)
+  - Exact Runner Command & Status
 
-## 6. Coverage
-Prioritize:
-- Registration and authentication.
-- Critical transactions.
-- Data creation and retrieval.
-- File upload and download.
-- Background processing.
-- Recovery and cancellation.
-- Logout and access revocation.
+## Failure Recovery
+- **Failure:** E2E test passes locally but flakes intermittently in CI -> **Recovery:** Inspect failure trace/screenshot for race between animation/network response and click; replace blind wait with explicit readiness assertion and verify 5 consecutive runs pass.
 
-Use only workflows relevant to the application.
-
-## 7. Failure Diagnosis
-- Identify the first failed user action or assertion.
-- Capture safe diagnostic logs and screenshots where useful.
-- Trace the failure across application and service boundaries.
-- Separate environment failures from product defects.
-
-## 8. Safe Repair
-- Fix only the verified defect.
-- Preserve unrelated working functionality.
-- Do not weaken user-journey assertions to force a pass.
-- Re-run the original scenario after correction.
-
-## Anti-Patterns & Common Mistakes
-- Hard `sleep(5000)` waits causing flaky CI runs.
-- Duplicating 100 unit checks as slow brittle E2E specs.
+## Anti-Patterns
+- Writing 200 slow E2E tests for edge cases that belong in millisecond unit tests (inverted ice-cream cone).
+- Using fragile XPaths (`div > div:nth-child(3) > span`) or hardcoded `sleep(5000)`.
+- Sharing one mutable test user across parallel E2E workers.
+- Ignoring flaky E2E retries instead of fixing the underlying race condition.
 
 ## Worked Example
-Flow: signup -> add item -> mock payment success -> verify order row + confirmation email state; use `data-testid` selectors.
+- **scenario:** Playwright E2E critical journey: Create -> Export -> Reload verification.
+- **flow:** Seed clean user via API -> `page.getByRole('button', { name: 'New Note' }).click()` -> fill title -> click `Save` -> wait for POST 201 + toast visible -> `page.reload()` -> assert note persists.
 
-## 9. Verification Report
-Record test environment, user journey, steps, expected and actual results, evidence, and unresolved limitations.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Pushing exhaustive logic/API checks down into faster layers -> load `api-testing`
+- If Writing Android Compose/Espresso UI tests specifically -> load `android-testing`
 
-## Core Rule
-Validate complete user-visible workflows, not just isolated functions, and report only observed outcomes.
+## Verification Checklist
+- [ ] E2E scope stays focused on high-value critical user journeys (not unit-level permutations).
+- [ ] Zero hardcoded sleep() waits or brittle CSS/XPath selectors exist.
+- [ ] Each test owns isolated state and verifies persisted user-visible outcomes.
+- [ ] Failure traces/screenshots/logs are captured automatically.
 
 ---
 
@@ -450,73 +251,56 @@ Validate complete user-visible workflows, not just isolated functions, and repor
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Integration Testing
+# Boundary & Service Integration Testing
 
 ## When to Use
-When verifying real boundaries across services, repositories, queues, migrations, and DB constraints.
+- Testing repositories against real SQL/SQLite/Room schemas, migrations, transactions, serialization, file I/O, queues, or external HTTP client adapters.
+- Catching seam bugs (SQL syntax, constraint errors, JSON mapping, timeout handling) that unit mocks hide.
 
-## 1. Objective
-Find defects at boundaries between components that isolated unit tests cannot detect.
+## When Not to Use
+- Pure algorithmic logic with no external boundary (use unit-testing) or full browser clicks (use end-to-end-testing).
 
-## 2. Identify Integration Boundaries
-- Map the components involved.
-- Identify databases, APIs, message queues, storage, and platform services.
-- Understand data formats and interface contracts.
-- Identify configuration and environment dependencies.
+## Purpose
+Prove that real components wire together accurately across storage, serialization, network, and transaction boundaries—catching bugs mocks always miss.
 
-## 3. Test Environment
-- Use controlled test infrastructure.
-- Isolate test databases and external resources.
-- Avoid production credentials and user data.
-- Keep test configuration reproducible.
-- Document required services and setup.
+## Decision Rules
+- **If** Testing a DB repository, SQL query, or migration -> **Then** Run against the REAL database engine (in-memory SQLite/Room or ephemeral Testcontainers Postgres)—NEVER mock the DB cursor/ORM and call it an integration test.
+- **If** Testing an outbound third-party HTTP/API client -> **Then** Use a local HTTP mock server (MockWebServer/WireMock/respx) to verify real serialization, headers, 4xx/5xx errors, retries, and timeouts without hitting live internet.
+- **If** Integration test mutates DB or filesystem -> **Then** Isolate every test with a fresh temp dir (`tmp_path`) or rolled-back DB transaction/clean schema so parallel or repeated runs never collide.
+- **If** Integration suite slows down local inner-loop feedback -> **Then** Tag/separate fast unit tests from heavier integration tests so developers run targeted checks fast locally and full integration in CI.
 
-## 4. Integration Scenarios
-Test:
-- Successful communication between components.
-- Invalid and unexpected responses.
-- Timeouts and connection failures.
-- Partial failures and retries.
-- Transaction consistency.
-- Duplicate and out-of-order events where relevant.
+## Workflow
+1. 1. Identify High-Risk Seams: DB queries/constraints/migrations, JSON/YAML serialization, file I/O, auth middleware, queue workers, and outbound HTTP adapters.
+2. 2. Provision Ephemeral Real Dependencies: Real SQLite/Testcontainers DB, temp directories, and local HTTP stub servers.
+3. 3. Test Seam Failures Too: Unique constraint conflicts, rollback on mid-transaction error, corrupt JSON, HTTP 429/500/timeout, and missing files.
+4. 4. Guarantee Teardown Isolation: Every test cleans up state cleanly and passes in any order.
+5. 5. Report Explicitly: Distinguish unit vs integration pass/not-run clearly.
 
-## 5. Data Integrity
-- Verify persisted data and relationships.
-- Check transaction boundaries.
-- Confirm serialization and deserialization.
-- Test migration and schema compatibility.
-- Clean up temporary test data safely.
+## Output Contract
+- **integration_test_plan:**
+  - Seams & Real Engines Verified
+  - Happy + Failure Seam Cases (constraints, rollbacks, timeouts)
+  - Isolation & Teardown Strategy
+  - Runner Command & Status
 
-## 6. External Services
-- Use provider sandboxes or controlled test doubles where practical.
-- Verify request and response contracts.
-- Test rate limits and unavailable services.
-- Avoid uncontrolled calls to production systems.
+## Failure Recovery
+- **Failure:** Docker/Testcontainers is unavailable in constrained environment (e.g., Termux) -> **Recovery:** Run real local SQLite/filesystem/MockWebServer integration tests directly and mark container-dependent DB tests honestly as NOT RUN (CI-only).
 
-## 7. Reliability
-- Test cancellation and resource cleanup.
-- Verify retry behavior is bounded.
-- Check duplicate processing and idempotency.
-- Ensure failures do not silently corrupt data.
-
-## 8. Diagnosis
-- Locate the first broken component boundary.
-- Inspect request, response, and state transitions.
-- Separate configuration failures from application defects.
-- Apply minimal corrections.
-
-## Anti-Patterns & Common Mistakes
-- Mocking the very database/adapter you claim to integrate.
-- Shared mutable test DB state leaking order-dependent flakes.
+## Anti-Patterns
+- Mocking out the exact database or HTTP client whose wiring you claim to be integration-testing.
+- Testing against a shared staging database where concurrent runs corrupt each other.
+- Ignoring transaction rollbacks, unique constraints, and network timeout paths.
 
 ## Worked Example
-Test `OrderRepo.create()` against real temp Postgres/SQLite container verifying unique constraint rollback & transaction atomicity.
+- **scenario:** Integration test for `scripts/sync_json_skills.py`.
+- **test:** Create temp repo in `tmp_path` with valid + oversized (>23KB) `skill.json` -> run script -> assert valid generates parseable YAML frontmatter `SKILL.md` + `bundles-json/` and oversized exits non-zero (fail-closed).
 
-## 9. Verification
-- Run focused integration tests.
-- Run relevant unit and regression tests.
-- Record environment and service versions.
-- Report unavailable external dependencies honestly.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Testing HTTP API routes, status codes, and authz contracts -> load `api-testing`
+- If Testing Room migrations and SQLite schemas on Android -> load `room-database`
 
-## Core Rule
-Verify real component interactions, data integrity, and failure handling in a controlled environment.
+## Verification Checklist
+- [ ] Real boundary engines/parsers (real SQLite/DB, temp FS, local HTTP server) were exercised.
+- [ ] Failure paths (constraints, rollbacks, timeouts, malformed payloads) are tested alongside happy paths.
+- [ ] Every test is fully isolated with deterministic teardown.
+- [ ] Environment-blocked container tests are marked NOT RUN honestly.

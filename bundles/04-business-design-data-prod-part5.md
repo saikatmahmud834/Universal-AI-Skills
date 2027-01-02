@@ -1,352 +1,306 @@
-# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 5/11)
+# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 5/8)
 
-> Auto-generated copyright-safe bundle. Contains 2 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 5 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
 
-## Skill: `11-design/mobile-app-design/SKILL.md`
+## Skill: `12-data-science/experimentation-ab-testing/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Mobile App Design
-
-## Purpose
-
-Design mobile experiences that help people complete tasks comfortably on small, touch-first devices while respecting platform conventions, accessibility, performance, and real-world usage conditions.
+# Controlled Experimentation & A/B Testing
 
 ## When to Use
+- Designing product/UI/pricing/algorithm A/B tests, sizing sample durations, or auditing whether an experiment lift is real.
 
-- Designing a new mobile application.
-- Redesigning mobile navigation or workflows.
-- Creating Android or iOS screens.
-- Planning onboarding, forms, settings, and task flows.
-- Reviewing mobile usability and interaction behavior.
+## When Not to Use
+- Observational analysis where randomization is impossible (use statistics-inference / data-analysis-fundamentals).
 
-## 1. Discovery and Constraints
+## Purpose
+Generate trustworthy causal proof of what actually moves user behavior by preventing peeking bias, sample ratio mismatch (SRM), metric cherry-picking, and underpowered noise.
 
-Identify:
-- Primary users, goals, and top tasks.
-- Supported platforms and minimum OS versions.
-- Phone and tablet requirements.
-- Offline, poor-network, and interrupted-session behavior.
-- Authentication and privacy requirements.
-- Localization, text expansion, and RTL needs.
-- Technical constraints and available native components.
+## Decision Rules
+- **If** Launching ANY A/B test -> **Then** Pre-register BEFORE launch: (1) Falsifiable Hypothesis, (2) Randomization Unit (user/account/cluster), (3) ONE Primary Decision Metric, (4) Guardrail Metrics (crash, latency, churn, complaints), (5) Minimum Detectable Effect (MDE) + Fixed Sample/Duration (>=1-2 full weekly cycles).
+- **If** Checking early Day-2 results and seeing 'p = 0.03! Ship now!' -> **Then** STOP—FORBID fixed-horizon peeking (inflates false positives >25%); wait until pre-registered sample size completes OR use a valid pre-planned sequential testing boundary.
+- **If** Traffic split deviates meaningfully from expected 50/50 (e.g., 52.1% vs 47.9% with chi-square p < 0.001) -> **Then** HALT TRUST immediately—Sample Ratio Mismatch (SRM) proves broken randomization/logging; debug instrumentation BEFORE interpreting lift.
+- **If** Result is statistically significant (p < 0.05) with tiny +0.08% lift below MDE or breaks a guardrail -> **Then** DO NOT ship blindly—weigh practical business value, confidence interval width, novelty decay, and guardrail harm.
 
-Prioritize frequent and critical tasks over secondary features.
+## Workflow
+1. 1. Pre-Register Design Doc (Hypothesis, Unit, Primary + Guardrails, MDE, Power=80%, Alpha=0.05, Full-Week Horizon).
+2. 2. Verify Instrumentation & Run A/A or SRM Sanity Check.
+3. 3. Hold Disciplined Horizon (zero unauthorized peeking or mid-test traffic tweaks).
+4. 4. Analyze Effect Size + 95% CI + Guardrails + Novelty/Multiple-Testing Adjustment.
+5. 5. Issue Honest Ship / Iterate / Rollback Verdict + Archive Learnings.
 
-## 2. Mobile Information Architecture
+## Output Contract
+- **experiment_doc:**
+  - Hypothesis, Randomization Unit & Horizon
+  - Primary Metric + Guardrail Metrics (exact formulas)
+  - Power/MDE Sample Size Plan
+  - SRM Check + Effect Size, 95% CI & Decision Verdict
 
-Organize features around user goals.
+## Failure Recovery
+- **Failure:** Traffic is too low to detect realistic MDE within 4-6 weeks -> **Recovery:** Do NOT run a severely underpowered noisy A/B test—test a bolder change, use a higher-frequency upstream proxy metric, or validate qualitatively first.
 
-- Keep primary navigation limited and understandable.
-- Use platform-appropriate navigation patterns.
-- Make the current location and next action clear.
-- Avoid deep navigation for frequent tasks.
-- Preserve context when users move between screens.
-- Provide predictable back behavior.
-- Design meaningful empty, loading, and error states.
-
-Do not copy a web navigation model onto mobile without evaluating its suitability.
-
-## 3. Screen Layout
-
-Design for variable screen sizes and system insets.
-
-- Respect status bars, navigation areas, cutouts, and safe areas.
-- Use flexible layouts rather than fixed device-specific coordinates.
-- Keep important actions reachable.
-- Avoid placing essential controls in obstructed areas.
-- Support large text and long translated strings.
-- Prevent keyboard overlap with focused fields.
-- Test portrait and landscape when supported.
-
-## 4. Touch and Gesture Interaction
-
-- Make interactive targets comfortably tappable.
-- Provide visible pressed and selected feedback.
-- Do not rely on hover.
-- Avoid gesture-only actions without an obvious alternative.
-- Prevent accidental destructive actions.
-- Use familiar platform gestures consistently.
-- Consider one-handed reach for frequent actions.
-- Preserve adequate spacing between adjacent controls.
-
-## 5. Platform Conventions
-
-Use native platform behavior where it improves predictability.
-
-Consider:
-- Android system navigation and back behavior.
-- iOS navigation and modal conventions.
-- Native text selection and input behavior.
-- Permission prompts and rationale.
-- Share sheets and system pickers.
-- Status and notification behavior.
-- Platform accessibility APIs.
-
-Do not claim identical behavior across platforms when implementation differs.
-
-## 6. Forms and Onboarding
-
-- Ask only for information needed at that moment.
-- Use appropriate keyboards and input types.
-- Label fields persistently.
-- Explain validation errors near the relevant field.
-- Preserve valid input after errors.
-- Show progress for multi-step flows.
-- Allow users to understand and recover from failures.
-- Explain permission requests in context.
-- Avoid requesting permissions before their value is clear.
-
-## 7. Network, Offline, and Lifecycle States
-
-Design for:
-- Slow connections.
-- Offline operation.
-- Retry and cancellation.
-- Background and foreground transitions.
-- Interrupted downloads or uploads.
-- Session expiration.
-- App process recreation.
-- Duplicate submissions.
-
-Communicate whether work is pending, complete, failed, or safely resumable.
-
-## 8. Accessibility
-
-- Support screen readers and semantic labels.
-- Maintain logical focus order.
-- Respect system text scaling.
-- Provide sufficient contrast.
-- Avoid color-only meaning.
-- Support switch and keyboard access where applicable.
-- Respect reduced-motion preferences.
-- Announce important dynamic changes.
-- Test with platform accessibility tools.
-
-## 9. Performance-Aware Design
-
-- Avoid unnecessary animations.
-- Use progressive loading for large content.
-- Provide placeholders that preserve layout.
-- Communicate long-running work.
-- Avoid blocking the entire interface for background tasks.
-- Design graceful behavior for low-memory and low-bandwidth conditions.
-
-## 10. Validation
-
-Test on representative physical devices and screen sizes.
-
-Review:
-1. Primary user journeys.
-2. Navigation and back behavior.
-3. Touch target size and reach.
-4. Keyboard and text input.
-5. Screen reader behavior.
-6. Large text and localization.
-7. Offline and error states.
-8. Rotation and lifecycle changes.
-9. Performance and animation.
-10. Privacy and permission flows.
-
-## Common Failure Modes
-
-Avoid fixed layouts, tiny touch targets, hidden gestures, permission overload, keyboard-obscured forms, unexplained loading, destructive actions without safeguards, and designs tested only on one device.
-
-## Deliverables
-
-Provide user flows, navigation model, screen specifications, interaction states, responsive rules, accessibility notes, and a device test plan.
-
-## Anti-Patterns & Common Mistakes
-- Desktop tables shrunk onto 360px screens.
-- Tiny icon tap targets packed edge-to-edge.
-- Ignoring keyboard overlap, loading, and offline states.
+## Anti-Patterns
+- Peeking daily and stopping the instant p drops under 0.05.
+- Scanning 20 metrics after launch and celebrating the 1 lucky metric that turned green (p-hacking).
+- Ignoring Sample Ratio Mismatch (SRM) or network spillover interference.
+- Declaring 'no difference' from an underpowered test that only had 20% power.
 
 ## Worked Example
-Checkout sheet: sticky primary CTA inside thumb zone + safe-area bottom inset + 48dp touch targets + inline errors.
+- **scenario:** A/B test for 1-click onboarding template.
+- **design:** Unit: new user_id (50/50) | Primary: 7d task-completion rate (baseline 30%, MDE +3pp, 80% power -> ~3,760/arm, min 14 days) | Guardrails: crash rate, Day-7 retention | Checks: SRM chi-square p=0.42 (clean) -> Result: +3.8pp (95% CI [+1.6, +6.0]), guardrails flat -> SHIP.
 
-## Quality Gate
+## Auto-Switch Triggers (Load Next Skill When)
+- If Checking exact statistical tests, multiple-testing corrections, and CIs -> load `statistics-inference`
+- If Monitoring shipped feature impact post-launch -> load `product-management`
 
-A mobile design is ready when core tasks work across supported devices, touch and assistive interactions are understandable, interruptions are handled, and platform conventions are respected.
+## Verification Checklist
+- [ ] Hypothesis, randomization unit, 1 primary metric, guardrails, and MDE/horizon locked pre-launch.
+- [ ] SRM sanity check verified before reading lift.
+- [ ] Zero unauthorized fixed-horizon peeking or post-hoc metric shopping.
+- [ ] Decision weighs effect size, 95% CI, practical impact, and guardrails.
 
 ---
 
-## Skill: `11-design/presentation-design/SKILL.md`
+## Skill: `12-data-science/feature-engineering/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Presentation Design
-
-## Purpose
-
-Turn information into a coherent visual narrative that an audience can understand and remember.
-
-A presentation should support the speaker and audience, not compete with them through excessive text or decoration.
+# Leak-Free Feature Engineering & Pipelines
 
 ## When to Use
+- Designing, selecting, and validating features for tabular, time-series, or ranking ML models.
+- Auditing existing ML pipelines for target leakage or training-serving skew.
 
-- Business and strategy presentations.
-- Product and project proposals.
-- Educational and training decks.
-- Research and data presentations.
-- Investor or stakeholder updates.
-- Conference and keynote slides.
+## When Not to Use
+- Basic raw CSV schema cleanup before modeling (use data-cleaning-wrangling).
 
-## 1. Define the Presentation Brief
+## Purpose
+Lift real out-of-sample model accuracy sustainably through domain-grounded features while strictly preventing subtle data leakage that creates fake offline scores.
 
-Identify:
-- Audience and prior knowledge.
-- Purpose and desired decision.
-- Core message.
-- Presentation duration.
-- Delivery context.
-- Required evidence.
-- Brand and accessibility requirements.
-- Whether slides must stand alone after the meeting.
+## Decision Rules
+- **If** Fitting ANY stateful preprocessor (scaler, imputer, target encoder, PCA, TF-IDF) -> **Then** Fit STRICTLY inside the training fold ONLY (`Pipeline`/`ColumnTransformer`), NEVER on the combined train+val/test set—global fitting causes silent data leakage.
+- **If** Creating temporal, rolling, lag, or user-history features -> **Then** Enforce strict POINT-IN-TIME correctness (`timestamp < prediction_time`, e.g., `.shift(1)` before rolling)—NEVER let future rows or post-outcome columns leak into features.
+- **If** Evaluating a newly engineered feature -> **Then** Prove measurable CV improvement over a clean baseline BEFORE keeping it—prune noisy, redundant, or high-latency features that add complexity without gain.
+- **If** Feature will serve live production predictions -> **Then** Verify exact online availability, null/unseen-category fallback handling, and parity between offline training SQL/Python and online inference logic.
 
-## 2. Build the Narrative
+## Workflow
+1. 1. Lock Prediction Timestamp & Target Definition (what is legally known at inference time?).
+2. 2. Audit Leakage Traps (post-outcome IDs, updated_at timestamps, global aggregates).
+3. 3. Build Domain Features Incrementally (ratios, cyclical time, leak-free lags, out-of-fold target/frequency encoding, missingness indicators).
+4. 4. Encapsulate Inside Reproducible Pipeline handling unseen categories and nulls gracefully.
+5. 5. Ablation Test vs Baseline on proper CV/time split + Prune weak features.
 
-Create a logical story:
-1. Context and audience problem.
-2. Why the issue matters.
-3. Key insight or proposal.
-4. Supporting evidence.
-5. Options or implementation.
-6. Risks and limitations.
-7. Recommendation or conclusion.
-8. Clear next action.
+## Output Contract
+- **feature_spec:**
+  - Prediction-Time & Leakage Audit
+  - Feature Dictionary (Name | Formula | Inference Availability | Missing/Unseen Policy)
+  - CV Ablation Table (Baseline vs +Features)
 
-Adapt the sequence to the purpose. Do not force every presentation into the same formula.
+## Failure Recovery
+- **Failure:** Offline validation score jumps suspiciously to 0.99 AUC overnight -> **Recovery:** STOP and suspect TARGET LEAKAGE immediately—inspect top feature importances for post-event timestamps, status codes, or future aggregates.
 
-## 3. Slide Structure
-
-Give each slide one primary purpose.
-
-Use conclusion-led titles when useful. A title should communicate the slide's takeaway rather than only naming its topic.
-
-Organize content into:
-- Main claim.
-- Supporting evidence.
-- Visual explanation.
-- Source or qualification.
-
-Move detailed explanations into speaker notes or an appendix when the audience does not need them on screen.
-
-## 4. Visual Hierarchy
-
-- Use consistent margins and alignment.
-- Establish a typography scale.
-- Limit font families.
-- Use contrast intentionally.
-- Maintain sufficient whitespace.
-- Highlight only essential information.
-- Keep repeated slide types consistent.
-
-Ensure text remains readable in the actual presentation environment.
-
-## 5. Charts and Data
-
-- Verify all figures and units.
-- Label axes and time periods.
-- Choose chart types suited to the question.
-- Use honest scales.
-- Highlight the relevant comparison.
-- Include source and date.
-- Explain uncertainty and limitations.
-- Avoid decorative 3D effects that obscure values.
-
-Never change a scale or omit data to create a misleading conclusion.
-
-## 6. Diagrams and Visual Explanations
-
-Use diagrams when relationships, processes, systems, or comparisons are easier to understand visually.
-
-- Label relationships.
-- Keep direction and grouping clear.
-- Use consistent symbols.
-- Provide a text explanation for complex diagrams.
-- Avoid unnecessary detail.
-- Distinguish actual process from conceptual illustration.
-
-## 7. Accessibility
-
-- Use readable type sizes.
-- Maintain sufficient contrast.
-- Do not use color as the only distinction.
-- Add meaningful alternative text where supported.
-- Use logical reading order.
-- Avoid excessive animation.
-- Provide captions or transcripts for embedded media.
-- Check slides in grayscale when color distinctions matter.
-
-## 8. Sources and Credibility
-
-- Cite external data and claims.
-- Include source dates.
-- Distinguish fact, estimate, and opinion.
-- Verify quotations and numbers.
-- Disclose important assumptions.
-- Avoid fabricated testimonials or evidence.
-
-Place citations near the relevant claim or in a clearly readable source slide.
-
-## 9. Speaker Support
-
-Where useful, include:
-- Speaker notes.
-- Transitions between sections.
-- Timing guidance.
-- Anticipated questions.
-- Backup slides.
-- Clear definitions for technical terms.
-
-Do not put the entire spoken script on the slide.
-
-## 10. Delivery and Technical Review
-
-Check:
-- Slide dimensions and aspect ratio.
-- Fonts and font substitution.
-- Image resolution.
-- Embedded media.
-- Animation behavior.
-- Exported PDF layout.
-- Links and citations.
-- File size.
-- Compatibility with the delivery environment.
-
-Test the actual exported file, not only the editing view.
-
-## 11. Common Failure Modes
-
-Avoid:
-- Paragraph-heavy slides.
-- Too many competing messages.
-- Tiny charts and labels.
-- Unsupported claims.
-- Inconsistent alignment.
-- Decorative animations.
-- Misleading visualizations.
-- Missing sources.
-- Unreadable contrast.
-- Ending without a clear conclusion or next step.
-
-## Deliverables
-
-Provide a slide outline, narrative structure, visual direction, slide content, data sources, speaker notes when requested, and a tested presentation file.
-
-## Anti-Patterns & Common Mistakes
-- Topic-only titles ('Q3 Data') with zero insight.
-- 12-bullet slides read verbatim like a script.
-- Mixing 4 tiny unreadable charts on one slide.
+## Anti-Patterns
+- Fitting scalers, imputers, or target encoders on the full dataset before train/test split.
+- Using columns updated AFTER the event occurred (e.g., `refund_reason` to predict fraud at checkout).
+- Shipping 300 unpruned collinear features with zero ablation proof.
 
 ## Worked Example
-Action title: 'Support wait fell 42% after auto-routing' + 1 clean bar chart + 2-line takeaway (detail in notes).
+- **scenario:** Preventing leakage in 7-day rolling user spend.
+- **fix:** Leaky: `df.groupby('user')['spend'].rolling(7).mean()` (includes current row's outcome). Safe: sort by timestamp -> `.shift(1).rolling(7, min_periods=1).mean()` -> computed strictly inside time-split pipeline.
 
-## Quality Gate
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running full baseline-to-deployment ML pipeline -> load `machine-learning-workflows`
+- If Designing temporal splits for forecasting models -> load `time-series-forecasting`
 
-A presentation is ready when its narrative is coherent, each slide has a clear purpose, evidence is accurate, visuals are legible, sources are traceable, and the exported file works in the intended environment.
+## Verification Checklist
+- [ ] All scalers/encoders/imputers fit strictly on training folds inside a Pipeline.
+- [ ] Every feature is verified available at exact prediction timestamp (zero leakage).
+- [ ] Unseen categories and missing values handled deterministically.
+- [ ] Kept features proved real out-of-sample CV lift over baseline.
+
+---
+
+## Skill: `12-data-science/machine-learning-workflows/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# End-to-End Disciplined Machine Learning Workflows
+
+## When to Use
+- Planning or building supervised/unsupervised ML models (tabular, NLP, vision, ranking) from business goal to production handoff.
+
+## When Not to Use
+- Simple deterministic rules where ML is unnecessary overhead, or post-deploy drift monitoring alone (use model-evaluation-monitoring).
+
+## Purpose
+Ship reliable, simple, reproducible ML models that beat real heuristics on the metrics that matter instead of chasing fragile leaderboard complexity.
+
+## Decision Rules
+- **If** Starting an ML project -> **Then** Ask FIRST: does a simple deterministic rule/SQL heuristic solve 90% of this? Always build and benchmark a trivial + heuristic baseline BEFORE training complex models.
+- **If** Choosing train/validation/test split -> **Then** Match real deployment structure: Time-ordered split for temporal data, GroupKFold for repeated users/entities (zero user overlap across train/test!), Stratified split for imbalanced classes; lock test set untouched until final evaluation.
+- **If** Selecting model family on tabular data -> **Then** Start with simple interpretable baseline (Logistic/Ridge) -> strong Gradient Boosted Trees (LightGBM/XGBoost/CatBoost) before touching heavy deep neural nets.
+- **If** Iterating after baseline -> **Then** Run ERROR ANALYSIS on the worst validation failures (false positives/negatives by slice) to guide data/feature fixes rather than blind random hyperparameter sweeps.
+
+## Workflow
+1. 1. Frame Problem: Decision action, target label, cost of FP vs FN, latency/compute budget, non-ML baseline.
+2. 2. Lock Leakage-Safe Split (Time/Group/Stratified) & Primary + Slice Metrics.
+3. 3. Ship Simple Working Baseline End-to-End (pinned seeds, versioned data/code).
+4. 4. Iterate via Error Analysis (data quality -> features -> model -> threshold/calibration).
+5. 5. Final Holdout Verification + Model Card (limitations, fairness slices, serving spec, monitoring triggers).
+
+## Output Contract
+- **ml_model_card:**
+  - Problem Framing, FP/FN Cost & Non-ML Baseline
+  - Split Strategy & Leakage Audit
+  - Experiment Ledger (Baseline -> Iterations on Same Split)
+  - Holdout Metrics, Subgroup Slices, Calibration & Deployment Spec
+
+## Failure Recovery
+- **Failure:** Complex tuned model barely beats simple heuristic (+0.3% AUC) at 10x latency/ops cost -> **Recovery:** Ship the simpler interpretable model/heuristic honestly—complexity must pay for its maintenance burden.
+
+## Anti-Patterns
+- Tuning hyperparameters repeatedly on the final test set (test leakage).
+- Randomly splitting time-series or multi-row-per-user data.
+- Evaluating imbalanced 1% fraud detection using raw Accuracy (99% dummy accuracy).
+- Shipping uncalibrated scores or undocumented non-reproducible notebooks.
+
+## Worked Example
+- **scenario:** Churn prediction workflow on 120k SaaS users.
+- **ledger:** Split: temporal cutoff + GroupBy user_id -> Baseline (rule: inactive 14d): PR-AUC 0.41 -> Logistic Regression: 0.56 -> LightGBM + leak-free rolling usage + Platt calibration: 0.72 -> Verified on untouched holdout month + top-decile precision checked.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Engineering leak-free domain features -> load `feature-engineering`
+- If Setting production drift alerts and subgroup monitoring -> load `model-evaluation-monitoring`
+
+## Verification Checklist
+- [ ] Simple baseline benchmarked before complex modeling.
+- [ ] Split matches real deployment (time/group/stratified) with untouched holdout test.
+- [ ] Error analysis and subgroup/imbalance metrics evaluated (not just raw accuracy).
+- [ ] Seeds, code, data snapshot, and preprocessing pipeline are reproducible.
+
+---
+
+## Skill: `12-data-science/model-evaluation-monitoring/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# ML Evaluation, Calibration & Production Monitoring
+
+## When to Use
+- Auditing a trained ML model before release, picking decision thresholds, or setting up production drift, quality, and rollback monitoring.
+
+## When Not to Use
+- Initial feature creation or baseline training (use machine-learning-workflows).
+
+## Purpose
+Prevent silent model decay, subgroup failures, and miscalibrated thresholds in production through rigorous slice audits and actionable drift/rollback gates.
+
+## Decision Rules
+- **If** Choosing evaluation metrics for imbalanced classification or regression -> **Then** Match real FP/FN business cost: Imbalanced classification -> PR-AUC, Precision@K, Recall at fixed FPR, Brier/ECE calibration (NEVER Accuracy alone); Regression -> MAE/RMSE/MAPE + tail p95 error.
+- **If** Global test score looks strong (e.g., 0.88 AUC) -> **Then** Run SLICE & SUBGROUP EVALUATION (by region, device, cohort, rare class, demographic fairness where applicable)—never ship a model whose average hides catastrophic failure on a critical slice.
+- **If** Using predicted probabilities for risk pricing, ranking, or thresholds -> **Then** Audit reliability/calibration curve (ECE/Brier) and optimize decision threshold explicitly on validation cost curve—NEVER assume default `0.5` is optimal.
+- **If** Deploying a model into live production -> **Then** Monitor 4 pillars: (1) Pipeline health (null spikes, schema breaks, latency p95), (2) Input Feature Drift (PSI/KS), (3) Prediction Distribution Drift, (4) Delayed Ground-Truth Outcome Quality—paired with an instant fallback/rollback switch.
+
+## Workflow
+1. 1. Lock Cost-Aligned Offline Metrics + Threshold Operating Point + Calibration Audit.
+2. 2. Run Slice, Edge-Case & Adversarial/OOD Stress Tests.
+3. 3. Deploy Safely (Shadow / Canary rollout comparing live vs baseline).
+4. 4. Wire Automated Alerts (Schema/Null breaks -> Drift -> Ground-Truth decay) with hysteresis to avoid alert fatigue.
+5. 5. Document Retrain & Instant Rollback Runbook.
+
+## Output Contract
+- **eval_monitoring_spec:**
+  - Cost-Aligned Metrics & Chosen Threshold
+  - Subgroup/Slice Audit Table (highlighting worst slice)
+  - Calibration & Stress-Test Results
+  - Production Monitoring Thresholds + Fallback/Rollback Playbook
+
+## Failure Recovery
+- **Failure:** Production feature drift spikes suddenly after an upstream app change -> **Recovery:** Check upstream schema/logging bug FIRST (80% of 'drift' is broken ETL/nulls), switch safely to fallback model/heuristic if quality degrades, then fix pipeline before retraining.
+
+## Anti-Patterns
+- Reporting only global Accuracy on skewed classes.
+- Leaving classification threshold at default 0.5 regardless of asymmetric FP/FN costs.
+- Deploying models with zero null/schema monitoring or no rollback fallback.
+
+## Worked Example
+- **scenario:** Pre-release audit of a loan-default risk model.
+- **audit:** Global ROC-AUC 0.84 hid poor recall (0.31) on thin-file rural applicants + overconfident probabilities (ECE 0.09). Fix: isotonic calibration + slice-specific review threshold + shadow deploy + PSI>0.2 alert with rule-based fallback.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Investigating root cause of production pipeline drift -> load `root-cause-analysis`
+- If Validating online lift of new model vs champion via A/B test -> load `experimentation-ab-testing`
+
+## Verification Checklist
+- [ ] Metrics and threshold align with real FP/FN costs (not raw accuracy/default 0.5).
+- [ ] Worst-slice and subgroup performance audited alongside global averages.
+- [ ] Probability calibration and OOD/null edge cases checked.
+- [ ] Production health, drift, ground-truth alerts, and rollback playbook defined.
+
+---
+
+## Skill: `12-data-science/sql-data-workflows/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Correct, Fast & Maintainable SQL Data Workflows
+
+## When to Use
+- Writing analytical SQL, ETL/dbt transforms, cohort/funnel queries, reporting tables, or debugging slow/inflated SQL aggregations.
+
+## When Not to Use
+- Android Room Kotlin DAO/Migration APIs specifically (use 03-android/room-database).
+
+## Purpose
+Eliminate silent join fan-out (double-counted revenue!), NULL traps, and slow full-table scans by enforcing grain-first modular SQL and EXPLAIN verification.
+
+## Decision Rules
+- **If** Joining two or more tables before aggregating (`SUM`/`COUNT`) -> **Then** Verify the EXACT GRAIN (1:1, N:1, N:M) first and assert `COUNT(*) before join == expected count after join`—aggregate many-side tables inside a CTE BEFORE joining to prevent silent fan-out double-counting!
+- **If** Writing multi-step analytics or transformations -> **Then** Use readable named CTEs (`WITH raw_orders AS (...), order_totals AS (...)`), explicit column lists (NEVER `SELECT *` in production pipelines), and standard `CASE`/window functions (`ROW_NUMBER()`, `LAG()`, `SUM() OVER`).
+- **If** Filtering nullable columns or comparing `NOT IN (SELECT ...)` -> **Then** Remember SQL 3-valued NULL logic: NEVER use `NOT IN` on a nullable subquery (returns 0 rows if any NULL exists!)—use `NOT EXISTS` or `LEFT JOIN ... WHERE right.id IS NULL`.
+- **If** A query runs slow on large tables -> **Then** Inspect `EXPLAIN (ANALYZE)` first, keep predicates sargable (`created_at >= '2026-01-01'` instead of `YEAR(created_at) = 2026`), filter early before joins, and partition/index hot filter keys.
+
+## Workflow
+1. 1. Lock Exact SQL Dialect (Postgres/BigQuery/Snowflake/SQLite/DuckDB) & Output Grain.
+2. 2. Inspect Table Primary Keys, Join Cardinality & Timezone Conventions.
+3. 3. Build Modular CTEs (Filter Early -> Pre-Aggregate Many-Sides -> Join -> Window/Final Projection).
+4. 4. Run Sanity Checks (row-count conservation, NULL/zero-division `NULLIF`, duplicate PK check, total reconciliation).
+5. 5. Check `EXPLAIN` Plan & Document Assumptions.
+
+## Output Contract
+- **sql_deliverable:**
+  - Pinned SQL Dialect & Output Grain
+  - Clean Modular CTE Query (explicit columns, zero fan-out)
+  - Reconciliation / Data-Quality Check Queries
+
+## Failure Recovery
+- **Failure:** Revenue SUM doubles after adding a LEFT JOIN to shipments or coupons -> **Recovery:** Inspect 1:N multiplicity on the joined table (`GROUP BY order_id HAVING COUNT(*) > 1`), pre-aggregate the child table to 1 row per `order_id` inside a CTE, then re-join and confirm totals match.
+
+## Anti-Patterns
+- Joining two 1:N tables directly and summing revenue (silent catastrophic inflation).
+- Using `NOT IN (subquery)` when the subquery can contain NULLs.
+- Wrapping indexed timestamp columns in functions (`DATE(created_at) = ...`) destroying index usage.
+- Using `SELECT *` or unguarded division (`/ total` without `NULLIF(total, 0)`).
+
+## Worked Example
+- **scenario:** Preventing fan-out & division-by-zero in monthly cohort revenue (Postgres).
+- **sql:** WITH item_rev AS (SELECT order_id, SUM(amount) AS rev FROM order_items GROUP BY 1), paid_orders AS (SELECT o.user_id, DATE_TRUNC('month', o.created_at) AS mo, r.rev FROM orders o JOIN item_rev r USING (order_id) WHERE o.status = 'paid') SELECT mo, COUNT(DISTINCT user_id) AS buyers, SUM(rev) / NULLIF(COUNT(DISTINCT user_id), 0) AS arpu FROM paid_orders GROUP BY 1 ORDER BY 1;
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Analyzing cleaned SQL outputs for trends and anomalies -> load `data-analysis-fundamentals`
+- If Optimizing slow DB indexes and server query latency -> load `performance-optimization`
+
+## Verification Checklist
+- [ ] Exact SQL dialect and output row grain stated explicitly.
+- [ ] Join cardinality verified with zero silent fan-out double-counting.
+- [ ] NULL traps (`NOT EXISTS`, `COALESCE`) and zero-division (`NULLIF`) guarded.
+- [ ] Predicates stay sargable; `EXPLAIN` and total reconciliation checked.

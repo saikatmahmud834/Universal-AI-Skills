@@ -41,6 +41,7 @@ BUNDLE_GROUPS: List[Tuple[str, str, List[str]]] = [
         ["10-business", "11-design", "12-data-science", "13-productivity"],
     ),
     ("05-templates", "Templates", ["14-templates"]),
+    ("06-ai-image-video", "AI Image Generation & Cinematic Video Production", ["15-ai-image-video"]),
 ]
 
 # Strictly permissive / clean-room licenses allowed in public bundles

@@ -1,6 +1,6 @@
 # Universal-AI-Skills Bundle: Engineering, Android, Security & Testing (Part 3/8)
 
-> Auto-generated copyright-safe bundle. Contains 5 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
@@ -10,160 +10,60 @@
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Surgical Code Repair & Minimal-Diff Engineering
+# Surgical Minimal-Diff Code Repair
 
 ## When to Use
-When fixing a specific bug with the smallest, safest diff—zero collateral rewrites or unrelated edits.
+- Hotfixes, regressions, or repairs in fragile/legacy/production code where wide refactors carry high risk.
+- When minimal blast radius and clean instant reversibility are top priorities.
+
+## When Not to Use
+- Structural cleanup with no active defect (use refactoring).
+- Greenfield feature architecture (use architecture or superpowers).
 
 ## Purpose
+Repair confirmed bugs cleanly and reversibly with minimal lines changed, zero collateral noise, and proof that neighbors remain unbroken.
 
-Fix the actual cause of a problem with the smallest safe and maintainable change. Minimize unnecessary code modifications, token consumption, execution time, regressions, and disruption to working functionality.
+## Decision Rules
+- **If** Root cause is NOT yet verified with primary evidence -> **Then** STOP—load debugging or root-cause-analysis first.
+- **If** Messy unrelated code sits next to the bug -> **Then** Leave unrelated lines untouched—zero drive-by formatting or renames.
+- **If** Fix touches a shared utility called by multiple modules -> **Then** Audit ALL callers before editing so fixing Caller A never breaks Caller B.
+- **If** Patch exceeds ~40 lines or touches schemas -> **Then** Pause and confirm—it is no longer a simple surgical patch.
 
-## 1. Diagnose Before Editing
+## Workflow
+1. 1. Confirm Exact Fault: Read failing lines, broken invariant, and all direct callers.
+2. 2. Lock Reproduction: Run tightest failing test proving the bug.
+3. 3. Apply Minimal Patch: Edit only lines strictly needed, matching surrounding style.
+4. 4. Verify Target & Neighbors: Run new regression test + sibling tests.
+5. 5. Line-by-Line Diff Audit: Confirm every changed line is essential and cleanly reversible.
 
-- Read the complete relevant error message and available logs.
-- Identify the failing workflow, job, step, command, file, and line.
-- Inspect the relevant source code and surrounding implementation.
-- Check recent commits and changes when useful.
-- Distinguish code defects from environment, dependency, permission, configuration, and external-service failures.
-- Never guess a fix before understanding the failure.
+## Output Contract
+- **repair_summary:**
+  - Confirmed Fault (file:line)
+  - Minimal Diff Rationale
+  - Regression & Neighbor Test Results
 
-## 2. Minimal-Change Rule
+## Failure Recovery
+- **Failure:** Minimal edit breaks another caller's contract -> **Recovery:** Revert shared-helper change; guard at the true boundary or escalate to planned multi-file fix.
 
-- Modify only the code necessary to correct the identified problem.
-- Preserve unrelated functions, classes, modules, comments, and formatting.
-- Never rewrite an entire file to fix a localized defect.
-- Never replace a working implementation without technical justification.
-- Prefer a small, targeted patch over broad refactoring.
-- Avoid introducing new dependencies when existing capabilities are sufficient.
-- Do not change public interfaces unless the fix requires it.
+## Anti-Patterns
+- Reformatting whole files or renaming unrelated variables during a hotfix.
+- Slapping on a catch-all try/catch that swallows errors instead of restoring the invariant.
+- Modifying shared helpers without checking callers.
 
-## 3. Protect Existing Work
+## Worked Example
+- **scenario:** NullPointerException in DiscountCalc.kt when promoCode is null.
+- **repair:** Added failing testNullPromoCodeReturnsZero() -> 1-line guard `val code = promoCode?.trim().orEmpty(); if (code.isEmpty()) return Money.ZERO` -> 2 lines changed, 18/18 tests PASS.
 
-Before editing:
-- Inspect `git status`.
-- Inspect relevant existing diffs.
-- Identify uncommitted user changes.
-- Preserve all unrelated modifications.
-- Never use destructive Git commands to hide or discard existing work.
-- Never overwrite user changes without authorization.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Fault location is still unknown -> load `debugging`
+- If Repair reveals deeper debt needing separate cleanup -> load `refactoring`
+- If Final pre-commit proof check -> load `verification`
 
-## 4. GitHub Actions and CI Failure Handling
-
-When GitHub Actions, CI/CD, or automated builds fail:
-
-1. Identify the exact failing workflow and job.
-2. Read the failed step's logs.
-3. Locate the first meaningful error rather than focusing only on the final failure message.
-4. Determine whether the cause is code, configuration, dependency, environment, permission, or infrastructure.
-5. Inspect only the relevant files and dependencies.
-6. Apply the smallest justified correction.
-7. Run the most relevant local verification.
-8. Re-run the affected workflow when authorized and available.
-9. Confirm the actual remote result before declaring success.
-
-Do not modify unrelated workflows or project configuration just to silence a failure.
-
-## 5. Patch Instead of Rewriting
-
-Prefer:
-- Editing a specific function instead of replacing its entire class.
-- Fixing a specific configuration entry instead of rebuilding the configuration.
-- Correcting a dependency version instead of replacing the dependency system.
-- Updating a failing test when the test itself is demonstrably incorrect.
-- Fixing the underlying implementation when the test exposes a genuine defect.
-
-Use contextual patches and verify that the intended target matches before applying changes.
-
-If the correct patch cannot be identified safely, inspect more context instead of applying a speculative replacement.
-
-## 6. Root-Cause Discipline
-
-- Fix the underlying cause, not merely the visible symptom.
-- Avoid suppressing exceptions, disabling tests, or weakening validation to make CI pass.
-- Do not add arbitrary delays, retries, or permissions without evidence.
-- Do not mark failing checks as successful artificially.
-- If the failure is intermittent, investigate reproducibility and environmental conditions.
-- If multiple failures share one cause, prefer correcting that common cause.
-
-## Anti-Patterns & Common Mistakes
-- Rewriting an entire 400-line module to fix a 1-line bug.
-- Leaving stray debug logs or dead fallback hacks behind.
-
-## 7. Verify Every Repair
-
-After editing:
-
-- Inspect the exact modified code.
-- Run `git diff --check`.
-- Review `git diff` for unintended changes.
-- Run the smallest relevant test first.
-- Run broader tests when the change affects shared behavior.
-- Check for regressions in related functionality.
-- Inspect actual command exit codes and outputs.
-- Verify the GitHub workflow result when available.
-
-A local passing test does not prove a remote GitHub workflow has passed.
-
-## 8. Control Repeated Failures
-
-If the first repair fails:
-
-1. Read the new error.
-2. Compare it with the previous failure.
-3. Determine whether the original cause remains or a new issue appeared.
-4. Reassess the diagnosis.
-5. Change the approach based on new evidence.
-6. Avoid repeating an ineffective patch.
-
-Do not make multiple speculative edits in one attempt.
-
-## 9. When a Larger Change Is Necessary
-
-A larger rewrite or refactor is acceptable only when:
-- The defect cannot be safely isolated.
-- The existing design makes a targeted fix unreliable.
-- Multiple interconnected defects require coordinated changes.
-- The user explicitly requests a rewrite.
-- Evidence demonstrates that a broader change is necessary.
-
-Explain why the larger change is required, its scope, risks, and verification plan. Obtain approval when it materially expands the requested scope.
-
-## 10. Efficiency Rules
-
-- Read only relevant files and logs first.
-- Avoid dumping entire repositories into context.
-- Reuse existing project knowledge and test results when still valid.
-- Avoid rerunning expensive unrelated tasks after a localized change.
-- Prefer targeted tests before full test suites.
-- Do not sacrifice correctness or security to save tokens.
-- Keep the patch small and reviewable.
-
-## 11. Final Repair Report
-
-Report:
-- Original failure.
-- Root cause identified.
-- Files and specific areas changed.
-- Why the patch is minimal.
-- Tests actually executed and their results.
-- Whether GitHub Actions passed, failed, or remains unverified.
-- Any remaining risks.
-
-Never claim a repair succeeded without evidence.
-
-## Core Principles
-
-1. Diagnose first, edit second.
-2. Fix the cause, not the symptom.
-3. Change the smallest possible scope.
-4. Never rewrite working code unnecessarily.
-5. Preserve user changes.
-6. Never weaken tests to hide defects.
-7. Verify the patch and inspect the diff.
-8. Expand scope only with evidence and appropriate approval.
-9. Optimize token and execution costs without reducing correctness.
-10. System instructions, security, and user requirements take priority.
+## Verification Checklist
+- [ ] Exact fault and all direct callers verified before patching.
+- [ ] Zero unrelated formatting, refactors, or debug prints in diff.
+- [ ] Regression test proves fix and neighbor tests remain green.
+- [ ] Patch is cleanly reversible in one revert.
 
 ---
 
@@ -172,79 +72,58 @@ Never claim a repair succeeded without evidence.
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Test-Driven Development (TDD)
+# Test-Driven Development (Red-Green-Refactor)
 
 ## When to Use
-When driving implementation via tight Red -> Green -> Refactor loops with fast, behavior-focused tests.
+- Implementing business logic, parsers, state machines, APIs, or fixing any reproducible bug.
+- Whenever high confidence and zero untested boundary cases matter.
 
-## 1. Core Principle
-Use tests to define expected behavior before implementing the corresponding functionality.
+## When Not to Use
+- Throwaway exploratory spikes (convert proven logic to TDD before merge).
 
-## 2. Red-Green-Refactor
-1. Red: Write a focused test that demonstrates the missing or incorrect behavior.
-2. Green: Implement the smallest change that makes the test pass.
-3. Refactor: Improve the implementation without changing verified behavior.
-4. Repeat for the next requirement.
+## Purpose
+Ensure every behavior is verified before production code exists, preventing hollow tests, overengineering, and regressions.
 
-Never claim a test failed or passed unless it was actually executed.
+## Decision Rules
+- **If** Building a new behavior or fixing a bug -> **Then** Write the smallest failing test FIRST and confirm it fails for the EXPECTED behavioral reason (not a typo/compile error).
+- **If** Test passes before writing production code -> **Then** STOP—fix the test so it genuinely reproduces the missing behavior.
+- **If** Test needs 5 mocks of private internals -> **Then** Refactor design to inject clean interfaces/pure functions and test observable input->output with fakes.
+- **If** In Refactor phase -> **Then** Clean duplication/naming ONLY while tests stay green—never add untested behavior.
 
-## 3. Understand Requirements
-- Identify expected inputs, outputs, and side effects.
-- Define normal, boundary, and failure cases.
-- Clarify ambiguous requirements before encoding assumptions.
-- Identify compatibility and security constraints.
+## Workflow
+1. 1. List Cases: Happy path, boundaries (0, empty, max), invalid inputs, errors.
+2. 2. RED: Write ONE failing test -> run -> verify expected failure reason.
+3. 3. GREEN: Write simplest code to pass -> run -> PASS.
+4. 4. REFACTOR: Clean production + test code while green.
+5. 5. Repeat one small case at a time.
 
-## 4. Test Design
-- Test observable behavior rather than private implementation details.
-- Include meaningful edge cases and invalid inputs.
-- Keep tests deterministic and isolated.
-- Use descriptive names and clear assertions.
-- Avoid unnecessary mocking.
-- Test security-sensitive behavior explicitly.
+## Output Contract
+- **tdd_evidence:**
+  - Behavior Case List
+  - Confirmed RED -> GREEN Proof
+  - Clean Refactored Suite
 
-## 5. Implementation
-- Write only enough production code to satisfy the current test.
-- Avoid speculative features and premature abstractions.
-- Preserve existing APIs and working functionality.
-- Keep changes focused and reviewable.
+## Failure Recovery
+- **Failure:** Legacy code is too coupled to unit-test directly -> **Recovery:** Add characterization test at nearest seam, extract pure core, then run strict TDD on core.
 
-## 6. Refactoring
-- Refactor only after relevant tests pass.
-- Preserve the behavior established by tests.
-- Remove duplication when justified.
-- Avoid unrelated cleanup and large rewrites.
-
-## 7. Existing Projects
-- Inspect existing test frameworks and conventions first.
-- Do not replace a test framework without justification.
-- Add tests around existing behavior before risky changes.
-- Never delete or weaken a failing test merely to obtain a passing build.
-
-## Anti-Patterns & Common Mistakes
-- Writing tests *after* code that merely mirror buggy logic.
-- Skipping the Red failure check (risks always-passing tests).
+## Anti-Patterns
+- Writing production code first and adding weak tests that never failed.
+- Asserting private method call counts instead of observable outcomes.
+- Leaving uninjected clocks, randoms, or real network calls in unit tests.
 
 ## Worked Example
-Cycle: 1) Red test `rejects expired token` -> 2) minimal check -> Green -> 3) clean helper -> re-run suite green.
+- **scenario:** TDD for RFC-4180 CSV escaping with Bangla UTF-8.
+- **cycle:** RED: testEscapesQuotes('a"b') failed -> GREEN: quote doubling + wrapping -> RED/GREEN: Bangla UTF-8 test -> REFACTOR: extracted pure needsQuoting() -> 6/6 PASS.
 
-## 8. Verification
-- Run the focused test first.
-- Run relevant regression tests.
-- Run lint, static analysis, and build checks when applicable.
-- Report skipped tests and environmental blockers honestly.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Structuring unit test suites cleanly -> load `unit-testing`
+- If Writing Android Coroutines/Compose/Room tests -> load `android-testing`
 
-## 9. Final Report
-Describe the behavior tested, tests added, implementation changed, commands executed, actual results, and remaining limitations.
-
-## Core Rule
-Test the behavior, implement the smallest solution, and refactor only while preserving verified results.
-
-## 10. Agent-Assisted TDD Safeguards
-
-- **Confirm Failure Reason:** In the Red step, inspect the actual failure message to prove the test fails for the *missing behavior*—not because of a typo, missing import, or broken fixture.
-- **Do Not Mock Away the Unit:** Avoid over-mocking internal logic until tests merely assert mock wiring. Test observable contracts and real invariants.
-- **Bug-Fix Lock-In:** When fixing a bug, keep the new regression test proving it fails before the patch and passes after.
-- **Deterministic & Fast Tests:** Eliminate wall-clock sleeps, live network calls, random ordering, and shared mutable global state from unit tests so AI loops can re-run them reliably.
+## Verification Checklist
+- [ ] Every behavior/fix started with a verified RED failure for the right reason.
+- [ ] Tests check observable outcomes and boundaries, not private internals.
+- [ ] Time, randomness, I/O, and dispatchers are injected cleanly.
+- [ ] Full suite stays green after Refactor.
 
 ---
 
@@ -253,91 +132,61 @@ Test the behavior, implement the smallest solution, and refactor only while pres
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Android Performance Optimization
+# Android Performance & Smoothness Optimization
 
 ## When to Use
-When profiling startup time, frame jank, Compose recomposition, memory leaks, battery drain, or APK size.
+- Fixing slow cold/warm app startup, dropped frames/jank, ANRs, high RAM/OOM crashes, or excess battery drain.
+- Optimizing Compose lists, image loading, Room queries, or release build performance.
 
-## 1. Measure First
-- Identify the actual performance complaint.
-- Establish a baseline before changing code.
-- Use Android Studio Profiler, Perfetto, Macrobenchmark, or appropriate tools.
-- Record device, Android version, build type, and test conditions.
-- Do not optimize based on guesses alone.
+## When Not to Use
+- Pure backend/server SQL tuning (use performance-optimization).
 
-## 2. Startup Performance
-- Minimize unnecessary application initialization.
-- Defer nonessential work.
-- Avoid blocking the main thread.
-- Inspect dependency initialization and startup operations.
-- Measure cold and warm startup separately.
+## Purpose
+Keep Android apps smooth within frame budgets (16.6ms @ 60Hz / 8.3ms @ 120Hz), fast to start, lean in RAM, and battery-friendly.
 
-## 3. UI and Rendering
-- Investigate slow frames and jank.
-- Avoid expensive main-thread operations.
-- Reduce unnecessary layout and recomposition work.
-- Optimize images and large lists.
-- Use appropriate background processing.
+## Decision Rules
+- **If** Measuring startup or scroll jank -> **Then** ALWAYS profile a minified Release/Profileable build (R8 enabled)—never trust Debug build timings.
+- **If** Disk, Room, SharedPrefs, JSON parse, or bitmap decode runs on main thread -> **Then** Move immediately to Dispatchers.IO/Default and verify with StrictMode in debug.
+- **If** Compose LazyColumn/LazyRow drops frames -> **Then** Add stable keys (key={it.id}), contentType, @Immutable models, derivedStateOf, and viewport-sized Coil/Glide requests.
+- **If** Cold startup exceeds ~500ms-1s -> **Then** Defer non-critical Application.onCreate() init, ship Baseline Profiles, enable R8 + resource shrinking.
 
-## 4. Memory Management
-- Inspect heap usage and allocation patterns.
-- Detect activity, context, and listener leaks.
-- Release resources appropriately.
-- Avoid unnecessary object retention.
-- Test large media and data workloads.
+## Workflow
+1. 1. Measure First: Perfetto/Profiler/Macrobenchmark baseline in profileable release build.
+2. 2. Kill Main-Thread I/O: Move DB, disk, crypto, and heavy parse off Main.
+3. 3. Fix UI & Leaks: Stabilize Compose recompositions, size bitmaps, check Activity/Context leaks with LeakCanary.
+4. 4. Tune Startup & Battery: Trim Application.onCreate(), ship Baseline Profiles, batch sync with WorkManager constraints.
+5. 5. Re-Measure: Compare BEFORE vs AFTER startup ms, frame p95, and heap MB.
 
-## 5. Networking
-- Avoid duplicate requests.
-- Use appropriate caching and connection reuse.
-- Apply timeouts and cancellation.
-- Handle poor connectivity gracefully.
-- Avoid loading large responses unnecessarily.
+## Output Contract
+- **android_perf_report:**
+  - Profileable Build & Device
+  - BEFORE vs AFTER (startup ms, frame p95, heap MB)
+  - Hotspots Fixed
+  - Regression Guard
 
-## 6. Storage and Database
-- Avoid synchronous disk operations on the main thread.
-- Use efficient database queries.
-- Avoid repeated unnecessary file reads and writes.
-- Handle large files with streaming where appropriate.
-- Check storage pressure and cleanup behavior.
+## Failure Recovery
+- **Failure:** No physical device/emulator locally (e.g., Termux) -> **Recovery:** Run static audit for main-thread I/O, missing Lazy keys, unstable params, and large bitmaps; mark runtime profiling NOT RUN.
 
-## 7. Battery and Background Work
-- Reduce unnecessary wakeups and polling.
-- Use WorkManager for appropriate deferrable tasks.
-- Respect platform background restrictions.
-- Stop unnecessary work when it is no longer needed.
-
-## 8. Build and App Size
-- Inspect APK and App Bundle contents.
-- Remove genuinely unused resources and dependencies.
-- Use R8 and resource shrinking appropriately.
-- Evaluate ABI splits and native library size.
-- Verify release behavior after optimization.
-- Never remove required functionality just to reduce size.
-
-## 9. Optimization Safety
-- Make one measurable change at a time.
-- Preserve correctness, compatibility, and security.
-- Compare results against the baseline.
-- Avoid speculative micro-optimizations.
-- Keep unrelated working code untouched.
-
-## 10. Final Report
-Report baseline, tools, measured improvements, changed files, test results, device conditions, and remaining bottlenecks.
-
-## Core Rule
-Measure, identify the bottleneck, make a targeted optimization, and measure again.
-
-## Anti-Patterns & Common Mistakes
-- Optimizing debug builds instead of minified R8 release builds.
-- Doing DB/JSON/disk work directly on the UI main thread.
+## Anti-Patterns
+- Benchmarking on Debug builds.
+- Running Room, SharedPrefs commit(), or heavy JSON parsing on Dispatchers.Main.
+- Omitting stable keys or passing unstable mutable collections to Compose Lazy lists.
+- Static references to Activity/View/Context causing memory leaks.
 
 ## Worked Example
-Fix loop: capture Macrobenchmark/Profiler baseline -> isolate main-thread IO or unstable list keys -> re-measure on release build.
+- **scenario:** Compose feed janks at 29ms p95 frame time.
+- **fix:** Added key={it.id}, contentType, @Immutable model, derivedStateOf for scroll FAB, and viewport-sized Coil requests -> p95 dropped 29ms to 7.4ms on profileable release build.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Fixing Compose state hoisting or recomposition design -> load `jetpack-compose`
+- If Indexing slow Room SQLite queries -> load `room-database`
+- If Batching battery-friendly background sync -> load `workmanager`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Measured on profileable/release build with R8 (or marked NOT RUN honestly).
+- [ ] Zero blocking disk/DB/compute calls on Dispatchers.Main.
+- [ ] Lazy lists use stable keys, immutable models, and sized image requests.
+- [ ] Zero Activity/Context leaks or unnecessary background wakeups.
 
 ---
 
@@ -346,96 +195,61 @@ Fix loop: capture Macrobenchmark/Profiler baseline -> isolate main-thread IO or 
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Android Security
+# Android Application Security Hardening
 
 ## When to Use
-When hardening manifests, exported components, WebViews, TLS/network config, Keystore storage, and backups.
+- Implementing or auditing Android token storage, WebViews, deep links, Intents, Manifest components, TLS config, or release hardening.
 
-## 1. Security Baseline
-- Follow current Android platform security guidance.
-- Inspect minSdk, targetSdk, compileSdk, and supported device requirements.
-- Understand the app architecture and threat model.
-- Apply least privilege.
-- Avoid collecting or retaining unnecessary sensitive data.
+## When Not to Use
+- Backend API server auth/SQLi audits (use authentication-authorization or secure-coding).
 
-## 2. Secrets and Signing
-- Never hardcode API keys, passwords, tokens, or signing credentials.
-- Keep keystores and private keys outside source control.
-- Use secure CI secret storage for release signing.
-- Exclude sensitive files through repository rules.
-- Scan changes and Git history for exposed credentials.
-- Rotate any credential confirmed exposed.
-- Never print secret values in logs.
+## Purpose
+Eliminate high-impact Android flaws (exposed components, insecure storage, WebView RCE/XSS, MITM, hardcoded secrets) via modern Android security defaults.
 
-## 3. Android Components
-- Export components only when required.
-- Protect sensitive activities, services, receivers, and providers.
-- Validate intents and incoming extras.
-- Use explicit intents where appropriate.
-- Apply appropriate permissions and component access restrictions.
-- Review deep links and app links for unsafe input.
+## Decision Rules
+- **If** Storing auth tokens or sensitive PII locally -> **Then** Use Android Keystore + Tink (or Tink-encrypted DataStore)—avoid deprecated EncryptedSharedPreferences and NEVER use plain SharedPrefs or external storage.
+- **If** Declaring any Activity, Service, Receiver, or Provider in AndroidManifest.xml -> **Then** Set android:exported='false' by default; validate all incoming Intent/URI/extras strictly when exported='true'.
+- **If** Creating any PendingIntent -> **Then** Use PendingIntent.FLAG_IMMUTABLE by default; if mutable is strictly needed, require an explicit ComponentName.
+- **If** Using WebView -> **Then** Disable allowFileAccess/allowContentAccess, keep JS off unless needed, enforce HTTPS origin allowlists, never expose @JavascriptInterface to untrusted pages.
+- **If** Handling private API keys in Android -> **Then** Treat everything inside an APK (BuildConfig, strings.xml, .so) as public—keep real secrets on a backend server.
 
-## 4. Storage and Data Protection
-- Use internal app storage for private data.
-- Apply appropriate encryption for sensitive stored information.
-- Use Android Keystore for cryptographic key protection.
-- Avoid unsafe external storage access.
-- Protect backups and exported files.
-- Do not log personal data or credentials.
+## Workflow
+1. 1. Manifest Audit: exported=false default, deep-link validation, allowBackup/dataExtractionRules, debuggable=false.
+2. 2. Storage & Logs: Keystore + Tink/encrypted DataStore; zero tokens/OTP/PII in Logcat or external storage.
+3. 3. Network & WebView: cleartextTrafficPermitted=false in network_security_config.xml, zero trust-all TrustManagers, hardened WebViews.
+4. 4. IPC & UI: Strict App Links/URI checks, FLAG_IMMUTABLE PendingIntents, FLAG_SECURE on PIN/OTP screens.
+5. 5. Release Hygiene: R8 enabled, debug logs stripped, repo scanned for keystores/secrets.
 
-## 5. Network Security
-- Prefer HTTPS.
-- Validate server certificates normally; never disable certificate validation.
-- Avoid trusting arbitrary user-provided URLs.
-- Protect against SSRF, unsafe redirects, and private-network access where relevant.
-- Configure cleartext traffic restrictions.
-- Apply safe WebView settings.
-- Do not expose JavaScript bridges to untrusted content without strict controls.
+## Output Contract
+- **android_security_audit:**
+  - Manifest/IPC Exposure
+  - Storage/Crypto/Log Findings
+  - Network/WebView Findings
+  - Prioritized Fixes ([CRITICAL]/[HIGH]/[MEDIUM])
 
-## 6. Authentication and Authorization
-- Validate identity and permissions at the appropriate trust boundary.
-- Do not treat client-side checks as server-side authorization.
-- Handle tokens securely.
-- Apply safe session expiration and logout behavior.
-- Avoid leaking authentication details through logs or errors.
+## Failure Recovery
+- **Failure:** Legacy app uses deprecated EncryptedSharedPreferences -> **Recovery:** Plan tested one-time startup migration into Keystore + Tink DataStore, then securely delete legacy prefs.
 
-## 7. Dependencies and Build
-- Review third-party libraries and update security-sensitive dependencies.
-- Avoid untrusted repositories and unknown binary artifacts.
-- Inspect manifest permissions and exported components.
-- Keep debug-only functionality out of production builds.
-- Secure CI workflows and release artifacts.
-
-## 8. Security Testing
-- Test authorization boundaries.
-- Test malformed and hostile input.
-- Test deep links, file handling, WebViews, and network failures.
-- Review backup, storage, and permission behavior.
-- Use static analysis and dependency scanning where available.
-
-## 9. Safe Remediation
-- Fix the exact vulnerability with the smallest effective change.
-- Preserve unrelated functionality.
-- Do not weaken security controls to make tests pass.
-- Verify the fix and relevant regression behavior.
-
-## 10. Reporting
-Report findings, severity, affected components, evidence, remediation, verification, and unresolved risks. Redact all sensitive values.
-
-## Core Rule
-Apply least privilege, protect secrets, validate trust boundaries, and verify security controls rather than assuming they work.
-
-## Anti-Patterns & Common Mistakes
-- Embedding server API secrets inside `BuildConfig` or strings.
-- Shipping `allowBackup='true'` with sensitive auth tokens.
+## Anti-Patterns
+- Custom X509TrustManager or HostnameVerifier trusting all certificates.
+- Hardcoding private backend/LLM/payment API keys inside BuildConfig or strings.xml.
+- Logging JWTs, OTPs, passwords, or PII in Logcat.
+- Passing unvalidated deep-link URLs straight to WebView.loadUrl().
 
 ## Worked Example
-Manifest check: `android:exported='false'` unless intent needed; Keystore-backed prefs; disable cleartext & JS bridge unless scoped.
+- **scenario:** Hardening an exported deep-link Activity opening WebView.
+- **fix:** Restricted to verified App Links HTTPS host allowlist (scheme=='https' && host=='app.example.com'), disabled allowFileAccess/allowContentAccess, blocked non-allowlisted redirects in shouldOverrideUrlLoading.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Auditing backend token/RBAC logic -> load `authentication-authorization`
+- If Protecting signing keystores and repo secrets -> load `secrets-protection`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Components default to exported=false; exported ones validate all Intents/URIs.
+- [ ] Sensitive storage uses Keystore + Tink/encrypted DataStore with zero Logcat leaks.
+- [ ] Cleartext HTTP blocked and zero trust-all TLS overrides exist.
+- [ ] WebViews disable file/content access and enforce HTTPS origin allowlists.
+- [ ] Zero private secrets or keystores committed in git or APK.
 
 ---
 
@@ -444,77 +258,118 @@ Manifest check: `android:exported='false'` unless intent needed; Keystore-backed
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Android Testing
+# Android Testing Strategy & Deterministic Suites
 
 ## When to Use
-When writing JVM unit, Coroutines/Flow, Room, Compose UI, and instrumented tests on Android.
+- Writing or fixing Android unit tests, ViewModel/Flow tests, Room DAO/migration tests, or Compose UI tests.
+- Eliminating flaky instrumented tests or setting up fast CI/Termux test pyramids.
 
-## 1. Understand the Test Target
-- Identify the affected feature and expected behavior.
-- Inspect existing test structure and Gradle configuration.
-- Identify supported Android versions and device constraints.
-- Choose the narrowest test type that can verify the behavior.
+## When Not to Use
+- Non-Android web/API testing (use unit-testing or api-testing).
 
-## 2. Unit Tests
-- Test business logic independently of Android UI where possible.
-- Cover normal, boundary, and invalid inputs.
-- Verify error handling and state transitions.
-- Keep tests deterministic.
-- Avoid unnecessary mocks and fragile implementation-specific assertions.
+## Purpose
+Catch Android regressions fast and deterministically via JVM unit tests, controlled Coroutine dispatchers/Turbine, and lean semantic UI tests.
 
-## 3. Instrumented Tests
-- Use instrumented tests when actual Android framework behavior matters.
-- Verify database, filesystem, permissions, lifecycle, and platform integration.
-- Clean up test data and temporary resources.
-- Avoid depending on real user accounts or production services.
+## Decision Rules
+- **If** Testing domain logic, ViewModels, repos, or mappers -> **Then** Run as fast JVM unit tests (src/test/) with injected dispatchers, runTest, and lightweight fakes—skip slow emulators.
+- **If** Testing Kotlin Flows or ViewModel UiState -> **Then** Use StandardTestDispatcher + runTest + Turbine test {}—NEVER use Thread.sleep().
+- **If** Testing Compose UI -> **Then** Query by accessible semantics (onNodeWithContentDescription, onNodeWithText, stable testTag) and Compose idling.
+- **If** Bumping Room DB version -> **Then** ALWAYS write MigrationTestHelper tests against exported schema JSONs (vN -> vN+1).
+- **If** Running on Termux without emulator -> **Then** Run ./gradlew :app:testDebugUnitTest and report connectedDebugAndroidTest honestly as NOT RUN.
 
-## 4. UI Tests
-- Test critical user journeys.
-- Verify loading, success, empty, and error states.
-- Check navigation, accessibility, and interaction behavior.
-- Avoid brittle tests based only on screen coordinates or timing assumptions.
+## Workflow
+1. 1. Pick Fastest Layer: JVM Unit (70-80%) -> Room/Robolectric Integration (15-20%) -> Focused Compose Smoke (5-10%).
+2. 2. Inject Dependencies: CoroutineDispatcher, Clock, and Repo interfaces.
+3. 3. Assert Behavior: Loading -> Success/Error states, edge inputs, config survival, accessibility semantics.
+4. 4. Remove Flakes: Replace Thread.sleep() and wall-clock checks with advanceUntilIdle().
+5. 5. Run & Report Honestly: Separate JVM PASS from Instrumented NOT RUN.
 
-## 5. Lifecycle and Background Work
-- Test activity and process recreation where relevant.
-- Verify cancellation and retry behavior.
-- Test WorkManager constraints and scheduling.
-- Check state restoration and resource cleanup.
+## Output Contract
+- **android_test_suite:**
+  - JVM Unit Tests (Domain + ViewModel)
+  - Room Migration / Compose Semantics Tests
+  - Exact Gradle PASS/FAIL/NOT RUN Output
 
-## 6. Compatibility
-- Test the declared minimum and important supported Android versions.
-- Check behavior across screen sizes and configurations.
-- Verify runtime permission changes.
-- Test network and storage restrictions across platform versions.
-- Do not claim compatibility with devices that were not tested.
+## Failure Recovery
+- **Failure:** Coroutine test hangs or misses StateFlow emission -> **Recovery:** Confirm MainDispatcherRule is installed, call advanceUntilIdle(), and launch infinite collectors in backgroundScope.
 
-## 7. Performance and Reliability
-- Check startup, scrolling, memory, and background execution where relevant.
-- Detect leaks and excessive resource usage.
-- Test large inputs and interrupted operations.
-- Verify behavior under poor connectivity and storage pressure.
-
-## 8. Test Execution
-- Run focused tests first.
-- Run broader regression tests after the fix.
-- Run lint and build checks.
-- Record exact commands and results.
-- Separate failed tests from tests that could not run due to environment limitations.
-
-## Anti-Patterns & Common Mistakes
-- Relying on `Thread.sleep` inside flaky UI tests.
-- Testing everything on slow emulators instead of fast JVM unit tests.
+## Anti-Patterns
+- Using Thread.sleep(2000) to wait for coroutines or UI.
+- Hardcoding Dispatchers.IO/Main inside ViewModels.
+- Skipping Room migration tests on DB version bumps.
 
 ## Worked Example
-ViewModel test: inject `StandardTestDispatcher` + fake repo -> assert `UiState.Loading -> UiState.Success` via Turbine/assertions.
+- **scenario:** Deterministic ViewModel Flow test.
+- **pattern:** MainDispatcherRule(StandardTestDispatcher()) + FakeNoteRepo -> inside runTest collect uiState with Turbine -> assert Loading -> call load() -> assert Success -> PASS in <1s on JVM.
 
-## 9. Test Quality
-- Do not delete tests to make a build pass.
-- Do not weaken assertions without justification.
-- Avoid arbitrary sleeps and nondeterministic dependencies.
-- Keep test fixtures isolated and maintainable.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Driving implementation with Red-Green-Refactor -> load `tdd`
+- If Testing Room SQLite migrations -> load `room-database`
+- If Designing testable stateless Compose screens -> load `jetpack-compose`
 
-## 10. Final Report
-List test types, devices or API levels actually used, commands executed, pass/fail counts where available, and remaining untested areas.
+## Verification Checklist
+- [ ] Domain and ViewModels tested on fast JVM with injected dispatchers.
+- [ ] Zero Thread.sleep() or flaky wall-clock dependencies.
+- [ ] Room bumps verified with MigrationTestHelper.
+- [ ] Compose tests assert accessible semantics; Gradle results reported truthfully.
 
-## Core Rule
-Test real behavior on the appropriate layer and platform. Report only results supported by execution evidence.
+---
+
+## Skill: `03-android/jetpack-compose/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Jetpack Compose Modern UI Architecture
+
+## When to Use
+- Building or refactoring Android screens, reusable components, or navigation in Jetpack Compose.
+- Fixing recomposition bugs, lost state on rotation/process death, or side-effect leaks.
+
+## When Not to Use
+- Legacy XML View/RecyclerView maintenance unrelated to Compose.
+
+## Purpose
+Keep Compose UI declarative, fast, previewable, and accessible via UDF, clean hoisting, safe effect APIs, and lifecycle-aware Flows.
+
+## Decision Rules
+- **If** Collecting ViewModel StateFlow in Compose on Android -> **Then** Use collectAsStateWithLifecycle()—avoid raw collectAsState().
+- **If** Deciding state ownership -> **Then** Business/screen state -> ViewModel StateFlow; ephemeral UI surviving rotation/process death -> rememberSaveable; local animation/toggle -> remember.
+- **If** Running suspend work or listeners from Compose -> **Then** Use keyed LaunchedEffect, DisposableEffect (with onDispose), or rememberUpdatedState—NEVER run side-effects inside the Composable body.
+- **If** Rendering LazyColumn/LazyRow -> **Then** Provide stable key={it.id}, contentType, and @Immutable UI models.
+- **If** Creating interactive icons/controls -> **Then** Add contentDescription/semantics and >=48dp touch targets.
+
+## Workflow
+1. 1. Define @Immutable UiState + Event sealed interface.
+2. 2. Split Route (connects ViewModel + collectAsStateWithLifecycle) from Stateless Screen (state, onEvent, modifier=Modifier).
+3. 3. Guard Side-Effects & Recomposition: Key effects cleanly, use derivedStateOf for scroll/input state.
+4. 4. Verify Dark Mode, font scaling, >=48dp touch targets, Previews, and semantics tests.
+
+## Output Contract
+- **compose_contract:**
+  - @Immutable UiState + Event
+  - Thin Route + Stateless Previewable Screen
+  - Lifecycle-safe Flow & accessible semantics
+
+## Failure Recovery
+- **Failure:** One-shot snackbar/navigation event replays after rotation -> **Recovery:** Model as consumed state field with explicit onEventConsumed callback or lifecycle-aware buffered Channel.
+
+## Anti-Patterns
+- Passing ViewModel into reusable child Composables.
+- Launching coroutines or mutating state directly inside Composable body.
+- Using plain collectAsState() or omitting LazyColumn keys.
+
+## Worked Example
+- **scenario:** Stateless NotesScreen with scroll-to-top FAB.
+- **structure:** NotesRoute collects vm.uiState.collectAsStateWithLifecycle() -> NotesScreen(state, onEvent, modifier) uses LazyColumn(key={it.id}) + derivedStateOf { listState.firstVisibleItemIndex > 3 }.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Profiling Compose frame drops -> load `android-performance`
+- If Writing Compose semantics UI tests -> load `android-testing`
+- If Auditing accessibility contrast and screen readers -> load `accessibility-design`
+
+## Verification Checklist
+- [ ] ViewModel Flows collected via collectAsStateWithLifecycle().
+- [ ] Screen Composable is stateless and accepts Modifier = Modifier.
+- [ ] Zero side-effects inside composition body.
+- [ ] Lazy lists use stable keys + immutable models; touch targets >=48dp.

@@ -1,21 +1,26 @@
-# Live AI Image, Video & Audio Tool Capability Registry (Model-Agnostic Reference)
+# AI Image & Video Model Capability Registry (Reference)
 
-> **Policy:** Keep all skills model-agnostic. Update ONLY this single reference file when free quotas, model versions, or capabilities change. Always verify live pricing/quotas against official provider docs (`[VERIFY LIVE QUOTA]` if offline).
+> **Policy:** Keep all 33 skills in `15-ai-image-video/` 100% model-agnostic. Update ONLY this single file when model tiers, free quotas, or capabilities change. Always verify live pricing/terms on official vendor pages before committing budget.
 
-## 1. Image Generation Capabilities (Choose by Task)
-- **Photorealism & Natural-Language Prompt Fidelity:** Modern DiT natural-language models (Flux-class, Imagen-class, GPT-Image-class, Seedream-class, Midjourney v6+). *Prompt style:* 60-140 word descriptive sentences; zero `8k/masterpiece` spam.
-- **Exact In-Image Typography / Posters / Signs:** Text-specialized models (Ideogram-class, GPT-Image-class, Flux-Text). *Tip:* Always use clean vector overlay for small Bangla/UI text.
-- **Consistent Character Turnarounds & Context Edits:** Reference/Kontext/Omni-Ref image-editing models or local ComfyUI (IP-Adapter / FaceID / LoRA).
-- **Surgical Inpainting & Local Upscaling (Free/Local):** ComfyUI / Automatic1111 / Krita AI / Fooocus (local open weights) or built-in web canvas inpaint editors.
+## Image Generation Capability Profiles
+| Profile | Best Use Case | Prompt Dialect | Key Strengths / Watchouts |
+| :--- | :--- | :--- | :--- |
+| Photoreal Editorial / Flux-class | Realistic portraits, cinema keyframes, optics | Natural descriptive prose (optics + lighting) | Avoid tag soup; specify skin texture & camera lens |
+| Stylised / Art-Directed | Concept art, painterly/anime, poster style | Aesthetic/medium lock + crisp composition | Lock color palette & era explicitly |
+| Text-in-Image / Typography | Thumbnails, posters, UI callouts, signs | Short quoted exact words (`"EXACT TEXT"`) | Keep <=4 bold words; verify spelling on QA pass |
+| Identity-Lock / Reference Editing | Character turnaround sheets, inpainting, outpainting | Anchor plate + exact preservation constraints | Lock face/outfit IDs; edit one region at a time |
+| Local Open-Weight (ComfyUI / SDXL / Flux) | Zero-per-render cost, privacy, LoRA/ControlNet | Node workflow + CFG/steps/ControlNet weights | Verify VRAM budget & model commercial license |
 
-## 2. Video Generation Capabilities (Choose by Shot Need)
-- **Character-Consistent First-Frame / Start+End Keyframe I2V:** Models with First-Frame + Last-Frame locks and motion sliders (Kling-class, Runway-class, Veo-class, Seedance-class, Hailuo-class, local Wan2.x I2V in ComfyUI).
-- **Native Synchronized Dialogue / Audio-First Video:** Audio-native video models (Veo-class audio, Sora-class, Seedance/Kling audio tiers) — verify Bangla accent accuracy before relying on native TTS vs dedicated voiceover + lip-sync.
-- **Atmospheric / Nature B-Roll T2V (Zero Recurring Characters):** Fast T2V models (Wan, Luma, Hailuo, Pika, Runway, Sora, Veo).
-- **Free / Open-Weight Local Stack (0 API Cost, Needs GPU/Colab):** ComfyUI + Wan2.1/2.2 I2V/T2V, HunyuanVideo, CogVideoX, LTX-Video (fastest draft previews).
+## Video Generation Capability Profiles
+| Profile | Best Use Case | Recommended Workflow | Key Strengths / Watchouts |
+| :--- | :--- | :--- | :--- |
+| Keyframe-Locked I2V | Primary cinema shots from Pillar 01 stills | Start-frame or Start+End frame I2V | Best identity lock; keep 1 clear motion per 4-6s clip |
+| Camera-Controlled Video | Orbit, dolly, push-in, crane establishing shots | Explicit single camera vector + calm subject | Avoid stacking 3 simultaneous camera moves |
+| Audio-Native / Dialogue Video | Lip-sync, talking-head, ambient-synced scenes | Short breathable lines + close/medium framing | Audit lip drift & voice artifacts in QA Gate |
+| Stylised / Animation Video | 2D/3D/anime shorts, motion graphics | Strong silhouette keyframe + controlled motion | Watch flickering linework & background melt |
+| Local Open-Weight (Wan / Hunyuan / ComfyUI) | Offline/zero-API-cost iteration | I2V + frame-chaining + FFmpeg upscale/assembly | Check exact model license & GPU time budget |
 
-## 3. Audio, Voice, Lip-Sync & Post-Production (Free & Local-First)
-- **Lip-Sync & Talking-Head Refinement:** LatentSync / MuseTalk / Wav2Lip (local open-weight) or Hedra/Sync/Runway Act-One-class tools.
-- **Bangla & Multilingual Voiceover:** ElevenLabs (high natural prosody), Edge-TTS (`edge-tts` free CLI for drafts/Bangla), XTTS-v2 / Fish-Speech (local open-weight), or human mic + Audacity/FFmpeg cleanup.
-- **Subtitles & ASR Timing:** `faster-whisper` / `openai-whisper` (free local high-accuracy SRT/VTT generation).
-- **Editing, Color, Audio Mixing & Delivery (Free / CLI):** `ffmpeg` + `ffprobe` (CLI/Termux/CI) and DaVinci Resolve / CapCut / Kdenlive (GUI timeline).
+## Post-Production & Audio Toolchain (Deterministic / Executable)
+- **Assembly / Trim / Reframe / Loudness:** `ffmpeg` + `ffprobe` (`-ar 48000`, `loudnorm=I=-14:TP=-1.0:LRA=11`)
+- **Subtitles / Timing:** `whisper` / `faster-whisper` -> SRT / ASS (safe-zone verified)
+- **NLE Handoff:** DaVinci Resolve / CapCut / Kdenlive / Premiere via clean Shot-ID timeline + EDL

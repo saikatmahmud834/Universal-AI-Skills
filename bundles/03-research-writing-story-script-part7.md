@@ -1,778 +1,310 @@
-# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 7/8)
+# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 7/10)
 
-> Auto-generated copyright-safe bundle. Contains 8 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 5 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
 
-## Skill: `09-scriptwriting/scene-construction/SKILL.md`
+## Skill: `08-storytelling/suspense-and-tension/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Scene Construction
+# Suspense, Dread & Tension Engineering
 
 ## When to Use
-When building single dramatic scenes with goal, obstacle, turn, and late-in/early-out pacing.
+- Building thrillers, mysteries, horror, high-stakes dramas, or suspenseful documentary/YouTube hooks.
+- Fixing flat predictable scenes or cheap shock-only jump scares that fail to sustain dread.
 
-## 1. Purpose
+## When Not to Use
+- Cozy low-stakes slice-of-life or straight reference documentation.
 
-Build scenes that contribute directly to character development, story progression, tension, or emotional impact.
+## Purpose
+Keep audiences leaning forward relentlessly by controlling information asymmetry, escalating time pressure, and making every escape hatch close one by one.
 
-## 2. Scene Foundation
+## Decision Rules
+- **If** Choosing Surprise vs Suspense (Hitchcock Bomb Rule) -> **Then** Surprise = sudden unexpected explosion (15 seconds of shock); Suspense = show the audience the ticking bomb under the table while the characters chat unknowingly (15 minutes of agony). Default to Suspense for sustained grip.
+- **If** A tense sequence starts going numb or exhausting -> **Then** Modulate tension like a sine wave—give a brief micro-relief or false safety beat, THEN drop a sharper complication immediately.
+- **If** Raising stakes inside a trapped scene -> **Then** Combine 3 levers: (1) Hard Ticking Clock (visible countdown), (2) Narrowing Exits (Plan A fails -> Plan B costs more -> Plan C risks everything), (3) Personal Moral Dilemma (saving X endangers Y).
+- **If** Building mystery/curiosity tension -> **Then** Answer one small question while opening a deeper, higher-stakes question right behind it—never withhold unfairly or cheat established clues.
 
-For each scene, identify:
+## Workflow
+1. 1. Establish Vulnerability & Care: Make audience care what happens BEFORE introducing danger.
+2. 2. Plant Information Asymmetry or Countdown: Dramatic irony, looming threat, or hard deadline.
+3. 3. Close Exits Progressively: Let smart character plans fail realistically due to active opposition.
+4. 4. Control Rhythm: Slow down micro-beats right before irreversible moments (stretching time); snap fast at impact.
+5. 5. Pay Off Honestly: Deliver a shocking yet fair twist/resolution that honors every planted clue.
 
-- Location: Where does it happen?
-- Time: When does it happen?
-- Participants: Who is present?
-- Objective: What does each important character want?
-- Conflict: What creates resistance?
-- Stakes: Why does the interaction matter?
-- Outcome: What changes by the end?
+## Output Contract
+- **tension_blueprint:**
+  - Suspense Lever Used (Dramatic Irony | Ticking Clock | Narrowing Exits | Mystery)
+  - Escalation Curve (Tension -> Micro-Relief -> Higher Spike)
+  - Fair Clue / Payoff Check
 
-## 3. Scene Structure
+## Failure Recovery
+- **Failure:** Tension collapses because protagonist behaves stupidly just to stay in danger ('idiot plot') -> **Recovery:** Make the character act smart AND let the antagonist/environment outmaneuver or trap them through genuine constraints.
 
-A useful scene progression:
-
-1. Establish the situation.
-2. Introduce a character objective.
-3. Create resistance or disagreement.
-4. Escalate pressure.
-5. Force a decision, discovery, or action.
-6. End with a meaningful change.
-
-Not every scene needs an identical structure.
-
-## 4. Conflict Design
-
-Conflict may come from:
-
-- Opposing objectives.
-- Conflicting values.
-- Incomplete information.
-- External obstacles.
-- Time pressure.
-- Emotional resistance.
-- Social or environmental pressure.
-
-Avoid artificial conflict that contradicts established character behavior.
-
-## 5. Scene Endings
-
-Consider ending a scene with:
-
-- A consequential decision.
-- New information.
-- An unexpected interruption.
-- A reversal of expectations.
-- An emotional revelation.
-- A new problem.
-- A changed relationship.
-
-Use cliffhangers selectively.
-
-## 6. Scene Revision
-
-For every scene:
-
-- Remove repeated information.
-- Enter as late as practical.
-- Leave after the meaningful dramatic change.
-- Preserve necessary emotional pauses.
-- Keep location and time continuity clear.
-- Check whether the scene belongs in the story.
-- Avoid dialogue that merely explains what the audience already knows.
-
-## Anti-Patterns & Common Mistakes
-- Showing every parking/greeting beat before conflict starts.
-- Static scenes ending in the exact same status they began.
+## Anti-Patterns
+- Idiot plots where danger only exists because smart characters refuse to communicate or make obviously dumb choices.
+- Relentless 10/10 screaming intensity with zero contrast or quiet dread.
+- Fake-out cliffhangers or unearned twists that contradict earlier clues.
 
 ## Worked Example
-Enter late at the argument peak: `Start: 'Sign it.'` -> Obstacle: missing page -> Turn: he keeps the copy -> Exit on door click.
+- **scenario:** Raising suspense in a 2-minute heist escape scene.
+- **beats:** Audience sees guard's keycard already deactivated (dramatic irony) while hero calmly approaches exit -> 45s countdown -> card flashes red -> hero pivots to service stair -> hears footsteps climbing up from below.
 
-## 7. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying suspense to high-tempo action thriller set-pieces -> load `action-thriller-writing`
+- If Engineering retention hooks and curiosity gaps for video -> load `hook-retention-and-emotional-pacing`
 
-- Does the scene have a clear purpose?
-- Are character objectives understandable?
-- Is there meaningful progression?
-- Does the outcome affect what follows?
-- Is the scene appropriately paced?
-- Does the scene sound and feel consistent with the screenplay?
-
-## Core Rule
-
-A scene should change something, reveal something important, or deliberately prepare the audience for a meaningful later event.
+## Verification Checklist
+- [ ] Audience cares about stakes before threat hits.
+- [ ] Uses sustained suspense levers (dramatic irony, clock, narrowing exits) rather than cheap shock alone.
+- [ ] Characters act smart—zero idiot-plot contrivances.
+- [ ] Tension modulates with micro-reliefs and pays off fairly.
 
 ---
 
-## Skill: `09-scriptwriting/screen-character-dialogue/SKILL.md`
+## Skill: `08-storytelling/worldbuilding/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Screen Character and Dialogue
+# Cohesive Worldbuilding & Iceberg Lore Design
 
 ## When to Use
-When sharpening character-specific spoken lines, subtext, rhythm, and playable action beats.
+- Building fantasy, sci-fi, dystopian, alt-history, animation, or game universes.
+- Making settings feel lived-in, internally consistent, and culturally grounded without drowning readers in encyclopedias.
 
-## 1. Purpose
+## When Not to Use
+- Single-room contemporary scene grounding (use scene-setting-writing) or AI environment reference plates alone (use visual-bible-and-continuity-lock).
 
-Develop believable characters with distinct voices, clear motivations, meaningful relationships, and dialogue that serves dramatic action.
+## Purpose
+Create original, believable worlds where every magic/tech/social rule produces logical ripple effects on economy, politics, daily life, and story conflict.
 
-## 2. Character Foundation
+## Decision Rules
+- **If** Introducing ANY big world premise (magic, AI ubiquity, scarce water, immortal elites) -> **Then** Trace 3 Second-Order Ripple Effects immediately: how does it reshape (1) Economy/Work, (2) Law/Power/Factions, and (3) Ordinary Daily Habits/Slang/Architecture?
+- **If** Designing a magic or sci-fi technology system -> **Then** Define HARD LIMITS, COSTS, and FAILURE MODES first—limits create far better story tension than limitless powers.
+- **If** Revealing lore inside a story or script (Iceberg Rule) -> **Then** Know 100% in the World Bible, show only the 15-20% directly needed for active scenes through lived artifacts, slang, and conflict—FORBID 3-page prologue history lectures.
+- **If** Creating cultures, factions, or regions -> **Then** Avoid monolithic 'Planet of Hats' stereotypes—give every culture internal factions, disagreements, everyday food/architecture, and authentic non-Western/diverse inspiration.
 
-For each principal character, define:
+## Workflow
+1. 1. Define Core Premise & Thematic Lens (what central tension does this world amplify?).
+2. 2. Build Rule/Cost Engine: Hard laws of tech, magic, ecology, scarcity, and governance.
+3. 3. Trace Everyday Ripple Effects: Economy, trade, architecture, transit, religion/customs, slang, class divides.
+4. 4. Design Active Factions with competing goals and internal fractures.
+5. 5. Package Compact World Bible + Iceberg Integration Rules for scenes and visual design.
 
-- Identity and background.
-- Immediate objective.
-- Deeper motivation.
-- Strengths and weaknesses.
-- Fears and contradictions.
-- Important relationships.
-- Personal values.
-- Internal and external conflicts.
-- Potential for change.
+## Output Contract
+- **world_bible:**
+  - Core Premise & Hard Rules/Costs
+  - Ripple Effects (Economy | Power | Daily Life)
+  - Competing Factions & Internal Tensions
+  - Sensory & Visual Signature (for Art Direction)
 
-Avoid reducing characters to stereotypes.
+## Failure Recovery
+- **Failure:** Worldbuilding becomes endless procrastination with 50 pages of lore and zero story -> **Recovery:** Freeze lore immediately; keep ONLY rules touching the protagonist's active conflict and move straight to plot-development.
 
-## 3. Character Differentiation
-
-Distinguish voices through:
-
-- Vocabulary.
-- Sentence length.
-- Rhythm.
-- Formality.
-- Humor.
-- Emotional openness.
-- Cultural and personal context.
-- Communication habits.
-
-Do not rely on accents or catchphrases as the only source of distinction.
-
-## 4. Dialogue Principles
-
-Good screenplay dialogue should:
-
-- Sound appropriate for the character.
-- Have a clear dramatic purpose.
-- Reveal information naturally.
-- Express conflict or changing relationships.
-- Avoid unnecessary repetition.
-- Use subtext where appropriate.
-- Respect the scene's emotional context.
-
-## 5. Subtext
-
-Characters do not always say exactly what they mean.
-
-Use subtext through:
-
-- Avoidance.
-- Contradiction.
-- Deflection.
-- Silence.
-- Incomplete answers.
-- Humor under pressure.
-- Indirect requests.
-- Changes in tone.
-
-Keep the intended meaning understandable through context.
-
-## 6. Dialogue Revision
-
-For each line, ask:
-
-1. Would this character actually say it?
-2. Does it advance the interaction?
-3. Is the information necessary?
-4. Can behavior communicate it more effectively?
-5. Does it repeat something already established?
-6. Does it sound distinct from other characters?
-
-## 7. Character Continuity
-
-Track:
-
-- Established knowledge.
-- Personal history.
-- Relationships.
-- Goals and motivations.
-- Speech patterns.
-- Emotional development.
-- Important promises and decisions.
-
-Characters must not suddenly know information they have not learned.
-
-## Anti-Patterns & Common Mistakes
-- Characters stating their trauma directly on-the-nose.
-- Long essay speeches nobody could say in one breath.
+## Anti-Patterns
+- Opening with a 2-page encyclopedia history lecture ('A thousand years ago, the five kingdoms...').
+- Monolithic 'Planet of Hats' cultures where every citizen shares one personality.
+- Limitless magic/tech systems with zero cost that kill story stakes.
+- Unexamined world premises (e.g., teleportation exists yet medieval caravans still haul grain unchanged).
 
 ## Worked Example
-`TARIQ`: (staring at the cold plate) 'I didn't miss the train. I let it leave.' (subtext beats 'I feel guilty').
+- **scenario:** Delta-city sci-fi world where fresh water is currency.
+- **ripples:** Rule: desalination requires rare salt-moss reactors -> Economy: wages paid in liter-chits -> Power: dam guilds control high-ground terraces -> Daily Life: rain-catching roofs are sacred, wasteful fountains signal ruthless wealth.
 
-## 8. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Locking visual art direction, architecture, and color palette for AI media -> load `visual-style-and-art-direction`
+- If Tracking world rules and canon consistency across episodes -> load `continuity-canon-management`
 
-- Are motivations believable?
-- Do characters have distinct voices?
-- Does dialogue sound natural when read aloud?
-- Is exposition integrated into the interaction?
-- Does subtext support the scene?
-- Are character reactions consistent?
-- Does dialogue avoid unnecessary explanation?
-
-## Core Rule
-
-Dialogue should sound like people speaking while doing something important, not like the writer explaining the screenplay to the audience.
+## Verification Checklist
+- [ ] Core rules have clear limits, costs, and failure modes.
+- [ ] Second-order ripples on economy, power, and daily life are consistent.
+- [ ] Cultures/factions have internal nuance (no monolithic stereotypes).
+- [ ] Lore follows Iceberg delivery—woven into action, zero encyclopedia dumps.
 
 ---
 
-## Skill: `09-scriptwriting/screenplay-adaptation/SKILL.md`
+## Skill: `09-scriptwriting/action-thriller-writing/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Screenplay Adaptation
+# Action & Thriller Set-Piece Scriptwriting
 
 ## When to Use
-When adapting novels, articles, or true stories into dramatizable visual scripts.
+- Writing chase, heist, survival, espionage, combat, or high-stakes thriller scenes and scripts.
+- Fixing chaotic unreadable action blocks or mindless fight choreography with zero emotional stakes.
 
-## 1. Purpose
+## When Not to Use
+- Quiet dialogue-only drama (use scene-construction) or pure suspense prose without script pacing (use suspense-and-tension).
 
-Transform source material into effective cinematic storytelling while preserving its essential meaning and dramatic identity.
+## Purpose
+Make every action sequence crystal clear in spatial geography, emotionally tied to character stakes, and relentlessly paced through tactical reversals.
 
-## Anti-Patterns & Common Mistakes
-- Keeping unfilmable inner monologue as lazy VO.
-- Trying to squeeze every subplot chapter into 90 minutes.
+## Decision Rules
+- **If** Designing any action set-piece (chase, fight, heist, escape) -> **Then** Give it its own 3-beat mini-story: Clear Tactical Objective -> Unexpected Escalation/Complication (geography/prop shift) -> Costly Improvised Turn (victory with scar OR forced retreat).
+- **If** Writing action lines on the script page -> **Then** Keep action blocks <=2-3 crisp lines with punchy active verbs and generous white space so page speed physically mirrors screen speed—zero dense 8-line paragraphs.
+- **If** Choreographing physical conflict or chases -> **Then** Establish clear SPATIAL GEOGRAPHY first (who is where, obstacles, escape route, weapon/prop location) so the camera/viewer never gets lost in blurry chaos.
+- **If** An action scene feels hollow despite explosions -> **Then** Anchor every blow/risk to character vulnerability, physical exhaustion/cost, and what happens to someone they care about if they lose.
+
+## Workflow
+1. 1. Lock Tactical Goal, Hard Countdown & Physical Geography.
+2. 2. Design 3-Stage Escalation (Plan A -> Plan A Breaks -> Improvised Desperation -> Costly Resolution).
+3. 3. Use Environment & Props Inventively (unique location traits shape the fight/chase).
+4. 4. Write Kinetic White-Space Beats (short visual sentences, sound/impact cues, minimal dialogue).
+5. 5. Verify Consequence: Wounds, lost gear, and shifted power carry into the next scene.
+
+## Output Contract
+- **action_sequence_pack:**
+  - Spatial Geography & Tactical Stakes Brief
+  - 3-Stage Escalation Beat Sheet
+  - Kinetic Action Script Pages (<=3-line visual blocks)
+
+## Failure Recovery
+- **Failure:** Set-piece feels repetitive ('they trade 10 punches in an empty warehouse') -> **Recovery:** Change the terrain/constraint mid-fight (lights cut out, vehicle loses brakes, hostage enters line of fire, ammo runs dry) to force tactical adaptation.
+
+## Anti-Patterns
+- Mindless weightless fights where characters take lethal hits with zero fatigue or injury.
+- Wall-of-text 8-line action paragraphs that bog down reading pace.
+- Confusing geography where viewers cannot tell who is chasing whom or where the exit is.
 
 ## Worked Example
-Internal novel line 'She doubted him for years' -> Visual cut: she swaps the lock cylinder right after waving goodbye.
+- **scenario:** Rooftop rain chase beat.
+- **script:** A narrow gap between two tin roofs. Four meters. Slick with rain.
+Tariq sprints—leaps—catches the rusted gutter.
+IT SNAPS. He slams against the wet brick wall, dangling three stories above the alley.
+Above him, heavy boots stop at the edge.
 
-## 2. Rights and Source Verification
+## Auto-Switch Triggers (Load Next Skill When)
+- If Storyboarding kinetic camera moves for AI video generation -> load `cinematic-camera-movement-and-blocking`
+- If Controlling complex physical motion safely in AI video models -> load `motion-action-and-physics-control`
 
-Before adaptation:
-- Identify the original source and its creator.
-- Determine whether permission or a license is required.
-- Verify public-domain status when applicable.
-- Respect contractual and attribution requirements.
-- Do not assume that online availability means free adaptation rights.
-- Distinguish factual inspiration from direct adaptation.
-
-## 3. Source Analysis
-
-Identify:
-- Central premise.
-- Main characters.
-- Core conflict.
-- Important themes.
-- Essential events.
-- Distinctive relationships.
-- Narrative perspective.
-- Elements that must be preserved.
-
-## 4. Medium Transformation
-
-Screenplays may require:
-- Converting internal thoughts into visible behavior.
-- Combining or removing characters when justified.
-- Condensing timelines.
-- Reordering events.
-- Replacing exposition with action.
-- Creating cinematic transitions.
-- Restructuring scenes for dramatic clarity.
-
-Do not change essential meaning without a deliberate creative reason.
-
-## 5. Adaptation Strategy
-
-1. Study the source.
-2. Identify its dramatic core.
-3. Define the intended audience and format.
-4. Select what to preserve.
-5. Plan necessary changes.
-6. Build a screenplay outline.
-7. Draft scenes.
-8. Compare the draft with the source.
-9. Review continuity and adaptation integrity.
-
-## 6. Adaptation Integrity
-
-Maintain clarity about:
-- Direct quotations.
-- Newly invented scenes.
-- Changed character details.
-- Altered chronology.
-- Fictionalized events.
-- Material omitted from the source.
-
-Never present invented material as a verified historical fact.
-
-## 7. Quality Checklist
-
-- Is the source material understood?
-- Are adaptation rights appropriately addressed?
-- Does the screenplay work as an independent film?
-- Are major themes preserved?
-- Are changes intentional?
-- Is the result cinematic rather than merely summarized?
-
-## Core Rule
-
-Adapt the dramatic essence of the source, not just its sequence of events. Respect both creative integrity and legal rights.
+## Verification Checklist
+- [ ] Set-piece has clear tactical goal, spatial geography, and escalating reversals.
+- [ ] Action blocks stay punchy (<=3 lines) with kinetic verbs and white space.
+- [ ] Environment/props actively shape choreography.
+- [ ] Physical injuries, lost gear, and stakes persist into following scenes.
 
 ---
 
-## Skill: `09-scriptwriting/screenplay-formatting/SKILL.md`
+## Skill: `09-scriptwriting/animation-scriptwriting/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Screenplay Formatting
+# Animation & Stylized Visual Scriptwriting
 
-## 1. Purpose
+## When to Use
+- Scripting 2D/3D animated shorts, anime episodes, explainer animations, or stylized AI-animated stories.
+- Adapting wordy live-action ideas into visual-first animated storytelling.
 
-Create readable, production-friendly screenplays using consistent industry-standard formatting. Prioritize clarity, visual storytelling, and correct screenplay structure.
+## When Not to Use
+- Live-action multi-cam sitcoms or photoreal documentary scripts (use comedy-writing or documentary-scriptwriting).
 
-## 2. Standard Elements
+## Purpose
+Exploit what animation does uniquely well—pure visual acting, expressive silhouettes, imaginative worlds, and impossible transitions—while keeping asset/crowd counts production-feasible.
 
-- Scene heading (slugline): INT. or EXT., location, and time of day.
-- Action: Present-tense descriptions of visible or audible events.
-- Character cue: Character name in uppercase above dialogue.
-- Dialogue: Spoken words beneath the character cue.
-- Parenthetical: Brief performance clarification, used sparingly.
-- Transition: CUT TO:, FADE IN:, FADE OUT: when necessary.
+## Decision Rules
+- **If** A scene relies on 10 lines of talking-head dialogue to explain an emotion or gag -> **Then** Cut 60% of the dialogue and replace with pure VISUAL ACTING (posture, silhouette, eye-darts, prop reactions, stylized exaggeration).
+- **If** Designing scenes for indie, 2D/3D, or AI-animated production -> **Then** Enforce ASSET DISCIPLINE: minimize unique locations, crowd counts, and costume swaps unless dramatically vital—every new asset multiplies consistency cost.
+- **If** Pacing visual gags or dramatic beats -> **Then** Build clear ANTICIPATION -> ACTION -> REACTION/BEAT timing cues directly into action lines so storyboarders and animators feel exact rhythm.
+- **If** Choosing animation genre tone -> **Then** Match visual physics strictly to genre rules (grounded anime weight vs elastic cartoon squash-and-stretch vs sleek stylized explainer)—never mix conflicting physics randomly.
 
-## 3. Example
+## Workflow
+1. 1. Lock Visual Style, Target Age/Audience & Runtime Budget.
+2. 2. Design Visual-First Beats: Confirm the story still reads clearly on MUTE.
+3. 3. Control Asset & Character Scope: Track recurring locations, core cast, and key props cleanly.
+4. 4. Write Crisp Visual Action + Lean Dialogue with clear comedic/emotional beat pauses.
+5. 5. Prepare Storyboard/Visual-Bible Handoff notes (expressions, key visual gags, transitions).
 
-INT. SMALL APARTMENT - NIGHT
+## Output Contract
+- **animation_script_pack:**
+  - Visual Style, Physics Rules & Asset Count Summary
+  - Mute-Test Verified Beat Sheet
+  - Animation Script with Visual Acting & Timing Cues
 
-Rain taps against the window. RAHIM studies an unopened letter.
+## Failure Recovery
+- **Failure:** Script accidentally calls for 12 locations and a 500-person battle in a 2-minute indie/AI short -> **Recovery:** Consolidate to 2-3 iconic high-impact locations and tell the scale through tight foreground character silhouettes, sound design, and smart framing.
 
-                         RAHIM
-             You knew about this?
+## Anti-Patterns
+- Writing radio plays (nonstop talking heads) that waste the animated medium.
+- Ignoring production/asset scope with dozens of throwaway locations and crowds.
+- Writing unfilmable internal thoughts ('he remembers his childhood philosophy') instead of visualizable behavior.
 
-MAYA looks away.
+## Worked Example
+- **scenario:** Visual-first animated beat for a shy robot trying to return a lost scarf.
+- **beat:** TINY-BOT approaches the girl. Stops three feet short. Extends the scarf. Pulls it back. Extends it again—its chest indicator blinks rapid yellow. Drops the scarf neatly on her shoe, spins 180 degrees, and rolls straight into a potted fern.
 
-                         MAYA
-             I was trying to protect you.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Creating multi-angle turnaround & expression sheets for animated characters -> load `character-sheet-and-visual-identity-lock`
+- If Translating animated beats into shot-by-shot storyboards -> load `cinematic-storyboarding-and-shot-list`
 
-## 4. Formatting Rules
-
-1. Use INT. for interior and EXT. for exterior scenes.
-2. Write scene headings in uppercase.
-3. Include a clear location and time of day in every new scene heading.
-4. Keep action descriptions in present tense.
-5. Capitalize a character's name when first introduced.
-6. Place character cues consistently above dialogue.
-7. Keep dialogue natural and avoid unnecessary parentheticals.
-8. Use transitions only when they improve readability.
-9. Avoid directing camera shots unless essential to the story.
-10. Maintain consistent character names and scene locations.
-
-## 5. Page and Scene Discipline
-
-- Use consistent screenplay spacing and indentation.
-- Keep action paragraphs concise and visually readable.
-- Avoid excessively long dialogue blocks.
-- Start new scenes with clear scene headings.
-- Use page breaks deliberately when preparing a production draft.
-- Do not claim exact runtime from page count alone.
-
-## Anti-Patterns & Common Mistakes
-- Camera direction spam (`ZOOM IN`, `PAN LEFT`) in spec scripts.
-- Dense 8-line action walls instead of 2–4 line beats.
-
-## 6. Quality Checklist
-
-Before delivering a screenplay:
-
-- Check every scene heading.
-- Check character cue and dialogue alignment.
-- Verify spelling and consistent character names.
-- Remove unnecessary camera directions.
-- Check action descriptions for present tense.
-- Confirm scene transitions are understandable.
-- Preserve the writer's intended story and dialogue.
-
-## Core Rule
-
-Formatting must support the story, not distract from it. Never change the meaning of a scene merely to satisfy a formatting preference.
+## Verification Checklist
+- [ ] Core story and emotions remain legible even with sound muted.
+- [ ] Dialogue is lean; physical acting and visual gags carry the heavy lifting.
+- [ ] Location, cast, and prop counts stay disciplined and production-feasible.
+- [ ] Visual physics match the locked animation style consistently.
 
 ---
 
-## Skill: `09-scriptwriting/screenwriting-fundamentals/SKILL.md`
+## Skill: `09-scriptwriting/comedy-writing/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Screenwriting Fundamentals
+# Comedy Writing & Timing Architecture
 
 ## When to Use
-When shaping loglines, act structure, character wants, and visual-first film/series stories.
+- Writing comedy sketches, sitcoms, humorous YouTube/Shorts scripts, satirical essays, or punching up dry dialogue with earned humor.
+- Diagnosing why a joke falls flat and tightening setup-to-punchline timing.
 
-## 1. Purpose
+## When Not to Use
+- High-stress error messages, tragedy/crisis notices, or dry technical/legal specs.
 
-Help writers develop compelling screenplays from initial concepts through complete drafts.
+## Purpose
+Generate authentic laughs rooted in character flaws, sharp subversion, and escalating absurdity rather than cringe puns or over-explained jokes.
 
-## 2. Core Principles
+## Decision Rules
+- **If** Writing ANY joke or comedic line -> **Then** Place the FUNNY/SURPRISE WORD strictly at the VERY END of the sentence (back-load the punchline)—never bury the twist in the middle and trail off with extra words.
+- **If** Building a sketch or comedic scene (Game of the Scene) -> **Then** Establish a grounded normal baseline -> introduce ONE clear unusual premise ('the game') -> heighten/escalate it 3 times (Rule of Three: establish, confirm, subvert/explode) -> cut out on the biggest laugh.
+- **If** Comedy feels random, cringe, or mean-spirited -> **Then** Anchor humor in CHARACTER FLAWS, status reversal, and relatable truth ('punch up' or self-deprecating honesty) rather than random silliness or punching down.
+- **If** A character explains why a joke was funny afterward -> **Then** DELETE the explanation immediately—trim every extra syllable around the laugh beat.
 
-- Tell stories through observable action and dialogue.
-- Give the protagonist a clear objective.
-- Establish meaningful obstacles and consequences.
-- Build conflict through opposing goals.
-- Make character choices drive the plot.
-- Prefer showing over explaining.
-- Keep scenes relevant to the central story.
+## Workflow
+1. 1. Lock Comedic Premise & Tone (observational, deadpan, farce, satire, character cringe).
+2. 2. Pair Straight Man (grounded logic) vs Unusual Voice/Flaw (escalating blindness).
+3. 3. Build Rule-of-Three Escalation + Callbacks (bring an early detail back with sharper meaning).
+4. 4. Punch-Up Pass: Cut setup fat by 30%, back-load every punchline word, add crisp visual/deadpan silence beats.
+5. 5. Read Aloud Timing Check (English or Bangla natural delivery rhythm).
 
-## 3. Story Development
+## Output Contract
+- **comedy_pack:**
+  - Comedic Premise ('Game of the Scene')
+  - 3-Beat Escalation & Callback Map
+  - Tightened Script with Back-Loaded Punchlines & Beat Timing
 
-Before drafting, identify:
+## Failure Recovery
+- **Failure:** Sketch keeps adding 4 different unrelated jokes and loses momentum -> **Recovery:** Cut 3 distractions and heighten the SINGLE strongest premise three notches higher.
 
-1. Premise: What is the story about?
-2. Protagonist: Who drives the story?
-3. Goal: What do they want?
-4. Motivation: Why does it matter?
-5. Opposition: What prevents success?
-6. Stakes: What happens if they fail?
-7. Change: How will the experience affect them?
-
-## 4. Dramatic Structure
-
-Use a structure appropriate to the story:
-
-- Beginning: Establish the world, protagonist, and central conflict.
-- Development: Complicate the goal and increase pressure.
-- Turning points: Introduce events that change the direction of the story.
-- Climax: Force a decisive confrontation or choice.
-- Resolution: Show the meaningful consequences.
-
-Do not force every story into a rigid three-act formula.
-
-## 5. Scene Purpose
-
-Every important scene should accomplish at least one meaningful task:
-
-- Advance the plot.
-- Reveal character.
-- Increase conflict.
-- Deliver necessary information.
-- Change a relationship.
-- Establish atmosphere.
-- Create anticipation or surprise.
-
-## 6. Drafting Workflow
-
-1. Develop the premise.
-2. Write a concise logline.
-3. Define principal characters.
-4. Build a story outline.
-5. Organize scenes.
-6. Write the first draft.
-7. Review structure and character motivation.
-8. Revise dialogue and action.
-9. Perform a continuity and formatting review.
-
-## Anti-Patterns & Common Mistakes
-- Passive protagonist reacting only until Act 3.
-- Plot driven by speeches instead of visible choices.
+## Anti-Patterns
+- Step-on-the-laugh trailing words after the punchline word.
+- Explaining the joke or having characters laugh at their own lines.
+- Random wacky nonsense detached from relatable human behavior or stakes.
 
 ## Worked Example
-Logline: 'When a fired ferry mechanic spots a smuggling rig, she must hijack her own boat before dawn to clear her crew.'
-
-## 7. Quality Checklist
-
-- Is the central conflict understandable?
-- Does the protagonist make meaningful choices?
-- Are the stakes clear?
-- Does the story progress logically?
-- Are turning points earned?
-- Does the ending resolve the central dramatic question?
-
-## Core Rule
-
-Use structure as a storytelling tool, not a formula. Originality, emotional truth, and coherent cause-and-effect matter more than rigid conventions.
-
----
-
-## Skill: `09-scriptwriting/script-treatment-pitch/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Script Treatment and Pitch Writing
-
-## When to Use
-When writing concise loglines, synopses, treatments, or pitch decks for producers/clients.
-
-## 1. Purpose
-
-Present a screen project clearly and persuasively while accurately representing its story, characters, tone, and scope.
-
-## 2. Project Foundation
-
-Identify:
-- Working title.
-- Format and genre.
-- Intended audience.
-- Core premise.
-- Protagonist.
-- Central conflict.
-- Stakes.
-- Distinctive selling point.
-
-## 3. Logline
-
-A useful logline communicates:
-- Main character.
-- Inciting situation.
-- Objective.
-- Central obstacle.
-- Stakes or distinctive dramatic hook.
-
-Keep it concise and avoid revealing unnecessary details.
-
-## 4. Synopsis
-
-A synopsis should explain:
-- Beginning.
-- Major developments.
-- Central conflict.
-- Character progression.
-- Climax.
-- Ending.
-
-Do not conceal the ending when a complete synopsis is requested.
-
-## 5. Treatment
-
-A treatment may include:
-- Title and format.
-- Genre and tone.
-- Logline.
-- Main characters.
-- Story summary.
-- Major turning points.
-- Ending.
-- Visual and thematic approach.
-
-Write in clear prose. Do not format it as a complete screenplay unless requested.
-
-## 6. Pitch Presentation
-
-A pitch should communicate:
-- What the project is.
-- Why the story matters.
-- Why the audience may care.
-- What makes the concept distinctive.
-- How the narrative develops.
-- What format is intended.
-
-Avoid unsupported claims about market demand, financing, attached talent, or guaranteed success.
-
-## 7. Accuracy and Confidentiality
-
-- Do not invent production attachments.
-- Label assumptions clearly.
-- Respect ownership and adaptation rights.
-- Avoid disclosing confidential material without permission.
-- Distinguish a proposed project from an approved production.
-
-## Anti-Patterns & Common Mistakes
-- Teaser-style mystery blurbs hiding Act 3 from buyers.
-- 10-page lore dumps with zero character arc.
-
-## Worked Example
-Pitch arc: Hook (1 line) -> World/Hero -> Core Conflict -> Act 2 Turn -> Emotional Ending (don't hide the ending in a treatment!).
-
-## 8. Quality Checklist
-
-- Is the concept understandable quickly?
-- Is the protagonist compelling?
-- Is the conflict specific?
-- Is the story accurately represented?
-- Is the pitch concise?
-- Are claims supportable?
-- Is the intended format clear?
-
-## Core Rule
-
-A pitch should make the story understandable and memorable without exaggerating what the project actually contains.
-
----
-
-## Skill: `09-scriptwriting/short-film-writing/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Short Film Writing
-
-## When to Use
-When scripting tight 1–20 minute films built around one location, one turn, and strong visual payoff.
-
-## 1. Purpose
-
-Create complete, engaging stories within a limited runtime and production scope.
-
-## 2. Core Principles
-
-- Focus on one central dramatic idea.
-- Limit unnecessary characters and locations.
-- Establish the conflict quickly.
-- Make every scene purposeful.
-- Use visual storytelling efficiently.
-- Avoid excessive backstory.
-- Deliver a meaningful ending.
-
-## 3. Concept Development
-
-Define:
-- One-sentence premise.
-- Main character.
-- Immediate objective.
-- Central obstacle.
-- Emotional or dramatic stakes.
-- What changes by the ending.
-
-## 4. Story Structure
-
-A practical structure:
-
-1. Opening image or situation.
-2. Establish the protagonist and objective.
-3. Introduce conflict.
-4. Escalate pressure.
-5. Force a decisive action or discovery.
-6. Deliver the resolution or final revelation.
-
-Adapt the structure to the story rather than following it mechanically.
-
-## 5. Runtime and Scope
-
-- Match the screenplay's scope to the intended runtime.
-- Treat page count as an estimate, not a guarantee.
-- Avoid unnecessary subplots.
-- Consider production resources when requested.
-- Never sacrifice story clarity merely to meet a page target.
-
-## 6. Endings
-
-Possible endings include:
-- Emotional resolution.
-- Reversal.
-- Revelation.
-- Ambiguous conclusion.
-- Visual callback.
-- Character transformation.
-
-The ending should feel connected to the story's central idea.
-
-## Anti-Patterns & Common Mistakes
-- Stuffing a feature-length backstory into 6 pages.
-- Heavy VFX/12-location shoots blowing micro-budgets.
-
-## Worked Example
-5-min shape: 1 premise, 2 characters, 1 room, 1 prop setup (p.1) -> twist/turn (p.3) -> silent visual button (p.5).
-
-## 7. Quality Checklist
-
-- Is the premise immediately understandable?
-- Is the story focused?
-- Does every scene matter?
-- Is the conflict clear?
-- Does the ending deliver emotional or dramatic impact?
-- Is the production scope appropriate?
-
-## Core Rule
-
-A short film needs a complete dramatic experience, not simply a shortened feature-film plot.
-
----
-
-## Skill: `09-scriptwriting/tv-web-series-writing/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# TV and Web Series Writing
-
-## When to Use
-When planning series pilots, season engines, episode A/B/C plots, cold opens, and act outs.
-
-## 1. Purpose
-
-Develop coherent episodic stories that maintain audience interest across episodes and seasons.
-
-## 2. Series Foundation
-
-Define:
-- Core premise and genre.
-- Target audience and format.
-- Central characters.
-- Series setting and world rules.
-- Main thematic questions.
-- Long-term story possibilities.
-- Episode length and release format.
-
-## 3. Series Bible
-
-Maintain a series bible containing:
-- Logline and synopsis.
-- Character biographies and relationships.
-- Setting and world rules.
-- Timeline and established history.
-- Season-level story arcs.
-- Recurring locations and story elements.
-- Tone, style, and genre expectations.
-
-## 4. Episode Structure
-
-Each episode should have:
-- A compelling opening.
-- A central dramatic question.
-- Character objectives.
-- Conflict and escalation.
-- Meaningful developments.
-- A satisfying episode outcome.
-- A hook when appropriate.
-
-Do not force every episode to end with a cliffhanger.
-
-## 5. Serialized Storytelling
-
-Balance:
-- Episode-specific stories.
-- Season-long developments.
-- Character progression.
-- Long-term mysteries.
-- Relationship changes.
-- Consistent world-building.
-
-Provide meaningful progress without revealing every mystery too early.
-
-## 6. Continuity Management
-
-Track character knowledge, relationships, chronology, unresolved plot threads, promises, injuries, locations, and established world rules.
-
-Never contradict established canon without a deliberate story reason.
-
-## Anti-Patterns & Common Mistakes
-- Pilot resolving every conflict with zero repeatable engine.
-- Flat act breaks missing curiosity or status reversals.
-
-## Worked Example
-Cold open hook -> Title -> A-plot (case of week) + B-plot (season trust fracture) -> Act-out cliffhanger driving next click.
-
-## 7. Quality Checklist
-
-- Does the episode work on its own?
-- Does it contribute to the larger series?
-- Are character arcs progressing?
-- Are recurring elements consistent?
-- Is the pacing appropriate?
-- Does the ending create a meaningful reason to continue?
-
-## Core Rule
-
-Every episode should deliver a meaningful experience while strengthening the larger series.
+- **scenario:** Back-loading a punchline for sharper timing.
+- **before:** He said he was a minimalist who only owns a laptop and three shirts, which was funny because he actually has six storage units full of sneakers.
+- **after:** He calls himself a strict minimalist—just one laptop, three shirts, and six climate-controlled storage units for his sneakers.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Sharpening snappy film/TV character exchanges -> load `screen-character-dialogue`
+- If Pacing fast comedic Shorts/Reels hooks -> load `hook-retention-and-emotional-pacing`
+
+## Verification Checklist
+- [ ] Punchlines are back-loaded to the exact final word/beat.
+- [ ] Scene commits to one clear comedic game with escalating Rule-of-Three turns.
+- [ ] Humor flows from character flaws, truth, or status reversal (zero over-explanation).
+- [ ] Reads aloud with crisp natural comedic timing.

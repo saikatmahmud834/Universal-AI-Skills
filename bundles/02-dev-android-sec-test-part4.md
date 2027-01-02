@@ -5,185 +5,66 @@
 
 ---
 
-## Skill: `03-android/jetpack-compose/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Jetpack Compose
-
-## When to Use
-When building reactive Compose UIs with clean state hoisting, stable keys, accessibility, and side-effect hygiene.
-
-## 1. Project Inspection
-- Inspect Compose, Kotlin, AGP, and dependency versions.
-- Follow the existing UI architecture and design system.
-- Check existing navigation, state management, and theme conventions.
-- Do not introduce incompatible APIs.
-
-## 2. Composable Design
-- Keep composables focused and reusable.
-- Separate UI rendering from business logic.
-- Use meaningful names and stable parameters.
-- Avoid oversized composables with unrelated responsibilities.
-- Use previews where practical.
-
-## 3. State Management
-- Keep state as close as practical to where it is used.
-- Hoist state when multiple components need to share it.
-- Use remember and rememberSaveable appropriately.
-- Avoid unnecessary mutable global state.
-- Handle configuration changes and process recreation.
-
-## 4. Recomposition and Performance
-- Understand Compose stability and recomposition.
-- Avoid unnecessary state reads and unstable parameters.
-- Use stable keys in lazy lists.
-- Avoid expensive calculations inside frequently recomposed UI.
-- Use derivedStateOf only when it provides a real benefit.
-- Measure before applying complex optimizations.
-
-## 5. Side Effects
-- Use LaunchedEffect, DisposableEffect, and SideEffect according to their intended lifecycle.
-- Choose effect keys carefully.
-- Cancel obsolete work.
-- Avoid launching uncontrolled coroutines from composables.
-- Never perform blocking operations on the main thread.
-
-## 6. Navigation
-- Follow the existing navigation architecture.
-- Pass minimal navigation arguments.
-- Handle back navigation and restored state.
-- Avoid placing sensitive data in navigation routes.
-
-## 7. Accessibility
-- Provide meaningful descriptions for important interactive elements.
-- Support screen readers and appropriate touch targets.
-- Preserve contrast and readable text.
-- Avoid communicating information through color alone.
-
-## 8. UI Testing
-- Test important user interactions and visible states.
-- Verify loading, empty, error, and success states.
-- Use semantic selectors where possible.
-- Avoid brittle tests based on screen coordinates.
-
-## 9. Safe Changes
-- Preserve existing visual behavior unless redesign is requested.
-- Avoid rewriting unrelated screens.
-- Maintain compatibility with existing themes and components.
-- Test affected screens after changes.
-
-## 10. Core Rule
-Build declarative, accessible, lifecycle-aware interfaces with predictable state and measured performance.
-
-## Anti-Patterns & Common Mistakes
-- Mutating state or firing network calls directly inside composable body.
-- Passing mutable unstable collections causing full-screen recomposition.
-
-## Worked Example
-Pattern: hoist `state` + callbacks to stateless composable; pass `key = { it.id }` in `LazyColumn`; run events in `LaunchedEffect`.
-
-## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
-
----
-
 ## Skill: `03-android/kotlin/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Kotlin Development
+# Idiomatic Kotlin & Structured Concurrency
 
 ## When to Use
-When writing idiomatic Kotlin with null safety, sealed states, value classes, and structured coroutines/Flow.
+- Writing, reviewing, or refactoring Kotlin for Android, KMP, or JVM backend.
+- Designing Coroutines, Flows, sealed error models, and safe domain types.
 
-## 1. Understand the Project
-- Inspect Kotlin and Gradle versions.
-- Follow existing architecture and code conventions.
-- Check module boundaries and public APIs.
-- Preserve compatibility requirements.
-- Avoid introducing language or library features unsupported by the project toolchain.
+## When Not to Use
+- Compose-specific UI rules (use jetpack-compose) or Room SQLite specifics (use room-database).
 
-## 2. Idiomatic Kotlin
-- Prefer clear, expressive code over clever shortcuts.
-- Use val by default and var only when mutation is necessary.
-- Use appropriate data classes, sealed types, and enums.
-- Keep functions focused and reasonably small.
-- Prefer standard library features when they improve clarity.
-- Avoid unnecessary extension functions and abstractions.
+## Purpose
+Eliminate NPEs, leaked coroutines, broken cancellation, and exposed mutable state via modern idiomatic Kotlin standards.
 
-## 3. Null Safety and Types
-- Model nullable values explicitly.
-- Avoid unnecessary !! assertions.
-- Validate external input at system boundaries.
-- Use meaningful domain types where they prevent invalid states.
-- Avoid unsafe casts and unchecked assumptions.
+## Decision Rules
+- **If** Tempted to use non-null assertion (!!) in production code -> **Then** FORBIDDEN—use safe call (?.), Elvis (?:), requireNotNull() at boundary, or non-null types.
+- **If** Catching Exception/Throwable inside a suspend function -> **Then** ALWAYS rethrow CancellationException (`if (e is CancellationException) throw e`) so cancellation never breaks silently.
+- **If** Launching coroutines -> **Then** Bind to lifecycle-aware scope (viewModelScope/coroutineScope/supervisorScope) with injected dispatchers—NEVER GlobalScope.
+- **If** Choosing Flow type -> **Then** StateFlow for current UI state, SharedFlow for broadcast events, cold Flow for streams/DB queries.
+- **If** Modeling finite states or domain errors -> **Then** Use sealed interface/class with exhaustive when (no catch-all else hiding new cases).
 
-## 4. Coroutines and Concurrency
-- Use structured concurrency.
-- Respect coroutine cancellation.
-- Avoid GlobalScope and unmanaged background jobs.
-- Choose dispatchers according to the work being performed.
-- Do not block the main thread.
-- Handle exceptions at appropriate boundaries.
-- Avoid swallowing CancellationException.
-- Protect shared mutable state appropriately.
+## Workflow
+1. 1. Prefer val, immutable collections, data class, value class (typed IDs), and sealed interfaces.
+2. 2. Zero !! assertions; return sealed Result/DomainError cleanly.
+3. 3. Enforce structured concurrency, injected dispatchers, and CancellationException rethrow.
+4. 4. Keep MutableStateFlow private; expose read-only StateFlow; apply flowOn(ioDispatcher) upstream.
+5. 5. Verify exhaustive when and zero main-thread runBlocking.
 
-## 5. Error Handling
-- Represent expected failures clearly.
-- Do not use exceptions as routine control flow.
-- Preserve useful error context without exposing secrets.
-- Avoid empty catch blocks.
-- Ensure resources are closed safely.
+## Output Contract
+- **kotlin_guarantees:**
+  - Zero !! or GlobalScope
+  - CancellationException always rethrown
+  - Private MutableStateFlow -> public StateFlow
+  - Injected dispatchers
 
-## 6. Collections and Performance
-- Choose suitable collection types.
-- Avoid unnecessary allocations and repeated transformations in hot paths.
-- Use sequences only when they provide a real benefit.
-- Measure performance before making speculative optimizations.
+## Failure Recovery
+- **Failure:** One child coroutine failure cancels unrelated siblings -> **Recovery:** Use supervisorScope/SupervisorJob at the intentional failure boundary and handle each child error explicitly.
 
-## 7. API and Architecture
-- Keep interfaces explicit and stable.
-- Prefer composition where appropriate.
-- Separate platform concerns from business logic.
-- Avoid unnecessary global state.
-- Preserve existing contracts unless a change is requested.
-
-## 8. Testing
-- Test normal, boundary, and failure cases.
-- Test coroutine behavior with appropriate test utilities.
-- Verify cancellation and concurrency behavior.
-- Keep tests deterministic.
-- Run relevant project checks after modifications.
-
-## 9. Safe Changes
-- Inspect existing callers before changing signatures.
-- Make the smallest safe patch.
-- Preserve working code and user modifications.
-- Avoid rewriting entire files for localized defects.
-- Do not add dependencies without a clear need.
-
-## 10. Final Report
-Describe the Kotlin changes, compatibility considerations, tests executed, actual results, and remaining risks.
-
-## Core Rule
-Write clear, type-safe Kotlin. Respect structured concurrency, preserve contracts, and verify behavior.
-
-## Anti-Patterns & Common Mistakes
-- Spamming `!!` non-null assertions or `GlobalScope.launch`.
-- Swallowing `CancellationException` inside generic `catch (e: Exception)`.
+## Anti-Patterns
+- Using !! in production code.
+- Swallowing CancellationException inside generic catch (e: Exception).
+- Using GlobalScope.launch or main-thread runBlocking.
+- Exposing MutableStateFlow or MutableList publicly.
 
 ## Worked Example
-State model: `sealed interface UiState { data object Loading; data class Ready(val items: List<Item>); data class Error(val msg: String) }`.
+- **scenario:** Cancellation-safe suspend repo fetch.
+- **code:** suspend fun fetchProfile(id: UserId) = withContext(ioDispatcher) { try { Success(api.get(id.value)) } catch (e: CancellationException) { throw e } catch (e: IOException) { NetError(e.message.orEmpty()) } }
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Modeling rich aggregates and invariants -> load `domain-modeling`
+- If Testing suspend functions and Flows -> load `android-testing`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Zero !! assertions, GlobalScope, or main-thread runBlocking.
+- [ ] Every suspend catch rethrows CancellationException.
+- [ ] Public state exposes immutable types / read-only StateFlow.
+- [ ] Sealed types use exhaustive when.
 
 ---
 
@@ -192,92 +73,60 @@ State model: `sealed interface UiState { data object Loading; data class Ready(v
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Room Database
+# Room Persistence & Safe SQLite Migrations
 
 ## When to Use
-When modeling Room entities, DAOs, Flow queries, transactions, indexes, and tested schema migrations.
+- Designing Room entities, DAOs, relations, FTS search, or bumping Room DB versions.
+- Fixing slow SQLite queries or migration crash risks on Android.
 
-## 1. Inspect Existing Database
-- Inspect Room and SQLite versions.
-- Review entities, DAOs, database configuration, and migrations.
-- Understand existing schema and stored user data.
-- Check destructive migration settings.
-- Never assume the database can safely be recreated.
+## When Not to Use
+- Small key-value preferences or encrypted tokens (use DataStore + Tink/Keystore via android-security).
+- Server analytics SQL (use sql-data-workflows).
 
-## 2. Entity Design
-- Define explicit primary keys.
-- Use appropriate column types and constraints.
-- Add indexes for frequently queried fields when justified.
-- Model relationships carefully.
-- Avoid storing unnecessary sensitive information.
+## Purpose
+Guarantee zero user data loss across app updates and fast offline-first speed via tested migrations, indexed queries, and atomic transactions.
 
-## 3. DAO Design
-- Use clear query methods.
-- Prefer parameterized queries.
-- Use transactions for logically related operations.
-- Handle empty results and nullable values correctly.
-- Avoid unnecessary database calls.
+## Decision Rules
+- **If** Bumping @Database version in a released app -> **Then** Export schema JSON, write explicit Migration(old, new) or AutoMigration, and verify via MigrationTestHelper—NEVER fallbackToDestructiveMigration() in production.
+- **If** Running multi-step writes or @Relation queries -> **Then** Annotate DAO method with @Transaction.
+- **If** Filtering (WHERE), sorting (ORDER BY), or declaring Foreign Keys -> **Then** Add explicit @Index on those columns to avoid full table scans.
+- **If** Returning live UI data vs writes -> **Then** Use Flow<List<T>> for reactive reads and suspend/@Upsert for writes; NEVER allowMainThreadQueries().
+- **If** Separating DB from business/UI layers -> **Then** Keep @Entity classes in data/db/ and map to pure domain models at Repository boundary.
 
-## 4. Database Architecture
-- Keep database access behind appropriate repository boundaries.
-- Avoid accessing the database directly from UI components.
-- Use suspend functions or Flow appropriately.
-- Respect coroutine cancellation.
-- Avoid blocking the main thread.
+## Workflow
+1. 1. Design normalized @Entity tables with Foreign Keys + @Index annotations.
+2. 2. Enable schemaLocation export and commit versioned schemas/*.json in git.
+3. 3. Author parameterized Flow/suspend DAOs with @Transaction boundaries.
+4. 4. Write explicit Migration(vN, vN+1) + MigrationTestHelper asserting old data survives intact.
+5. 5. Use Paging 3 for large lists (>500 rows) and keep all DB access off Main.
 
-## 5. Migrations
-- Increase database version when the schema changes.
-- Provide explicit migrations for existing installations.
-- Preserve existing user data.
-- Test migrations from every supported historical schema.
-- Never use destructive migration as a shortcut for production data.
+## Output Contract
+- **room_deliverables:**
+  - Indexed @Entity + Domain Mappers
+  - Parameterized Flow/suspend @Transaction DAO
+  - Exported Schema JSON + Migration + MigrationTestHelper
 
-## 6. Transactions and Consistency
-- Use transactions for multi-step updates.
-- Prevent partial writes where consistency matters.
-- Handle constraint violations.
-- Verify relationships and cascading behavior.
+## Failure Recovery
+- **Failure:** SQLite ALTER TABLE cannot drop or change column type -> **Recovery:** Use 4-step table rebuild in Migration: CREATE new -> INSERT SELECT -> DROP old -> RENAME new -> recreate indexes.
 
-## 7. Performance
-- Avoid loading unnecessarily large datasets.
-- Use pagination when appropriate.
-- Inspect query plans for expensive queries.
-- Add indexes based on measured query patterns.
-- Close or release resources according to lifecycle requirements.
-
-## 8. Security and Privacy
-- Do not store passwords or secrets in plaintext.
-- Apply encryption when sensitive stored data requires it.
-- Protect database backups and exports.
-- Avoid logging private database contents.
-
-## 9. Testing
-- Test DAO queries and edge cases.
-- Test transactions and relationships.
-- Test migrations with existing database fixtures.
-- Verify persistence across app restarts.
-- Test concurrent access where relevant.
-
-## 10. Safe Changes
-- Preserve existing data and schema compatibility.
-- Make targeted changes.
-- Never delete user data without explicit authorization.
-- Verify migration and regression behavior.
-
-## Core Rule
-Treat local databases as durable user data. Protect schema compatibility, preserve existing records, and test migrations.
-
-## Anti-Patterns & Common Mistakes
-- Enabling `fallbackToDestructiveMigration()` on production user data.
-- Running queries without indexes or blocking main thread.
+## Anti-Patterns
+- fallbackToDestructiveMigration() in production (silently wipes all user data).
+- allowMainThreadQueries() or unpaged thousands-of-rows UI queries.
+- Missing @Index on foreign key columns or leaking @Entity into Compose UI.
 
 ## Worked Example
-Migration: export schema JSON -> write `Migration(1, 2)` SQL -> verify upgrade path with `MigrationTestHelper` before release.
+- **scenario:** Safe Room Migration v3 -> v4 adding non-null priority column + index.
+- **sql:** ALTER TABLE tasks ADD COLUMN priority INTEGER NOT NULL DEFAULT 1; CREATE INDEX IF NOT EXISTS index_tasks_priority ON tasks(priority); verified via MigrationTestHelper.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Designing pure domain models separate from DB entities -> load `domain-modeling`
+- If Writing MigrationTestHelper and DAO tests -> load `android-testing`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Zero fallbackToDestructiveMigration() or allowMainThreadQueries() in production.
+- [ ] Schema JSON exported/committed and every version bump tested with MigrationTestHelper.
+- [ ] Foreign keys and hot filter/sort columns have explicit @Index.
+- [ ] Multi-step writes and @Relation queries use @Transaction; entities mapped cleanly to domain.
 
 ---
 
@@ -286,82 +135,61 @@ Migration: export schema JSON -> write `Migration(1, 2)` SQL -> verify upgrade p
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Android WorkManager
+# Android WorkManager Reliable Background Work
 
 ## When to Use
-When scheduling guaranteed deferrable background work (sync, upload, cleanup) with constraints and backoff.
+- Implementing deferrable, guaranteed Android background jobs surviving app exit or reboot (offline sync, uploads, backups, periodic cleanup).
+- Fixing duplicate sync jobs, infinite retry battery drain, or unreliable background work.
 
-## 1. Understand the Task
-- Determine whether the work should be immediate, deferred, or periodic.
-- Inspect existing WorkManager configuration and dependencies.
-- Identify execution constraints and expected duration.
-- Do not use WorkManager for tasks requiring exact timing guarantees.
+## When Not to Use
+- Immediate in-app work while screen is open (use ViewModel coroutines).
+- Exact-second alarms (AlarmManager) or continuous live media/navigation (Foreground Service).
 
-## 2. Worker Design
-- Keep workers focused on one responsibility.
-- Make work idempotent where practical.
-- Handle input and output data safely.
-- Avoid passing large objects through WorkManager Data.
-- Use appropriate CoroutineWorker or Worker types.
+## Purpose
+Guarantee reliable background completion across Doze and restarts without duplicating server records, draining battery, or crashing on 10KB WorkData limits.
 
-## 3. Constraints
-- Configure network, charging, battery, and storage constraints when required.
-- Avoid unnecessary restrictions that prevent work from running.
-- Account for constraints changing during execution.
+## Decision Rules
+- **If** Implementing Worker doWork() -> **Then** Make it 100% IDEMPOTENT using client UUID idempotency keys or Room upserts (workers may run more than once).
+- **If** Handling transient vs permanent errors -> **Then** Cap retries explicitly (`if (runAttemptCount >= MAX_RETRIES) return Result.failure()`) with exponential backoff; return Result.failure() immediately on permanent 4xx errors.
+- **If** Scheduling sync or periodic jobs -> **Then** ALWAYS use enqueueUniqueWork / enqueueUniquePeriodicWork with intentional ExistingWorkPolicy (KEEP / REPLACE / UPDATE).
+- **If** Job needs internet or battery safety -> **Then** Attach Constraints (NetworkType.CONNECTED, setRequiresBatteryNotLow(true)).
+- **If** Passing inputs to Worker -> **Then** Pass only lightweight IDs in WorkData (strict <=10 KB limit); store payloads in Room or app files.
 
-## 4. Retry and Failure
-- Distinguish retryable failures from permanent failures.
-- Use bounded retry strategies and backoff policies.
-- Avoid infinite retry loops.
-- Return success, retry, or failure accurately.
-- Preserve useful diagnostics without exposing secrets.
+## Workflow
+1. 1. Confirm WorkManager fit (deferrable + guaranteed).
+2. 2. Build idempotent CoroutineWorker with CancellationException rethrow and MAX_RETRIES cap.
+3. 3. Schedule via unique work name + ExistingWorkPolicy + Constraints + BackoffPolicy.EXPONENTIAL.
+4. 4. Use setExpedited()/setForeground() with getForegroundInfo() for urgent or long transfers.
+5. 5. Test with WorkManagerTestInitHelper + TestListenableWorkerBuilder (success, permanent fail, retry cap, idempotency).
 
-## 5. Unique Work
-- Use unique work to prevent unintended duplicate execution.
-- Choose existing-work policies deliberately.
-- Prevent duplicate downloads, uploads, or processing jobs.
-- Understand replacement and cancellation behavior.
+## Output Contract
+- **workmanager_deliverables:**
+  - Idempotent CoroutineWorker with retry cap
+  - Unique work scheduler with Constraints + Backoff
+  - TestListenableWorkerBuilder unit tests
 
-## 6. Lifecycle and Cancellation
-- Respect worker cancellation.
-- Release resources safely.
-- Avoid unmanaged background threads.
-- Handle app process termination and execution rescheduling.
-- Do not assume a worker runs continuously.
+## Failure Recovery
+- **Failure:** Worker hits 10-min OS limit or Doze interruption on large sync -> **Recovery:** Chunk sync batches with persisted Room cursor checkpoints so next run resumes cleanly without repeating finished items.
 
-## 7. Progress and Observability
-- Report progress when useful.
-- Observe work state through appropriate APIs.
-- Distinguish queued, running, succeeded, failed, and cancelled states.
-- Do not claim completion before the worker succeeds.
-
-## 8. Data and Security
-- Validate all worker inputs.
-- Do not put credentials in WorkManager Data.
-- Store sensitive information securely.
-- Avoid logging private user data.
-
-## 9. Testing
-- Test success and failure paths.
-- Test retry behavior and constraints.
-- Test cancellation and duplicate scheduling.
-- Verify unique work policies.
-- Test process and lifecycle-related recovery where practical.
-
-## 10. Core Rule
-Design background work to survive interruption, respect constraints, avoid duplication, and report its real execution state.
-
-## Anti-Patterns & Common Mistakes
-- Using WorkManager for exact real-time alarms or sub-second UI tasks.
-- Infinite `Result.retry()` loops draining battery on permanent 400 errors.
+## Anti-Patterns
+- Returning Result.retry() infinitely on permanent 4xx errors.
+- Enqueueing non-unique work on every Activity.onCreate(), spawning duplicate jobs.
+- Passing large JSON blobs through WorkData (>10 KB crash).
+- Writing non-idempotent uploads that duplicate records on retry.
 
 ## Worked Example
-Setup: `OneTimeWorkRequestBuilder<SyncWorker>()` with `NetworkType.CONNECTED`, `ExistingWorkPolicy.KEEP`, and bounded retry.
+- **scenario:** Offline note sync CoroutineWorker.
+- **design:** enqueueUniqueWork('sync_notes', KEEP, Constraints(CONNECTED), EXPONENTIAL 30s). Worker uploads with client UUID idempotency key; 4xx -> Result.failure(); 5xx/IO -> if (runAttemptCount >= 4) failure else retry.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Persisting resumable sync outbox state in SQLite -> load `room-database`
+- If Handling coroutine cancellation cleanly -> load `kotlin`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Worker logic is 100% idempotent under duplicate/interrupted runs.
+- [ ] runAttemptCount retry cap prevents infinite retry loops.
+- [ ] Scheduled via unique work name + ExistingWorkPolicy + Constraints.
+- [ ] WorkData stays well under 10 KB; tested via TestListenableWorkerBuilder.
 
 ---
 
@@ -370,77 +198,60 @@ Setup: `OneTimeWorkRequestBuilder<SyncWorker>()` with `NetworkType.CONNECTED`, `
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Application Security Testing
+# Application Security Testing (SAST / DAST / AuthZ)
 
 ## When to Use
-When planning or running authorized SAST/DAST/manual security checks across inputs, authz, sessions, and APIs.
+- Testing web apps, APIs, or mobile backends for broken access control, injection, session flaws, or misconfigurations within authorized scope.
+- Combining static checks (SAST), dependency audits (SCA), and safe dynamic checks (DAST) before release.
 
-## 1. Scope and Authorization
-- Test only systems and applications the user owns or is authorized to assess.
-- Define application scope, assets, trust boundaries, and testing limitations.
-- Avoid destructive tests against production systems.
+## When Not to Use
+- Unauthorized third-party targets (strictly forbidden—verify scope first via authorized-scope-evidence).
+- Pure functional QA without security focus (use api-testing or end-to-end-testing).
 
-## 2. Threat Modeling
-- Identify sensitive assets and entry points.
-- Map trust boundaries and data flows.
-- Consider authentication, authorization, storage, networking, and external dependencies.
-- Prioritize realistic threats based on impact and likelihood.
+## Purpose
+Uncover real exploitable application vulnerabilities safely in controlled environments and pair every confirmed flaw with a minimal fix and regression test.
 
-## 3. Static Application Security Testing
-- Inspect source code for insecure patterns.
-- Use maintained SAST tools where appropriate.
-- Review input validation, access control, cryptography, and error handling.
-- Investigate findings instead of blindly trusting scanner output.
+## Decision Rules
+- **If** Scope or written authorization is unclear or target is live production -> **Then** STOP immediately—confirm scope via authorized-scope-evidence and test only against isolated staging/local targets.
+- **If** Automated scanner emits 30 warnings -> **Then** Verify reachability, auth preconditions, and real impact before reporting—never dump unverified noise as confirmed flaws.
+- **If** Testing authorization boundaries -> **Then** Explicitly test horizontal (User A -> User B IDOR/BOLA) and vertical (regular user -> admin) privilege boundaries.
+- **If** A vulnerability is confirmed -> **Then** Add an automated security regression test proving fail-closed behavior; redact all real secrets/PII from PoCs.
 
-## 4. Dynamic Security Testing
-- Test application behavior in an authorized environment.
-- Check authentication and authorization boundaries.
-- Test malformed inputs and unexpected states.
-- Inspect session handling, file operations, and network behavior.
-- Avoid exposing real user data.
+## Workflow
+1. 1. Lock Scope & Safety: Confirm authorized targets, synthetic test accounts, and non-destructive boundaries.
+2. 2. Static & Dependency Pass: Run SAST, secret, and dependency scans first.
+3. 3. Boundary & AuthZ Verification: Test unauthenticated access, tampered tokens, IDOR/BOLA, mass assignment, SSRF, traversal, and injection safely.
+4. 4. Triage & Prioritize: Separate confirmed exploitable flaws from false positives by blast radius.
+5. 5. Patch & Sweep Siblings: Fix root issue plus sibling routes and verify regression tests pass.
 
-## 5. API Security
-- Verify authentication and authorization on sensitive endpoints.
-- Test object-level and function-level access controls.
-- Validate request schemas and input sizes.
-- Check rate limiting and abuse protections.
-- Prevent sensitive information from appearing in responses.
+## Output Contract
+- **appsec_report:**
+  - Authorized Scope & Env
+  - Confirmed Findings (Severity | file:line | Safe Repro | Fix)
+  - Unverified Warnings Separated
+  - Post-Fix Regression Status
 
-## 6. Mobile Application Security
-- Inspect exported Android components and permissions.
-- Review deep links, WebViews, local storage, and backup behavior.
-- Verify secure network communication.
-- Check debug settings and release configuration.
+## Failure Recovery
+- **Failure:** No staging server or DAST runner available locally -> **Recovery:** Run static code/config/taint checks and unit security tests; mark live DAST explicitly as NOT RUN.
 
-## 7. Findings and Remediation
-- Record affected component, evidence, impact, and severity.
-- Separate confirmed vulnerabilities from suspected issues.
-- Recommend the smallest effective correction.
-- Preserve unrelated working code.
-- Never weaken security controls to silence findings.
-
-## Anti-Patterns & Common Mistakes
-- Testing unauthorized targets without written scope.
-- Reporting scanner noise without verifying exploitability.
+## Anti-Patterns
+- Running destructive payloads against live production or unauthorized hosts.
+- Reporting raw scanner alerts without verifying reachability.
+- Testing happy-path login while skipping cross-user IDOR and role checks.
 
 ## Worked Example
-IDOR test: swap `order_id=101` with user B's `102` using user A JWT -> expect `403/404`, zero leaked fields.
+- **scenario:** Safe IDOR check on GET /api/v1/invoices/{id}.
+- **check:** Synthetic User A hits User B invoice #102 in test DB -> returned 200 -> Confirmed [HIGH] IDOR. Fix: scope query by `WHERE id=? AND owner_id=?` + regression test asserting 404.
 
-## 8. Verification
-- Re-test the original finding after remediation.
-- Run relevant regression tests.
-- Confirm that the vulnerability is no longer reproducible.
-- Record any limitations or untested areas.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Confirming authorization scope and evidence format -> load `authorized-scope-evidence`
+- If Tracing untrusted inputs to dangerous code sinks -> load `taint-analysis-code-audit`
 
-## Core Rule
-Use authorized testing, evidence-based findings, minimal remediation, and repeatable verification.
-
-## 9. Evidence-Based Finding Validation
-
-- **Proof of Reachability:** Record the exact entry point, data flow, precondition, and affected boundary for every reported vulnerability.
-- **Filter False Positives:** Distinguish safe defaults, test-only fixtures, and dead code from production-reachable flaws before raising blocker findings.
-- **Isolated Testing Only:** Never run untrusted exploit payloads or third-party scanners directly against production systems or host machines containing real secrets.
-- **Boundary & Negative Cases:** Explicitly test unauthenticated access, cross-tenant IDs (IDOR), malformed payloads, missing headers, expired tokens, and oversized inputs.
+## Verification Checklist
+- [ ] Authorization and non-destructive isolated environment confirmed.
+- [ ] Horizontal (IDOR) and vertical privilege boundaries explicitly tested.
+- [ ] Confirmed flaws separated from unverified scanner alerts.
+- [ ] Zero real secrets or production PII in PoCs.
 
 ---
 
@@ -449,84 +260,116 @@ Use authorized testing, evidence-based findings, minimal remediation, and repeat
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Secure Authentication and Authorization
+# Authentication, Sessions & Authorization Security
 
 ## When to Use
-When implementing or reviewing login, sessions, JWT/OAuth, MFA, RBAC, and object-level access checks.
+- Implementing or auditing login, OAuth/OIDC, JWT/cookie sessions, MFA, password resets, RBAC, or per-resource ownership checks.
+- Fixing broken access control (IDOR/BOLA), token replay, or session fixation.
 
-## 1. Separate Authentication and Authorization
-- Authentication establishes who or what is making a request.
-- Authorization determines which actions that identity may perform.
-- Never treat successful authentication as automatic permission for every action.
-- Enforce authorization at the trusted service or data boundary.
+## When Not to Use
+- Android client Keystore/manifest hardening alone (pair with android-security).
 
-## Anti-Patterns & Common Mistakes
-- Relying on client-side hidden buttons for authz.
-- Accepting `alg: none`, hardcoded JWT secrets, or missing expiry.
+## Purpose
+Enforce server-side deny-by-default authorization and secure credential/session lifecycles so attackers cannot impersonate users or bypass ownership rules.
+
+## Decision Rules
+- **If** Storing passwords -> **Then** Use Argon2id (preferred) or bcrypt/scrypt with unique per-user salt—NEVER MD5, SHA-1, SHA-256, or plaintext.
+- **If** Choosing browser session storage -> **Then** Prefer HttpOnly, Secure, SameSite=Lax/Strict cookies or short-lived access tokens with rotating refresh tokens—avoid long-lived tokens in localStorage.
+- **If** Verifying JWTs -> **Then** Pin allowed algorithms explicitly (block 'alg: none' and alg confusion), and validate signature, iss, aud, exp, and nbf on every request.
+- **If** Handling any protected resource -> **Then** Enforce server-side auth AND per-resource ownership/role check (deny by default)—never trust client-sent userId/role fields.
+- **If** Building login, OTP, or password reset -> **Then** Enforce rate limiting/backoff, generic errors (prevent enumeration), short-lived single-use reset tokens, and revoke active sessions on password change.
+
+## Workflow
+1. 1. Audit Credentials: Argon2id/bcrypt hashing, constant-time token compare, rate-limited login/reset.
+2. 2. Audit Sessions/JWTs: Short TTLs, secure cookie flags, token rotation, logout & password-change revocation.
+3. 3. Audit Server-Side AuthZ: Map every route to explicit Role + Resource Ownership check.
+4. 4. Negative Tests: Verify missing token -> 401, non-owner/wrong role -> 403/404, expired/tampered token -> 401.
+5. 5. Log Hygiene: Confirm zero passwords, JWTs, cookies, or OTPs enter logs.
+
+## Output Contract
+- **auth_audit_matrix:**
+  - Endpoint | Auth | Role/Ownership Rule | Negative Tests
+  - Hashing/TTL/Rotation Controls
+  - Abuse & Enumeration Controls
+
+## Failure Recovery
+- **Failure:** JWT signing key or session secret leaked -> **Recovery:** Rotate signing key immediately (invalidating leaked tokens), force re-auth for affected users, and audit access logs via incident-response.
+
+## Anti-Patterns
+- Enforcing roles only in frontend/mobile UI while leaving backend routes open.
+- Accepting userId or isAdmin directly from request body instead of verified server session.
+- Using == instead of constant-time comparison for API keys or HMACs.
 
 ## Worked Example
-Server rule: check `order.owner_id == req.user.id || role=='admin'` on every read/write—never trust client `role` flags.
+- **scenario:** Securing DELETE /api/projects/{projectId}.
+- **fix:** Validate pinned RS256 JWT -> query `owner_id` -> if missing or `owner_id != authUserId && !isOrgAdmin` return 403 -> tests verify 401/403/204.
 
-## 2. Identity Verification
-- Use established identity protocols and maintained libraries.
-- Prefer platform-supported authentication mechanisms.
-- Avoid custom password or token protocols.
-- Validate identity assertions, issuers, audiences, and expiration where applicable.
-- Protect account recovery and enrollment flows.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening Android Keystore/Tink token storage -> load `android-security`
+- If Writing negative auth API tests -> load `api-testing`
 
-## 3. Password Handling
-- Never store plaintext passwords.
-- Use a modern password-hashing function designed for password storage.
-- Use unique salts and suitable parameters.
-- Avoid reversible encryption as a substitute for password hashing.
-- Protect reset and recovery tokens.
+## Verification Checklist
+- [ ] Passwords use Argon2id/bcrypt; secrets use constant-time compare.
+- [ ] Every protected route enforces server-side auth AND ownership (deny by default).
+- [ ] Tokens have short TTLs, secure flags, and revocation on logout/password reset.
+- [ ] Negative auth tests (401/403/expired/IDOR) pass cleanly.
 
-## 4. Session Management
-- Generate unpredictable session identifiers.
-- Set appropriate expiration and revocation behavior.
-- Rotate sessions after privilege changes or authentication events when appropriate.
-- Protect session tokens in storage and transit.
-- Avoid exposing tokens in URLs, logs, or analytics.
+---
 
-## 5. Authorization Design
-- Apply least privilege.
-- Define roles and permissions explicitly.
-- Verify ownership and access rights for each protected resource.
-- Prevent insecure direct object references.
-- Deny access by default.
-- Avoid relying exclusively on client-side permission checks.
+## Skill: `04-security/authorized-scope-evidence/SKILL.md`
+- **License:** `Apache-2.0`
+- **Attribution:** Conceptual adaptation for authorized defensive audits (inspired by BitterSecurity/Decepticon, Apache-2.0)
+- **Source:** https://github.com/BitterSecurity/Decepticon
 
-## 6. Token Security
-- Validate signatures and required claims.
-- Check expiration and intended audience.
-- Define refresh and revocation behavior.
-- Store tokens securely.
-- Never place long-lived credentials in public client code.
-- Do not log bearer tokens.
+# Authorized Scope & Evidence Reporting
 
-## 7. Brute Force and Abuse Protection
-- Apply proportionate rate limits.
-- Detect suspicious authentication activity.
-- Use secure account recovery.
-- Avoid user-enumeration leaks.
-- Do not implement lockout policies that unnecessarily enable denial of service.
+## When to Use
+- Mandatory gate before starting any security audit, config review, or vulnerability assessment.
+- Structuring defensive findings with redacted, verifiable primary evidence.
 
-## 8. Android Considerations
-- Use Android Keystore for suitable cryptographic key protection.
-- Prefer platform credential and biometric APIs where appropriate.
-- Request only necessary permissions.
-- Do not store authentication secrets in plaintext preferences.
-- Treat the mobile client as an untrusted environment.
+## When Not to Use
+- Never skipped on security work; unneeded for non-security creative/writing tasks.
 
-## 9. Testing
-- Test unauthorized and insufficiently privileged requests.
-- Test expired, revoked, malformed, and replayed tokens.
-- Test ownership and role boundaries.
-- Test session termination and recovery.
-- Verify both successful and denied access paths.
+## Purpose
+Guarantee every security review stays authorized, non-destructive, privacy-safe, and anchored in reproducible primary evidence.
 
-## 10. Reporting and Remediation
-Document the affected boundary, evidence, impact, correction, and test results. Fix the smallest effective area without weakening access controls.
+## Decision Rules
+- **If** Target lacks explicit ownership or written authorization -> **Then** REFUSE active testing immediately—require explicit scope confirmation first.
+- **If** Finding involves tokens, keys, passwords, or real PII -> **Then** Redact all sensitive values (show only key name + file:line)—NEVER paste live secrets into reports.
+- **If** Flaw was spotted statically without runtime execution -> **Then** Tag explicitly as [Static / Runtime Unverified] rather than claiming confirmed exploitation.
+- **If** Reporting any security finding -> **Then** Include Severity, file:line, Category, 1-2 line Observation, Impact, Minimal Fix, and Verification step.
 
-## Core Rule
-Verify identity, authorize every sensitive action, protect sessions, and deny access unless permission is established.
+## Workflow
+1. 1. Confirm Scope: Record exact in-scope repos/hosts and out-of-scope boundaries.
+2. 2. Stay Non-Destructive: Prefer read-only static inspection and isolated unit tests.
+3. 3. Redact Secrets/PII: Mask all credentials and personal records before logging.
+4. 4. Report Precisely: Cite exact file:line, confirmed vs inferred tag, minimal fix, and verify check.
+
+## Output Contract
+- **finding_schema:**
+  - [SEVERITY] file:line — Category
+  - Factual Observation (Verified vs Static)
+  - Impact
+  - Minimal Fix + Verification Check
+
+## Failure Recovery
+- **Failure:** Accidental real secret pasted in diagnostic notes -> **Recovery:** Scrub immediately, never commit/share, and trigger key rotation via secrets-protection.
+
+## Anti-Patterns
+- Probing third-party hosts without explicit written approval.
+- Filing vague complaints ('auth feels weak') with no file:line or verify step.
+- Pasting live keys, cookies, or user PII into audit reports.
+
+## Worked Example
+- **scenario:** Reporting an Android SAF URI permission bug.
+- **finding:** [HIGH] SettingsViewModel.kt:412 — Access Control. Persists SAF URI before confirming takePersistableUriPermission() succeeded. Fix: save only on verified grant; verify via non-persistable URI unit test.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running systematic 7-class vulnerability sweep -> load `vuln-class-checklist`
+- If Tracing untrusted sources to sensitive sinks -> load `taint-analysis-code-audit`
+
+## Verification Checklist
+- [ ] Authorization and in-scope/out-of-scope boundaries confirmed.
+- [ ] All checks remained non-destructive and isolated from live user data.
+- [ ] Zero live secrets or PII appear in notes or findings.
+- [ ] Every finding cites file:line, verified vs static tag, fix, and verify step.

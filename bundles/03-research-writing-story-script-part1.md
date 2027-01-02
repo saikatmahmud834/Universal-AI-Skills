@@ -1,6 +1,6 @@
-# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 1/8)
+# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 1/10)
 
-> Auto-generated copyright-safe bundle. Contains 7 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
@@ -10,90 +10,59 @@
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Academic Research
+# Academic Research & Scholarly Investigation
 
 ## When to Use
-When searching, appraising, and synthesizing peer-reviewed literature, theses, or scholarly claims.
+- Investigating scholarly questions, theoretical frameworks, empirical studies, or academic evidence before writing papers or reviews.
+- Appraising study quality, sample size, confounders, and conflicting findings.
 
-## 1. Research Question
-- Formulate a focused question.
-- Explain its academic significance.
-- Define the scope and key concepts.
-- Establish research objectives.
+## When Not to Use
+- Drafting final academic prose (use academic-writing) or quick SDK/product lookups (use technical-research/web-research).
 
-## 2. Literature Discovery
-- Search relevant scholarly databases.
-- Identify foundational and recent studies.
-- Use citation networks to discover related work.
-- Distinguish peer-reviewed papers from preprints and informal material.
+## Purpose
+Ground scholarly inquiry in verified primary studies and methodological rigor while eliminating fabricated citations and overclaimed causation.
 
-## 3. Literature Evaluation
-Assess:
-- Research design.
-- Methodological rigor.
-- Sample and data quality.
-- Statistical or analytical validity.
-- Reproducibility.
-- Conflicts of interest.
-- Limitations.
+## Decision Rules
+- **If** Citing any paper, author, year, DOI, or statistic -> **Then** Verify directly from a retrieved primary source or user text—NEVER invent plausible authors, DOIs, or journal titles.
+- **If** Studies conflict -> **Then** Weigh evidence hierarchy (meta-analysis/RCT > cohort/observational > small pilot/preprint) and inspect sample size (n) and confounders.
+- **If** A study is a preprint or observational correlation -> **Then** Label it explicitly as non-peer-reviewed or correlational—NEVER claim causal proof.
+- **If** Scholarly databases are inaccessible -> **Then** Tag [Unverified / Needs Database Lookup] and output exact Google Scholar/PubMed/arXiv query strings.
 
-Do not equate publication prestige with proof.
+## Workflow
+1. 1. Frame Question: Scope, inclusion criteria, and time window.
+2. 2. Locate Primary Literature: Peer-reviewed journals, proceedings, systematic reviews, official datasets.
+3. 3. Appraise Methods: Study design, sample size (n), controls, bias, funding conflicts.
+4. 4. Synthesize Themes: Group consensus, contradictions, boundary conditions, and gaps.
+5. 5. Audit Citations: Confirm every author, year, and claim matches source context accurately.
 
-## 4. Research Gap
-- Compare existing findings.
-- Identify unresolved questions.
-- Distinguish genuine gaps from unfamiliarity with the literature.
-- Explain why the proposed work contributes something useful.
+## Output Contract
+- **research_matrix:**
+  - Research Question & Criteria
+  - Study Table (Design & n | Finding | Limitations | Peer-Reviewed?)
+  - Thematic Consensus & Gaps
+  - Verified Sources + Lookup Flags
 
-## 5. Methodology
-- Choose qualitative, quantitative, experimental, or mixed methods as appropriate.
-- Justify the method.
-- Define sampling and measurement procedures.
-- Document analysis techniques.
-- Address ethics and required approvals.
+## Failure Recovery
+- **Failure:** Literature is sparse or underpowered -> **Recovery:** Report evidence scarcity honestly instead of stretching weak findings; specify exact methodological gaps.
 
-## 6. Academic Integrity
-- Cite borrowed ideas and evidence.
-- Never fabricate data or references.
-- Never misrepresent another author's findings.
-- Clearly identify original contributions.
-- Avoid plagiarism and inappropriate paraphrasing.
-
-## 7. Analysis
-- Follow the stated methodology.
-- Report negative and inconclusive results.
-- Distinguish observations from interpretations.
-- Explain uncertainty and limitations.
-
-## 8. Writing
-Use a clear structure appropriate to the discipline:
-- Abstract.
-- Introduction.
-- Literature review.
-- Methodology.
-- Results.
-- Discussion.
-- Limitations.
-- Conclusion.
-- References.
-
-## 9. Final Validation
-Verify every reference, figure, quotation, calculation, and methodological claim.
-
-## Core Rule
-Academic credibility comes from transparent methods, accurate attribution, and honest interpretation.
-
-## Anti-Patterns & Common Mistakes
-- Citing preprints or blogs as settled peer-reviewed consensus.
-- Fabricating DOIs, authors, or p-values.
+## Anti-Patterns
+- Hallucinating DOIs, author lists, page numbers, or study statistics.
+- Treating a single small preprint (n=18) as settled consensus.
+- Dumping isolated abstract summaries with zero cross-study synthesis.
 
 ## Worked Example
-Evidence row: `Study/Year | Design & n | Key finding | Limit | DOI/URL status (verified or placeholder)`.
+- **scenario:** Evaluating spaced repetition on medical exam retention.
+- **synthesis:** Consensus: RCTs/meta-analyses show medium-to-large gains on factual recall; Caveat: smaller transfer on complex clinical synthesis; Exact 2025 effect size flagged [Needs PubMed Lookup] until PDF verified.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running a formal PRISMA systematic review -> load `scientific-literature-review`
+- If Drafting the scholarly paper from verified notes -> load `academic-writing`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Zero fabricated citations, authors, DOIs, or statistics.
+- [ ] Peer-reviewed vs preprint and causal vs correlational designs clearly distinguished.
+- [ ] Contradictions, bias risks, and sample limitations reported honestly.
+- [ ] Findings synthesized thematically rather than as isolated summaries.
 
 ---
 
@@ -102,95 +71,59 @@ Evidence row: `Study/Year | Design & n | Key finding | Limit | DOI/URL status (v
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Competitive Analysis
+# Evidence-Based Competitive Analysis
 
 ## When to Use
-When gathering factual teardowns—features, pricing, reviews, positioning claims, and verified sources.
+- Benchmarking direct and indirect rivals on features, pricing, limits, UX, strengths, weaknesses, and whitespace.
+- Preparing product differentiation, GTM positioning, or build-vs-buy matrices.
 
-## Scope & Disambiguation
-- **Use this skill for:** Evidence-gathering teardowns—collecting competitor features, pricing, reviews, claims, and verified source tables.
-- **Do not confuse with:** Strategic positioning, moat design, and go-to-market bets — instead use `10-business/competitive-strategy`.
+## When Not to Use
+- Formulating corporate moat strategy after data is gathered (use competitive-strategy) or total demand sizing (use market-research).
 
-## 1. Define the Market
-- Identify the product category and target users.
-- Establish geographic and time boundaries.
-- Define direct and indirect competitors.
-- Avoid including unrelated products merely to increase comparison size.
+## Purpose
+Deliver objective, dated, apples-to-apples competitive intelligence that exposes real gaps without stale memory or vendor hype.
 
-## 2. Collect Evidence
-Research:
-- Official product pages.
-- Feature documentation.
-- Pricing and plans.
-- Release notes.
-- Public customer feedback.
-- Independent reviews.
-- Regulatory and company disclosures where relevant.
+## Decision Rules
+- **If** Comparing pricing tiers, free quotas, or feature limits -> **Then** Verify directly on official pricing/docs pages and stamp exact 'as-of' date—never cite stale training-memory prices.
+- **If** Choosing comparison targets -> **Then** Include direct rivals, indirect substitutes (spreadsheets/manual workflows), and status quo—never cherry-pick weak strawmen.
+- **If** Competitor claims a feature on a marketing banner -> **Then** Verify real limits/caveats in docs, changelogs, or user reports before marking Full Support.
+- **If** Data is behind sales-gated enterprise quotes -> **Then** Tag explicitly as [Unverified / Enterprise-Gated] instead of guessing prices.
 
-Record source dates and distinguish claims from independently verified facts.
+## Workflow
+1. 1. Define Scope: Target segment, apples-to-apples criteria, and as-of date.
+2. 2. Collect Primary Proof: Official sites, pricing pages, docs, changelogs, credible user reviews.
+3. 3. Build Fair Matrix: Acknowledge real competitor strengths honestly alongside gaps.
+4. 4. Extract Whitespace: Identify underserved jobs-to-be-done, friction, and defensible wedges.
+5. 5. Stamp Caveats: Separate verified facts from strategic inferences and list unknowns.
 
-## 3. Build Comparable Criteria
-Select relevant criteria such as:
-- Core functionality.
-- Usability and accessibility.
-- Performance and reliability.
-- Security and privacy.
-- Platform support.
-- Pricing and licensing.
-- Customer support.
-- Integration and extensibility.
+## Output Contract
+- **competitive_brief:**
+  - Scope, As-Of Date & Rival Set (Direct + Indirect)
+  - Feature/Pricing/Limits Matrix with Primary Dates
+  - Competitor Strengths vs Real Gaps
+  - Differentiation Angles + Unverified Flags
 
-Use consistent definitions for all competitors.
+## Failure Recovery
+- **Failure:** No live web access to verify current pricing -> **Recovery:** Flag figures explicitly as unverified/historical, provide exact verification URLs, and focus on structural workflow comparison.
 
-## 4. Compare Fairly
-- Compare equivalent plans and product versions.
-- Separate advertised features from tested capabilities.
-- Identify missing or unavailable information.
-- Avoid unsupported rankings.
-- Explain trade-offs instead of declaring a universal winner.
-
-## 5. Analyze Positioning
-Examine:
-- Target audience.
-- Main value proposition.
-- Differentiation.
-- Distribution and ecosystem.
-- Business model.
-- Product strengths and weaknesses.
-
-## 6. User Feedback
-- Look for recurring patterns across independent reviews.
-- Distinguish isolated complaints from common problems.
-- Consider review bias and selection effects.
-- Do not treat online sentiment as representative survey data.
-
-## 7. Strategic Opportunities
-Identify:
-- Unmet user needs.
-- Feature gaps.
-- Differentiation opportunities.
-- Potential risks.
-- Areas requiring further validation.
-
-Avoid copying competitors without evaluating user value and legal constraints.
-
-## 8. Reporting
-Include market scope, competitor selection method, comparison criteria, evidence, findings, uncertainty, and research date.
-
-## Core Rule
-Make comparisons consistent, evidence-based, time-aware, and fair.
-
-## Anti-Patterns & Common Mistakes
-- Guessing private pricing/revenue as confirmed fact.
-- Comparing stale 2022 reviews against 2026 releases.
+## Anti-Patterns
+- Citing outdated pricing or deprecated quotas as current truth.
+- Biased matrices giving your product all checkmarks and rivals strawman weaknesses.
+- Ignoring 'do nothing / manual workflow' as a primary competitor.
 
 ## Worked Example
-Matrix: `Vendor | Public price | Key limit | Source URL/date | Verified?` (mark unknowns `Not publicly stated`).
+- **scenario:** Benchmarking 3 AI video platforms for indie YouTube creators.
+- **matrix:** Compared Free watermark | Keyframe I2V lock | Max clip sec | Commercial rights | As-Of Date — enterprise/unverified quotas tagged explicitly instead of guessed.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Turning competitive intelligence into positioning and moat strategy -> load `competitive-strategy`
+- If Sizing overall customer demand and TAM/SAM/SOM -> load `market-research`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Direct, indirect, and status-quo substitutes evaluated fairly.
+- [ ] Pricing and tier limits carry primary source dates (or [Unverified] tags).
+- [ ] Competitor strengths reported honestly alongside exploitable gaps.
+- [ ] Observed facts separated cleanly from strategic recommendations.
 
 ---
 
@@ -199,81 +132,59 @@ Matrix: `Vendor | Public price | Key limit | Source URL/date | Verified?` (mark 
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Data Research
+# Dataset & Quantitative Evidence Research
 
 ## When to Use
-When finding authoritative public datasets, definitions, units, collection dates, and licensing terms.
+- Finding and validating statistical datasets, benchmarks, economic/demographic numbers, or empirical metrics for reports or documentaries.
+- Reconciling conflicting figures reported across agencies, papers, or dashboards.
 
-## 1. Define the Research Objective
-- Translate the question into measurable data requirements.
-- Identify the population, variables, time period, and geographic scope.
-- Determine whether existing datasets can answer the question.
-- Define expected outputs and limitations.
+## When Not to Use
+- Running Python/SQL cleaning or statistical models on an already-downloaded file (use data-analysis-fundamentals or sql-data-workflows).
 
-## 2. Discover Data Sources
-Prioritize:
-- Official statistical agencies.
-- Government open-data portals.
-- Research institutions.
-- Peer-reviewed supplementary datasets.
-- Reputable international organizations.
-- Documented public APIs.
+## Purpose
+Prevent misleading statistics by verifying exact definitions, denominators, units, collection methods, and revision dates against primary publishers.
 
-Record dataset ownership, publication date, update frequency, license, and access conditions.
+## Decision Rules
+- **If** Two reputable sources report conflicting numbers for the same metric -> **Then** Audit 5 mismatch axes first: exact definition, population/geography scope, time window, units/inflation adjustment, and revision vintage.
+- **If** A headline quotes a dramatic percentage jump ('+200%!') -> **Then** Demand raw numerator, denominator, and baseline count (1 -> 3 is +200%) before citing.
+- **If** Using any public dataset for publication -> **Then** Verify publisher authority, release date, license/attribution, and sampling/survivorship bias.
+- **If** Data is missing for a period or subgroup -> **Then** Report the gap explicitly—NEVER interpolate or fabricate missing statistics silently.
 
-## Anti-Patterns & Common Mistakes
-- Blending incompatible units or survey definitions.
-- Treating scraped unsourced spreadsheets as primary data.
+## Workflow
+1. 1. Lock Exact Metric: Indicator, unit, denominator, geography, and date range.
+2. 2. Find Primary Publisher: Official statistical agencies, institutional portals, peer-reviewed datasets over blog roundups.
+3. 3. Audit Metadata: Codebook definitions, sampling method, margin of error, license.
+4. 4. Reconcile & Normalize: Check numerator/denominator math, per-capita/inflation adjustments, and cross-check benchmarks.
+5. 5. Deliver Cited Brief: Exact numbers, units, period, primary link, and caveats.
+
+## Output Contract
+- **data_brief:**
+  - Metric Table (Indicator | Value & Unit | Denominator | Period | Primary Source)
+  - Methodology & Bias Caveats
+  - Conflict Reconciliation Notes
+  - Explicit Data Gaps
+
+## Failure Recovery
+- **Failure:** No exact primary dataset exists for a narrow niche -> **Recovery:** Offer closest verified proxy labeled [Proxy], explain exact divergence from target, and never disguise estimates as measured data.
+
+## Anti-Patterns
+- Quoting stats from secondary blogs without tracing primary dataset or year.
+- Comparing nominal unadjusted money across decades or raw totals without per-capita scaling.
+- Hiding tiny denominators behind dramatic percentages.
 
 ## Worked Example
-Metadata check: source org, coverage period, denominator/units, update cadence, license, missing-data caveat.
+- **scenario:** Reconciling conflicting Bangladesh internet-penetration numbers.
+- **audit:** Telecom regulator counts mobile-internet SIM subscriptions (multi-SIM counted repeatedly) vs ITU household survey counting unique individuals (% of population). Cite both with exact definitions.
 
-## 3. Evaluate Data Quality
-Check:
-- Completeness.
-- Accuracy.
-- Consistency.
-- Validity.
-- Timeliness.
-- Representativeness.
-- Missing values and duplicates.
-- Collection methodology.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Cleaning and analyzing the downloaded dataset -> load `data-analysis-fundamentals`
+- If Charting verified data honestly -> load `data-visualization`
 
-Do not assume a large dataset is automatically reliable.
-
-## 4. Data Provenance
-- Preserve original source references.
-- Record download or access dates.
-- Document transformations and filters.
-- Keep raw data separate from processed data.
-- Track dataset versions where possible.
-
-## 5. Analysis
-- Inspect distributions and outliers.
-- Select methods appropriate to the data.
-- Identify sampling bias and confounding variables.
-- Distinguish correlation from causation.
-- Avoid unsupported extrapolation.
-- Quantify uncertainty where possible.
-
-## 6. Reproducibility
-- Document queries, scripts, tools, and parameters.
-- Use consistent units and definitions.
-- Make transformations repeatable.
-- Validate important calculations independently.
-
-## 7. Privacy and Ethics
-- Use only data collected and shared lawfully.
-- Minimize personal data.
-- Do not attempt to re-identify anonymized individuals.
-- Respect dataset licenses and restrictions.
-- Protect sensitive records.
-
-## 8. Reporting
-Include the question, sources, dataset versions, methods, quality issues, results, uncertainty, and limitations.
-
-## Core Rule
-A data conclusion is only as reliable as its source, methodology, and reproducibility.
+## Verification Checklist
+- [ ] Numbers trace to primary publishers with exact units, denominators, and periods.
+- [ ] Definitions, inflation/per-capita scaling, and sampling biases checked.
+- [ ] Conflicting numbers reconciled by methodology rather than cherry-picked.
+- [ ] Zero interpolated or guessed values presented as measured data.
 
 ---
 
@@ -282,89 +193,60 @@ A data conclusion is only as reliable as its source, methodology, and reproducib
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Deep Research
+# Deep Multi-Angle Research & Synthesis
 
 ## When to Use
-When investigating multi-faceted questions across primary, opposing, and technical sources before concluding.
+- Complex, high-stakes, or evolving topics needing deeper synthesis than a single quick search.
+- Documentary investigations, technology evaluations, strategic briefs, or policy deep-dives.
 
-## 1. Define the Research Question
-- Clarify the actual question and intended decision.
-- Identify scope, time period, geography, and technical context.
-- Separate primary questions from supporting questions.
-- Define what evidence would answer the question.
+## When Not to Use
+- Quick single-fact lookups (use web-research) or atomic claim audits (use fact-checking).
 
-## 2. Research Plan
-- Break the question into manageable subquestions.
-- Identify likely primary and secondary sources.
-- Prioritize authoritative and original evidence.
-- Determine where current information is required.
+## Purpose
+Move past shallow first-page summaries to deeply verified, counter-evidence-tested synthesis with calibrated confidence and explicit unknowns.
 
-## 3. Source Evaluation
-Assess:
-- Author and publisher credibility.
-- Publication date and relevance.
-- Original evidence and methodology.
-- Conflicts of interest.
-- Independent corroboration.
-- Limitations and uncertainty.
+## Decision Rules
+- **If** Starting a broad complex topic -> **Then** Split into 3-6 concrete sub-questions (baseline facts, mechanism, recent changes, counter-evidence/criticisms, open uncertainties) plus a clear stopping rule.
+- **If** Initial search results all agree smoothly -> **Then** Actively run DISCONFIRMING queries (criticisms, failure reports, retractions, limits) to break confirmation bias.
+- **If** Five sites repeat the exact same quote or stat -> **Then** Trace backward to the SINGLE origin—syndicated copies count as ONE source, not five confirmations.
+- **If** Evidence stays mixed or incomplete -> **Then** Assign calibrated confidence (High / Medium / Low / Unknown) per finding rather than forcing fake certainty.
 
-## 4. Evidence Collection
-- Prefer primary sources where available.
-- Compare independent sources.
-- Record dates, versions, and context.
-- Distinguish facts, estimates, interpretations, and opinions.
-- Do not invent missing evidence or citations.
+## Workflow
+1. 1. Frame Sub-Questions & Stopping Rule.
+2. 2. Primary-First Discovery: Specs, papers, filings, official docs, repos before blogs.
+3. 3. Disconfirming Pass: Actively seek counter-arguments, limitations, and recent updates.
+4. 4. Triangulate & Reconcile: Cross-check core claims across >=2 truly independent primary sources.
+5. 5. Synthesize Clearly: Executive Answer -> Sub-Question Findings -> Caveats/Counter-Evidence -> Unknowns -> Dated Source Log.
 
-## 5. Contradiction Analysis
-- Identify conflicting claims.
-- Compare source quality and methodology.
-- Check whether differences result from dates or definitions.
-- Explain unresolved disagreement honestly.
+## Output Contract
+- **deep_research_report:**
+  - Executive Answer & Confidence
+  - Sub-Question Findings (dated inline citations)
+  - Counter-Evidence & Recent Changes
+  - Explicit Unknowns
+  - Dated Primary vs Secondary Source Log
 
-## 6. Analysis
-- Build conclusions from verifiable evidence.
-- Consider alternative explanations.
-- Identify assumptions and evidence gaps.
-- Avoid overstating causation from correlation.
+## Failure Recovery
+- **Failure:** Investigation spirals across tangential rabbit holes -> **Recovery:** Enforce stopping rule: return strictly to core decision question, synthesize verified facts + open gaps, and ask before expanding.
 
-## 7. Current Information
-For changing topics:
-- Verify the latest available information.
-- Check original announcements or official documentation.
-- Clearly identify the date of research.
-- Do not present outdated information as current.
-
-## 8. Research Integrity
-- Never fabricate sources, quotations, or statistics.
-- Represent source positions accurately.
-- Distinguish direct quotations from paraphrases.
-- Respect copyright and attribution.
-- Do not conceal uncertainty.
-
-## 9. Final Report
-Structure findings with:
-- Executive summary.
-- Research scope and method.
-- Evidence and analysis.
-- Conflicting information.
-- Conclusions.
-- Limitations.
-- Sources.
-
-## Core Rule
-Research broadly, evaluate critically, corroborate independently, and communicate uncertainty honestly.
-
-## Anti-Patterns & Common Mistakes
-- Stopping at the first SEO blog that confirms your bias.
-- Writing authoritative tone over thin or single-source proof.
+## Anti-Patterns
+- Stopping after top 2 SEO blog posts.
+- Ignoring counter-evidence or recent breaking changes.
+- Counting syndicated rewrites of 1 source as multiple independent confirmations.
 
 ## Worked Example
-Plan: 3 sub-questions -> primary docs + counter-arguments -> confidence rating (`High/Med/Low`) + open gaps.
+- **scenario:** Deep research on open-weight local AI video models for 16GB GPUs.
+- **structure:** Decomposed into (1) Architectures & licenses, (2) Real VRAM/speed benchmarks, (3) Temporal drift limits, (4) Commercial clauses — ran disconfirming search on GitHub OOM issues & non-commercial license clauses.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running parallel multi-source triangulation agents -> load `multi-source-research-agent`
+- If Auditing every discrete factual claim before publishing -> load `fact-checking`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Decomposed into concrete sub-questions with an explicit stopping rule.
+- [ ] Primary sources prioritized; syndicated copies collapsed.
+- [ ] Disconfirming evidence, caveats, and recent changes actively checked.
+- [ ] Findings carry dates, citations, calibrated confidence, and explicit unknowns.
 
 ---
 
@@ -376,87 +258,56 @@ Plan: 3 sub-questions -> primary docs + counter-arguments -> confidence rating (
 # Evidence-Based Decision Making
 
 ## When to Use
-When weighing options using source strength, trade-offs, reversibility, base rates, and explicit uncertainty.
+- Selecting among competing strategies, tools, vendors, product bets, or policy paths when evidence is mixed or stakes are high.
+- Preventing gut-feel bias, sunk-cost fallacy, or hype-driven choices.
 
-## 1. Define the Decision
-- State the decision that must be made.
-- Identify the decision owner and deadline.
-- Clarify constraints and non-negotiable requirements.
-- Define what success looks like.
+## When Not to Use
+- Gathering raw background facts before options exist (use deep-research) or daily personal task sorting (use prioritization-planning).
 
-## 2. Identify Alternatives
-- Include viable options.
-- Consider maintaining the current approach.
-- Avoid false choices.
-- Exclude infeasible alternatives with explicit reasons.
+## Purpose
+Connect verified evidence directly to decision criteria, reversibility, pre-mortem risks, and measurable revisit triggers.
 
-## 3. Gather Evidence
-Use relevant evidence from:
-- Direct measurements.
-- Controlled experiments.
-- Reliable research.
-- Official documentation.
-- User feedback.
-- Operational experience.
+## Decision Rules
+- **If** Comparing a 1-way irreversible choice vs a 2-way reversible choice -> **Then** Move fast on reversible 2-way bets; demand strong primary evidence, small pilots, and downside caps on irreversible 1-way bets.
+- **If** Evidence is weak or conflicting -> **Then** Design the cheapest fast pilot/experiment that resolves the biggest uncertainty instead of guessing blind.
+- **If** Using a weighted decision matrix -> **Then** Lock weights and dealbreakers BEFORE scoring options so math isn't rigged for a favorite.
+- **If** Finalizing any major recommendation -> **Then** Attach explicit Success Metrics AND Kill/Revisit Triggers ('If X has not occurred by Day 30, switch to Option B').
 
-Assess source quality and relevance.
+## Workflow
+1. 1. Frame Decision: Choice, constraints, dealbreakers, and 1-way vs 2-way reversibility.
+2. 2. Grade Evidence: Separate Hard Primary Evidence, Proxy Signals, and Explicit Assumptions.
+3. 3. Compare >=2 Realistic Options (including Status Quo / Small Pilot) across upside, cost, risk, effort.
+4. 4. Pre-Mortem Check: Assume failure 6 months out -> list top cause -> add mitigation.
+5. 5. Recommend & Set Review Trigger: Clear pick, rationale, confidence, and revisit date/metric.
 
-## 4. Separate Evidence Types
-Label:
-- Verified facts.
-- Estimates.
-- Assumptions.
-- Expert judgments.
-- Preferences.
-- Unknowns.
+## Output Contract
+- **decision_memo:**
+  - Decision, Constraints & Reversibility
+  - Evidence Quality (Verified vs Assumed)
+  - Options Comparison Table
+  - Recommendation, Pre-Mortem & Revisit Trigger
 
-Never present assumptions as established facts.
+## Failure Recovery
+- **Failure:** Post-launch evidence contradicts the chosen path -> **Recovery:** Honor the pre-set revisit trigger without sunk-cost ego—log the lesson and pivot cleanly.
 
-## 5. Compare Trade-offs
-Evaluate relevant criteria:
-- Expected benefit.
-- Cost and effort.
-- Reliability.
-- Security and privacy.
-- Performance.
-- Reversibility.
-- Long-term maintenance.
-- Opportunity cost.
-
-Use weights only when their rationale is clear.
-
-## 6. Handle Uncertainty
-- Identify critical unknowns.
-- Estimate likelihood and impact where defensible.
-- Test high-impact assumptions.
-- Use scenarios when outcomes are uncertain.
-- Avoid false numerical precision.
-
-## 7. Make the Decision
-- Explain why the preferred option meets the objectives.
-- State disadvantages and rejected alternatives.
-- Identify conditions that would change the conclusion.
-- Distinguish recommendation from certainty.
-
-## 8. Implementation and Review
-- Define measurable success indicators.
-- Assign responsibilities when requested.
-- Set review points.
-- Monitor actual outcomes.
-- Reconsider the decision when evidence changes.
-
-## 9. Decision Record
-Record the decision, date, context, evidence, alternatives, assumptions, risks, rationale, and review conditions.
-
-## Core Rule
-Make decisions traceable to evidence and remain willing to revise them when new evidence appears.
-
-## Anti-Patterns & Common Mistakes
-- Cherry-picking anecdotes over broader base rates.
-- Hiding unknowns to sound falsely decisive.
+## Anti-Patterns
+- Cherry-picking data after picking a favorite option.
+- Equating anecdotes or loud opinions with controlled evidence.
+- Omitting status-quo cost or revisit/kill triggers.
 
 ## Worked Example
-Table: `Option | Evidence strength | Upside | Downside | Reversal cost | Trigger to revisit`.
+- **scenario:** Cloud Video API vs Local GPU pipeline for a new YouTube channel.
+- **decision:** 2-way door -> Start with Cloud API for first 5 videos to validate audience retention first; Revisit Trigger: if API spend exceeds $120/mo for 2 months, migrate core B-roll to local pipeline.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying structured reasoning modes and falsification checks -> load `reasoning`
+- If Generating causal proof via controlled A/B tests -> load `experimentation-ab-testing`
+
+## Verification Checklist
+- [ ] Constraints, dealbreakers, and 1-way vs 2-way reversibility locked upfront.
+- [ ] Verified evidence cleanly separated from weak proxies and assumptions.
+- [ ] At least 2 serious options plus status quo/pilot compared honestly.
+- [ ] Pre-mortem mitigations and concrete revisit/kill triggers attached.
 
 ---
 
@@ -465,160 +316,56 @@ Table: `Option | Evidence strength | Upside | Downside | Reversal cost | Trigger
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Fact Checking
+# Rigorous Claim-by-Claim Fact Checking
 
 ## When to Use
-When verifying specific claims, quotes, stats, dates, or screenshots against primary origin records.
+- Auditing documentary scripts, essays, reports, social posts, or AI drafts before publication.
+- Verifying specific quotes, dates, stats, historical events, technical specs, or attributions.
 
-## 1. Isolate the Claim
-- Extract the exact factual statement.
-- Separate multiple claims embedded in one sentence.
-- Identify ambiguous terms and missing context.
-- Determine whether the claim is measurable and testable.
+## When Not to Use
+- Purely subjective taste or fictional worldbuilding making zero real-world factual claims.
 
-## 2. Establish Scope
-- Identify relevant dates, locations, definitions, and populations.
-- Distinguish historical claims from current claims.
-- Identify the original speaker or publisher when relevant.
+## Purpose
+Catch subtle hallucinations, misquoted stats, outdated numbers, and out-of-context framing BEFORE publication damages credibility.
 
-## 3. Gather Evidence
-- Search for primary documents and original data.
-- Consult authoritative independent sources.
-- Find evidence that could disprove the claim.
-- Avoid relying exclusively on summaries or social posts.
+## Decision Rules
+- **If** Auditing any draft or script -> **Then** Split into ATOMIC verifiable claims (one date, stat, quote, or causal claim per row)—never issue one vague grade for a whole paragraph.
+- **If** A claim uses a real number with distorted framing or missing context -> **Then** Verdict MUST be [MISLEADING / MISSING CONTEXT] or [PARTIALLY TRUE] with exact nuance and safer replacement wording.
+- **If** No authoritative primary source can be retrieved or corroborated -> **Then** Verdict MUST be [UNVERIFIABLE / NEEDS PRIMARY CHECK]—NEVER label Verified from memory.
+- **If** Checking direct quotes or historical statistics -> **Then** Verify exact wording, speaker, date, and original transcript/record—never trust viral quote cards.
 
-## 4. Evaluate Evidence
-- Inspect methodology and sample size where applicable.
-- Check whether statistics use comparable definitions.
-- Verify quotations against original material.
-- Distinguish correlation from causation.
-- Consider uncertainty and missing information.
+## Workflow
+1. 1. Extract Atomic Claims: Every date, stat, name, quote, causal statement, or safety/legal/scientific claim.
+2. 2. Prioritize High-Risk Claims: Headlines, numbers, medical/legal/safety, and controversial claims first.
+3. 3. Check Primary Evidence: Official records, primary studies, original transcripts, datasets.
+4. 4. Assign Verdicts: VERIFIED | PARTIALLY TRUE | MISLEADING | FALSE | UNVERIFIABLE with source + date.
+5. 5. Provide Minimal Corrections: Accurate replacement wording preserving narrative flow.
 
-## 5. Test Contradictions
-- Compare supporting and opposing evidence.
-- Identify differences in scope, dates, or methodology.
-- Do not cherry-pick evidence.
-- Explain unresolved conflicts.
+## Output Contract
+- **fact_check_ledger:**
+  - Claim ID & Exact Quote
+  - Verdict
+  - Primary Source & Date
+  - Minimal Corrected Wording
 
-## 6. Verdict Discipline
-Use clear, qualified conclusions such as:
-- Supported by available evidence.
-- Mostly supported, with important qualifications.
-- Misleading or missing context.
-- Contradicted by stronger evidence.
-- Insufficient evidence to determine.
+## Failure Recovery
+- **Failure:** Catchy viral hook in a documentary script proves False or Unverifiable -> **Recovery:** Cut or replace with a genuinely verified surprising fact—never publish falsehoods for clicks.
 
-Do not force a binary verdict when evidence is inconclusive.
-
-## 7. Citation Standards
-- Cite evidence close to the relevant conclusion.
-- Prefer original sources.
-- Do not fabricate quotations, citations, or statistics.
-- Make sure every citation supports the exact claim.
-
-## 8. Final Report
-Include the claim, scope, evidence, counterevidence, conclusion, confidence, and limitations.
-
-## Core Rule
-Check the claim itself, not merely whether a website or person repeated it.
-
-## Anti-Patterns & Common Mistakes
-- Treating circular citations (3 blogs citing each other) as proof.
-- Judging claims without checking exact wording/context.
+## Anti-Patterns
+- Fact-checking from LLM memory instead of primary records.
+- Accepting viral blogs or social threads as historical/scientific proof.
+- Skipping exact date checks so a 2021 fact passes as current today.
 
 ## Worked Example
-Verdict label: `Supported / Partially Supported / Unsupported / Misleading` + exact primary quote & check date.
+- **scenario:** Auditing script line: 'Humans use only 10% of their brains, proven by Einstein.'
+- **verdict:** Claim 1 -> [FALSE] (neuroimaging confirms full-brain activity across 24h); Claim 2 -> [FALSE] (no verified Einstein record). Replacement: frame accurately as a pop-psychology myth.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Auditing publisher authority and provenance of a source -> load `source-verification`
+- If Binding verified citations into a documentary AV script -> load `av-script-narration-and-fact-citation-bridge`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
-
----
-
-## Skill: `06-research/market-research/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Market Research
-
-## When to Use
-When collecting market signals, industry sources, buyer pain quotes, trends, and pricing benchmarks.
-
-## Scope & Disambiguation
-- **Use this skill for:** Collecting market evidence, industry reports, customer quotes, TAM/SAM source inputs, and trend verification.
-- **Do not confuse with:** Strategic market sizing synthesis, segmentation models, and business go/no-go recommendations — instead use `10-business/market-research-analysis`.
-
-## 1. Define the Market
-- Identify the product or service category.
-- Specify geography and target customer groups.
-- Define the research period.
-- Separate the addressable market from the realistically reachable market.
-
-## 2. Understand Customers
-Research:
-- User needs and problems.
-- Existing alternatives.
-- Buying motivations.
-- Adoption barriers.
-- Willingness to pay.
-- Customer expectations.
-
-Distinguish actual customer evidence from assumptions.
-
-## 3. Estimate Market Size
-Use appropriate methods:
-- Top-down estimates from credible industry data.
-- Bottom-up estimates using customers and realistic revenue assumptions.
-- Comparable-market analysis.
-
-Document formulas, assumptions, data dates, and uncertainty. Never invent market-size figures.
-
-## 4. Demand Analysis
-- Identify demand indicators.
-- Examine seasonality and regional variation.
-- Distinguish interest from actual purchasing behavior.
-- Check whether survey samples represent the intended market.
-
-## 5. Pricing Research
-- Compare equivalent products and plans.
-- Include recurring, usage-based, and hidden costs.
-- Examine customer value and affordability.
-- Distinguish listed prices from actual transaction prices.
-
-## 6. Industry Trends
-- Verify trends using multiple sources.
-- Separate temporary attention from structural change.
-- Identify regulatory, technological, and economic influences.
-- Avoid extrapolating short-term growth indefinitely.
-
-## 7. Competitive Environment
-- Identify direct and indirect alternatives.
-- Evaluate differentiation and switching costs.
-- Investigate market concentration and entry barriers.
-- Support competitive claims with evidence.
-
-## 8. Validate Assumptions
-- Design interviews or surveys when appropriate.
-- Use representative samples where possible.
-- Avoid leading questions.
-- Test assumptions with real behavior or pilot experiments.
-
-## 9. Reporting
-Present market definition, customer evidence, sizing method, demand, pricing, competitors, risks, assumptions, and research date.
-
-## Core Rule
-Separate measured demand from estimates and assumptions.
-
-## Anti-Patterns & Common Mistakes
-- Treating vendor-sponsored hype reports as neutral truth.
-- Extrapolating one country's survey globally.
-
-## Worked Example
-Log: `Signal | Source type (primary/secondary) | Date | Geography | Limitation` (separate quote vs inference).
-
-## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Claims extracted atomically and graded independently.
+- [ ] Verdicts anchored to dated primary sources (zero memory guesses).
+- [ ] Out-of-context and partially true claims flagged with exact nuance.
+- [ ] Unverifiable claims marked honestly with safe corrected wording.

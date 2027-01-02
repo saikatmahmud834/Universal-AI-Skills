@@ -1,368 +1,364 @@
-# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 7/11)
+# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 7/8)
 
-> Auto-generated copyright-safe bundle. Contains 4 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
 
-## Skill: `11-design/web-design/SKILL.md`
+## Skill: `13-productivity/meeting-communication-efficiency/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Web Design
+# High-Signal Meetings & Async Communication
+
+## When to Use
+- Deciding whether a meeting is actually needed, preparing tight agendas/pre-reads, running focused team discussions, or turning messy calls into clear action recaps.
+
+## When Not to Use
+- Long formal executive reports (use report-writing) or solo time blocking (use time-management-focus).
 
 ## Purpose
-Design web experiences that help visitors understand a product, navigate information, and complete meaningful tasks across devices. Good web design combines content strategy, information architecture, visual design, accessibility, and technical feasibility.
+Make every synchronous minute count—moving routine status updates async and ensuring live meetings produce unmistakable decisions, named owners, and hard deadlines.
 
-## When to Use
-- Designing or redesigning a website.
-- Creating landing pages.
-- Improving navigation.
-- Planning responsive layouts.
-- Reviewing website usability.
-- Designing conversion journeys.
-- Creating content-heavy or transactional websites.
+## Decision Rules
+- **If** About to schedule a meeting -> **Then** Run the ASYNC-FIRST GATE: if the goal is one-way status sharing, simple FYI, or clear single-question approval -> CANCEL the meeting and send a crisp async update/Loom/doc instead. Meet ONLY for live debate, complex alignment, creative unblock, or sensitive 1:1s.
+- **If** A meeting IS genuinely required -> **Then** Enforce 'No Agenda / No Goal = No Meeting': share 1-line Objective, desired Decision, timed agenda (default 25 or 50 min, not 30/60), and short pre-read >=4-24h ahead; invite ONLY decision-makers and essential contributors.
+- **If** Discussion drifts into a tangent or 2-person deep dive during a group call -> **Then** Log it in a visible PARKING LOT with owner + time, and steer the room back to the agenda decision immediately.
+- **If** Ending any meeting -> **Then** Reserve the final 5 minutes to read back Decisions Locked + Action Items (`Who | Does What | By Exact Date`) and post the written recap in chat/email immediately.
 
-## 1. Discovery
-Identify website objectives, audience, user journeys, content inventory, business goals, required pages, search needs, supported browsers and devices, brand rules, and technical constraints. Define measurable outcomes.
+## Workflow
+1. 1. Async Gate: Confirm live sync genuinely beats an async message/doc.
+2. 2. Prep Lean Agenda: Objective, Decision Needed, Essential Attendees, Timed Blocks, Pre-Read.
+3. 3. Facilitate Tightly: Start on time, silence 3-min pre-read if needed, park tangents, call out decisions explicitly.
+4. 4. Close with 5-Min Readback: Owner + Deliverable + Exact Deadline per action.
+5. 5. Send 10-Line Written Recap immediately (and prune stale recurring meetings quarterly).
 
-## 2. Information Architecture
-Organize content around user tasks. Create a sitemap, page hierarchy, navigation model, content categories, internal linking strategy, and search behavior where needed.
+## Output Contract
+- **meeting_recap:**
+  - Meeting Goal & Date
+  - Decisions Locked (bullet list)
+  - Action Items Table (Owner | Specific Action | Exact Due Date)
+  - Parking Lot / Open Questions
 
-Use understandable labels, predictable navigation, limited nesting, clear page titles, and discoverable information.
+## Failure Recovery
+- **Failure:** Key decision-maker arrives unprepared or absent -> **Recovery:** Take 3 silent minutes to read the 1-page brief live if they are present; if absent, capture factual options async and end early rather than burning 45 minutes speculating.
 
-## 3. Page Structure
-For each page define its purpose, audience, primary action, main message, required and supporting content, trust evidence, and error, empty, and success states. Use wireframes before detailed styling when structure is uncertain.
-
-## 4. Responsive Design
-Design for available space rather than device names alone. Consider narrow, intermediate, and wide layouts; touch and pointer input; variable text length; dynamic content; and orientation changes.
-
-Use flexible containers, fluid sizing where appropriate, responsive grids, intrinsic image dimensions, and content-driven breakpoints.
-
-Check for horizontal overflow, clipping, unusable navigation, overlapping controls, excessive line length, and unreadable text. Never disable browser zoom.
-
-## 5. Visual Design
-Establish content hierarchy, typography scale, semantic color tokens, spacing scale, layout grid, component styles, image direction, iconography, and interaction states. Maintain consistency while respecting page-specific needs.
-
-## 6. Navigation and Interaction
-Define link versus button behavior, navigation state, focus behavior, form validation, loading feedback, error recovery, confirmation, and browser history behavior. Prefer native semantic elements. Avoid non-semantic clickable containers when a real link or button is appropriate.
-
-## 7. Forms and Conversion
-For forms:
-- Provide persistent labels.
-- Explain required fields.
-- Use appropriate input types.
-- Validate at useful moments.
-- Preserve valid input after errors.
-- Place errors near relevant fields.
-- Explain recovery actions.
-- Avoid unnecessary fields.
-
-For conversion flows, make the primary action clear, substantiate important claims, explain costs and conditions, and avoid deceptive urgency or consent patterns.
-
-## 8. Accessibility
-- Use semantic HTML.
-- Support keyboard navigation.
-- Preserve visible focus.
-- Provide meaningful page titles and heading structure.
-- Label form controls.
-- Provide alternative text.
-- Announce important dynamic updates appropriately.
-- Ensure sufficient contrast.
-- Respect reduced-motion preferences.
-- Test with assistive technologies.
-
-Use WCAG 2.2 AA as a practical target unless the project requires another standard.
-
-## 9. Performance and Technical Collaboration
-Coordinate on responsive image delivery, appropriate formats, font loading, lazy loading where appropriate, layout stability, script weight, caching, and Core Web Vitals. Reserve space for media to reduce layout shifts.
-
-Do not sacrifice accessibility or essential functionality for superficial speed metrics.
-
-## 10. SEO and Content Structure
-Use descriptive page titles, clear headings, descriptive links, crawlable content, logical internal links, and accurate metadata. Add structured data only when appropriate. Never use hidden or misleading content to manipulate rankings.
-
-## 11. Testing and Review
-Test core user journeys, keyboard-only navigation, mobile and desktop layouts, representative browsers, long and short content, form errors and success, loading and empty states, accessibility, performance, and broken links.
-
-Review realistic viewport sizes with realistic content.
-
-## 12. Common Failure Modes
-Avoid desktop-only thinking, unclear navigation, generic placeholder content, unlabeled forms, hover-only interactions, excessive animation, unreadable text, layout shifts, fake testimonials, dark patterns, and unnecessarily long forms.
-
-## Deliverables
-- Sitemap and user journeys.
-- Page requirements and responsive wireframes.
-- Visual direction and component specifications.
-- Interaction and state descriptions.
-- Accessibility checklist.
-- Responsive and browser test plan.
-
-## Anti-Patterns & Common Mistakes
-- Competing dual CTAs with equal visual weight.
-- Hidden mobile horizontal scroll or clipping text.
-- Decorative animations blocking readability or speed.
+## Anti-Patterns
+- Recurring 1-hour status meetings where 8 people recite what could be a 5-line chat post.
+- Meetings ending with 'great talk!' and zero named owners or dates.
+- Inviting 12 'just in case' spectators who stay silent.
 
 ## Worked Example
-Hero block: clear value headline + 1-line subhead + 1 primary CTA + calm visual proof above fold at 1440px and 390px.
+- **scenario:** 25-min Launch Go/No-Go Sync Agenda.
+- **agenda:** Goal: Decide Thu v2.4 launch. (0-5m) Silent brief read + crash metrics -> (5-18m) Debate Room migration risk -> (18-22m) Explicit Go/No-Go vote -> (22-25m) Lock Owners & Deadlines + post 6-line recap in Slack.
 
-## Quality Gate
-Users must be able to understand the website's purpose, find essential information, complete core tasks, and access content across supported devices and input methods.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing crisp async memos instead of calling a meeting -> load `business-writing`
+- If Formatting standardized reusable meeting notes -> load `meeting-notes-template`
 
-## 13. Independent Design Review (EGM)
-
-Run a detached, **Evidence-Grounded** design critique as a separate pass after building (never while actively coding the layout):
-1. **First-Impression Clarity:** Within 3 seconds, is it clear what the page is, who it serves, and what the primary action is?
-2. **State & Viewport Audit:** Check mobile, tablet, and desktop widths plus empty, loading, error, long-text, and keyboard-focus states.
-3. **Visual Consistency & Anti-Slop Check:** Flag inconsistent spacing, weak contrast, redundant boxes/borders, cluttered copy, overcrowded hero sections, or distracting decoration.
-4. **Accessibility & Performance Check:** Confirm readable font sizes, tap target spacing, alt/ARIA essentials, and no heavy blocking media that slows mobile users.
-5. **Severity-Ranked Output:** Label each finding as `Blocker` (broken/unusable/inaccessible), `Should` (clear UX or visual craft defect), or `Nit` (minor polish). Report exact element/state evidence and concrete fixes—or state `NO FINDINGS` if the design genuinely passes.
+## Verification Checklist
+- [ ] Passed Async-First gate (genuinely needs live sync).
+- [ ] Clear objective, essential attendees only, and timed 25/50m agenda.
+- [ ] Tangents parked cleanly without derailing core decision.
+- [ ] Recap locks Decisions + single-Owner Action Items + exact Due Dates.
 
 ---
 
-## Skill: `12-data-science/data-analysis-fundamentals/SKILL.md`
+## Skill: `13-productivity/personal-knowledge-management/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Data Analysis Fundamentals
+# Actionable Personal Knowledge Management (PKM)
 
 ## When to Use
-When framing analytical questions, exploring datasets (EDA), checking data quality, and summarizing findings. **When not to use:** Causal A/B tests (`experimentation-ab-testing`) or predictive ML (`machine-learning-workflows`).
+- Organizing study/research notes, code snippets, prompt libraries, creator research, or Obsidian/Notion/Markdown vaults for rapid reuse.
 
-Use this skill when exploring an unfamiliar dataset, answering an open-ended analytical question, investigating a metric drop or spike, or turning raw numbers into decision-ready insights.
+## When Not to Use
+- Team engineering repo ADRs (use documentation-and-adrs) or daily deadline lists (use task-management).
 
-## Core Principles
+## Purpose
+Ensure every note you save can be found in <15 seconds and reused directly to write, code, decide, or create—zero hoarding or endless folder-tweaking.
 
-- Start with the decision, not the chart: clarify what action depends on the answer.
-- Separate **observation** (what changed in the data), **interpretation** (plausible reasons), and **recommendation** (what to do next).
-- Always check data quality, denominator definitions, and time windows before interpreting trends.
-- Prefer simple, transparent comparisons (baselines, rates, medians, segments) over complex models until complexity is justified.
+## Decision Rules
+- **If** Organizing a personal vault or folder tree (PARA Principle) -> **Then** Organize primarily by ACTIONABILITY, not abstract academic taxonomy: `01-Projects` (active deadline), `02-Areas` (ongoing roles), `03-Resources` (topics/snippets), `04-Archives` (inactive)—keep folder depth <=2-3 levels.
+- **If** Capturing an article, video, or idea -> **Then** NEVER copy-paste full articles unread ('collector's fallacy')—capture ONLY key excerpts + 2-3 lines in YOUR OWN WORDS explaining why it matters + source URL/date.
+- **If** Designing note titles and links -> **Then** Use clear searchable titles (`ffmpeg-youtube-14lufs-loudnorm` instead of `notes-3`), minimal consistent tags (<=5-10 core tags), and link only genuinely related concepts.
+- **If** Spending >10% of time tweaking plugins, themes, or nested folder taxonomies -> **Then** STOP tool-fiddling immediately—measure PKM strictly by real outputs shipped (articles, code, videos, decisions).
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Single Low-Friction Inbox (one quick capture spot on phone/PC).
+2. 2. Process Weekly (delete 70% noise, distill 30% into atomic own-words notes with source links).
+3. 3. File by Actionability (PARA) with clean searchable filenames and minimal tags.
+4. 4. Synthesize Evergreen Index Notes (MOCs) only once a topic accumulates >=5 useful notes.
+5. 5. Archive Finished Projects & Keep Plain Portable Markdown/JSON Files.
 
-### 1. Frame the Question
-Define explicitly:
-- **Decision/Goal:** What decision or hypothesis is being evaluated?
-- **Unit of analysis:** User, session, order, account, day, or transaction?
-- **Primary metric & denominator:** Exact formula, numerator, denominator, and filters.
-- **Comparison baseline:** Prior period, YoY, target, control group, or benchmark.
-- **Time window & granularity:** Date range, timezone, and lag/maturity window (e.g., 7-day conversion).
+## Output Contract
+- **pkm_blueprint:**
+  - Lean Capture Inbox & Weekly Triage Cadence
+  - PARA Folder & Naming Standard (depth <=3)
+  - Atomic Note Template (Own-Words Summary + Source + Action Link)
+  - Retrieval & Archive Hygiene Rules
 
-### 2. Inspect Data Scope & Grain
-Before aggregating:
-- Confirm row count, unique entity count, and expected grain (e.g., 1 row per order).
-- Check date min/max, timezone, missing periods, and late-arriving data.
-- Audit null rates, sentinel values (`-1`, `0`, `9999`, `"N/A"`), and obvious duplicates.
-- Verify joins do not silently drop rows or multiply counts (fan-out).
+## Failure Recovery
+- **Failure:** Existing vault has 1,500 messy unread bookmarks and orphan notes -> **Recovery:** Declare 'Note Bankruptcy': move everything into `04-Archives/legacy-dump` today, start fresh with clean PARA for active projects, and pull old notes forward ONLY when you actually search and need them.
 
-### 3. Perform Exploratory Analysis
-1. **Univariate checks:** Distribution shape, mean vs median, min/max, percentiles (`p10`, `p50`, `p90`, `p99`), top categories.
-2. **Temporal trends:** Trend, seasonality, step changes, weekday/weekend effects, and missingness over time.
-3. **Segmentation & mix shift:** Slice by key dimensions (channel, region, device, cohort, plan). Check whether aggregate change is driven by *within-segment change* or *composition/mix shift* (Simpson's paradox).
-4. **Cohort & funnel views:** For lifecycle questions, compare aligned cohorts instead of mixing new and mature entities.
-5. **Anomaly checks:** Distinguish tracking bugs/outages from real behavioral shifts.
-
-### 4. Validate Findings
-- Recompute headline numbers a second way (e.g., sum of segments equals total).
-- Check sensitivity to outliers (compare with and without extreme values).
-- Explicitly check for survivorship bias, selection bias, censoring, and confounding.
-- Quantify uncertainty (sample size, range, or confidence interval) before generalizing.
-
-### 5. Present Decision-Ready Insights
-Structure the final output as:
-1. **Executive summary:** 2–4 bullets answering the core question with exact numbers and timeframes.
-2. **Key drivers & evidence:** Ranked findings backed by baseline comparisons and segment breakdowns.
-3. **Caveats & limitations:** Data gaps, assumptions, censoring, or alternative explanations.
-4. **Recommended next steps:** Specific, testable actions or follow-up analyses.
-
-## Common Pitfalls
-
-- Comparing an incomplete current period to a full prior period.
-- Reporting averages on heavily skewed data without median or percentiles.
-- Mistaking correlation or post-hoc patterns for causation.
-- Filtering out failed/churned records and accidentally analyzing only survivors.
-- Optimizing a vanity metric while ignoring guardrail metrics.
+## Anti-Patterns
+- Hoarding 500 unread PDFs/bookmarks and calling it 'learning'.
+- Spending weekends customizing Obsidian plugins/graph colors instead of creating output.
+- Deep 7-level nested folders where notes disappear forever.
+- Saving quotes with zero source URL, date, or own-words context.
 
 ## Worked Example
-**Illustrative Example — Metric Slice Check:** Overall conversion rose 12%, but segmenting by device shows mobile dropped 4% while desktop jumped 22% after checkout redesign—always check Simpson's paradox before reporting headline totals.
+- **scenario:** Creator + Developer PKM Vault layout.
+- **tree:** `00-Inbox/` (daily quick capture) | `01-Projects/youtube-muslin-doc/` | `02-Areas/android-dev/` | `03-Resources/ffmpeg-recipes/` (atomic note: `ffmpeg-loudnorm-youtube.md` with exact tested cmd + date) | `04-Archives/`.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Processing inbox notes during a weekly cadence -> load `weekly-review-reflection`
+- If Managing active project action items cleanly -> load `task-management`
 
-- [ ] Metric formula, grain, and timeframe are stated explicitly.
-- [ ] Data completeness, nulls, duplicates, and join fan-out were checked.
-- [ ] Both aggregate and segmented views were reviewed (checked for mix shift).
-- [ ] Findings distinguish facts, assumptions, and open uncertainties.
-- [ ] Recommendations tie directly to the evidence.
+## Verification Checklist
+- [ ] Organizes notes by actionability (PARA) with shallow <=3 folder depth.
+- [ ] Notes distilled into own words with source URLs/dates (zero raw hoarding).
+- [ ] Portable plain Markdown/JSON with clean searchable naming.
+- [ ] Measured by fast retrieval (<15s) and real creative/engineering output.
 
 ---
 
-## Skill: `12-data-science/data-cleaning-wrangling/SKILL.md`
+## Skill: `13-productivity/prioritization-planning/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Data Cleaning and Wrangling
+# Ruthless Prioritization & Trade-Off Planning
 
 ## When to Use
-When fixing missing values, duplicates, schema mismatches, outliers, encoding, and timezone issues before analysis or modeling. **When not to use:** Selecting final chart types (`data-visualization`).
+- Sorting an overloaded backlog, choosing daily/weekly top priorities, or pushing back cleanly when everything is labeled 'urgent'.
 
-Use this skill when preparing messy raw datasets for analysis, reporting, SQL modeling, or machine learning, or when building repeatable validation and transformation steps.
+## When Not to Use
+- Multi-quarter software architecture planning (use 01-core-ai/planning) or team product PRDs (use product-management).
 
-## Core Principles
+## Purpose
+Replace anxiety-driven busywork with focused execution on the 1-3 tasks that actually move outcomes—while explicitly parking lower-value work.
 
-- **Never overwrite raw data:** Keep raw inputs immutable and write cleaned outputs separately.
-- **Document every mutation:** Track what rows/values were dropped, imputed, capped, or remapped and why.
-- **Validate before and after:** Every transformation step should preserve or intentionally adjust row counts and invariants.
-- **Treat missingness as information:** Understand *why* data is missing before filling it.
+## Decision Rules
+- **If** User has 15+ items all marked 'High Priority / Urgent' -> **Then** Force a HARD CAP: pick strictly <=3 Must-Dos (Now), move next 3-5 to Next, and explicitly park the rest under Deferred / Drop—if everything is #1, nothing is #1.
+- **If** Choosing a triage lens -> **Then** Use Eisenhower (Urgent vs Important) for daily fire-fighting; use Impact vs Effort + Cost of Delay for weekly/project backlogs; do quick <2-min hygiene tasks in ONE batch rather than interrupting deep work.
+- **If** A new urgent request arrives mid-week when capacity is already full -> **Then** Never silently pile it on top—state the explicit TRADE-OFF: 'To ship X by Thursday, we pause Y until next week; confirm which takes priority.'
+- **If** Ranking tasks with hidden prerequisites -> **Then** Sequence blocking prerequisites and highest-uncertainty risks FIRST so downstream work does not stall.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Dump Every Active Commitment + Hard Deadlines + True Available Hours (budget <=70% for planned work, leave 30% buffer).
+2. 2. Score Transparently on Impact, Real Deadline, Dependencies & Effort.
+3. 3. Enforce 4-Bucket Sort: Now (<=3) | Next | Later/Parked | Drop/Delegate.
+4. 4. Sequence Today's #1 Most Important Task into Peak Energy Window.
+5. 5. Re-Triage Briefly at Weekly Review or When Major Priorities Shift.
 
-### 1. Audit Schema & Raw Quality
-Inspect every column for:
-- Name consistency, data type, units, and allowed domain/range.
-- Null counts, blank strings, whitespace, and disguised nulls (`"null"`, `"none"`, `"-"`, `0`, `1970-01-01`).
-- Encoding issues (UTF-8 vs Latin-1, broken characters, mixed line endings).
-- Exact duplicate rows and near-duplicate entity keys (e.g., same email with different casing).
-- Referential integrity across joined tables (orphan foreign keys).
+## Output Contract
+- **priority_plan:**
+  - Capacity Reality Check (Available Hours vs Demand)
+  - Now (<=3 Ranked Must-Dos + Why)
+  - Next | Parked/Deferred | Dropped
+  - Explicit Trade-Off Notes
 
-### 2. Standardize Structure & Types
-- Normalize column names consistently (typically `snake_case`).
-- Parse dates/timestamps explicitly with timezone handling (store canonical UTC when possible).
-- Normalize numeric strings (strip currency symbols, commas, percent signs) and record original unit conversions.
-- Trim whitespace and standardize categorical casing/synonyms using an explicit mapping dictionary.
-- Reject or quarantine unparseable values rather than silently coercing everything to `NaN` or `0`.
+## Failure Recovery
+- **Failure:** Constant reactive pings derail the top 3 priorities every day -> **Recovery:** Protect one non-negotiable 90-minute morning block for Priority #1 BEFORE opening chat/email, and batch reactive checks into two scheduled windows.
 
-### 3. Handle Duplicates Safely
-- Distinguish **true duplicates** (exact retry/ingestion duplicates) from **valid multi-row records** (multiple line items, status history).
-- Define a deterministic deduplication key and ordering rule (e.g., latest valid `updated_at`, then tie-breaker `id`).
-- Log exact counts removed and verify sample dropped rows.
-
-### 4. Handle Missing Values Deliberately
-Classify the mechanism where possible:
-- **Structural / Not Applicable:** Use an explicit category (`"not_applicable"`) or preserve null when appropriate.
-- **Random / Sparse:** Impute only if downstream consumers require non-null values (median/mode for simple cases, model-based or group-level where justified).
-- **Systematic / Informative:** Preserve a binary missingness indicator (`is_<col>_missing`) before imputing, or investigate upstream capture failure.
-- **Critical identifier/target missing:** Do not fabricate primary keys or labels; quarantine or drop and report impact.
-
-For machine learning pipelines, fit all imputation parameters strictly on the **training split** to prevent leakage.
-
-### 5. Address Outliers & Invalid Values
-Separate:
-- **Impossible values** (negative age, end date before start date, probability > 1): fix from source if unambiguous, else null/quarantine.
-- **Valid extreme values** (enterprise account revenue, viral spike): keep intact for totals/audits; consider capping (winsorizing), log transforms, or robust statistics (median/IQR) only for specific modeling or visualization steps.
-
-### 6. Add Automated Data Quality Assertions
-Enforce explicit checks in code or SQL:
-- Uniqueness of primary keys.
-- Non-null constraints on required columns.
-- Range and enum checks on key fields.
-- Row-count reconciliation (`raw_rows = kept_rows + quarantined_rows + deduplicated_rows`).
-- Monotonic/logical rules (e.g., `created_at <= updated_at`).
-
-### 7. Deliver a Cleaning Log
-Summarize:
-- Input and output shapes (rows, columns).
-- Exact rules applied per column.
-- Counts and percentages modified, imputed, deduplicated, or dropped.
-- Any unresolved anomalies requiring domain-owner confirmation.
-
-## Common Pitfalls
-
-- Silently dropping rows with `dropna()` without inspecting how much data or which segments disappeared.
-- Imputing before train/test splitting (data leakage).
-- Filling missing numeric measurements with `0` when `0` means a real measurement.
-- Mixing currencies, timezones, or decimal separators without explicit conversion.
-- Using non-reproducible manual spreadsheet edits with no audit trail.
+## Anti-Patterns
+- Marking 12 items P0 simultaneously.
+- Clearing 15 easy low-value inbox tasks all day while avoiding the 1 hard high-impact task.
+- Accepting new urgent work without stating what gets displaced.
 
 ## Worked Example
-**Illustrative Example — Clean Audit Log:** Raw rows: 50,000 -> drop exact dupes (49,210) -> flag 140 negative prices for review (never silently zero them) -> coerce UTC timestamps -> save cleaned table separately from raw source.
+- **scenario:** Overloaded solo founder Monday triage (6 real focus hours available).
+- **plan:** NOW (Top 2): (1) Fix checkout crash blocking paid pilot [3h], (2) Send 5 pilot follow-ups [1h]. NEXT: Update landing headline [1h]. PARKED: Redesign logo & dark mode (zero revenue impact this week). Buffer: 1h.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Turning prioritized items into clean next-action task lists -> load `task-management`
+- If Blocking calendar focus time around top priorities -> load `time-management-focus`
 
-- [ ] Raw data remains untouched and transformations are reproducible.
-- [ ] Row counts reconcile before and after cleaning.
-- [ ] Types, units, timezones, and categorical labels are standardized.
-- [ ] Duplicates and outliers follow explicit, justified rules.
-- [ ] Automated quality assertions and a cleaning summary are included.
+## Verification Checklist
+- [ ] Now list strictly capped at <=3 Must-Dos with real capacity realism.
+- [ ] Explicit Next / Parked / Dropped trade-offs documented.
+- [ ] Blocking dependencies and real deadlines respected.
+- [ ] Zero fake 'everything is P0' illusion.
 
 ---
 
-## Skill: `12-data-science/data-visualization/SKILL.md`
+## Skill: `13-productivity/task-management/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Data Visualization
+# Zero-Friction Task & Next-Action Management
 
 ## When to Use
-When choosing chart encodings, building dashboards, annotating key takeaways, and eliminating misleading visuals. **When not to use:** Heavy SQL transformation pipelines (`sql-data-workflows`).
+- Cleaning up scattered sticky notes/mental to-dos, breaking vague projects into concrete next actions, or keeping execution lists lean and trustworthy.
 
-Use this skill when designing charts, analytical reports, or dashboards, selecting the right plot type, reviewing misleading visuals, or writing plotting specifications/code (Matplotlib, Seaborn, Plotly, Vega-Lite, BI tools).
+## When Not to Use
+- Formal cross-team critical-path schedules (use project-management) or long-term reference notes (use personal-knowledge-management).
 
-## Core Principles
+## Purpose
+Eliminate dropped commitments and overwhelmed 200-item to-do lists by keeping every task concrete, right-sized, owned, and bounded by strict WIP limits.
 
-- **One chart, one primary takeaway:** Every visual should answer a specific question immediately.
-- **Accuracy before aesthetics:** Visual encodings (length, position, area, color) must represent the underlying numbers honestly.
-- **Minimize clutter, maximize signal:** Remove decorative borders, redundant legends, and heavy gridlines; highlight the focal series.
-- **Design for all readers:** Ensure readability without relying solely on red/green color distinctions.
+## Decision Rules
+- **If** A task reads like a vague mini-project ('Launch YouTube channel', 'Fix backend', 'Taxes') -> **Then** Rewrite IMMEDIATELY into the exact next physical verb action completable in 15-60 min ('Draft 10-line hook for Video 1 in docs/ep1.md').
+- **If** More than 3-5 tasks sit 'In Progress' simultaneously -> **Then** Enforce WIP LIMIT (max 2-3 active items)—finish or park existing tasks before starting new ones to stop half-done thrashing.
+- **If** A task is blocked waiting on another person, client, or approval -> **Then** Move it out of Active into a dedicated `Waiting-For` list tagged with Owner + Follow-Up Date so it neither clutters active work nor gets forgotten.
+- **If** Tasks are scattered across WhatsApp saved messages, email flags, sticky notes, and 3 apps -> **Then** Consolidate to ONE Single Trusted Task System and process inbox to zero at least every 24-48h.
 
-## Chart Selection Guide
+## Workflow
+1. 1. Capture Everything Out of Your Head into ONE Trusted Inbox.
+2. 2. Clarify Every Item: Concrete Verb Next Action (<60m), Real Due Date (only if true deadline), Project Tag.
+3. 3. Organize Into 4 Lean Views: Today (<=3) | Active Next Actions | Waiting-For (Owner + Follow-up) | Someday/Maybe.
+4. 4. Execute Under Strict WIP Cap (1-3 active items).
+5. 5. Prune Stale Zombie Tasks (>30 days untouched -> Do, Shrink, Defer, or Delete).
 
-| Analytical Goal | Best Default Charts | Avoid |
-|---|---|---|
-| Change over time | Line chart, step chart, slope chart (2 periods) | Pie charts, unsorted bars |
-| Category comparison | Horizontal bar chart (sorted), dot plot, lollipop | 3D bars, truncated-axis bars |
-| Part-to-whole (<= 5 parts) | Stacked bar, horizontal bar, simple pie/donut (rarely) | Pie charts with > 5 slices |
-| Distribution | Histogram, box plot, violin/strip plot, ECDF | Bar chart of means alone |
-| Relationship (2 variables) | Scatter plot, hexbin/density (many points) | Dual-axis line charts with arbitrary scales |
-| Multi-dimensional matrix | Heatmap with sequential or diverging palette | Rainbow colormaps |
-| Composition over time | 100% stacked bar / area chart (few categories) | Unsorted stacked areas with many noisy series |
-| Sequential drop-off | Funnel bar chart with step % and cumulative % | Non-proportional decorative funnels |
+## Output Contract
+- **task_board:**
+  - Today (<=3 Concrete Verb Actions)
+  - Active Next Actions (Time-Bounded)
+  - Waiting-For (Item | Who | Follow-Up Date)
+  - Pruned / Parked Backlog
 
-## Honest Encoding Rules
+## Failure Recovery
+- **Failure:** Task list has bloated to 150 overdue red items causing avoidance -> **Recovery:** Reset cleanly: strip fake due dates from non-deadlines, archive everything >30 days old into Someday/Maybe, and pick ONLY 3 concrete actions for today.
 
-- **Bar charts MUST start at zero** (bar length encodes value).
-- Line charts may use a non-zero baseline *only* when clearly labeled and when subtle changes are genuinely meaningful—never exaggerate noise into a fake crisis.
-- Avoid **dual y-axes** whenever possible; prefer small multiples, indexed values (base = 100), or separate aligned panels.
-- Encode quantities by **length/position** rather than area or angle whenever precision matters.
-- Show sample sizes (`n`), units, timeframes, and data sources directly on the chart.
-- Display uncertainty (error bars, shaded CI ribbons) for estimates and forecasts.
-
-## Styling, Color, and Accessibility
-
-- **Colorblind-safe palettes:** Use Okabe-Ito, Viridis, Cividis, or blue-orange diverging scales instead of red-green.
-- **Use color with purpose:**
-  - *Categorical:* Distinct hues for <= 6 groups; group minor categories into muted "Other".
-  - *Sequential:* Light-to-dark single hue for ordered magnitudes.
-  - *Diverging:* Neutral midpoint (white/gray) between two meaningful poles (e.g., profit/loss vs 0).
-- Maintain sufficient contrast between text, data marks, and background.
-- Pair color with secondary cues (markers, line styles, direct labels) for key series.
-- Place direct end-labels on lines instead of making readers bounce back and forth to a legend.
-
-## Narrative Polish
-
-- Write **action/insight titles** (e.g., *"Mobile checkout conversion rose 4.2 pp after v3.1 release"*) plus a factual subtitle specifying metric, segment, date range, and unit.
-- Annotate key events (launches, outages, policy changes) directly on time axes.
-- Sort categorical bars logically (by value descending, or natural order for ordinal/time bins).
-- Keep dashboards scannable: KPI summary strip at top (with delta + comparison period), core trend/breakdown in the middle, granular tables/filters below.
-
-## Common Pitfalls
-
-- Rainbow palettes creating fake visual boundaries.
-- 3D perspective charts distorting comparisons.
-- Overplotted scatter plots with no transparency (`alpha`) or binning.
-- Missing axis labels, units, or timezone annotations.
-- Packing 12 competing metrics into one crowded figure.
+## Anti-Patterns
+- Putting multi-week vague goals onto a daily to-do list.
+- Assigning fake 'Today' due dates to 25 tasks so every day ends in guilt.
+- Starting 8 tasks in parallel and finishing 0.
 
 ## Worked Example
-**Illustrative Example — Chart Match:** Trend over 12 months -> line chart with zero baseline where comparisons require area/height honesty; 4 category totals -> sorted horizontal bar chart (never a 3D pie chart).
+- **scenario:** Clarifying a vague task 'Upgrade skill repo'.
+- **clean:** Next Action 1: Run Termux blocks 1-8 for 13-productivity & 14-templates [15m] -> Next Action 2: Verify `SYNC PASSED: 195 skill.json` [2m] -> Waiting-For: Final CI green check after push.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Deciding which 3 tasks matter most before listing actions -> load `prioritization-planning`
+- If Sweeping inbox and Waiting-For lists every week -> load `weekly-review-reflection`
 
-- [ ] Chart type matches the analytical relationship.
-- [ ] Axes, units, baselines, and timeframes are honest and explicitly labeled.
-- [ ] Palette is colorblind-safe with clear focal hierarchy.
-- [ ] Title states the takeaway; subtitle states metric scope and source.
-- [ ] Uncertainty and sample sizes are visible where relevant.
+## Verification Checklist
+- [ ] Every active item is a concrete verb-first action (<=60 min).
+- [ ] Strict WIP limit enforced (<=3 Today Must-Dos).
+- [ ] Blocked items tracked in Waiting-For with owner and follow-up date.
+- [ ] Fake due dates and stale zombie tasks pruned cleanly.
+
+---
+
+## Skill: `13-productivity/time-management-focus/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Time Blocking & Deep-Work Focus Protection
+
+## When to Use
+- Structuring a daily or weekly calendar, protecting uninterrupted coding/writing/study blocks, or eliminating chronic distraction and time fragmentation.
+
+## When Not to Use
+- Deciding strategic goals first (use goal-setting-execution) or fixing recurring team meeting culture (use meeting-communication-efficiency).
+
+## Purpose
+Turn fragmented, notification-driven days into calm, high-output deep-work sessions with realistic slack for real-world interruptions.
+
+## Decision Rules
+- **If** Scheduling complex cognitive work (coding, architecture, scriptwriting, studying) -> **Then** Assign dedicated 60-90 minute UNINTERRUPTED Deep-Work Blocks during peak energy with notifications silenced—NEVER scatter hard work into 15-minute gaps between pings.
+- **If** Planning a daily or weekly calendar -> **Then** Book at most 65-75% of waking work hours and leave 25-35% explicit Overflow / Transition Buffer—zero-buffer back-to-back schedules shatter on the very first unexpected interruption.
+- **If** Handling routine email, Slack/WhatsApp, and admin chores -> **Then** Batch ALL shallow comms into 2-3 fixed 20-minute windows per day instead of keeping tabs/notifications open continuously.
+- **If** Feeling blocked or procrastinating at the start of a deep block -> **Then** Run a 15-minute Friction-Free Starter Sprint (single visible micro-step, phone out of reach, close unrelated tabs) to cross the activation threshold cleanly.
+
+## Workflow
+1. 1. Audit Real Fixed Commitments & Peak Energy Window.
+2. 2. Place 1-2 Protected Deep-Work Blocks (60-90m) FIRST for Today's Top Priorities.
+3. 3. Cluster Shallow Admin, Messages & Calls into Dedicated Low-Energy Batch Windows.
+4. 4. Leave 25-30% Explicit Buffer + Short Breaks (5-10m away from screens).
+5. 5. Run 3-Minute Shutdown Ritual (note tomorrow's #1 block, close open loops).
+
+## Output Contract
+- **daily_time_plan:**
+  - Protected Deep-Work Blocks (Single Clear Deliverable each)
+  - Batched Shallow/Comms Windows
+  - Explicit Buffer & Recovery Breaks
+  - Distraction Guardrails (Phone/Notification Policy)
+
+## Failure Recovery
+- **Failure:** An urgent midday emergency blows up the morning schedule -> **Recovery:** Absorb into the planned overflow buffer first; if larger, calmly shift ONE lower-priority block to tomorrow rather than panicking or working exhausted into midnight.
+
+## Anti-Patterns
+- Back-to-back 100%-packed minute-by-minute calendars with zero slack.
+- Leaving messaging apps, email badges, and phone pings active during deep work.
+- Multitasking across 4 open projects inside a single hour.
+
+## Worked Example
+- **scenario:** Realistic 6-hour maker day schedule.
+- **blocks:** 08:30-10:00 Deep Block 1 (Write core module, phone in other room) | 10:00-10:15 Walk/water break | 10:15-10:45 Comms Batch 1 | 10:45-12:15 Deep Block 2 (Tests + diff review) | 12:15-13:15 Lunch | 13:15-14:15 Overflow Buffer | 14:15-14:45 Comms Batch 2 + Shutdown.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Matching daily focus blocks to energy and habits -> load `habit-energy-systems`
+- If Choosing which 1-3 tasks earn deep blocks -> load `prioritization-planning`
+
+## Verification Checklist
+- [ ] Top priorities hold protected 60-90m distraction-free blocks.
+- [ ] Shallow comms/admin batched into separate low-energy windows.
+- [ ] 25-35% realistic buffer and short breaks built in.
+- [ ] Single-tasking and notification boundaries explicitly set.
+
+---
+
+## Skill: `13-productivity/weekly-review-reflection/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# 30-Minute Weekly Review & Course-Correction
+
+## When to Use
+- At the end of every work/study week (or after a chaotic sprint) to regain total clarity, catch slipping commitments, and tune next week's plan.
+
+## When Not to Use
+- Deep incident software postmortems (use incident-response) or quarterly strategy redesigns (use goal-setting-execution).
+
+## Purpose
+Keep your entire task, calendar, and goal system 100% trustworthy through a lightweight weekly loop that converts messy weeks into crisp adjustments.
+
+## Decision Rules
+- **If** A weekly review feels heavy and keeps getting skipped -> **Then** Shrink strictly to a 20-30 minute 4-Step Reset (Clear Inboxes -> Look Back 5m -> Look Ahead 10m -> Lock Top 3)—consistency beats elaborate 2-hour journaling.
+- **If** Evaluating missed goals or bad days during reflection -> **Then** Diagnose SYSTEMS and FRICTION objectively ('Why did Block 2 keep slipping? Unbatched pings!')—ZERO guilt or emotional self-punishment.
+- **If** Looking ahead at next week's calendar -> **Then** Check deadlines, meetings, travel, and energy FIRST, then pre-block deep time for ONLY <=3 Big Wins + prune/follow up on every Waiting-For item.
+- **If** Closing the review -> **Then** Extract exactly ONE concrete small experiment to improve next week (not 8 simultaneous life overhauls).
+
+## Workflow
+1. 1. Sweep & Clear (10m): Empty notes/downloads/chat inboxes into task system or archive; audit Waiting-For list.
+2. 2. Look Back (5m): Record 3 concrete Wins + 1-2 Friction Points / Bottlenecks objectively.
+3. 3. Goal & Calendar Check (10m): Grade weekly lead indicators (Green/Yellow/Red) and scan next 14 days of calendar.
+4. 4. Lock Next Week (5m): Commit to Top <=3 Weekly Outcomes + 1 System Experiment + Monday's First Deep Block.
+
+## Output Contract
+- **weekly_review_card:**
+  - 3 Shipped Wins
+  - Top 1-2 Friction/System Lessons (No Self-Blame)
+  - Inbox & Waiting-For Sweep Status
+  - Next Week's Top <=3 Outcomes + 1 Small Improvement Experiment
+
+## Failure Recovery
+- **Failure:** Missed 3 weekly reviews in a row and backlog feels overwhelming -> **Recovery:** Run a 15-minute 'Fresh-Start Reset': archive stale clutter, write down ONLY active deadlines for the next 7 days, pick Top 3, and restart clean.
+
+## Anti-Patterns
+- Skipping reviews whenever a week went poorly (when you need a reset most).
+- Writing 3 pages of vague venting with zero concrete adjustment for Monday.
+- Carrying over 15 untouched tasks week after week without pruning or shrinking them.
+
+## Worked Example
+- **scenario:** Friday 25-min Weekly Reset.
+- **card:** Wins: Upgraded 60 skills to JSON v2; zero CI breaks; walked 4/5 days. Friction: Phone copy-paste slowed large scripts -> Experiment: keep all Termux blocks strictly <=2 skills each. Next Week Top 3: (1) Finish 195/195 skills, (2) Pass quality.yml & merge main, (3) Test Pillar 01 Image Engine on 3 real prompts.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Clearing captured inbox notes into PARA vault -> load `personal-knowledge-management`
+- If Adjusting quarterly goals if off-track for 3+ weeks -> load `goal-setting-execution`
+
+## Verification Checklist
+- [ ] Inboxes, calendar (+14 days), and Waiting-For items swept cleanly.
+- [ ] Includes honest wins plus objective system-friction diagnosis.
+- [ ] Next week locked to <=3 clear outcomes and exactly 1 improvement experiment.
+- [ ] Fits comfortably inside a repeatable 20-45 minute cadence.
