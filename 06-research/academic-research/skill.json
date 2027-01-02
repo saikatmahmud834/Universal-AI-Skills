@@ -1,0 +1,79 @@
+{
+  "id": "academic-research",
+  "name": "Academic Research & Scholarly Investigation",
+  "description": "Conduct rigorous scholarly research using primary peer-reviewed literature, explicit study-design appraisal, zero fabricated citations/DOIs, and honest synthesis of consensus and gaps.",
+  "category": "06-research",
+  "license": "MIT",
+  "when_to_use": [
+    "Investigating scholarly questions, theoretical frameworks, empirical studies, or academic evidence before writing papers or reviews.",
+    "Appraising study quality, sample size, confounders, and conflicting findings."
+  ],
+  "when_not_to_use": [
+    "Drafting final academic prose (use academic-writing) or quick SDK/product lookups (use technical-research/web-research)."
+  ],
+  "purpose": "Ground scholarly inquiry in verified primary studies and methodological rigor while eliminating fabricated citations and overclaimed causation.",
+  "decision_rules": [
+    {
+      "if": "Citing any paper, author, year, DOI, or statistic",
+      "then": "Verify directly from a retrieved primary source or user text—NEVER invent plausible authors, DOIs, or journal titles."
+    },
+    {
+      "if": "Studies conflict",
+      "then": "Weigh evidence hierarchy (meta-analysis/RCT > cohort/observational > small pilot/preprint) and inspect sample size (n) and confounders."
+    },
+    {
+      "if": "A study is a preprint or observational correlation",
+      "then": "Label it explicitly as non-peer-reviewed or correlational—NEVER claim causal proof."
+    },
+    {
+      "if": "Scholarly databases are inaccessible",
+      "then": "Tag [Unverified / Needs Database Lookup] and output exact Google Scholar/PubMed/arXiv query strings."
+    }
+  ],
+  "workflow": [
+    "1. Frame Question: Scope, inclusion criteria, and time window.",
+    "2. Locate Primary Literature: Peer-reviewed journals, proceedings, systematic reviews, official datasets.",
+    "3. Appraise Methods: Study design, sample size (n), controls, bias, funding conflicts.",
+    "4. Synthesize Themes: Group consensus, contradictions, boundary conditions, and gaps.",
+    "5. Audit Citations: Confirm every author, year, and claim matches source context accurately."
+  ],
+  "output_contract": {
+    "research_matrix": [
+      "Research Question & Criteria",
+      "Study Table (Design & n | Finding | Limitations | Peer-Reviewed?)",
+      "Thematic Consensus & Gaps",
+      "Verified Sources + Lookup Flags"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Literature is sparse or underpowered",
+      "action": "Report evidence scarcity honestly instead of stretching weak findings; specify exact methodological gaps."
+    }
+  ],
+  "anti_patterns": [
+    "Hallucinating DOIs, author lists, page numbers, or study statistics.",
+    "Treating a single small preprint (n=18) as settled consensus.",
+    "Dumping isolated abstract summaries with zero cross-study synthesis."
+  ],
+  "worked_example": {
+    "scenario": "Evaluating spaced repetition on medical exam retention.",
+    "synthesis": "Consensus: RCTs/meta-analyses show medium-to-large gains on factual recall; Caveat: smaller transfer on complex clinical synthesis; Exact 2025 effect size flagged [Needs PubMed Lookup] until PDF verified."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Running a formal PRISMA systematic review",
+      "load_skill": "scientific-literature-review"
+    },
+    {
+      "condition": "Drafting the scholarly paper from verified notes",
+      "load_skill": "academic-writing"
+    }
+  ],
+  "verification_checklist": [
+    "Zero fabricated citations, authors, DOIs, or statistics.",
+    "Peer-reviewed vs preprint and causal vs correlational designs clearly distinguished.",
+    "Contradictions, bias risks, and sample limitations reported honestly.",
+    "Findings synthesized thematically rather than as isolated summaries."
+  ]
+}

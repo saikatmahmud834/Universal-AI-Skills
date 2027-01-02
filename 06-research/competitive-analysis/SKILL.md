@@ -1,94 +1,59 @@
 ---
-name: competitive-analysis
-description: Analyze competing products, services, and organizations using verifiable market evidence, comparable criteria, and transparent assumptions.
+name: "competitive-analysis"
+description: "Compare competitors fairly using dated primary evidence (pricing pages, official docs, changelogs, real workflows) across feature, UX, pricing, moat, and gap dimensions."
+license: "MIT"
 ---
 
-# Competitive Analysis
+# Evidence-Based Competitive Analysis
 
 ## When to Use
-When gathering factual teardowns—features, pricing, reviews, positioning claims, and verified sources.
+- Benchmarking direct and indirect rivals on features, pricing, limits, UX, strengths, weaknesses, and whitespace.
+- Preparing product differentiation, GTM positioning, or build-vs-buy matrices.
 
-## Scope & Disambiguation
-- **Use this skill for:** Evidence-gathering teardowns—collecting competitor features, pricing, reviews, claims, and verified source tables.
-- **Do not confuse with:** Strategic positioning, moat design, and go-to-market bets — instead use `10-business/competitive-strategy`.
+## When Not to Use
+- Formulating corporate moat strategy after data is gathered (use competitive-strategy) or total demand sizing (use market-research).
 
-## 1. Define the Market
-- Identify the product category and target users.
-- Establish geographic and time boundaries.
-- Define direct and indirect competitors.
-- Avoid including unrelated products merely to increase comparison size.
+## Purpose
+Deliver objective, dated, apples-to-apples competitive intelligence that exposes real gaps without stale memory or vendor hype.
 
-## 2. Collect Evidence
-Research:
-- Official product pages.
-- Feature documentation.
-- Pricing and plans.
-- Release notes.
-- Public customer feedback.
-- Independent reviews.
-- Regulatory and company disclosures where relevant.
+## Decision Rules
+- **If** Comparing pricing tiers, free quotas, or feature limits -> **Then** Verify directly on official pricing/docs pages and stamp exact 'as-of' date—never cite stale training-memory prices.
+- **If** Choosing comparison targets -> **Then** Include direct rivals, indirect substitutes (spreadsheets/manual workflows), and status quo—never cherry-pick weak strawmen.
+- **If** Competitor claims a feature on a marketing banner -> **Then** Verify real limits/caveats in docs, changelogs, or user reports before marking Full Support.
+- **If** Data is behind sales-gated enterprise quotes -> **Then** Tag explicitly as [Unverified / Enterprise-Gated] instead of guessing prices.
 
-Record source dates and distinguish claims from independently verified facts.
+## Workflow
+1. 1. Define Scope: Target segment, apples-to-apples criteria, and as-of date.
+2. 2. Collect Primary Proof: Official sites, pricing pages, docs, changelogs, credible user reviews.
+3. 3. Build Fair Matrix: Acknowledge real competitor strengths honestly alongside gaps.
+4. 4. Extract Whitespace: Identify underserved jobs-to-be-done, friction, and defensible wedges.
+5. 5. Stamp Caveats: Separate verified facts from strategic inferences and list unknowns.
 
-## 3. Build Comparable Criteria
-Select relevant criteria such as:
-- Core functionality.
-- Usability and accessibility.
-- Performance and reliability.
-- Security and privacy.
-- Platform support.
-- Pricing and licensing.
-- Customer support.
-- Integration and extensibility.
+## Output Contract
+- **competitive_brief:**
+  - Scope, As-Of Date & Rival Set (Direct + Indirect)
+  - Feature/Pricing/Limits Matrix with Primary Dates
+  - Competitor Strengths vs Real Gaps
+  - Differentiation Angles + Unverified Flags
 
-Use consistent definitions for all competitors.
+## Failure Recovery
+- **Failure:** No live web access to verify current pricing -> **Recovery:** Flag figures explicitly as unverified/historical, provide exact verification URLs, and focus on structural workflow comparison.
 
-## 4. Compare Fairly
-- Compare equivalent plans and product versions.
-- Separate advertised features from tested capabilities.
-- Identify missing or unavailable information.
-- Avoid unsupported rankings.
-- Explain trade-offs instead of declaring a universal winner.
-
-## 5. Analyze Positioning
-Examine:
-- Target audience.
-- Main value proposition.
-- Differentiation.
-- Distribution and ecosystem.
-- Business model.
-- Product strengths and weaknesses.
-
-## 6. User Feedback
-- Look for recurring patterns across independent reviews.
-- Distinguish isolated complaints from common problems.
-- Consider review bias and selection effects.
-- Do not treat online sentiment as representative survey data.
-
-## 7. Strategic Opportunities
-Identify:
-- Unmet user needs.
-- Feature gaps.
-- Differentiation opportunities.
-- Potential risks.
-- Areas requiring further validation.
-
-Avoid copying competitors without evaluating user value and legal constraints.
-
-## 8. Reporting
-Include market scope, competitor selection method, comparison criteria, evidence, findings, uncertainty, and research date.
-
-## Core Rule
-Make comparisons consistent, evidence-based, time-aware, and fair.
-
-## Anti-Patterns & Common Mistakes
-- Guessing private pricing/revenue as confirmed fact.
-- Comparing stale 2022 reviews against 2026 releases.
+## Anti-Patterns
+- Citing outdated pricing or deprecated quotas as current truth.
+- Biased matrices giving your product all checkmarks and rivals strawman weaknesses.
+- Ignoring 'do nothing / manual workflow' as a primary competitor.
 
 ## Worked Example
-Matrix: `Vendor | Public price | Key limit | Source URL/date | Verified?` (mark unknowns `Not publicly stated`).
+- **scenario:** Benchmarking 3 AI video platforms for indie YouTube creators.
+- **matrix:** Compared Free watermark | Keyframe I2V lock | Max clip sec | Commercial rights | As-Of Date — enterprise/unverified quotas tagged explicitly instead of guessed.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Turning competitive intelligence into positioning and moat strategy -> load `competitive-strategy`
+- If Sizing overall customer demand and TAM/SAM/SOM -> load `market-research`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Direct, indirect, and status-quo substitutes evaluated fairly.
+- [ ] Pricing and tier limits carry primary source dates (or [Unverified] tags).
+- [ ] Competitor strengths reported honestly alongside exploitable gaps.
+- [ ] Observed facts separated cleanly from strategic recommendations.

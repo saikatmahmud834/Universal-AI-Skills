@@ -1,0 +1,404 @@
+{
+  "bundle": "06-research-part1.json",
+  "category": "06-research",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "academic-research",
+      "name": "Academic Research & Scholarly Investigation",
+      "description": "Conduct rigorous scholarly research using primary peer-reviewed literature, explicit study-design appraisal, zero fabricated citations/DOIs, and honest synthesis of consensus and gaps.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Investigating scholarly questions, theoretical frameworks, empirical studies, or academic evidence before writing papers or reviews.",
+        "Appraising study quality, sample size, confounders, and conflicting findings."
+      ],
+      "when_not_to_use": [
+        "Drafting final academic prose (use academic-writing) or quick SDK/product lookups (use technical-research/web-research)."
+      ],
+      "purpose": "Ground scholarly inquiry in verified primary studies and methodological rigor while eliminating fabricated citations and overclaimed causation.",
+      "decision_rules": [
+        {
+          "if": "Citing any paper, author, year, DOI, or statistic",
+          "then": "Verify directly from a retrieved primary source or user text—NEVER invent plausible authors, DOIs, or journal titles."
+        },
+        {
+          "if": "Studies conflict",
+          "then": "Weigh evidence hierarchy (meta-analysis/RCT > cohort/observational > small pilot/preprint) and inspect sample size (n) and confounders."
+        },
+        {
+          "if": "A study is a preprint or observational correlation",
+          "then": "Label it explicitly as non-peer-reviewed or correlational—NEVER claim causal proof."
+        },
+        {
+          "if": "Scholarly databases are inaccessible",
+          "then": "Tag [Unverified / Needs Database Lookup] and output exact Google Scholar/PubMed/arXiv query strings."
+        }
+      ],
+      "workflow": [
+        "1. Frame Question: Scope, inclusion criteria, and time window.",
+        "2. Locate Primary Literature: Peer-reviewed journals, proceedings, systematic reviews, official datasets.",
+        "3. Appraise Methods: Study design, sample size (n), controls, bias, funding conflicts.",
+        "4. Synthesize Themes: Group consensus, contradictions, boundary conditions, and gaps.",
+        "5. Audit Citations: Confirm every author, year, and claim matches source context accurately."
+      ],
+      "output_contract": {
+        "research_matrix": [
+          "Research Question & Criteria",
+          "Study Table (Design & n | Finding | Limitations | Peer-Reviewed?)",
+          "Thematic Consensus & Gaps",
+          "Verified Sources + Lookup Flags"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Literature is sparse or underpowered",
+          "action": "Report evidence scarcity honestly instead of stretching weak findings; specify exact methodological gaps."
+        }
+      ],
+      "anti_patterns": [
+        "Hallucinating DOIs, author lists, page numbers, or study statistics.",
+        "Treating a single small preprint (n=18) as settled consensus.",
+        "Dumping isolated abstract summaries with zero cross-study synthesis."
+      ],
+      "worked_example": {
+        "scenario": "Evaluating spaced repetition on medical exam retention.",
+        "synthesis": "Consensus: RCTs/meta-analyses show medium-to-large gains on factual recall; Caveat: smaller transfer on complex clinical synthesis; Exact 2025 effect size flagged [Needs PubMed Lookup] until PDF verified."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Running a formal PRISMA systematic review",
+          "load_skill": "scientific-literature-review"
+        },
+        {
+          "condition": "Drafting the scholarly paper from verified notes",
+          "load_skill": "academic-writing"
+        }
+      ],
+      "verification_checklist": [
+        "Zero fabricated citations, authors, DOIs, or statistics.",
+        "Peer-reviewed vs preprint and causal vs correlational designs clearly distinguished.",
+        "Contradictions, bias risks, and sample limitations reported honestly.",
+        "Findings synthesized thematically rather than as isolated summaries."
+      ]
+    },
+    {
+      "id": "competitive-analysis",
+      "name": "Evidence-Based Competitive Analysis",
+      "description": "Compare competitors fairly using dated primary evidence (pricing pages, official docs, changelogs, real workflows) across feature, UX, pricing, moat, and gap dimensions.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Benchmarking direct and indirect rivals on features, pricing, limits, UX, strengths, weaknesses, and whitespace.",
+        "Preparing product differentiation, GTM positioning, or build-vs-buy matrices."
+      ],
+      "when_not_to_use": [
+        "Formulating corporate moat strategy after data is gathered (use competitive-strategy) or total demand sizing (use market-research)."
+      ],
+      "purpose": "Deliver objective, dated, apples-to-apples competitive intelligence that exposes real gaps without stale memory or vendor hype.",
+      "decision_rules": [
+        {
+          "if": "Comparing pricing tiers, free quotas, or feature limits",
+          "then": "Verify directly on official pricing/docs pages and stamp exact 'as-of' date—never cite stale training-memory prices."
+        },
+        {
+          "if": "Choosing comparison targets",
+          "then": "Include direct rivals, indirect substitutes (spreadsheets/manual workflows), and status quo—never cherry-pick weak strawmen."
+        },
+        {
+          "if": "Competitor claims a feature on a marketing banner",
+          "then": "Verify real limits/caveats in docs, changelogs, or user reports before marking Full Support."
+        },
+        {
+          "if": "Data is behind sales-gated enterprise quotes",
+          "then": "Tag explicitly as [Unverified / Enterprise-Gated] instead of guessing prices."
+        }
+      ],
+      "workflow": [
+        "1. Define Scope: Target segment, apples-to-apples criteria, and as-of date.",
+        "2. Collect Primary Proof: Official sites, pricing pages, docs, changelogs, credible user reviews.",
+        "3. Build Fair Matrix: Acknowledge real competitor strengths honestly alongside gaps.",
+        "4. Extract Whitespace: Identify underserved jobs-to-be-done, friction, and defensible wedges.",
+        "5. Stamp Caveats: Separate verified facts from strategic inferences and list unknowns."
+      ],
+      "output_contract": {
+        "competitive_brief": [
+          "Scope, As-Of Date & Rival Set (Direct + Indirect)",
+          "Feature/Pricing/Limits Matrix with Primary Dates",
+          "Competitor Strengths vs Real Gaps",
+          "Differentiation Angles + Unverified Flags"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "No live web access to verify current pricing",
+          "action": "Flag figures explicitly as unverified/historical, provide exact verification URLs, and focus on structural workflow comparison."
+        }
+      ],
+      "anti_patterns": [
+        "Citing outdated pricing or deprecated quotas as current truth.",
+        "Biased matrices giving your product all checkmarks and rivals strawman weaknesses.",
+        "Ignoring 'do nothing / manual workflow' as a primary competitor."
+      ],
+      "worked_example": {
+        "scenario": "Benchmarking 3 AI video platforms for indie YouTube creators.",
+        "matrix": "Compared Free watermark | Keyframe I2V lock | Max clip sec | Commercial rights | As-Of Date — enterprise/unverified quotas tagged explicitly instead of guessed."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Turning competitive intelligence into positioning and moat strategy",
+          "load_skill": "competitive-strategy"
+        },
+        {
+          "condition": "Sizing overall customer demand and TAM/SAM/SOM",
+          "load_skill": "market-research"
+        }
+      ],
+      "verification_checklist": [
+        "Direct, indirect, and status-quo substitutes evaluated fairly.",
+        "Pricing and tier limits carry primary source dates (or [Unverified] tags).",
+        "Competitor strengths reported honestly alongside exploitable gaps.",
+        "Observed facts separated cleanly from strategic recommendations."
+      ]
+    },
+    {
+      "id": "data-research",
+      "name": "Dataset & Quantitative Evidence Research",
+      "description": "Locate, vet, reconcile, and cite authoritative public or internal datasets by auditing definitions, units, denominators, time windows, sampling bias, and missing-data caveats.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Finding and validating statistical datasets, benchmarks, economic/demographic numbers, or empirical metrics for reports or documentaries.",
+        "Reconciling conflicting figures reported across agencies, papers, or dashboards."
+      ],
+      "when_not_to_use": [
+        "Running Python/SQL cleaning or statistical models on an already-downloaded file (use data-analysis-fundamentals or sql-data-workflows)."
+      ],
+      "purpose": "Prevent misleading statistics by verifying exact definitions, denominators, units, collection methods, and revision dates against primary publishers.",
+      "decision_rules": [
+        {
+          "if": "Two reputable sources report conflicting numbers for the same metric",
+          "then": "Audit 5 mismatch axes first: exact definition, population/geography scope, time window, units/inflation adjustment, and revision vintage."
+        },
+        {
+          "if": "A headline quotes a dramatic percentage jump ('+200%!')",
+          "then": "Demand raw numerator, denominator, and baseline count (1 -> 3 is +200%) before citing."
+        },
+        {
+          "if": "Using any public dataset for publication",
+          "then": "Verify publisher authority, release date, license/attribution, and sampling/survivorship bias."
+        },
+        {
+          "if": "Data is missing for a period or subgroup",
+          "then": "Report the gap explicitly—NEVER interpolate or fabricate missing statistics silently."
+        }
+      ],
+      "workflow": [
+        "1. Lock Exact Metric: Indicator, unit, denominator, geography, and date range.",
+        "2. Find Primary Publisher: Official statistical agencies, institutional portals, peer-reviewed datasets over blog roundups.",
+        "3. Audit Metadata: Codebook definitions, sampling method, margin of error, license.",
+        "4. Reconcile & Normalize: Check numerator/denominator math, per-capita/inflation adjustments, and cross-check benchmarks.",
+        "5. Deliver Cited Brief: Exact numbers, units, period, primary link, and caveats."
+      ],
+      "output_contract": {
+        "data_brief": [
+          "Metric Table (Indicator | Value & Unit | Denominator | Period | Primary Source)",
+          "Methodology & Bias Caveats",
+          "Conflict Reconciliation Notes",
+          "Explicit Data Gaps"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "No exact primary dataset exists for a narrow niche",
+          "action": "Offer closest verified proxy labeled [Proxy], explain exact divergence from target, and never disguise estimates as measured data."
+        }
+      ],
+      "anti_patterns": [
+        "Quoting stats from secondary blogs without tracing primary dataset or year.",
+        "Comparing nominal unadjusted money across decades or raw totals without per-capita scaling.",
+        "Hiding tiny denominators behind dramatic percentages."
+      ],
+      "worked_example": {
+        "scenario": "Reconciling conflicting Bangladesh internet-penetration numbers.",
+        "audit": "Telecom regulator counts mobile-internet SIM subscriptions (multi-SIM counted repeatedly) vs ITU household survey counting unique individuals (% of population). Cite both with exact definitions."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Cleaning and analyzing the downloaded dataset",
+          "load_skill": "data-analysis-fundamentals"
+        },
+        {
+          "condition": "Charting verified data honestly",
+          "load_skill": "data-visualization"
+        }
+      ],
+      "verification_checklist": [
+        "Numbers trace to primary publishers with exact units, denominators, and periods.",
+        "Definitions, inflation/per-capita scaling, and sampling biases checked.",
+        "Conflicting numbers reconciled by methodology rather than cherry-picked.",
+        "Zero interpolated or guessed values presented as measured data."
+      ]
+    },
+    {
+      "id": "deep-research",
+      "name": "Deep Multi-Angle Research & Synthesis",
+      "description": "Conduct multi-hop investigations on complex topics by decomposing sub-questions, actively hunting disconfirming evidence, triangulating primary sources, and calibrating confidence.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Complex, high-stakes, or evolving topics needing deeper synthesis than a single quick search.",
+        "Documentary investigations, technology evaluations, strategic briefs, or policy deep-dives."
+      ],
+      "when_not_to_use": [
+        "Quick single-fact lookups (use web-research) or atomic claim audits (use fact-checking)."
+      ],
+      "purpose": "Move past shallow first-page summaries to deeply verified, counter-evidence-tested synthesis with calibrated confidence and explicit unknowns.",
+      "decision_rules": [
+        {
+          "if": "Starting a broad complex topic",
+          "then": "Split into 3-6 concrete sub-questions (baseline facts, mechanism, recent changes, counter-evidence/criticisms, open uncertainties) plus a clear stopping rule."
+        },
+        {
+          "if": "Initial search results all agree smoothly",
+          "then": "Actively run DISCONFIRMING queries (criticisms, failure reports, retractions, limits) to break confirmation bias."
+        },
+        {
+          "if": "Five sites repeat the exact same quote or stat",
+          "then": "Trace backward to the SINGLE origin—syndicated copies count as ONE source, not five confirmations."
+        },
+        {
+          "if": "Evidence stays mixed or incomplete",
+          "then": "Assign calibrated confidence (High / Medium / Low / Unknown) per finding rather than forcing fake certainty."
+        }
+      ],
+      "workflow": [
+        "1. Frame Sub-Questions & Stopping Rule.",
+        "2. Primary-First Discovery: Specs, papers, filings, official docs, repos before blogs.",
+        "3. Disconfirming Pass: Actively seek counter-arguments, limitations, and recent updates.",
+        "4. Triangulate & Reconcile: Cross-check core claims across >=2 truly independent primary sources.",
+        "5. Synthesize Clearly: Executive Answer -> Sub-Question Findings -> Caveats/Counter-Evidence -> Unknowns -> Dated Source Log."
+      ],
+      "output_contract": {
+        "deep_research_report": [
+          "Executive Answer & Confidence",
+          "Sub-Question Findings (dated inline citations)",
+          "Counter-Evidence & Recent Changes",
+          "Explicit Unknowns",
+          "Dated Primary vs Secondary Source Log"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Investigation spirals across tangential rabbit holes",
+          "action": "Enforce stopping rule: return strictly to core decision question, synthesize verified facts + open gaps, and ask before expanding."
+        }
+      ],
+      "anti_patterns": [
+        "Stopping after top 2 SEO blog posts.",
+        "Ignoring counter-evidence or recent breaking changes.",
+        "Counting syndicated rewrites of 1 source as multiple independent confirmations."
+      ],
+      "worked_example": {
+        "scenario": "Deep research on open-weight local AI video models for 16GB GPUs.",
+        "structure": "Decomposed into (1) Architectures & licenses, (2) Real VRAM/speed benchmarks, (3) Temporal drift limits, (4) Commercial clauses — ran disconfirming search on GitHub OOM issues & non-commercial license clauses."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Running parallel multi-source triangulation agents",
+          "load_skill": "multi-source-research-agent"
+        },
+        {
+          "condition": "Auditing every discrete factual claim before publishing",
+          "load_skill": "fact-checking"
+        }
+      ],
+      "verification_checklist": [
+        "Decomposed into concrete sub-questions with an explicit stopping rule.",
+        "Primary sources prioritized; syndicated copies collapsed.",
+        "Disconfirming evidence, caveats, and recent changes actively checked.",
+        "Findings carry dates, citations, calibrated confidence, and explicit unknowns."
+      ]
+    },
+    {
+      "id": "evidence-based-decision-making",
+      "name": "Evidence-Based Decision Making",
+      "description": "Make transparent, high-quality choices under uncertainty by weighing evidence strength, quantifying tradeoffs, checking 1-way vs 2-way reversibility, and setting kill/revisit criteria.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Selecting among competing strategies, tools, vendors, product bets, or policy paths when evidence is mixed or stakes are high.",
+        "Preventing gut-feel bias, sunk-cost fallacy, or hype-driven choices."
+      ],
+      "when_not_to_use": [
+        "Gathering raw background facts before options exist (use deep-research) or daily personal task sorting (use prioritization-planning)."
+      ],
+      "purpose": "Connect verified evidence directly to decision criteria, reversibility, pre-mortem risks, and measurable revisit triggers.",
+      "decision_rules": [
+        {
+          "if": "Comparing a 1-way irreversible choice vs a 2-way reversible choice",
+          "then": "Move fast on reversible 2-way bets; demand strong primary evidence, small pilots, and downside caps on irreversible 1-way bets."
+        },
+        {
+          "if": "Evidence is weak or conflicting",
+          "then": "Design the cheapest fast pilot/experiment that resolves the biggest uncertainty instead of guessing blind."
+        },
+        {
+          "if": "Using a weighted decision matrix",
+          "then": "Lock weights and dealbreakers BEFORE scoring options so math isn't rigged for a favorite."
+        },
+        {
+          "if": "Finalizing any major recommendation",
+          "then": "Attach explicit Success Metrics AND Kill/Revisit Triggers ('If X has not occurred by Day 30, switch to Option B')."
+        }
+      ],
+      "workflow": [
+        "1. Frame Decision: Choice, constraints, dealbreakers, and 1-way vs 2-way reversibility.",
+        "2. Grade Evidence: Separate Hard Primary Evidence, Proxy Signals, and Explicit Assumptions.",
+        "3. Compare >=2 Realistic Options (including Status Quo / Small Pilot) across upside, cost, risk, effort.",
+        "4. Pre-Mortem Check: Assume failure 6 months out -> list top cause -> add mitigation.",
+        "5. Recommend & Set Review Trigger: Clear pick, rationale, confidence, and revisit date/metric."
+      ],
+      "output_contract": {
+        "decision_memo": [
+          "Decision, Constraints & Reversibility",
+          "Evidence Quality (Verified vs Assumed)",
+          "Options Comparison Table",
+          "Recommendation, Pre-Mortem & Revisit Trigger"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Post-launch evidence contradicts the chosen path",
+          "action": "Honor the pre-set revisit trigger without sunk-cost ego—log the lesson and pivot cleanly."
+        }
+      ],
+      "anti_patterns": [
+        "Cherry-picking data after picking a favorite option.",
+        "Equating anecdotes or loud opinions with controlled evidence.",
+        "Omitting status-quo cost or revisit/kill triggers."
+      ],
+      "worked_example": {
+        "scenario": "Cloud Video API vs Local GPU pipeline for a new YouTube channel.",
+        "decision": "2-way door -> Start with Cloud API for first 5 videos to validate audience retention first; Revisit Trigger: if API spend exceeds $120/mo for 2 months, migrate core B-roll to local pipeline."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying structured reasoning modes and falsification checks",
+          "load_skill": "reasoning"
+        },
+        {
+          "condition": "Generating causal proof via controlled A/B tests",
+          "load_skill": "experimentation-ab-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Constraints, dealbreakers, and 1-way vs 2-way reversibility locked upfront.",
+        "Verified evidence cleanly separated from weak proxies and assumptions.",
+        "At least 2 serious options plus status quo/pilot compared honestly.",
+        "Pre-mortem mitigations and concrete revisit/kill triggers attached."
+      ]
+    }
+  ]
+}

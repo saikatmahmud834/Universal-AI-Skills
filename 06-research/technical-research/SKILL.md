@@ -1,84 +1,59 @@
 ---
-name: technical-research
-description: Research software, hardware, protocols, APIs, engineering methods, and technical systems using specifications, documentation, experiments, and reproducible evidence.
+name: "technical-research"
+description: "Research frameworks, APIs, SDKs, standards, and bugs from version-pinned official docs, source code, release notes, and issue trackers—zero hallucinated flags or deprecated APIs."
+license: "MIT"
 ---
 
-# Technical Research
+# Technical Documentation & Engineering Research
 
 ## When to Use
-When comparing frameworks, APIs, benchmarks, RFCs, CVEs, or runtime compatibility from official docs.
+- Evaluating libraries, SDKs, CLI flags, cloud limits, API breaking changes, or unfamiliar technical errors.
+- Verifying exact syntax or behavior for a specific pinned runtime/library version.
 
-## 1. Define the Technical Question
-- Identify the system, component, or technology.
-- Specify versions, platforms, constraints, and intended use.
-- Separate functional, performance, compatibility, and security questions.
-- Define measurable acceptance criteria.
+## When Not to Use
+- Exploring your own local repo files (use codebase-exploration-mapping) or non-technical market research (use market-research).
 
-## 2. Prioritize Technical Sources
-Prefer:
-- Official specifications and standards.
-- Vendor documentation and release notes.
-- Original research papers.
-- Source code and maintained repositories.
-- Reproducible benchmarks and issue discussions.
+## Purpose
+Eliminate stale training-memory hallucinations (invented CLI flags, deprecated APIs, wrong defaults) by anchoring answers to version-exact official sources.
 
-Treat marketing claims as claims requiring verification.
+## Decision Rules
+- **If** Answering any API, CLI, SDK, or library question -> **Then** Pin the EXACT version in use (e.g., Python 3.12, Room 2.7, FFmpeg 7.x) and verify against official docs, changelogs, or source—never mix v1 and v3 syntax.
+- **If** Evaluating a library for production adoption -> **Then** Audit 6 concrete signals: active maintenance, open critical issues, breaking-change cadence, license (MIT/Apache vs GPL), footprint/deps, and real failure modes—not just GitHub stars.
+- **If** Blog or StackOverflow conflicts with official docs or source -> **Then** Trust version-matched official docs/source/repro FIRST.
+- **If** Cannot access docs or `--help` to confirm an obscure flag -> **Then** State [Unverified Flag — Check `<tool> --help` or Official Docs] rather than guessing plausible options.
 
-## 3. Version and Compatibility Analysis
-- Record exact versions and supported platforms.
-- Check deprecations and breaking changes.
-- Verify minimum requirements and dependencies.
-- Distinguish documented support from assumed compatibility.
+## Workflow
+1. 1. Pin Environment & Exact Version (OS, ARM64/Termux, minSdk, runtime).
+2. 2. Inspect Primary Technical Sources (official docs, RFCs, changelogs, source code).
+3. 3. Check Breaking Changes, Deprecations, Rate/Memory Limits & Known Regressions.
+4. 4. Compare top 2-3 viable options fairly across complexity, maintenance, and lock-in.
+5. 5. Deliver Verified Spec: Exact commands/signatures, version tag, gotchas, and test command.
 
-## 4. Implementation Inspection
-When source code is available:
-- Trace relevant execution paths.
-- Inspect interfaces, dependencies, and configuration.
-- Identify actual behavior rather than inferring from names.
-- Check tests and known limitations.
-- Avoid claiming code was executed when it was only inspected.
+## Output Contract
+- **tech_research_brief:**
+  - Pinned Version & Env Constraints
+  - Verified API/CLI Syntax (with Official Source)
+  - Limits, Deprecations & Gotchas
+  - Tradeoff Recommendation + Verify Cmd
 
-## 5. Experimental Validation
-- Design a controlled experiment.
-- Establish a baseline.
-- Change one relevant variable at a time.
-- Record environment and test data.
-- Repeat measurements when variability matters.
-- Preserve reproducible commands and results.
+## Failure Recovery
+- **Failure:** Official docs lag behind latest release -> **Recovery:** Read upstream GitHub release notes, source code, and test files directly—source is ground truth.
 
-## 6. Technical Comparisons
-Compare equivalent versions and workloads.
-Consider:
-- Correctness.
-- Reliability.
-- Performance.
-- Security.
-- Compatibility.
-- Maintenance.
-- Cost and operational complexity.
-
-Do not compare unrelated benchmarks as if they were equivalent.
-
-## 7. Risk and Limitations
-- Identify unsupported assumptions.
-- Examine security and operational risks.
-- Distinguish theoretical capability from verified behavior.
-- Document unresolved questions.
-
-## 8. Reporting
-Include the question, environment, versions, sources, methodology, findings, evidence, limitations, and recommendation when requested.
-
-## Core Rule
-A technical conclusion must be traceable to documentation, source inspection, or reproducible evidence.
-
-## Anti-Patterns & Common Mistakes
-- Trusting outdated forum answers over current official docs.
-- Citing vendor micro-benchmarks as universal speed truth.
+## Anti-Patterns
+- Inventing plausible CLI flags or API params from fuzzy memory.
+- Copying deprecated 2021 tutorial APIs without checking current release notes.
+- Picking libraries by star count while ignoring license or ARM/Termux compatibility.
 
 ## Worked Example
-Eval matrix: `Lib/Version | Official doc date | Maintenance signal | Known limit | Benchmark workload caveat`.
+- **scenario:** Checking FFmpeg loudness normalization flags for YouTube -14 LUFS.
+- **brief:** Official FFmpeg `loudnorm` docs: target `I=-14:TP=-1.0:LRA=11` (2-pass for accuracy). Gotcha: `loudnorm` upsamples to 192kHz internally—pass `-ar 48000` explicitly for YouTube compliance.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Turning technical research into system architecture or ADR -> load `architecture`
+- If Auditing package license and CVE supply-chain risk -> load `dependency-supply-chain`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Exact tool/library version and platform constraints pinned.
+- [ ] Commands, flags, and signatures verified against official primary docs/source (or tagged Unverified).
+- [ ] Deprecations, limits, licenses, and platform gotchas checked.
+- [ ] Concrete verification command included.

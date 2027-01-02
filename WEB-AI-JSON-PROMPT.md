@@ -67,6 +67,12 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part1.json
 - **05-testing-part2.json** (18.3 KB) | Skills: regression-testing, test-automation, test-coverage-quality-gates, unit-testing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part2.json
+- **06-research-part1.json** (20.7 KB) | Skills: academic-research, competitive-analysis, data-research, deep-research, evidence-based-decision-making
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part1.json
+- **06-research-part2.json** (21.2 KB) | Skills: fact-checking, market-research, multi-source-research-agent, osint-research, scientific-literature-review
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part2.json
+- **06-research-part3.json** (12.5 KB) | Skills: source-verification, technical-research, web-research
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part3.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync

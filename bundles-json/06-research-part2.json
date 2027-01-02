@@ -1,0 +1,401 @@
+{
+  "bundle": "06-research-part2.json",
+  "category": "06-research",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "fact-checking",
+      "name": "Rigorous Claim-by-Claim Fact Checking",
+      "description": "Audit articles, documentary scripts, reports, or AI outputs atomically claim-by-claim against primary sources using strict verdicts (Verified, Partially True, Misleading, False, Unverifiable).",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Auditing documentary scripts, essays, reports, social posts, or AI drafts before publication.",
+        "Verifying specific quotes, dates, stats, historical events, technical specs, or attributions."
+      ],
+      "when_not_to_use": [
+        "Purely subjective taste or fictional worldbuilding making zero real-world factual claims."
+      ],
+      "purpose": "Catch subtle hallucinations, misquoted stats, outdated numbers, and out-of-context framing BEFORE publication damages credibility.",
+      "decision_rules": [
+        {
+          "if": "Auditing any draft or script",
+          "then": "Split into ATOMIC verifiable claims (one date, stat, quote, or causal claim per row)—never issue one vague grade for a whole paragraph."
+        },
+        {
+          "if": "A claim uses a real number with distorted framing or missing context",
+          "then": "Verdict MUST be [MISLEADING / MISSING CONTEXT] or [PARTIALLY TRUE] with exact nuance and safer replacement wording."
+        },
+        {
+          "if": "No authoritative primary source can be retrieved or corroborated",
+          "then": "Verdict MUST be [UNVERIFIABLE / NEEDS PRIMARY CHECK]—NEVER label Verified from memory."
+        },
+        {
+          "if": "Checking direct quotes or historical statistics",
+          "then": "Verify exact wording, speaker, date, and original transcript/record—never trust viral quote cards."
+        }
+      ],
+      "workflow": [
+        "1. Extract Atomic Claims: Every date, stat, name, quote, causal statement, or safety/legal/scientific claim.",
+        "2. Prioritize High-Risk Claims: Headlines, numbers, medical/legal/safety, and controversial claims first.",
+        "3. Check Primary Evidence: Official records, primary studies, original transcripts, datasets.",
+        "4. Assign Verdicts: VERIFIED | PARTIALLY TRUE | MISLEADING | FALSE | UNVERIFIABLE with source + date.",
+        "5. Provide Minimal Corrections: Accurate replacement wording preserving narrative flow."
+      ],
+      "output_contract": {
+        "fact_check_ledger": [
+          "Claim ID & Exact Quote",
+          "Verdict",
+          "Primary Source & Date",
+          "Minimal Corrected Wording"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Catchy viral hook in a documentary script proves False or Unverifiable",
+          "action": "Cut or replace with a genuinely verified surprising fact—never publish falsehoods for clicks."
+        }
+      ],
+      "anti_patterns": [
+        "Fact-checking from LLM memory instead of primary records.",
+        "Accepting viral blogs or social threads as historical/scientific proof.",
+        "Skipping exact date checks so a 2021 fact passes as current today."
+      ],
+      "worked_example": {
+        "scenario": "Auditing script line: 'Humans use only 10% of their brains, proven by Einstein.'",
+        "verdict": "Claim 1 -> [FALSE] (neuroimaging confirms full-brain activity across 24h); Claim 2 -> [FALSE] (no verified Einstein record). Replacement: frame accurately as a pop-psychology myth."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Auditing publisher authority and provenance of a source",
+          "load_skill": "source-verification"
+        },
+        {
+          "condition": "Binding verified citations into a documentary AV script",
+          "load_skill": "av-script-narration-and-fact-citation-bridge"
+        }
+      ],
+      "verification_checklist": [
+        "Claims extracted atomically and graded independently.",
+        "Verdicts anchored to dated primary sources (zero memory guesses).",
+        "Out-of-context and partially true claims flagged with exact nuance.",
+        "Unverifiable claims marked honestly with safe corrected wording."
+      ]
+    },
+    {
+      "id": "market-research",
+      "name": "Market Research & Bottom-Up Demand Sizing",
+      "description": "Research customer segments, revealed willingness-to-pay signals, demand trends, and bottom-up TAM/SAM/SOM sizing with transparent Low/Base/High assumptions and dated primary data.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Gathering primary and secondary market evidence on customer demand, segment sizing, pricing benchmarks, and trends.",
+        "Building defensible bottom-up TAM/SAM/SOM estimates before launching an app, SaaS, or content niche."
+      ],
+      "when_not_to_use": [
+        "Converting research into GTM/positioning strategy (use 10-business/market-research-analysis).",
+        "Deep competitor feature/pricing matrices (use competitive-analysis)."
+      ],
+      "purpose": "Ground product and business bets in verifiable demand and transparent bottom-up math rather than inflated top-down buzzwords.",
+      "decision_rules": [
+        {
+          "if": "Sizing a market (TAM/SAM/SOM)",
+          "then": "Build BOTTOM-UP math (Target Segment Count x Realistic Conversion % x Verified ARPU) FIRST; use top-down reports only as secondary sanity checks."
+        },
+        {
+          "if": "Weighing customer demand signals",
+          "then": "Prioritize revealed behavior (existing spend, workarounds, search volume, rival churn complaints) 5x over polite 'would you buy?' survey compliments."
+        },
+        {
+          "if": "Citing industry forecasts or growth rates",
+          "then": "Verify publisher authority, geography, currency, and year—reject SEO-farm forecast PDFs."
+        },
+        {
+          "if": "Key inputs are uncertain",
+          "then": "Present Low / Base / High sensitivity scenarios tagging every input [Verified] vs [Assumed]."
+        }
+      ],
+      "workflow": [
+        "1. Define Boundary: Exact buyer/user segment, geography, problem, and current substitutes.",
+        "2. Gather Demand Signals: Primary pain/spend evidence + credible public/trade datasets.",
+        "3. Build Bottom-Up Math: TAM -> SAM -> realistic 12-24m SOM with Low/Base/High table.",
+        "4. Map Buying Dynamics: Buyer vs user, switching costs, seasonality, adoption barriers.",
+        "5. Recommend Next Validation: List top untested assumptions and fastest real-world test."
+      ],
+      "output_contract": {
+        "market_brief": [
+          "Target Segment & Geography",
+          "Bottom-Up TAM/SAM/SOM Table (Verified vs Assumed | Low/Base/High)",
+          "Revealed Demand Signals",
+          "Adoption Barriers & Next Validation Test"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "No public market report exists for a narrow local niche",
+          "action": "Estimate bottom-up using observable proxies (registries, app install bands, job boards, community sizes) tagged [Proxy] until direct interviews run."
+        }
+      ],
+      "anti_patterns": [
+        "Claiming 'just 1% of a $50B global market' with zero bottom-up channel math.",
+        "Citing fabricated SEO-farm market-forecast PDFs.",
+        "Confusing polite survey interest with genuine willingness to pay."
+      ],
+      "worked_example": {
+        "scenario": "Bottom-up sizing for a Bangla indie creator AI workflow toolkit.",
+        "math": "15,000 reachable active creators [Proxy] x 2% realistic paid conversion [Assumed] x $5/mo local ARPU = $1,500 MRR Base ($600 Low / $3,000 High) -> validate via pre-sell waitlist first."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Turning market findings into GTM and positioning strategy",
+          "load_skill": "market-research-analysis"
+        },
+        {
+          "condition": "Validating demand with lean MVP experiments",
+          "load_skill": "startup-validation"
+        }
+      ],
+      "verification_checklist": [
+        "Market sizing uses explicit bottom-up math with Low/Base/High sensitivity.",
+        "Verified inputs cleanly separated from proxies and assumptions.",
+        "Revealed spend/behavior signals prioritized over hypothetical survey compliments.",
+        "Geography, currency, and dates are consistent."
+      ]
+    },
+    {
+      "id": "multi-source-research-agent",
+      "name": "Multi-Source Research & Triangulation Agent",
+      "description": "Orchestrate structured multi-source discovery, independent cross-verification, contradiction reconciliation, and traceable claim-to-source ledgers with strict stopping rules.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Running multi-step agentic research pipelines querying diverse source types (official docs, filings, papers, datasets, news).",
+        "Preventing circular-citation echoes, rabbit-hole loops, and uncited synthesis."
+      ],
+      "when_not_to_use": [
+        "Quick single lookups (use web-research) or single-draft audits (use fact-checking)."
+      ],
+      "purpose": "Convert multi-source search into a disciplined, bounded triangulation pipeline where every major claim links to independent primary origins.",
+      "decision_rules": [
+        {
+          "if": "Three articles cite the exact same press release, study, or tweet",
+          "then": "Collapse them into ONE source chain—never count syndicated rewrites as independent corroboration."
+        },
+        {
+          "if": "Sources conflict on numbers or facts",
+          "then": "Log the conflict explicitly, inspect dates and methodologies, and explain why they diverge."
+        },
+        {
+          "if": "2 consecutive search hops return zero new primary facts",
+          "then": "Enforce stopping rule immediately—synthesize verified findings and list gaps as [Open Unknowns]."
+        },
+        {
+          "if": "Using parallel research workers",
+          "then": "Assign disjoint source types/sub-questions per worker and verify primary URLs before merging."
+        }
+      ],
+      "workflow": [
+        "1. Plan Queries & Hop Cap across >=3 distinct source types.",
+        "2. Gather & Deduplicate back to primary origin URLs with publish/access dates.",
+        "3. Triangulate Core Claims (>=2 independent sources for high-stakes facts; tag single-source explicitly).",
+        "4. Reconcile Disagreements by scope, definition, and recency.",
+        "5. Emit Claim-to-Source Ledger with calibrated confidence and explicit unknowns."
+      ],
+      "output_contract": {
+        "research_ledger": [
+          "Executive Synthesis & Confidence",
+          "Claim-to-Source Table (Claim | Independent Count | Primary Origin | Date | Conflicts)",
+          "Open Unknowns & Stopping Note"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Primary URL is paywalled, 404, or blocked to fetch",
+          "action": "Log [UNREADABLE: <url>], seek official mirror/archive/alternate filing, and never infer unread content from snippets."
+        }
+      ],
+      "anti_patterns": [
+        "Counting 6 SEO rewrites of 1 report as '6 independent sources'.",
+        "Running 20 redundant queries with zero stopping rule.",
+        "Losing claim-to-URL traceability during synthesis or citing unread paywalled links."
+      ],
+      "worked_example": {
+        "scenario": "Triangulating YouTube AI content disclosure enforcement rules.",
+        "ledger": "Type 1 (Primary): Official YouTube Help policy (dated) | Type 2 (Primary): Creator Insider changelog | Type 3 (Secondary): Verified creator case reports tagged separately from official policy."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Coordinating parallel read-only sub-agents cleanly",
+          "load_skill": "multi-agent-orchestration"
+        },
+        {
+          "condition": "Vetting authenticity and bias of a specific publisher",
+          "load_skill": "source-verification"
+        }
+      ],
+      "verification_checklist": [
+        "Diverse primary source types queried; syndicated copies collapsed.",
+        "Conflicts, dates, unreadable URLs, and single-source claims tagged transparently.",
+        "Stopping rule enforced while maintaining strict claim-to-source traceability."
+      ]
+    },
+    {
+      "id": "osint-research",
+      "name": "Lawful Open-Source Intelligence (OSINT) Research",
+      "description": "Gather and corroborate strictly lawful public open-source records (corporate registries, public filings, DNS/WHOIS/CT logs, archives, media verification) with strict privacy ethics and chain-of-evidence hygiene.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Authorized defensive due diligence, vendor/domain legitimacy checks, journalistic/documentary public-record verification, or impersonation checks.",
+        "Corroborating public archives, corporate filings, or public infrastructure metadata."
+      ],
+      "when_not_to_use": [
+        "Doxxing private individuals, stalking, harassment, credentialed scraping, or bypassing access controls (STRICTLY FORBIDDEN)."
+      ],
+      "purpose": "Extract corroborated intelligence strictly from lawful public records while enforcing privacy ethics, UTC-timestamped artifacts, and zero speculative leaps.",
+      "decision_rules": [
+        {
+          "if": "Request seeks private home addresses, personal phones, non-public PII, or harassment/doxxing of private individuals",
+          "then": "REFUSE immediately—limit strictly to lawful public organizational, infrastructure, journalistic, or authorized defensive scope."
+        },
+        {
+          "if": "Evaluating viral media, screenshots, or social posts",
+          "then": "Verify reverse-image history, upload timestamps, archives, and primary records before trusting authenticity or location."
+        },
+        {
+          "if": "Two public records share a similar name, handle, or domain",
+          "then": "NEVER assume same entity on name collision alone—require >=2 independent corroborating public identifiers."
+        },
+        {
+          "if": "Recording volatile web artifacts",
+          "then": "Capture exact URL, UTC timestamp, and archive reference; separate Observed Artifact from Analytical Inference."
+        }
+      ],
+      "workflow": [
+        "1. Lawful Ethics Gate: Confirm authorized defensive/journalistic/due-diligence purpose and zero private doxxing.",
+        "2. Pivot Public Registries: Business registries, SEC/charity filings, WHOIS/DNS/CT logs, Wayback archives, official releases.",
+        "3. Corroborate Independently: Require >=2 independent public artifacts before linking entities or dates.",
+        "4. Deception Check: Screen for spoofed domains, edited screenshots, recycled old footage, AI-generated media, and name collisions.",
+        "5. Deliver Evidence-Tagged Brief: Observed Artifacts vs Hypotheses with UTC timestamps."
+      ],
+      "output_contract": {
+        "osint_brief": [
+          "Authorized Lawful Purpose & Scope",
+          "Timestamped Public Artifact Log (URL/Registry | UTC | Fact)",
+          "Corroborated Links vs Unconfirmed Hypotheses",
+          "Privacy Redactions Applied"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Public records are sparse or privacy-redacted",
+          "action": "Report the investigative dead-end honestly—never fabricate links or cross lawful/ethical boundaries."
+        }
+      ],
+      "anti_patterns": [
+        "Equating common names or similar handles without independent corroboration.",
+        "Trusting cropped screenshots or recycled viral clips without archive/date checks.",
+        "Publishing private individuals' personal contact details or bypassing auth walls."
+      ],
+      "worked_example": {
+        "scenario": "Vetting a suspicious lookalike vendor domain before API integration.",
+        "checks": "CT/WHOIS shows domain registered 4 days ago (vs claimed 10-year firm); official corporate registry & parent site show zero link -> Verdict: High-confidence impersonation risk; do not send credentials."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Confirming formal written security scope and redaction rules",
+          "load_skill": "authorized-scope-evidence"
+        },
+        {
+          "condition": "Evaluating publisher authority and provenance",
+          "load_skill": "source-verification"
+        }
+      ],
+      "verification_checklist": [
+        "Strictly lawful, ethical, non-intrusive public scope verified (zero doxxing).",
+        "Every link corroborated by >=2 independent public records.",
+        "Observed public artifacts cleanly separated from inferences with UTC timestamps.",
+        "Deception checks (spoofed domains, recycled/AI media, name collisions) applied."
+      ]
+    },
+    {
+      "id": "scientific-literature-review",
+      "name": "Structured Scientific Literature Review",
+      "description": "Conduct systematic, PRISMA-aligned scientific literature syntheses with explicit search strings, inclusion/exclusion rules, evidence-quality grading, bias appraisal, and thematic gap mapping.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Synthesizing scientific, medical, ML/CS, or social-science literature systematically into a structured review or evidence table.",
+        "Comparing methods, benchmarks, effect sizes, replication status, and contradictions across peer-reviewed studies."
+      ],
+      "when_not_to_use": [
+        "Quick single-question background lookup (use academic-research) or general non-systematic essay drafting (use academic-writing)."
+      ],
+      "purpose": "Eliminate cherry-picking and citation hallucination through transparent screening criteria, study-design hierarchies, and thematic gap synthesis.",
+      "decision_rules": [
+        {
+          "if": "Starting a systematic review",
+          "then": "Lock PICO/Scope criteria, exact search strings, date range, and inclusion/exclusion rules BEFORE picking papers."
+        },
+        {
+          "if": "Weighing conflicting studies",
+          "then": "Grade rigor explicitly (Meta-analysis/RCT > Controlled Replication > Observational > Preprint/Case Study) and inspect sample size, leakage, p-hacking, and funding bias."
+        },
+        {
+          "if": "Study is a preprint (arXiv/medRxiv) or lacks code/data replication",
+          "then": "Tag explicitly as [Preprint / Unreplicated] and calibrate certainty lower."
+        },
+        {
+          "if": "Full scholarly databases/PDFs cannot be accessed",
+          "then": "Synthesize ONLY retrieved or user-supplied texts and emit exact PubMed/arXiv/Semantic Scholar query strings—NEVER invent papers."
+        }
+      ],
+      "workflow": [
+        "1. Protocol: Research question, domain, outcomes, date window, inclusion/exclusion rules.",
+        "2. Search & Screen: Log exact queries, screened vs included counts, exclusion reasons.",
+        "3. Extract Matrix: Citation, design, sample/dataset, baseline, quantitative result, risk of bias.",
+        "4. Synthesize Thematically: Convergent findings, methodological causes of conflict, unanswered gaps.",
+        "5. Calibrate Certainty: Rate High / Moderate / Low / Insufficient with zero fabricated references."
+      ],
+      "output_contract": {
+        "lit_review_artifacts": [
+          "Protocol (Question, Queries, Date Window, Criteria)",
+          "Extraction Matrix (Study | Design & Sample | Result | Bias | Peer-Reviewed?)",
+          "Thematic Synthesis & Certainty Rating"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Studies use incompatible metrics/definitions making quantitative pooling invalid",
+          "action": "Switch cleanly to structured thematic narrative synthesis and explain explicitly why meta-analytic pooling is invalid."
+        }
+      ],
+      "anti_patterns": [
+        "Cherry-picking confirming studies while ignoring null or negative results.",
+        "Sequential 'Author A said X; Author B said Y' summaries without thematic synthesis.",
+        "Inventing paper titles, years, DOIs, or p-values from memory."
+      ],
+      "worked_example": {
+        "scenario": "Reviewing temporal consistency methods in open-weight AI video generation (2024-2026).",
+        "protocol": "Include CVPR/ICCV/NeurIPS papers + tagged arXiv preprints with FVD/VBench metrics; exclude marketing demos -> synthesize across Keyframe Conditioning, Reference Adapters, and Latent Chaining."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Drafting the polished academic paper from completed review",
+          "load_skill": "academic-writing"
+        },
+        {
+          "condition": "Evaluating statistical validity, p-values, and confidence intervals",
+          "load_skill": "statistics-inference"
+        }
+      ],
+      "verification_checklist": [
+        "Explicit search scope and inclusion/exclusion rules locked upfront.",
+        "Zero fabricated papers, DOIs, authors, or statistics.",
+        "Peer-reviewed vs preprint status, bias risks, and conflicts transparently reported.",
+        "Synthesis organized thematically with calibrated certainty."
+      ]
+    }
+  ]
+}

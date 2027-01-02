@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 26,
-  "total_skills": 92,
+  "total_bundles": 29,
+  "total_skills": 105,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -197,6 +197,46 @@
         "unit-testing"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part2.json"
+    },
+    {
+      "bundle": "06-research-part1.json",
+      "category": "06-research",
+      "bytes": 21181,
+      "kb": 20.7,
+      "skills": [
+        "academic-research",
+        "competitive-analysis",
+        "data-research",
+        "deep-research",
+        "evidence-based-decision-making"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part1.json"
+    },
+    {
+      "bundle": "06-research-part2.json",
+      "category": "06-research",
+      "bytes": 21668,
+      "kb": 21.2,
+      "skills": [
+        "fact-checking",
+        "market-research",
+        "multi-source-research-agent",
+        "osint-research",
+        "scientific-literature-review"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part2.json"
+    },
+    {
+      "bundle": "06-research-part3.json",
+      "category": "06-research",
+      "bytes": 12764,
+      "kb": 12.5,
+      "skills": [
+        "source-verification",
+        "technical-research",
+        "web-research"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part3.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",

@@ -1,0 +1,79 @@
+{
+  "id": "competitive-analysis",
+  "name": "Evidence-Based Competitive Analysis",
+  "description": "Compare competitors fairly using dated primary evidence (pricing pages, official docs, changelogs, real workflows) across feature, UX, pricing, moat, and gap dimensions.",
+  "category": "06-research",
+  "license": "MIT",
+  "when_to_use": [
+    "Benchmarking direct and indirect rivals on features, pricing, limits, UX, strengths, weaknesses, and whitespace.",
+    "Preparing product differentiation, GTM positioning, or build-vs-buy matrices."
+  ],
+  "when_not_to_use": [
+    "Formulating corporate moat strategy after data is gathered (use competitive-strategy) or total demand sizing (use market-research)."
+  ],
+  "purpose": "Deliver objective, dated, apples-to-apples competitive intelligence that exposes real gaps without stale memory or vendor hype.",
+  "decision_rules": [
+    {
+      "if": "Comparing pricing tiers, free quotas, or feature limits",
+      "then": "Verify directly on official pricing/docs pages and stamp exact 'as-of' date—never cite stale training-memory prices."
+    },
+    {
+      "if": "Choosing comparison targets",
+      "then": "Include direct rivals, indirect substitutes (spreadsheets/manual workflows), and status quo—never cherry-pick weak strawmen."
+    },
+    {
+      "if": "Competitor claims a feature on a marketing banner",
+      "then": "Verify real limits/caveats in docs, changelogs, or user reports before marking Full Support."
+    },
+    {
+      "if": "Data is behind sales-gated enterprise quotes",
+      "then": "Tag explicitly as [Unverified / Enterprise-Gated] instead of guessing prices."
+    }
+  ],
+  "workflow": [
+    "1. Define Scope: Target segment, apples-to-apples criteria, and as-of date.",
+    "2. Collect Primary Proof: Official sites, pricing pages, docs, changelogs, credible user reviews.",
+    "3. Build Fair Matrix: Acknowledge real competitor strengths honestly alongside gaps.",
+    "4. Extract Whitespace: Identify underserved jobs-to-be-done, friction, and defensible wedges.",
+    "5. Stamp Caveats: Separate verified facts from strategic inferences and list unknowns."
+  ],
+  "output_contract": {
+    "competitive_brief": [
+      "Scope, As-Of Date & Rival Set (Direct + Indirect)",
+      "Feature/Pricing/Limits Matrix with Primary Dates",
+      "Competitor Strengths vs Real Gaps",
+      "Differentiation Angles + Unverified Flags"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "No live web access to verify current pricing",
+      "action": "Flag figures explicitly as unverified/historical, provide exact verification URLs, and focus on structural workflow comparison."
+    }
+  ],
+  "anti_patterns": [
+    "Citing outdated pricing or deprecated quotas as current truth.",
+    "Biased matrices giving your product all checkmarks and rivals strawman weaknesses.",
+    "Ignoring 'do nothing / manual workflow' as a primary competitor."
+  ],
+  "worked_example": {
+    "scenario": "Benchmarking 3 AI video platforms for indie YouTube creators.",
+    "matrix": "Compared Free watermark | Keyframe I2V lock | Max clip sec | Commercial rights | As-Of Date — enterprise/unverified quotas tagged explicitly instead of guessed."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Turning competitive intelligence into positioning and moat strategy",
+      "load_skill": "competitive-strategy"
+    },
+    {
+      "condition": "Sizing overall customer demand and TAM/SAM/SOM",
+      "load_skill": "market-research"
+    }
+  ],
+  "verification_checklist": [
+    "Direct, indirect, and status-quo substitutes evaluated fairly.",
+    "Pricing and tier limits carry primary source dates (or [Unverified] tags).",
+    "Competitor strengths reported honestly alongside exploitable gaps.",
+    "Observed facts separated cleanly from strategic recommendations."
+  ]
+}
