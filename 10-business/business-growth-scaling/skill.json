@@ -1,0 +1,79 @@
+{
+  "id": "business-growth-scaling",
+  "name": "Sustainable Business Growth & Scaling",
+  "description": "Scale customer acquisition, retention, pricing, and operational capacity past product-market fit using cohort retention gates, payback thresholds, scenario forecasts, and stop-loss controls.",
+  "category": "10-business",
+  "license": "MIT",
+  "when_to_use": [
+    "Scaling marketing channels, team capacity, geography, or pricing AFTER initial repeatable product-market fit exists.",
+    "Diagnosing leaky retention, rising CAC, or operational bottlenecks before pouring budget into growth."
+  ],
+  "when_not_to_use": [
+    "Pre-PMF early idea testing (use startup-validation) or designing initial revenue structure (use business-model-design)."
+  ],
+  "purpose": "Scale revenue profitably and durably by gating spend on retention, unit economics, and operational capacity rather than burning cash on leaky funnels.",
+  "decision_rules": [
+    {
+      "if": "Considering scaling paid acquisition spend or hiring rapidly",
+      "then": "Enforce the PRE-SCALE GATE first: verify stable/flat cohort retention, positive contribution margin, acceptable CAC payback (<6-12m), and onboarding/support capacity—NEVER scale a leaky bucket."
+    },
+    {
+      "if": "Evaluating acquisition channels",
+      "then": "Compare channels by LTV:CAC, payback period, cohort retention quality, and saturation ceiling—NOT raw cheap clicks or vanity signups."
+    },
+    {
+      "if": "Forecasting expansion",
+      "then": "Build Downside / Base / Upside scenarios with explicit cash-runway impact and hard STOP-LOSS triggers ('pause spend if Day-30 churn exceeds X% or payback exceeds Y months')."
+    },
+    {
+      "if": "Single channel drives >80% of growth (e.g., one algorithm or ad network)",
+      "then": "Flag platform concentration risk and build a second repeatable channel before over-committing fixed overhead."
+    }
+  ],
+  "workflow": [
+    "1. Run Scaling-Readiness Gate: Cohort retention, unit economics, support/ops capacity, cash runway.",
+    "2. Map Growth Engine & Biggest Leak (Acquisition -> Activation -> Retention -> Referral -> Revenue).",
+    "3. Fix Retention/Onboarding Leaks BEFORE increasing top-of-funnel spend.",
+    "4. Stage Controlled Pilots with explicit Downside/Base/Upside scenarios and stop-loss gates.",
+    "5. Monitor Growth Quality (cohort churn, support load, net margin, cash conversion)."
+  ],
+  "output_contract": {
+    "growth_plan": [
+      "Scaling-Readiness Gate (PASS/HOLD + Leaks)",
+      "Channel Unit-Economics Table (CAC | Payback | Cohort Retention)",
+      "3-Scenario Forecast & Cash Runway",
+      "Staged Rollout Milestones + Stop-Loss Triggers"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "CAC spikes or churn rises right after scaling spend",
+      "action": "Trip stop-loss gate immediately, roll spend back to profitable baseline, and diagnose channel-segment mismatch or onboarding breakdown."
+    }
+  ],
+  "anti_patterns": [
+    "Pouring paid ad budget into a product with high Day-30 churn.",
+    "Celebrating vanity signups/downloads while contribution margin is negative.",
+    "Hiring ahead of repeatable demand or using deceptive dark-pattern growth hacks."
+  ],
+  "worked_example": {
+    "scenario": "Channel scaling gate for a B2B SaaS moving ad spend $2k -> $15k/mo.",
+    "gate": "Verify CAC payback <6m AND Day-30 retention flat/rising on current cohorts. Stage 1: test $5k/mo for 30 days; Stop-Loss: pause immediately if payback >8m or support backlog >24h."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Testing pre-PMF demand before scaling",
+      "load_skill": "startup-validation"
+    },
+    {
+      "condition": "Designing A/B tests to improve activation and retention",
+      "load_skill": "experimentation-ab-testing"
+    }
+  ],
+  "verification_checklist": [
+    "Scaling readiness verified (retention, margins, ops capacity, cash runway).",
+    "Channels evaluated on LTV/CAC, payback, and cohort quality (zero vanity metrics).",
+    "Downside/Base/Upside scenarios and explicit stop-loss gates defined.",
+    "Zero deceptive dark patterns or unverified financial promises."
+  ]
+}

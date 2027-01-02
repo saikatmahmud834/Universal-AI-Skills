@@ -1,84 +1,59 @@
 ---
-name: decision-making-frameworks
-description: "Make clearer, faster decisions using reversibility tiers, weighted criteria, opportunity cost checks, pre-mortems, and concise decision logs."
+name: "decision-making-frameworks"
+description: "Cut through indecision and cognitive bias cleanly using 1-way vs 2-way door triage, pre-mortems, weighted criteria matrices, expected-value/regret framing, and explicit decision logs."
+license: "MIT"
 ---
 
-# Decision-Making Frameworks
+# Structured Decision-Making Frameworks
 
-Use this skill when comparing complex options, resolving tradeoffs or uncertainty, breaking analysis paralysis, auditing high-stakes choices, or documenting decisions so they remain understandable later.
+## When to Use
+- Making important career, personal, technical, or team choices under ambiguity when pros/cons feel tangled.
+- Choosing the right lightweight mental model without falling into analysis paralysis.
 
-## Core Principles
+## When Not to Use
+- Deep statistical/A/B evidence evaluation (use evidence-based-decision-making) or corporate competitive positioning (use business-strategy).
 
-- **Match decision rigor to reversibility:** Move fast on reversible choices; slow down and scrutinize irreversible or high-blast-radius ones.
-- **Always compare against the real alternative:** Include "do nothing / wait" and opportunity cost, not just competing shiny options.
-- **Expose hidden assumptions:** Weak decisions usually fail from untested assumptions, not arithmetic errors.
-- **Document *why*, not just *what*:** Future you needs the reasoning and tradeoffs, especially when conditions shift.
+## Purpose
+Convert messy dilemmas into fast, high-conviction, bias-checked decisions with clear accountability and revisit triggers.
 
-## Step-by-Step Workflow
+## Decision Rules
+- **If** Classifying decision stakes (Bezos 1-Way vs 2-Way Door) -> **Then** Reversible 2-Way Door (easy to undo) -> decide fast at ~70% info and learn by doing; Irreversible 1-Way Door (high cost to undo) -> slow down, gather disconfirming proof, run a Pre-Mortem, and cap downside.
+- **If** Choosing a framework -> **Then** Pick STRICTLY ONE tool that fits: Multiple criteria -> Weighted Matrix (lock weights BEFORE scoring); Risk anxiety -> Pre-Mortem ('Assume it failed 6 months from now—why?'); Long-term career/life choice -> Regret Minimization + 10-10-10 (10 days / 10 months / 10 years).
+- **If** Stuck between two nearly tied options for days -> **Then** Set a hard decision deadline + pick the option with HIGHER LEARNING/REVERSIBILITY VALUE—indecision itself is a hidden default choice.
+- **If** Finalizing a significant choice -> **Then** Write a 5-line Decision Log (Date | Options | Key Assumptions | Why Chosen | Revisit Trigger) so you learn from process quality, not hindsight luck.
 
-### 1. Classify Decision Type & Speed
-- **Type 2 (Reversible / Low cost to undo):** Decide with ~70% confidence, set a quick checkpoint, and learn from reality.
-- **Type 1 (Hard to reverse / High blast radius):** Gather targeted evidence, seek disconfirming views, run a pre-mortem, and document criteria before deciding.
+## Workflow
+1. 1. State Exact Decision, Deadline & Reversibility (1-Way vs 2-Way).
+2. 2. Surface Top 2-3 Real Options (always include Status Quo / Small Test).
+3. 3. Apply ONE Matching Framework + Check Top Bias (sunk cost, status quo, optimism).
+4. 4. Run 2-Minute Pre-Mortem & Downside Cap.
+5. 5. Decide, Assign Next Action & Log Revisit Trigger.
 
-Define the **decision deadline** and the **exact decision owner**.
+## Output Contract
+- **decision_card:**
+  - Decision & 1-Way vs 2-Way Classification
+  - Options Compared (Criteria/Tradeoffs)
+  - Pre-Mortem Risk + Mitigation
+  - Final Pick, Next Action & Revisit Trigger
 
-### 2. Frame the Decision & Real Options
-State in 1–2 sentences:
-- What problem must be solved now?
-- What happens if we do nothing or wait?
-- List **3–4 realistic options** (avoid false binary "Option A vs nothing" framing when a staged pilot or hybrid exists).
+## Failure Recovery
+- **Failure:** Gathering endless extra info without making progress (analysis paralysis) -> **Recovery:** Ask 'What SINGLE missing fact would actually change my pick?'—if none exists, decide now and execute.
 
-### 3. Evaluate Using Weighted Criteria
-When options have competing tradeoffs:
-1. Pick **3–6 decision criteria** that genuinely matter (e.g., correctness, cost, speed, maintainability, risk, security, user value).
-2. Assign weights before scoring so you don't reverse-engineer the winner.
-3. Score each option honestly with **evidence/reasoning**, noting high-uncertainty cells.
-4. Highlight **deal-breakers (hard constraints)** separately—a high total score cannot override a security, legal, or safety violation.
+## Anti-Patterns
+- Spending 2 weeks agonizing over a reversible 2-way door.
+- Rigging weighted scores afterward to justify an emotional preference.
+- Using 4 overlapping frameworks at once or never logging assumptions.
 
-### 4. Run a Quick Pre-Mortem (For Important Decisions)
-Ask: *"Assume it is 6 months later and this decision failed badly. What are the 3 most plausible reasons?"*
-For each serious failure mode, add:
-- A cheap test/prototype to validate early, OR
-- A concrete mitigation, OR
-- A **kill/revisit trigger** (specific signal that prompts changing course).
+## Worked Example
+- **scenario:** Should a solo dev quit job now vs validate app part-time for 90 days?
+- **card:** Quitting immediately = 1-Way high-regret door; 90-day part-time validation = 2-Way door preserving runway. Pick: 90-day part-time sprint with pre-set quit trigger ($X stable MRR + 6m emergency fund).
 
-### 5. Guard Against Common Biases
-Pause briefly to check for:
-- **Sunk-cost fallacy:** Would I choose this option fresh today with zero prior investment?
-- **Confirmation bias:** What is the strongest argument *against* my preferred option?
-- **Scope/optimism bias:** Are costs and timelines doubled safely against realistic history?
-- **Analysis paralysis:** Will extra research actually change the choice, or only delay discomfort?
+## Auto-Switch Triggers (Load Next Skill When)
+- If Evaluating complex technical tradeoffs with falsification tests -> load `reasoning`
+- If Converting the chosen path into concrete execution milestones -> load `goal-setting-execution`
 
-### 6. Record a Short Decision Log
-Capture:
-- Decision made, date, and owner
-- Options considered & brief rationale
-- Key assumptions, risks, and tradeoffs accepted
-- Review date or condition that would trigger revisiting
-
-## Common Pitfalls
-
-- Spending days agonizing over trivial, easily reversible choices.
-- Comparing ideal features of Option B against worst-case flaws of Option A.
-- Ignoring opportunity cost (what this choice blocks you from doing).
-- Failing to write down accepted risks, causing endless relitigation later.
-
-## Output Template
-
-```markdown
-## Decision: [Short Title]
-- **Date / Reversibility:** [Date] | [Reversible / Hard-to-reverse]
-- **Options Considered:** [A, B, C, Do Nothing]
-- **Chosen Option:** [Option]
-- **Core Rationale:** [2–3 bullets grounded in criteria]
-- **Tradeoffs & Risks Accepted:** [Key downsides + mitigations]
-- **Revisit Trigger:** [Signal or date to re-evaluate]
-```
-
-## Completion Checklist
-
-- [ ] Decision speed matches reversibility and blast radius.
-- [ ] "Do nothing" and opportunity cost were considered.
-- [ ] Hard constraints and tradeoffs are explicit.
-- [ ] A pre-mortem and key bias checks were run for major choices.
-- [ ] Reasoning and revisit triggers are recorded concisely.
+## Verification Checklist
+- [ ] Reversibility (1-way vs 2-way) explicitly classified.
+- [ ] At least 2 realistic options plus status quo/test compared fairly.
+- [ ] Pre-mortem and cognitive-bias check applied.
+- [ ] Concrete next step and revisit trigger logged.

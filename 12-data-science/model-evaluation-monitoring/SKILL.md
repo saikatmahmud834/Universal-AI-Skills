@@ -1,83 +1,58 @@
 ---
-name: model-evaluation-monitoring
-description: "Model evaluation beyond aggregate accuracy: metric selection, calibration, slice/fairness auditing, drift detection, shadow testing, and production monitoring."
+name: "model-evaluation-monitoring"
+description: "Evaluate models beyond aggregate averages using cost-aligned metrics, probability calibration, worst-slice/fairness audits, and production drift/latency monitoring with clear rollback playbooks."
+license: "MIT"
 ---
 
-# Model Evaluation and Monitoring
+# ML Evaluation, Calibration & Production Monitoring
 
-Use this skill when rigorously evaluating trained models before release, auditing calibration and subgroup performance, designing offline-to-online checks, or setting up production monitoring and retraining policies.
+## When to Use
+- Auditing a trained ML model before release, picking decision thresholds, or setting up production drift, quality, and rollback monitoring.
 
-## Core Principles
+## When Not to Use
+- Initial feature creation or baseline training (use machine-learning-workflows).
 
-- **No single scalar tells the full story:** Combine primary performance metrics with calibration, worst-slice performance, and operational costs.
-- **Offline gains must survive reality:** Static validation sets age; monitor data quality, input drift, prediction drift, and delayed outcomes continuously.
-- **Actionable alerts only:** Every monitoring metric should map to a clear investigation or rollback trigger—avoid alert fatigue.
+## Purpose
+Prevent silent model decay, subgroup failures, and miscalibrated thresholds in production through rigorous slice audits and actionable drift/rollback gates.
 
-## Step-by-Step Workflow
+## Decision Rules
+- **If** Choosing evaluation metrics for imbalanced classification or regression -> **Then** Match real FP/FN business cost: Imbalanced classification -> PR-AUC, Precision@K, Recall at fixed FPR, Brier/ECE calibration (NEVER Accuracy alone); Regression -> MAE/RMSE/MAPE + tail p95 error.
+- **If** Global test score looks strong (e.g., 0.88 AUC) -> **Then** Run SLICE & SUBGROUP EVALUATION (by region, device, cohort, rare class, demographic fairness where applicable)—never ship a model whose average hides catastrophic failure on a critical slice.
+- **If** Using predicted probabilities for risk pricing, ranking, or thresholds -> **Then** Audit reliability/calibration curve (ECE/Brier) and optimize decision threshold explicitly on validation cost curve—NEVER assume default `0.5` is optimal.
+- **If** Deploying a model into live production -> **Then** Monitor 4 pillars: (1) Pipeline health (null spikes, schema breaks, latency p95), (2) Input Feature Drift (PSI/KS), (3) Prediction Distribution Drift, (4) Delayed Ground-Truth Outcome Quality—paired with an instant fallback/rollback switch.
 
-### 1. Select Metrics Aligned to the Task & Cost
+## Workflow
+1. 1. Lock Cost-Aligned Offline Metrics + Threshold Operating Point + Calibration Audit.
+2. 2. Run Slice, Edge-Case & Adversarial/OOD Stress Tests.
+3. 3. Deploy Safely (Shadow / Canary rollout comparing live vs baseline).
+4. 4. Wire Automated Alerts (Schema/Null breaks -> Drift -> Ground-Truth decay) with hysteresis to avoid alert fatigue.
+5. 5. Document Retrain & Instant Rollback Runbook.
 
-| Task Type | Core Metrics | When / Why |
-|---|---|---|
-| Binary classification (balanced) | ROC-AUC, Log Loss, Accuracy, F1 | Ranking + probability quality |
-| Binary classification (imbalanced) | PR-AUC, Precision@k / Recall@k, F-beta | Focuses on rare positives without TN inflation |
-| Multiclass classification | Macro-F1, Weighted-F1, Log Loss, Confusion Matrix | Exposes weak minority classes |
-| Regression | MAE, RMSE, MedAE, R², Bias | Distinguishes typical vs tail errors |
-| Ranking / recommendation | NDCG@k, MRR, Recall@k, Coverage | Rewards relevant top positions |
-| Probability quality | Brier score, Log Loss, ECE / reliability curve | Essential when scores feed decisions/pricing |
+## Output Contract
+- **eval_monitoring_spec:**
+  - Cost-Aligned Metrics & Chosen Threshold
+  - Subgroup/Slice Audit Table (highlighting worst slice)
+  - Calibration & Stress-Test Results
+  - Production Monitoring Thresholds + Fallback/Rollback Playbook
 
-Always compare metrics against:
-- Previous production model or rule heuristic.
-- Expected business payoff/cost across candidate **decision thresholds**.
+## Failure Recovery
+- **Failure:** Production feature drift spikes suddenly after an upstream app change -> **Recovery:** Check upstream schema/logging bug FIRST (80% of 'drift' is broken ETL/nulls), switch safely to fallback model/heuristic if quality degrades, then fix pipeline before retraining.
 
-### 2. Check Calibration & Thresholds
-- Plot a **reliability diagram** (predicted probability vs observed event rate across bins).
-- Remember: tree ensembles and SVMs can rank well (high AUC) yet produce poorly calibrated probabilities.
-- If exact probabilities matter, calibrate using **Platt scaling (sigmoid)** or **isotonic regression** fit on a separate calibration/validation split (never on train data).
-- Report confusion matrices (`TP, FP, TN, FN`) and cost curves at the chosen operating threshold.
-
-### 3. Perform Slice, Robustness & Fairness Audits
-Break down performance across meaningful subgroups:
-- Core business segments (region, device, customer tier, volume bucket).
-- Time slices (recent weeks vs older months, peak vs off-peak).
-- Edge cases (cold-start users, missing fields, extreme inputs).
-- Protected/sensitive attributes where applicable and legally permitted—check parity gaps in false positive rate, false negative rate, and calibration (document tradeoffs explicitly, since competing fairness criteria cannot all hold simultaneously when base rates differ).
-- Report sample sizes per slice so tiny noisy slices aren't over-interpreted.
-
-### 4. Set Up Production Monitoring Layers
-Monitor four distinct layers:
-1. **Service & pipeline health:** Latency (`p50`/`p95`/`p99`), error/timeout rates, missing input rates, schema violations, fallback invocation rate.
-2. **Input feature drift (covariate shift):** Compare live feature distributions to training/reference baselines (e.g., PSI, KS/Wasserstein distance, null/category-frequency shifts). Treat drift alerts as *investigation triggers*, not automatic retraining triggers.
-3. **Prediction drift:** Monitor score distributions, positive prediction rate, quantile shifts, and confidence collapse (early warning before labels arrive).
-4. **Outcome performance (ground truth):** Track delayed business/ML metrics as labels mature, stratified by cohort and key slices.
-
-### 5. Define Safe Rollout & Maintenance Triggers
-- **Rollout path:** Shadow mode (log predictions without acting) -> canary/ramp -> A/B test against incumbent -> full rollout with instant rollback toggle.
-- **Incident response rules:** Clear owners and thresholds for rollback, fallback to heuristic, upstream data-pipeline bug triage, or model retraining.
-- **Retraining policy:** Scheduled cadence or performance-triggered retraining—always validating the candidate model on fresh temporal holdouts before promotion.
-
-### 6. Produce an Evaluation Report / Model Card Summary
-Document:
-- Intended use and out-of-scope uses.
-- Dataset scope, split dates, and known biases.
-- Overall, threshold, calibration, and subgroup metrics (with baseline comparisons).
-- Known failure modes, rollback thresholds, and monitoring links/ownership.
-
-## Common Pitfalls
-
-- Celebrating higher ROC-AUC while ignoring degraded precision at the actual operating threshold or degraded minority-slice recall.
-- Using uncalibrated probability outputs directly in expected-value formulas (`p * payout`).
-- Treating raw input drift (PSI spike) as proof the model broke—verify feature pipelines and real performance first.
-- Having zero fallback or rollback mechanism when upstream schema changes unexpectedly.
-- Retraining blindly on corrupted or biased post-incident data.
+## Anti-Patterns
+- Reporting only global Accuracy on skewed classes.
+- Leaving classification threshold at default 0.5 regardless of asymmetric FP/FN costs.
+- Deploying models with zero null/schema monitoring or no rollback fallback.
 
 ## Worked Example
-**Illustrative Example — Imbalanced Metric Check:** On 1% fraud data, dummy model hits 99% accuracy with 0% recall. Track PR-AUC, recall@fixed-precision, and slice false-positive rates across regions.
+- **scenario:** Pre-release audit of a loan-default risk model.
+- **audit:** Global ROC-AUC 0.84 hid poor recall (0.31) on thin-file rural applicants + overconfident probabilities (ECE 0.09). Fix: isotonic calibration + slice-specific review threshold + shadow deploy + PSI>0.2 alert with rule-based fallback.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Investigating root cause of production pipeline drift -> load `root-cause-analysis`
+- If Validating online lift of new model vs champion via A/B test -> load `experimentation-ab-testing`
 
-- [ ] Metrics match task imbalance, business cost, and baseline comparisons.
-- [ ] Calibration and operating thresholds were evaluated on held-out data.
-- [ ] Subgroup, cold-start, and recent-time slice audits include sample sizes.
-- [ ] Monitoring covers pipeline health, feature drift, prediction drift, and ground truth.
-- [ ] Rollout, fallback, rollback, and retraining triggers are documented.
+## Verification Checklist
+- [ ] Metrics and threshold align with real FP/FN costs (not raw accuracy/default 0.5).
+- [ ] Worst-slice and subgroup performance audited alongside global averages.
+- [ ] Probability calibration and OOD/null edge cases checked.
+- [ ] Production health, drift, ground-truth alerts, and rollback playbook defined.

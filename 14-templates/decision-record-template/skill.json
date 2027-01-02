@@ -1,0 +1,72 @@
+{
+  "id": "decision-record-template",
+  "name": "Reusable Architecture & Decision Record (ADR) Template",
+  "description": "Concise, durable ADR/Decision Record template capturing context, constraints, >=2 compared alternatives, chosen decision, consequences, and revisit triggers for version-controlled engineering or business decisions.",
+  "category": "14-templates",
+  "license": "MIT",
+  "when_to_use": [
+    "Recording an irreversible or high-impact technical, product, security, or operational decision permanently in `docs/adr/NNNN-slug.md`."
+  ],
+  "when_not_to_use": [
+    "Trivial reversible choices or deep tradeoff exploration prior to deciding (use reasoning or architecture first)."
+  ],
+  "purpose": "Preserve the exact 'WHY' behind important decisions so future teammates and AI agents never waste weeks re-debating settled choices or repeating rejected mistakes.",
+  "decision_rules": [
+    {
+      "if": "Populating an ADR",
+      "then": "Keep it <=1 page, record at least 2 real alternatives with honest pros/cons, state both positive AND negative consequences candidly, and lock explicit Status (`Proposed | Accepted | Superseded by ADR-XXXX`)."
+    },
+    {
+      "if": "A past Accepted ADR is later reversed",
+      "then": "NEVER silently edit history—mark the old file `Superseded by ADR-NNNN` and create a new numbered ADR explaining what new evidence triggered the change."
+    }
+  ],
+  "workflow": [
+    "1. Assign next sequential ID (`ADR-0001-<slug>.md`) and Status.",
+    "2. Fill Context, Constraints & Driving Forces factually.",
+    "3. Record Decision + Rationale + Alternatives Rejected (fairly).",
+    "4. State Positive/Negative Consequences, Security/Migration Impacts & Revisit Trigger."
+  ],
+  "output_contract": {
+    "template_markdown": [
+      "# ADR-NNNN: <Short Decision Title>",
+      "- **Date:** YYYY-MM-DD | **Status:** Proposed / Accepted / Superseded by ADR-XXXX | **Owner:** <Name>",
+      "## Context & Constraints: <facts, requirements, hard limits>",
+      "## Decision: <1-3 crisp sentences stating what we will do>",
+      "## Alternatives Considered: Option A (pros/cons/why rejected) | Option B (pros/cons/why rejected)",
+      "## Consequences: Positive (+) | Trade-offs & Negative (-) | Risks & Mitigations",
+      "## Verification & Revisit Trigger: <how we confirm success + exact condition to reopen>"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Decision has major open unknowns blocking acceptance",
+      "action": "Save with Status `Proposed`, list exact blocking questions + spike owner, and freeze as `Accepted` only once resolved."
+    }
+  ],
+  "anti_patterns": [
+    "Writing post-hoc PR fluff pretending the chosen option has zero downsides.",
+    "Omitting rejected alternatives so future devs propose them all over again.",
+    "Silently overwriting old Accepted ADRs instead of superseding cleanly."
+  ],
+  "worked_example": {
+    "scenario": "ADR-0001: Dual-Sync JSON Single Source of Truth.",
+    "filled": "Status: Accepted | Context: CI quality.yml mandates SKILL.md YAML frontmatter while Web AIs need <=23KB JSON bundles. Decision: Author skill.json as SSoT and generate SKILL.md + bundles-json via scripts/sync_json_skills.py. Tradeoff: Requires running sync script before commit. Revisit: Only if CI & CLI tools natively adopt JSON."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Evaluating deeper architectural options before freezing ADR",
+      "load_skill": "architecture"
+    },
+    {
+      "condition": "Managing ADR lifecycle and repo docs",
+      "load_skill": "documentation-and-adrs"
+    }
+  ],
+  "verification_checklist": [
+    "Status, date, owner, and factual constraints recorded.",
+    "At least 2 realistic alternatives evaluated honestly.",
+    "Both positive gains and negative trade-offs documented.",
+    "Clear revisit trigger included; old ADRs superseded rather than overwritten."
+  ]
+}

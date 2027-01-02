@@ -1,54 +1,59 @@
 ---
-name: storytelling-fundamentals
-description: Apply universal narrative craft principles—promise, character-driven conflict, scene-sequel rhythm, setup and payoff, clarity, and meaningful resolution—across fiction and nonfiction stories. Use when shaping or diagnosing any story from first principles.
+name: "storytelling-fundamentals"
+description: "Master the universal core of gripping storytelling across any medium (fiction, film, documentary, YouTube, speeches, brand): Character + Goal + Obstacle + Stakes + Transformation + Theme-through-Action."
+license: "MIT"
 ---
 
-# Storytelling Fundamentals
+# Storytelling Fundamentals & Narrative Engine
 
 ## When to Use
-- Planning, drafting, or diagnosing a whole story, anecdote, narrative essay, or chapter from first principles.
-- Choosing which specialized storytelling skill to pull in next when a draft feels lifeless or unfocused.
+- Starting any narrative project (story, video, presentation, case study, pitch) from a rough idea and verifying it has a real story engine.
+- Diagnosing why a piece feels boring, unfocused, or preachy before diving into specialized writing skills.
 
-**When Not to Use:** Deep-diving into specialized craft passes once the core works—route to `plot-development`, `character-development`, `dialogue-writing`, `emotional-storytelling`, `narrative-point-of-view`, `scene-setting-writing`, `suspense-and-tension`, `worldbuilding`, or `continuity-canon-management`.
+## When Not to Use
+- Deep single-craft polish when structure is already solid (switch directly to plot-development, dialogue-writing, or hook-retention-and-emotional-pacing).
 
-## 1. Make & Keep One Clear Story Promise
-Every effective story establishes its contract early:
-- **Who** we are following and what matters to them right now.
-- **What** stands in their way (conflict with real cost).
-- **Tone & Question** guiding what kind of payoff the reader expects (mystery, wonder, reckoning, transformation).
+## Purpose
+Ensure every narrative—from a 60-second Short to a novel—locks the 6 universal pillars that hook attention, sustain tension, and deliver a memorable transformation.
 
-## 2. Build With the Change Engine
-A story is not a report of events—it is **movement under pressure**:
-- **Beginning:** equilibrium disrupted by a choice or crisis.
-- **Middle:** attempts meet resistance, turning easy answers into harder trade-offs.
-- **Ending:** irreversible climax + resonant aftermath where status, knowledge, or belief has genuinely changed.
+## Decision Rules
+- **If** Testing whether an idea is a real STORY vs just a topic or sequence of events -> **Then** Run the 1-Sentence Engine Check: '[Protagonist] wants [Specific Goal], BUT [Active Obstacle] threatens [Personal Stakes], forcing a [Costly Choice] that transforms [Outcome/Truth].' If any piece is missing, fix it BEFORE drafting.
+- **If** Story feels preachy or like a lecture -> **Then** Express THEME as a dramatic question tested through conflicting choices and consequences—NEVER state a moral sermon directly.
+- **If** Audience loses interest early -> **Then** Establish empathy, an open curiosity question, and an active disturbance immediately on page 1 / seconds 0-10.
+- **If** Choosing pacing and structure -> **Then** Match medium constraints: Shorts/Reels = micro-hook -> turn -> punchy payoff; Long-form/Film = multi-act escalation -> midpoint -> climax -> resonance.
 
-## 3. Alternate Scene & Sequel Rhythm
-Balance momentum with meaning:
-- **Scene (Action):** Goal → Conflict → Disaster / Complication.
-- **Sequel (Reaction):** Emotional impact → Dilemma → New active decision launching the next scene.
+## Workflow
+1. 1. Lock the 6 Pillars: Protagonist, Urgent Goal, Active Opposition, Personal Stakes, Key Choice, Transformation.
+2. 2. Formulate Core Dramatic Question (what keeps the audience watching/reading until the end?).
+3. 3. Design Open-Loop Hook -> Escalating Beats -> Meaningful Turn -> Earned Payoff.
+4. 4. Embed Theme Through Consequence (show both sides of the value clash honestly).
+5. 5. Route to Specialized Craft Skills (plot, character, dialogue, visual/video pacing) for full execution.
 
-## 4. Plant Clean Setup & Earned Payoff
-Seed key skills, flaws, objects, and promises early so the climax feels **surprising yet inevitable**—never random luck.
+## Output Contract
+- **story_engine_card:**
+  - 1-Sentence Logline / Story Engine
+  - Central Dramatic Question & Personal Stakes
+  - Thematic Value Clash (Question, Not Sermon)
+  - Beginning-Middle-End Transformation Spine
 
-## Example: Before vs. After (Summary vs. Story Engine)
-- **Before (flat event report):**
-  "Nadia wanted to win the coding contest. She studied hard all month, stayed up late, fixed some bugs, and won first place."
-- **After (conflict + trade-off + change):**
-  "Nadia enters the contest to earn tuition money—until her teammate's shortcut code fails live QA. Taking the prize means hiding the bug; exposing it risks disqualification. She patches a simpler build live under a ticking clock, finishes second, and wins the scholarship interview anyway because the judge watched her debug under fire."
+## Failure Recovery
+- **Failure:** User brings only a cool setting or historical topic ('Ancient Bengal ships') with no story engine -> **Recovery:** Anchor it around a specific human protagonist, urgent mission/mystery, real obstacle, and personal stakes so facts transform into a gripping narrative.
 
-## Anti-Patterns & Common Mistakes
-- **Anecdote without turn:** Events unfold cleanly with zero obstacle, surprise, choice, or transformation.
-- **Disconnected spectacle:** Big action/drama detached from any established character stake or theme.
-- **All summary, no scenes:** Telling the reader "they argued for days" instead of dramatizing the turning moment.
-- **Broken promise:** Opening like a sharp heist puzzle and ending with a random moral lecture unrelated to earlier setups.
+## Anti-Patterns
+- Confusing a topic ('AI is changing jobs') or lore dump with an actual story.
+- Zero active opposition or zero real cost if the protagonist fails.
+- Preaching the theme explicitly instead of proving it through action and consequence.
+
+## Worked Example
+- **scenario:** Turning a dry topic ('History of Muslin fabric') into a gripping 3-min cinematic video story.
+- **engine:** Protagonist/Lens: 18th-century Dhaka master weaver -> Goal: produce gossamer muslin finer than silk under extreme seasonal humidity -> Obstacle: colonial trade monopoly & shattered looms -> Stakes: erasure of a centuries-old craft -> Payoff: how modern botanists & weavers fought to revive the lost Phuti Karpas cotton.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Expanding the story engine into a full causal beat sheet -> load `plot-development`
+- If Packaging the story for AI-feasible YouTube/Shorts video -> load `video-concept-and-format-packaging`
 
 ## Verification Checklist
-- [ ] Opening beats establish character interest, conflict, tone, and a clear story promise.
-- [ ] At least one meaningful obstacle forces a costly choice and visible change.
-- [ ] Scenes link together via *action → consequence → decision* rhythm.
-- [ ] Ending pays off earlier setups honestly and satisfies the story's core question.
-- [ ] Weak craft areas are routed to the right specialist skill in `08-storytelling/`.
-
-## Core Rule
-Every lasting story delivers one honest transformation: someone enters wanting something, pressure tests who they really are, and they leave changed.
+- [ ] Passes the 1-Sentence Story Engine check (Protagonist + Goal + Obstacle + Stakes + Choice + Change).
+- [ ] Clear Central Dramatic Question pulls audience forward from the opening.
+- [ ] Theme emerges through conflicting choices and consequences (zero preaching).
+- [ ] Structure fits exact target medium and runtime.

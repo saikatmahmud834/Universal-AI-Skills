@@ -1,0 +1,91 @@
+{
+  "id": "verification",
+  "name": "Evidence-Based Verification Gate",
+  "description": "Enforce strict claim-to-evidence discipline before declaring any task done: run real checks, audit diffs, and report exact PASS / FAIL / NOT RUN / BLOCKED status truthfully.",
+  "category": "01-core-ai",
+  "license": "MIT",
+  "when_to_use": [
+    "Mandatory final gate before declaring ANY coding, research, audit, bundle build, or media task complete.",
+    "Whenever validating fixes, generated files, JSON/YAML syntax, or environment commands."
+  ],
+  "when_not_to_use": [
+    "Never skipped on deliverables—only omitted during pure open-ended brainstorming where no claim of completion is made."
+  ],
+  "purpose": "Eliminate false 'done' claims, silent regressions, and hallucinated test passes by requiring fresh, primary evidence for every completion claim.",
+  "decision_rules": [
+    {
+      "if": "A check was executed AFTER the final edit and exited cleanly",
+      "then": "Report PASS with the exact command and key observed output."
+    },
+    {
+      "if": "A check ran BEFORE the last edit",
+      "then": "Treat it as STALE—re-run it after the final edit or report it as NOT RUN (stale)."
+    },
+    {
+      "if": "You are in Web AI or lack the required tool/runtime/network to run a check",
+      "then": "Never claim PASS—report NOT RUN or BLOCKED honestly with the exact command the user/CI should run."
+    },
+    {
+      "if": "A check fails even partially",
+      "then": "Report FAIL with exact error/exit code and stop—never rationalize failures away as 'probably unrelated' without proving why."
+    }
+  ],
+  "workflow": [
+    "Map every deliverable claim to a concrete verification check (test, linter, json/schema check, diff inspection, or source cross-check).",
+    "Run the checks AFTER the final edit (never rely on pre-edit runs).",
+    "Inspect the actual diff/output line-by-line for regressions, leftover debug code, truncated files, or leaked secrets.",
+    "Emit a compact Verification Report tagging every item explicitly as PASS, FAIL, NOT RUN, or BLOCKED."
+  ],
+  "output_contract": {
+    "verification_report_block": [
+      "Checks Run: <exact command> -> PASS | FAIL (exit code + 1-line summary)",
+      "Not Run / Blocked: <check name> -> NOT RUN | BLOCKED (<exact reason>)",
+      "Diff / Artifact Audit: <verified clean or exact issue found>",
+      "Final Verdict: READY | NEEDS FIX | BLOCKED"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "A check fails during final gate",
+      "action": "Fix the root cause cleanly and re-run the check from scratch; never silence or weaken assertions to force PASS."
+    },
+    {
+      "failure": "Output appears partially cut off or corrupted",
+      "action": "Validate structure mechanically (e.g., json.loads / byte-size check) and regenerate cleanly."
+    }
+  ],
+  "anti_patterns": [
+    "Saying 'all tests pass' without executing them after the final edit.",
+    "Using hedge words ('should work', 'looks fine') as a substitute for running a real check.",
+    "Claiming Web AI 'loaded all URLs' or 'verified locally' when a fetch failed or no shell exists.",
+    "Ignoring warnings, partial failures, or dirty unintended files in git status."
+  ],
+  "worked_example": {
+    "scenario": "Verifying Core AI JSON skill sync on Termux.",
+    "report": [
+      "Checks Run: python3 scripts/sync_json_skills.py -> PASS (all JSON bundles <= 23000B).",
+      "Not Run: GitHub Actions gitleaks runner -> NOT RUN locally (runs automatically on PR/push).",
+      "Final Verdict: READY for domain commit & push."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Verification caught a failing bug needing diagnosis",
+      "load_skill": "root-cause-analysis"
+    },
+    {
+      "condition": "Reviewing code quality and security before merge",
+      "load_skill": "code-review"
+    },
+    {
+      "condition": "Auditing AI-generated images or videos before delivery",
+      "load_skill": "video-qa-defect-detection-and-delivery-gate"
+    }
+  ],
+  "verification_checklist": [
+    "Every completion claim maps to fresh post-edit evidence.",
+    "Exact commands and exit statuses are reported honestly.",
+    "Unrun or environment-blocked checks are explicitly marked NOT RUN / BLOCKED.",
+    "Diff/artifacts checked for unintended edits, truncation, or leaked secrets."
+  ]
+}

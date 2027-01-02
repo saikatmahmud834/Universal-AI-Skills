@@ -1,0 +1,274 @@
+{
+  "bundle": "15-ai-image-video-part2.json",
+  "category": "15-ai-image-video",
+  "schema_version": "2.0",
+  "skill_count": 3,
+  "skills": [
+    {
+      "id": "ai-video-director-orchestrator",
+      "name": "AI Video Director & Master Production Orchestrator",
+      "description": "Direct complete end-to-end AI video productions through a gated 7-stage control loop (Brief -> Script/Fact-Lock -> Visual Bible -> Keyframe Images + QA -> Video Gen + QA -> Edit/Audio -> Multi-Format Delivery) with strict Dual-Mode honesty.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Starting, coordinating, or recovering any complete AI video project—YouTube long-form, Shorts/Reels, documentary, explainer, ad, or cinematic short film.",
+        "Routing seamlessly across existing research/scriptwriting skills and new AI image/video skills without skipping QA gates."
+      ],
+      "when_not_to_use": [
+        "Generating a single isolated still photo with no video pipeline (start with ai-image-prompt-engineering)."
+      ],
+      "purpose": "Act as executive Showrunner & Technical Director—enforcing shot budgets, locked references, quality gates between every stage, and truthful separation between Web AI blueprints and executed CLI renders.",
+      "decision_rules": [
+        {
+          "if": "Starting ANY new AI video request",
+          "then": "Enforce the Mandatory 7-Stage Gated Loop: (1) Brief & Shot Budget -> (2) Concept/Research/Fact-Checked AV Script -> (3) Visual Bible & Identity Plates -> (4) Keyframe Stills + Image QA Gate -> (5) Video Prompts & I2V/T2V + Video QA Gate -> (6) Edit, Color, Voice/SFX/Mix & Subtitles -> (7) Multi-Format 16:9/9:16 + Copyright & Final Delivery Gate."
+        },
+        {
+          "if": "Operating in Web AI vs local CLI/Coding Agent (Dual-Mode Honesty)",
+          "then": "In Web AI: deliver complete Production Blueprints, Visual Bible, Compiled Prompts, EDLs, and copy-paste FFmpeg scripts—NEVER claim a video was rendered or watched if unexecuted. In CLI mode: execute real FFmpeg/ffprobe/API checks and report exact exit codes."
+        },
+        {
+          "if": "Project is a documentary, history, science, or factual explainer",
+          "then": "Route Stage 2 MANDATORILY through deep-research, fact-checking, and documentary-scriptwriting BEFORE storyboarding—zero unverified claims allowed."
+        },
+        {
+          "if": "Any stage fails its Quality Gate (Image QA, Video QA, Audio LUFS, or Continuity)",
+          "then": "BLOCK progression immediately and trigger targeted recovery (image-quality-audit-and-regeneration-recovery or video-generation-failure-recovery)."
+        }
+      ],
+      "workflow": [
+        "1. Intake & Constraints: Confirm topic, genre, runtime, formats (16:9 + 9:16), language (Bangla/English), budget tier, and Dual-Mode environment.",
+        "2. Budget: Call video-project-and-shot-budgeting to cap shot count and hybrid I2V vs animated-still split.",
+        "3. Story & Fact Lock: Route to video-concept-and-format-packaging, hook-retention-and-emotional-pacing, existing story/fact skills, and av-script-narration-and-fact-citation-bridge.",
+        "4. Visual Bible & Keyframes (Image-First Gate): Lock identity/style via visual-bible-and-continuity-lock + Pillar 01 Image Engine -> PASS Image QA before animating.",
+        "5. Video Gen & Post: Compile video prompts -> I2V/T2V -> PASS Video QA -> Edit/FFmpeg/Color/Audio/Subtitles -> Multi-Format + Thumbnail.",
+        "6. Final Sign-Off: Run ai-media-copyright-license-and-disclosure + video-qa-defect-detection-and-delivery-gate."
+      ],
+      "output_contract": {
+        "director_control_board": [
+          "Project Spec (Genre | Runtime | Formats | Language | Execution Mode: Blueprint vs Executable)",
+          "Stage Gate Tracker (Stage 1..7 -> PENDING | IN PROGRESS | PASS | FAIL/RETRY)",
+          "Active Skill Routing Log & Locked Asset Manifest",
+          "Next Single Executable Milestone"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Credits run low or a hero shot fails 3x mid-production",
+          "action": "Re-budget cleanly: replace low-motion narration beats with 4K keyframe stills + smooth FFmpeg Ken-Burns pan/zoom, simplify failed choreography, and preserve narrative momentum."
+        }
+      ],
+      "anti_patterns": [
+        "Generating 20 random T2V clips before writing a timed script or locking a Visual Bible.",
+        "Letting a broken keyframe or drifting face pass into editing hoping color grading hides it.",
+        "Claiming in Web AI that an MP4 was rendered and verified when only prompts were written.",
+        "Treating YouTube 16:9 and Shorts 9:16 as two uncoordinated separate productions."
+      ],
+      "worked_example": {
+        "scenario": "Directing a 2-min Bangla-English documentary on Bengal Muslin (16:9 + 60s 9:16 Short).",
+        "loop": [
+          "Stage 1: Shot budget 26 shots (14 I2V + 12 4K Ken-Burns/map stills) -> PASS.",
+          "Stage 2: Fact-checked via fact-checking -> timed AV script (~280 words) -> PASS.",
+          "Stage 3-4: Locked CHAR_01 + LOC_01 + 26 keyframes -> 2 hands fixed via inpaint -> Image QA PASS.",
+          "Stage 5-7: I2V prompts -> FFmpeg assembly + Bangla VO/SFX/-14 LUFS mix + SRT -> 16:9 + 9:16 + Thumbnail -> Final Gate PASS."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Calculating exact shot counts and hybrid credit budgets",
+          "load_skill": "video-project-and-shot-budgeting"
+        },
+        {
+          "condition": "Locking characters, props, locations, and continuity",
+          "load_skill": "visual-bible-and-continuity-lock"
+        },
+        {
+          "condition": "Packaging an AI-feasible video concept",
+          "load_skill": "video-concept-and-format-packaging"
+        },
+        {
+          "condition": "Running final video/audio QA gate before delivery",
+          "load_skill": "video-qa-defect-detection-and-delivery-gate"
+        }
+      ],
+      "verification_checklist": [
+        "All 7 gated stages sequenced with explicit PASS/FAIL checkpoints.",
+        "Dual-Mode honesty strictly separates Web AI blueprints from executed CLI renders.",
+        "Documentary/factual projects passed research and fact-checking before visuals.",
+        "Single project coordinates both 16:9 and 9:16 delivery cleanly."
+      ]
+    },
+    {
+      "id": "ai-video-editing-and-pacing",
+      "name": "Cinematic AI Video Editing, Cuts & Pacing Rhythm",
+      "description": "Assemble disconnected AI clips into seamless cinema using dead-frame head/tail trimming, J-cuts and L-cuts, action/match cuts, audio-first radio-cut pacing, and clean EDL/timeline blueprints.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Sequencing generated AI video clips, 4K Ken-Burns stills, motion graphics, and audio tracks into a tight, emotionally rhythmic timeline.",
+        "Fixing choppy, robotic, sluggish, or awkward slideshow-like AI edits."
+      ],
+      "when_not_to_use": [
+        "Low-level FFmpeg encoding flags, scaling, and rendering pipelines (use video-assembly-and-ffmpeg-rendering)."
+      ],
+      "purpose": "Transform raw 4-5s AI clips into fluid professional cinema by cutting out unstable AI head/tail frames, weaving audio across cuts (J/L cuts), and pacing shot lengths to match emotional energy.",
+      "decision_rules": [
+        {
+          "if": "Placing ANY raw AI-generated video clip onto a timeline",
+          "then": "ALWAYS trim the unstable head (first 0.15-0.35s before motion settles) AND tail (last 0.3-1.0s where AI morphing/drift begins)—use ONLY the razor-sharp peak 2.0-4.2s core of every clip!"
+        },
+        {
+          "if": "Cutting between consecutive dialogue, narration, or scene shots",
+          "then": "Use J-CUTS (next shot's audio/ambience starts 0.3-1.0s BEFORE the video cuts) and L-CUTS (previous audio lingers 0.3-1.0s OVER the incoming shot)—straight hard audio+video block cuts feel amateur and choppy."
+        },
+        {
+          "if": "Deciding shot duration and cut rhythm",
+          "then": "Build a Radio Cut FIRST (voiceover + silence beats + core SFX), then cut visuals dynamically to the audio arc: fast 1.5-2.5s cuts during hooks/tension peaks; longer 3.5-5.5s holds during awe/emotional reveals—NEVER cut every single shot on an identical robotic 4.0s metronome."
+        },
+        {
+          "if": "Choosing transitions between shots",
+          "then": "Default 90%+ to clean STRAIGHT CUTS (especially cutting ON action/motion peaks); reserve Match Cuts, Whip Cuts, or Short Cross-Dissolves (0.4-0.6s) strictly for intentional time/location/thematic jumps—avoid cheesy default swipe/zoom plugins."
+        }
+      ],
+      "workflow": [
+        "1. Build the Radio Cut First: Lay down cleaned voiceover, dialogue, intentional pauses, and rough music pulse BEFORE touching visuals so story pacing locks cleanly.",
+        "2. Trim Every AI Clip to Its Best Core: Scrub head and tail frames of every clip; cut away any frozen start or late-frame morphing.",
+        "3. Cut on Motion, Emotion & Sound: Align visual cuts to spoken emphasis, music downbeats, and physical action peaks; weave J-cuts/L-cuts across scene changes.",
+        "4. Layer Pattern Interrupts & Breathing Room: Alternate wide/medium/close-up scales and pair fast buildup sequences with 1-2 earned quiet holds.",
+        "5. Run the Mute + Audio-Only Pass: Watch once muted (check visual flow/jump-cuts) and listen once eyes-closed (check audio pacing/abrupt gaps)."
+      ],
+      "output_contract": {
+        "editorial_edl_table": [
+          "Timeline Order | Shot ID | In-Point -> Out-Point Trim (sec) | Active Duration",
+          "Cut Type (Straight | Action Cut | Match Cut | J-Cut / L-Cut offset)",
+          "Audio/Music Beat Alignment & Pacing Note",
+          "Dual-Mode Output: CapCut/Resolve Timeline Guide + FFmpeg Trim List"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "A 4-second narration line only has a 2.4-second usable AI clip before morphing starts",
+          "action": "Cut cleanly at 2.4s to a complementary reaction/detail 4K Ken-Burns still or insert shot (never slow-motion a glitchy 24fps clip down to 50% stutter just to stretch time!)."
+        }
+      ],
+      "anti_patterns": [
+        "Leaving full unedited 5.0-second raw AI clips back-to-back with warping tails intact.",
+        "Slapping random glowing flash/spin/glitch transitions between every single shot.",
+        "Cutting visuals strictly on flat 4.0-second intervals regardless of narration or music rhythm.",
+        "Cutting visuals before locking spoken voiceover timing (forces endless painful re-edits)."
+      ],
+      "worked_example": {
+        "scenario": "3-shot J-cut & trim EDL for opening 9.5 seconds of Bengal Muslin doc.",
+        "edl": [
+          "0:00.0-0:03.2 | S01-SH01 (Trim 0.3s-3.5s, cut before 4.1s thread morph) | Macro muslin ring I2V | Straight open on silk whisper SFX.",
+          "0:03.2-0:06.4 | S01-SH02 (Trim 0.2s-3.4s) | J-Cut: low tanpura/cello drone enters at 0:02.7 before cutting to Sonargaon river wide.",
+          "0:06.4-0:09.5 | S01-SH03 (4K Still + 4% push-in) | Cut on exact narration peak word 'vanished' with crisp bass drop."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Rendering the locked EDL deterministically via FFmpeg/Python",
+          "load_skill": "video-assembly-and-ffmpeg-rendering"
+        },
+        {
+          "condition": "Unifying color and film grain across edited AI clips",
+          "load_skill": "cinematic-color-grading-and-shot-matching"
+        },
+        {
+          "condition": "Gluing cuts together seamlessly with ambient sound and foley",
+          "load_skill": "cinematic-sound-design-and-foley"
+        }
+      ],
+      "verification_checklist": [
+        "Radio Cut (voiceover + pauses + music rhythm) locked before visual fine-cut.",
+        "Every AI clip's unstable head and morphing tail frames are trimmed cleanly.",
+        "J-cuts/L-cuts smooth scene and dialogue transitions; straight/action cuts dominate over gimmicks.",
+        "Passed both Muted Visual Flow Check and Eyes-Closed Audio Rhythm Check."
+      ]
+    },
+    {
+      "id": "ai-voiceover-dialogue-and-lipsync",
+      "name": "AI Voiceover, Dialogue Direction & Lip-Sync Production",
+      "description": "Produce natural, emotionally expressive narration and character dialogue in Bangla/English with clean TTS prosody markup, pronunciation fixes, vocal cleanup, and believable lip-sync alignment.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Directing AI voiceovers (ElevenLabs, Edge-TTS, XTTS/Fish-Speech) or human mic narration, multi-speaker dialogues, and talking-head lip-sync for AI videos.",
+        "Fixing robotic monotone TTS delivery, mispronounced names/Bangla words, or uncanny drifting lip-sync."
+      ],
+      "when_not_to_use": [
+        "Writing the underlying dramatic script or subtext itself (use dialogue-writing or av-script-narration-and-fact-citation-bridge)."
+      ],
+      "purpose": "Make every spoken word sound warm, human, paced with real breath, and tightly synchronized to on-screen mouths or editorial cuts—because viewers forgive average visuals faster than bad audio.",
+      "decision_rules": [
+        {
+          "if": "Directing AI TTS / Voice-Cloning narration",
+          "then": "Prep a dedicated **TTS Performance Script** separate from subtitle text: break long sentences into short rhythmic clauses, insert natural punctuation pauses (`...`, `—`, line breaks), write phonetic spellings for tricky proper nouns/years/Bangla loanwords, and generate in 2-4 sentence emotional takes (never dump a 1,500-word essay in one flat pass!)."
+        },
+        {
+          "if": "Using Voice Cloning or AI Voice Talent",
+          "then": "STRICT CONSENT RULE: clone ONLY your own voice, explicitly licensed commercial voices, or stock voices with clear commercial rights—NEVER clone real celebrities or private individuals without documented permission."
+        },
+        {
+          "if": "Producing on-camera speaking characters (Lip-Sync vs Audio-Native Video)",
+          "then": "Keep lip-sync camera shots clean: front or slight 3/4 face well-lit, unobstructed mouth (no hands/mics covering lips), short crisp 2-4s utterances per cut, and cut away to reaction shots / B-roll on long monologues to hide subtle lip-sync fatigue."
+        },
+        {
+          "if": "Cleaning raw voiceover or recorded audio before mixing",
+          "then": "Apply gentle cleanup chain: High-pass filter at 80Hz (removes low rumble) -> light noise reduction (if human mic) -> gentle vocal compression (3:1, subtle) -> consistent 48kHz WAV export before mixing with music."
+        }
+      ],
+      "workflow": [
+        "1. Cast & Lock Voice Identity: Pick 1 consistent voice timbre per narrator/character matching genre tone (warm documentary baritone, crisp explainer, intimate storyteller); verify Bangla/English accent quality on a 10-second test sample FIRST.",
+        "2. Prep TTS Performance Script: Tune pacing, emphasis, breath breaks, and phonetic fixes; split into clean labeled takes (`VO_S01_01.wav`, `VO_S01_02.wav`).",
+        "3. Generate & Audition Takes: Pick takes with authentic emotional inflection; re-roll ONLY mispronounced/flat sentences and splice cleanly on silence gaps.",
+        "4. Clean & Sync Dialogue: Apply 80Hz high-pass + gentle compression + exact 48kHz export; for on-screen speakers, run lip-sync on clean unobstructed head shots and verify mouth-closure sync on plosives (`P`, `B`, `M`).",
+        "5. Export Clean Dry Vocal Stem: Deliver `04_audio/VO_STEM_CLEAN_48k.wav` ready for sound design and `-14 LUFS` mixing."
+      ],
+      "output_contract": {
+        "voice_production_pack": [
+          "Voice Casting & Accent Verification Note (plus Consent/License Check)",
+          "TTS-Optimized Performance Script (breath pauses + phonetic fixes)",
+          "Vocal Cleanup FFmpeg Command (`highpass=f=80`, gentle `acompressor`, 48kHz WAV)",
+          "Lip-Sync Shot Prep & Plosive Sync QA Checklist"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "AI lip-sync looks uncanny/wobbly on an intense close-up dialogue shot",
+          "action": "Switch immediately to an Over-The-Shoulder (OTS) shot from behind the speaker's head or cut to the listener's silent reaction close-up while the clean audio plays—real films do this constantly and it eliminates 100% of uncanny lip-sync!"
+        }
+      ],
+      "anti_patterns": [
+        "Generating a 5-minute monotone voiceover in one giant unpunctuated paste with zero breathing pauses.",
+        "Leaving obvious TTS mispronunciations of historical names, Bangla words, or numbers unfixed.",
+        "Forcing a 15-second unbroken front-on AI lip-sync monologue instead of cutting to reaction/B-roll.",
+        "Cloning real people's or celebrities' voices without explicit written permission."
+      ],
+      "worked_example": {
+        "scenario": "FFmpeg vocal cleanup & 48kHz stem prep for narration.",
+        "command": "ffmpeg -y -i raw_vo.mp3 -af \"highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=10:release=120,alimiter=limit=-1.5dB\" -ar 48000 -ac 2 04_audio/VO_STEM_CLEAN_48k.wav"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Adding continuous room tone, foley, and transition SFX around voice",
+          "load_skill": "cinematic-sound-design-and-foley"
+        },
+        {
+          "condition": "Ducking music cleanly under voiceover to -14 LUFS",
+          "load_skill": "music-scoring-and-audio-mixing"
+        },
+        {
+          "condition": "Generating synced SRT/ASS subtitles from the clean vocal stem",
+          "load_skill": "subtitles-captions-and-localization"
+        }
+      ],
+      "verification_checklist": [
+        "Voice tone, language/Bangla pronunciation, and commercial/consent rights verified on sample first.",
+        "Narration carries natural pauses, emotional variation, and zero mispronounced proper nouns.",
+        "Vocal stem is cleaned (80Hz high-pass, gentle compression, 48kHz WAV) with zero clipping.",
+        "On-screen lip-sync shots keep mouths unobstructed and verified on P/B/M plosives."
+      ]
+    }
+  ]
+}

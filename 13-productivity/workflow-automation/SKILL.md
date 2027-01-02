@@ -1,76 +1,57 @@
 ---
-name: workflow-automation
-description: "Identify high-ROI manual workflows, simplify before automating, design reliable triggers and failure handling, ensure idempotency, and document maintainable automations."
+name: "workflow-automation"
+description: "Design reliable, idempotent, human-safe automations (Python/shell scripts, webhooks, cron, no-code triggers) only after simplifying the workflow—complete with dry-run, deduplication, failure alerts, and secret hygiene."
+license: "MIT"
 ---
 
-# Workflow Automation
+# Practical, Safe Workflow Automation
 
-Use this skill when deciding what to automate, designing scripts/shortcuts/no-code flows/CI steps, replacing repetitive manual tasks, or auditing fragile automations.
+## When to Use
+- Automating repeatable file, data, repo, notification, content, or business workflows across CLI/Termux, Python, GitHub Actions, or Zapier/Make/n8n.
 
-## Core Principles
+## When Not to Use
+- One-off tasks taking 3 minutes manually, or chaotic undefined processes (simplify first via operations-management).
 
-- **Simplify and eliminate before automating:** Automating a bad or unnecessary process just creates faster waste.
-- **Automate proven, stable repetition:** Do a task manually a few times first so edge cases are understood before coding it.
-- **Fail loudly and safely:** Silent automation failures corrupt data or miss deadlines unnoticed.
-- **Design for idempotency:** Re-running an automation on the same input should not duplicate messages, charges, or records.
+## Purpose
+Save recurring hours safely without building brittle silent-failure bots that send duplicate emails, corrupt files, or leak API tokens.
 
-## Step-by-Step Workflow
+## Decision Rules
+- **If** Deciding whether a task is worth automating (ROI Gate) -> **Then** Simplify the manual process FIRST; automate ONLY repeatable, rule-based tasks with clear ROI (recurring time saved OR fatal human-error risk eliminated like `sync_json_skills.py`).
+- **If** Building ANY automation that writes files, sends messages, bills users, or calls external APIs -> **Then** Require 4 safety primitives: (1) `--dry-run` preview mode, (2) IDEMPOTENCY / deduplication key (re-running never doubles output), (3) Hard rate/retry cap, (4) Human approval gate on irreversible/public side effects.
+- **If** An automated job fails silently at 3 AM -> **Then** Fail LOUDLY with concise structured alert (Step failed | Input ID | Exact error) and never swallow exceptions silently.
+- **If** Storing credentials/webhooks for scripts or n8n/Actions -> **Then** Use environment variables or secret stores with least-privilege scopes—ZERO hardcoded tokens in scripts or git.
 
-### 1. Screen Automation Candidates
-Prioritize tasks that are:
-- **Frequent & predictable** (daily/weekly, consistent input-output structure).
-- **Error-prone when done manually** (copy-pasting, formatting, renaming, checklist checks).
-- **Low-ambiguity** (clear rules rather than nuanced judgment calls).
-- **High net ROI:** Compare `(time saved + errors avoided) per year` vs `(build time + debugging + ongoing maintenance)`.
+## Workflow
+1. 1. Simplify & Document Manual Steps First (Trigger -> Inputs -> Rules -> Outputs -> Exceptions).
+2. 2. Confirm ROI & Pick Simplest Reliable Tool (small stdlib script > bloated fragile chain).
+3. 3. Build with Idempotency, Input Validation, `--dry-run`, Timeouts & Least-Privilege Env Secrets.
+4. 4. Test Edge Cases (empty input, duplicate run, partial failure, rate limit) in Dry-Run/Staging first.
+5. 5. Wire Failure Alerts, Simple Log & One-Command Kill Switch / Rollback.
 
-Skip automating rare one-off chores that take less time manually than maintaining a script.
+## Output Contract
+- **automation_spec:**
+  - Trigger, Inputs, Rules & ROI Justification
+  - Idempotency, Dry-Run & Human-Approval Guardrails
+  - Failure Alerting, Secret Hygiene & Rollback/Disable Switch
 
-### 2. Map the Manual Process First
-Write down clearly:
-- **Trigger:** What starts the workflow (schedule, file arrival, webhook, command)?
-- **Inputs & schema:** Where data comes from, formats, and required fields.
-- **Decision rules:** Exact branching conditions and defaults.
-- **Outputs & side effects:** Files created, messages sent, records updated.
-- **Exceptions:** Missing inputs, duplicates, API downtime, unexpected formats.
+## Failure Recovery
+- **Failure:** Automation loops or misfires on malformed upstream payload -> **Recovery:** Trip circuit-breaker/kill switch immediately, quarantine malformed input, fix schema validator, and verify idempotent replay on dry-run before re-enabling.
 
-Delete redundant steps before implementing.
-
-### 3. Build Safely in Small Slices
-1. **Dry-run / preview mode:** Log planned actions before deleting, overwriting, emailing, or pushing externally.
-2. **Idempotency keys / duplicate checks:** Check whether an item was already processed before acting.
-3. **Least-privilege credentials:** Store secrets in environment variables, OS keychains, or CI secret stores—never hard-code tokens in scripts or workflow files.
-4. **Input validation & timeouts:** Reject malformed input early; bound retries with backoff for transient network failures.
-5. **Human-in-the-loop gate:** Require explicit confirmation for irreversible, external, or financial side effects (e.g., publishing, deleting, sending bulk messages, pushing to `main`).
-
-### 4. Add Observability & Failure Handling
-- Write clear, concise logs (timestamp, input identifier, action taken, status, error detail—no secrets).
-- Notify on failure (exit non-zero, alert, or summary report) rather than swallowing exceptions silently.
-- Define rollback/recovery steps if a run stops halfway.
-
-### 5. Document & Maintain
-Attach a short README/header covering:
-- Purpose & owner
-- Trigger & dependencies
-- Required env vars/secrets (names only, never values)
-- How to run manually, test safely, and disable quickly
-
-Review automations periodically to remove dead flows and rotate expiring credentials.
-
-## Common Pitfalls
-
-- Automating an unstable workflow whose requirements change every week.
-- Hard-coding API keys or passwords inside scripts/YAML.
-- Swallowing errors (`|| true`, empty `catch`) so failures stay invisible for months.
-- Building brittle UI click-macros when a clean CLI, API, or file-based trigger exists.
-- Creating undocumented "mystery scripts" nobody remembers how to pause or fix.
+## Anti-Patterns
+- Automating a messy unstandardized workflow before simplifying it.
+- Non-idempotent bots that send 50 duplicate customer emails on retry.
+- Hardcoding API keys/webhooks in scripts or letting cron jobs fail silently for weeks.
 
 ## Worked Example
-Trigger: weekly CSV drop -> Validate headers -> Dedup -> Slack alert on failure (manual fallback documented).
+- **scenario:** Skill-repo dual-sync automation (`scripts/sync_json_skills.py`).
+- **design:** Idempotent deterministic rebuild from `skill.json` -> validates all 16 keys + unique IDs + <=23KB cap fail-closed -> zero external network calls or secrets -> reversible via git.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Adding local git or AI agent lifecycle guard hooks -> load `hooks-and-automation`
+- If Standardizing broken manual team processes first -> load `operations-management`
 
-- [ ] ROI justifies building and maintaining the automation.
-- [ ] Manual steps were simplified and edge cases mapped first.
-- [ ] Safe dry-run, input checks, and idempotency protections exist.
-- [ ] Secrets are stored outside code with least-privilege permissions.
-- [ ] Failures notify clearly and recovery/disable steps are documented.
+## Verification Checklist
+- [ ] Manual process simplified and ROI/error-reduction justified first.
+- [ ] Idempotent on re-run with `--dry-run` / staging test passed.
+- [ ] Irreversible side effects guarded; failures alert visibly (never silent).
+- [ ] Secrets stored outside code with least-privilege scopes and easy kill switch.

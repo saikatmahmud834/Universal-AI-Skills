@@ -1,100 +1,59 @@
 ---
-name: business-strategy
-description: Develop evidence-based business strategies, competitive positioning, strategic choices, and execution roadmaps.
+name: "business-strategy"
+description: "Define winning strategic choices—Where to Play, How to Win, Explicit Non-Goals, Capabilities, Resource Allocation, and Downside Stress Tests—grounded in customer value and execution reality."
+license: "MIT"
 ---
 
-# Business Strategy
+# Business Strategy & Trade-Off Architecture
 
 ## When to Use
-When choosing where to play, how to win, resource trade-offs, and explicit non-goals. **When not to use:** Tactical sprint execution (`project-management`) or competitor data scraping (`06-research/competitive-analysis`).
+- Choosing target markets, core differentiation, multi-quarter bets, resource trade-offs, and explicit 'what we will NOT pursue' boundaries.
+- Evaluating strategic pivots, expansion bets, or focus conflicts.
+
+## When Not to Use
+- Raw competitor web scraping (use 06-research/competitive-analysis) or sprint task tracking (use project-management).
 
 ## Purpose
-Help organizations define where to compete, how to create value, and how to achieve sustainable advantages. Strategies must be evidence-based, practical, measurable, and aligned with available resources.
+Replace vague aspirational slogans ('be the #1 leader!') with sharp, falsifiable strategic choices that concentrate limited resources where you can genuinely win.
 
-## Core Principles
-- Start with customer needs and measurable business outcomes.
-- Separate facts, assumptions, estimates, and opinions.
-- Evaluate internal capabilities and external market conditions.
-- Make explicit choices about what to pursue and what not to pursue.
-- Connect strategic goals to budgets, owners, timelines, and KPIs.
-- Prefer sustainable value creation over short-term manipulation.
+## Decision Rules
+- **If** Testing whether a document is a real STRATEGY vs a wishlist -> **Then** Run the Opposite-Choice Test: if the opposite of your choice sounds ridiculous ('deliver bad quality'), it is NOT strategy. Real strategy makes painful explicit TRADE-OFFS ('Serve B2B clinics with 10-min setup; explicitly DECLINE enterprise custom ERP').
+- **If** Evaluating strategic options -> **Then** Compare 2-3 genuinely distinct strategic paths across Customer Value, Defensibility, Required Capabilities, Resource Cost, and Downside Risk before choosing.
+- **If** Applying SWOT / PESTLE / Five Forces / Ansoff -> **Then** Use ONLY the 1 framework that sharpens the actual decision—never dump generic textbook matrices that change nothing.
+- **If** Finalizing a strategy -> **Then** Pair every strategic pillar with concrete resource reallocation, accountable owners, outcome KPIs, and an explicit 'what would invalidate this strategy' check.
 
 ## Workflow
+1. 1. Frame Strategic Diagnosis (the single hardest obstacle or highest-leverage opportunity right now).
+2. 2. Assess Internal Capabilities & External Dynamics honestly (Facts vs Assumptions).
+3. 3. Generate 2-3 Mutually Exclusive Strategic Options (Where to Play + How to Win + Explicit Non-Goals).
+4. 4. Stress-Test Downside: Competitor response, execution bottlenecks, assumption breaks.
+5. 5. Lock Chosen Strategy + Resource Shifts + Outcome KPIs + Quarterly Review Trigger.
 
-### Step 1: Define the Strategic Question
-Clarify the decision, organization, business stage, planning horizon, constraints, and desired outcomes.
+## Output Contract
+- **strategy_memo:**
+  - Core Diagnosis (The Crux)
+  - Where to Play / How to Win / Explicit Non-Goals
+  - Alternatives Considered & Trade-Offs
+  - Resource Allocation, Outcome KPIs & Invalidation Triggers
 
-### Step 2: Assess the Current State
-Review:
-- Products and services.
-- Customer segments and unmet needs.
-- Revenue, costs, margins, and cash position.
-- Capabilities, technology, people, and operations.
-- Distribution, partnerships, and customer relationships.
-- Existing risks and competitive position.
+## Failure Recovery
+- **Failure:** Team refuses to pick non-goals and tries to chase 5 segments at once -> **Recovery:** Force resource-capacity math explicitly (hours/budget available vs required per bet) to prove focus is mandatory.
 
-Identify missing information and assumptions.
-
-### Step 3: Analyze the External Environment
-Assess relevant market trends, customer behavior, technology, regulation, economic conditions, and competitive forces. Use credible and current sources.
-
-### Step 4: Define Strategic Objectives
-Set specific objectives with measurable outcomes, target dates, owners, and resource requirements.
-
-### Step 5: Develop Strategic Options
-Generate a small number of realistic alternatives. Explain each option's benefits, costs, risks, resource needs, and trade-offs.
-
-### Step 6: Select a Strategy
-Compare options using customer value, differentiation, feasibility, financial impact, risk, and organizational fit. Explain why the selected option is preferable.
-
-### Step 7: Build the Execution Roadmap
-Break the strategy into initiatives, milestones, owners, budgets, dependencies, and measurable acceptance criteria.
-
-### Step 8: Stress-Test
-Evaluate downside scenarios, competitor reactions, execution bottlenecks, and assumptions that could invalidate the strategy.
-
-## Useful Frameworks
-- SWOT Analysis.
-- PESTLE Analysis.
-- Porter's Five Forces.
-- Value Chain Analysis.
-- Scenario Planning.
-- Jobs-to-Be-Done.
-- Ansoff Matrix.
-
-Use frameworks only when they improve decision quality.
-
-## Deliverables
-1. Executive strategy summary.
-2. Current-state assessment.
-3. Target customer definition.
-4. Competitive positioning.
-5. Strategic alternatives.
-6. Selected strategy.
-7. Resource requirements.
-8. Financial assumptions.
-9. Execution roadmap.
-10. Risk register and KPIs.
+## Anti-Patterns
+- Confusing a vision statement or wishful revenue goal with an actual strategy.
+- Zero explicit non-goals (trying to serve everyone equally poorly).
+- Copying a market leader's playbook without their budget or distribution moat.
 
 ## Worked Example
-**Illustrative Example — Strategic Trade-Off:** A regional courier chooses *same-day B2B pharmacy drops* (high reliability SLA, scheduled routes) and explicitly declines *consumer food delivery* (low margin, peak volatility).
+- **scenario:** Strategic trade-off for a regional delivery startup.
+- **choice:** Where to Play: Scheduled same-day B2B pharmacy/clinic drops (high reliability SLA, predictable routes). Explicit Non-Goal: Decline on-demand consumer food delivery (thin margin, peak volatility). How to Win: 99.2% on-time chain-of-custody tracking.
 
-## Quality Checklist
-- [ ] Strategic choices are explicit.
-- [ ] Customer segments are clearly defined.
-- [ ] Claims are supported by evidence.
-- [ ] Financial assumptions are visible.
-- [ ] Risks have mitigation plans.
-- [ ] Every initiative has an owner.
-- [ ] Metrics measure actual outcomes.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Crafting specific positioning and moat counter-moves against rivals -> load `competitive-strategy`
+- If Translating chosen strategy into 90-day budgets and milestones -> load `business-planning`
 
-## Common Mistakes
-- Confusing vision with strategy.
-- Pursuing too many markets simultaneously.
-- Copying competitors without differentiation.
-- Making unsupported market-size claims.
-- Setting goals without budgets.
-- Ignoring execution capacity.
-
-## Ethical Requirements
-Never recommend illegal collusion, deceptive marketing, misuse of confidential competitor information, or exploitative business practices.
+## Verification Checklist
+- [ ] Includes clear diagnosis, Where to Play, How to Win, and explicit Non-Goals.
+- [ ] Passes Opposite-Choice Test (real trade-offs, not vague slogans).
+- [ ] Supported by evidence with realistic capability/resource checks.
+- [ ] Downside stress-test, outcome KPIs, and invalidation triggers defined.

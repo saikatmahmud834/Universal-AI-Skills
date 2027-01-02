@@ -1,93 +1,57 @@
 ---
-name: weekly-review-reflection
-description: "Run a structured 30-to-45-minute weekly review to clear open loops, audit progress against priorities, diagnose bottlenecks, prune backlogs, and lock next week's plan."
+name: "weekly-review-reflection"
+description: "Run a fast, repeatable 30-45 minute weekly reset—clearing inboxes, reviewing shipped wins vs slips without self-blame, auditing Waiting-For items, and locking next week's top 3 priorities."
+license: "MIT"
 ---
 
-# Weekly Review and Reflection
+# 30-Minute Weekly Review & Course-Correction
 
 ## When to Use
-When closing the week by clearing open loops, measuring real progress, and setting next week's top 3. **When not to use:** Mid-day urgent task triage (`prioritization-planning`).
+- At the end of every work/study week (or after a chaotic sprint) to regain total clarity, catch slipping commitments, and tune next week's plan.
 
-Use this skill when closing out a week or work sprint, feeling scattered or behind across many projects, clearing accumulated messages/notes/tasks, or preparing a calm, focused plan for the upcoming week.
+## When Not to Use
+- Deep incident software postmortems (use incident-response) or quarterly strategy redesigns (use goal-setting-execution).
 
-## Core Principles
+## Purpose
+Keep your entire task, calendar, and goal system 100% trustworthy through a lightweight weekly loop that converts messy weeks into crisp adjustments.
 
-- **Close before opening:** Clear loose ends and review reality before piling on next week's ambitions.
-- **Short and repeatable wins:** A consistent 30-minute review beats a neglected 3-hour ritual.
-- **Diagnose patterns, not blame:** Treat slipped tasks as data about scope, bottlenecks, interruptions, or priorities.
-- **Finish with clarity:** Leave the review knowing your top 3 outcomes and very first Monday/next-day task.
+## Decision Rules
+- **If** A weekly review feels heavy and keeps getting skipped -> **Then** Shrink strictly to a 20-30 minute 4-Step Reset (Clear Inboxes -> Look Back 5m -> Look Ahead 10m -> Lock Top 3)—consistency beats elaborate 2-hour journaling.
+- **If** Evaluating missed goals or bad days during reflection -> **Then** Diagnose SYSTEMS and FRICTION objectively ('Why did Block 2 keep slipping? Unbatched pings!')—ZERO guilt or emotional self-punishment.
+- **If** Looking ahead at next week's calendar -> **Then** Check deadlines, meetings, travel, and energy FIRST, then pre-block deep time for ONLY <=3 Big Wins + prune/follow up on every Waiting-For item.
+- **If** Closing the review -> **Then** Extract exactly ONE concrete small experiment to improve next week (not 8 simultaneous life overhauls).
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Sweep & Clear (10m): Empty notes/downloads/chat inboxes into task system or archive; audit Waiting-For list.
+2. 2. Look Back (5m): Record 3 concrete Wins + 1-2 Friction Points / Bottlenecks objectively.
+3. 3. Goal & Calendar Check (10m): Grade weekly lead indicators (Green/Yellow/Red) and scan next 14 days of calendar.
+4. 4. Lock Next Week (5m): Commit to Top <=3 Weekly Outcomes + 1 System Experiment + Monday's First Deep Block.
 
-### Phase 1: Get Clear (10–15 min)
-Empty every capture bucket into your single trusted system:
-- Desk/physical notes and screenshots
-- Task inbox, chat saved items, email action items
-- Quick PKM notes inbox (`00-Inbox/`)
-- Recent calendar events (check if follow-ups or notes were missed)
+## Output Contract
+- **weekly_review_card:**
+  - 3 Shipped Wins
+  - Top 1-2 Friction/System Lessons (No Self-Blame)
+  - Inbox & Waiting-For Sweep Status
+  - Next Week's Top <=3 Outcomes + 1 Small Improvement Experiment
 
-Turn actionable items into clear next actions; park, archive, or delete the rest.
+## Failure Recovery
+- **Failure:** Missed 3 weekly reviews in a row and backlog feels overwhelming -> **Recovery:** Run a 15-minute 'Fresh-Start Reset': archive stale clutter, write down ONLY active deadlines for the next 7 days, pick Top 3, and restart clean.
 
-### Phase 2: Get Current (10–15 min)
-Scan reality honestly:
-- **Past week calendar & commits:** Did real work match planned priorities? Any dangling promises?
-- **Active projects list:** Ensure every active project has **at least one clear next action**; archive finished ones.
-- **`Waiting For` list:** Send polite nudges on overdue items.
-- **Upcoming 1–2 weeks calendar:** Spot deadlines, travel, prep work, or crunch days early.
-- **Backlog hygiene:** Defer, shrink, or drop stale tasks that no longer earn space.
+## Anti-Patterns
+- Skipping reviews whenever a week went poorly (when you need a reset most).
+- Writing 3 pages of vague venting with zero concrete adjustment for Monday.
+- Carrying over 15 untouched tasks week after week without pruning or shrinking them.
 
-### Phase 3: Reflect & Extract Lessons (5–10 min)
-Answer 4 crisp prompts:
-1. **What actually moved forward?** (Acknowledge tangible progress.)
-2. **What slipped or dragged—and why?** (Bad estimate, unclear next step, interruption, missing info, energy?)
-3. **What created the most unnecessary friction or noise?** (Process, tool, meeting, habit?)
-4. **What single tweak should I test next week?** (Keep it to one small, concrete change.)
+## Worked Example
+- **scenario:** Friday 25-min Weekly Reset.
+- **card:** Wins: Upgraded 60 skills to JSON v2; zero CI breaks; walked 4/5 days. Friction: Phone copy-paste slowed large scripts -> Experiment: keep all Termux blocks strictly <=2 skills each. Next Week Top 3: (1) Finish 195/195 skills, (2) Pass quality.yml & merge main, (3) Test Pillar 01 Image Engine on 3 real prompts.
 
-### Phase 4: Get Focused (5–10 min)
-Lock the upcoming week:
-- Pick **3–5 concrete weekly outcomes** (realistic against actual calendar capacity + buffer).
-- List what is **explicitly deferred** (`Not This Week`).
-- Block protected focus sessions for your top priorities.
-- Write the **exact first task** for your next work session so you start with zero friction.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Clearing captured inbox notes into PARA vault -> load `personal-knowledge-management`
+- If Adjusting quarterly goals if off-track for 3+ weeks -> load `goal-setting-execution`
 
-## Fast 10-Minute Emergency Version
-When short on time, run only:
-1. Empty top inbox + check calendar for next 7 days.
-2. Check every active project has 1 concrete next action.
-3. Choose Top 3 outcomes for next week + first task for tomorrow.
-
-## Common Pitfalls
-
-- Skipping the review on busy weeks (precisely when it saves the most time).
-- Turning reflection into vague self-criticism instead of identifying concrete bottlenecks.
-- Reviewing old lists without pruning dead items or choosing next week's top 3.
-- Starting Monday morning by opening chat/email instead of reviewing your locked plan.
-
-## Output Template
-
-```markdown
-## Weekly Review — [Date Range]
-
-### Cleared & Current
-- Inboxes processed: [Done / Notes]
-- Stale items dropped/parked: [Count / Summary]
-- Overdue follow-ups nudged: [Items]
-
-### Reflection
-- **Wins / Completed:** [2–3 concrete outcomes]
-- **Slipped & Root Cause:** [Item — Cause]
-- **One Adjustment for Next Week:** [Specific small change]
-
-### Next Week Plan
-- **Top 3–5 Outcomes:** [Numbered list]
-- **Explicitly Deferred:** [Items]
-- **First Session Action:** [Concrete next step]
-```
-
-## Completion Checklist
-
-- [ ] Active capture inboxes and `Waiting For` items were processed.
-- [ ] Every active project has a concrete next action (or is archived).
-- [ ] Upcoming 1–2 weeks of deadlines and capacity were checked.
-- [ ] Reflection identifies tangible wins, root causes, and 1 small tweak.
-- [ ] Next week's top outcomes and very first action are locked in.
+## Verification Checklist
+- [ ] Inboxes, calendar (+14 days), and Waiting-For items swept cleanly.
+- [ ] Includes honest wins plus objective system-friction diagnosis.
+- [ ] Next week locked to <=3 clear outcomes and exactly 1 improvement experiment.
+- [ ] Fits comfortably inside a repeatable 20-45 minute cadence.

@@ -1,6 +1,6 @@
 # Bundle License Audit Report
 
-- **Included (verified safe):** 162
+- **Included (verified safe):** 195
 - **Skipped (needs license review):** 0
 
 ## How to Include Skipped Skills Safely
@@ -174,4 +174,37 @@
 - `14-templates/research-template/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `14-templates/review-checklist-template/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
 - `14-templates/technical-spec-template/SKILL.md` — `MIT` (https://github.com/saikatmahmud834/Universal-AI-Skills)
+- `15-ai-image-video/ai-image-and-video-model-adapter/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/ai-image-prompt-engineering/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/ai-media-copyright-license-and-disclosure/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/ai-video-director-orchestrator/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/ai-video-editing-and-pacing/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/ai-voiceover-dialogue-and-lipsync/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/av-script-narration-and-fact-citation-bridge/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/character-sheet-and-visual-identity-lock/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/cinematic-camera-movement-and-blocking/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/cinematic-color-grading-and-shot-matching/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/cinematic-lighting-color-and-atmosphere/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/cinematic-sound-design-and-foley/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/cinematic-storyboarding-and-shot-list/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/cinematic-video-prompt-compiler/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/hook-retention-and-emotional-pacing/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/image-composition-framing-and-style-direction/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/image-editing-inpainting-upscaling-and-restoration/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/image-quality-audit-and-regeneration-recovery/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/image-to-video-and-keyframe-animation/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/motion-action-and-physics-control/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/motion-graphics-vfx-and-upscaling/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/multi-format-mastering-and-reframing/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/music-scoring-and-audio-mixing/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/photorealism-optics-and-studio-lighting/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/subtitles-captions-and-localization/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/text-to-video-and-multi-shot-continuity/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/video-assembly-and-ffmpeg-rendering/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/video-concept-and-format-packaging/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/video-generation-failure-recovery/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/video-project-and-shot-budgeting/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/video-qa-defect-detection-and-delivery-gate/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/video-thumbnail-title-and-metadata/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
+- `15-ai-image-video/visual-bible-and-continuity-lock/SKILL.md` — `MIT` (Universal-AI-Skills (Original))
 

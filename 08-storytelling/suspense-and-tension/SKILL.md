@@ -1,50 +1,58 @@
 ---
-name: suspense-and-tension
-description: Build page-turning suspense and dramatic tension using open questions, visible stakes, ticking clocks, shrinking options, dramatic irony, and release pacing. Use when scenes feel flat, predictable, or breathless without payoff.
+name: "suspense-and-tension"
+description: "Sustain gripping page-turning or edge-of-seat tension using dramatic irony (Hitchcock's bomb), ticking clocks, narrowing options, delayed answers, and controlled micro-releases."
+license: "MIT"
 ---
 
-# Suspense & Tension
+# Suspense, Dread & Tension Engineering
 
 ## When to Use
-- Tightening thrillers, mysteries, drama, horror, or high-stakes negotiation scenes.
-- Fixing sagging chapters where danger is mentioned verbally but feels harmless to the reader.
+- Building thrillers, mysteries, horror, high-stakes dramas, or suspenseful documentary/YouTube hooks.
+- Fixing flat predictable scenes or cheap shock-only jump scares that fail to sustain dread.
 
-**When Not to Use:** Writing soft grief/tenderness arcs without active danger (pair with `emotional-storytelling`) or designing macro act outlines (use `plot-development`).
+## When Not to Use
+- Cozy low-stakes slice-of-life or straight reference documentation.
 
-## 1. Plant a Specific Question + Real Cost
-Tension dies when readers don't know what hangs in the balance:
-- **Dramatic Question:** narrow and immediate (*Will she reach the gate before the lock resets?*).
-- **Visible Cost:** show what happens if the character fails—loss of life, trust, freedom, or identity.
-- **Urgency / Constraint:** ticking clock, limited ammo/air, approaching witness, shrinking exit.
+## Purpose
+Keep audiences leaning forward relentlessly by controlling information asymmetry, escalating time pressure, and making every escape hatch close one by one.
 
-## 2. Choose Your Information Lever
-Pick deliberately between the two strongest engines:
-- **Mystery / Withholding:** reader and hero share limited clues, chasing a hidden answer.
-- **Dramatic Irony (Bomb Under the Table):** reader *sees* the danger the character doesn't—every calm line coils tighter.
+## Decision Rules
+- **If** Choosing Surprise vs Suspense (Hitchcock Bomb Rule) -> **Then** Surprise = sudden unexpected explosion (15 seconds of shock); Suspense = show the audience the ticking bomb under the table while the characters chat unknowingly (15 minutes of agony). Default to Suspense for sustained grip.
+- **If** A tense sequence starts going numb or exhausting -> **Then** Modulate tension like a sine wave—give a brief micro-relief or false safety beat, THEN drop a sharper complication immediately.
+- **If** Raising stakes inside a trapped scene -> **Then** Combine 3 levers: (1) Hard Ticking Clock (visible countdown), (2) Narrowing Exits (Plan A fails -> Plan B costs more -> Plan C risks everything), (3) Personal Moral Dilemma (saving X endangers Y).
+- **If** Building mystery/curiosity tension -> **Then** Answer one small question while opening a deeper, higher-stakes question right behind it—never withhold unfairly or cheat established clues.
 
-## 3. Escalate via Micro-Turns & Release
-- Give a partial win paired with a **new complication** (*Door opens—but the alarm chimes*).
-- Shorten sentences and sharpen verbs as pressure peaks; avoid long reflective detours mid-crisis.
-- Alternate tension with brief **exhale beats** so panic doesn't flatten into monotonous noise.
+## Workflow
+1. 1. Establish Vulnerability & Care: Make audience care what happens BEFORE introducing danger.
+2. 2. Plant Information Asymmetry or Countdown: Dramatic irony, looming threat, or hard deadline.
+3. 3. Close Exits Progressively: Let smart character plans fail realistically due to active opposition.
+4. 4. Control Rhythm: Slow down micro-beats right before irreversible moments (stretching time); snap fast at impact.
+5. 5. Pay Off Honestly: Deliver a shocking yet fair twist/resolution that honors every planted clue.
 
-## Example: Before vs. After (Flat Action vs. Tight Tension)
-- **Before (tells danger, no clock or friction):**
-  "Rina felt terrified because the guard was coming and she needed to hack the computer quickly before she got caught."
-- **After (clock + dramatic irony + micro-turn):**
-  "The download stalled at 78%. Outside in the corridor, heavy boots clicked toward the glass—passing Room 12, then Room 11. Rina killed her desk lamp, holding her breath as the cursor blinked over *Retry*. Eighty-two percent. A key scraped the lock."
+## Output Contract
+- **tension_blueprint:**
+  - Suspense Lever Used (Dramatic Irony | Ticking Clock | Narrowing Exits | Mystery)
+  - Escalation Curve (Tension -> Micro-Relief -> Higher Spike)
+  - Fair Clue / Payoff Check
 
-## Anti-Patterns & Common Mistakes
-- **Empty threat:** Declaring "this is life or death" with zero visible setback, cost, or close call.
-- **Cheap fake-outs:** Constant false alarms (cat jumping out of closet) that train readers to stop trusting danger.
-- **Zero breather:** Keeping maximum adrenaline for ten straight chapters until readers go numb.
-- **Convenient rescue:** Snapping tension effortlessly with an unforeshadowed ally or miracle error by the villain.
+## Failure Recovery
+- **Failure:** Tension collapses because protagonist behaves stupidly just to stay in danger ('idiot plot') -> **Recovery:** Make the character act smart AND let the antagonist/environment outmaneuver or trap them through genuine constraints.
+
+## Anti-Patterns
+- Idiot plots where danger only exists because smart characters refuse to communicate or make obviously dumb choices.
+- Relentless 10/10 screaming intensity with zero contrast or quiet dread.
+- Fake-out cliffhangers or unearned twists that contradict earlier clues.
+
+## Worked Example
+- **scenario:** Raising suspense in a 2-minute heist escape scene.
+- **beats:** Audience sees guard's keycard already deactivated (dramatic irony) while hero calmly approaches exit -> 45s countdown -> card flashes red -> hero pivots to service stair -> hears footsteps climbing up from below.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying suspense to high-tempo action thriller set-pieces -> load `action-thriller-writing`
+- If Engineering retention hooks and curiosity gaps for video -> load `hook-retention-and-emotional-pacing`
 
 ## Verification Checklist
-- [ ] The scene carries an unmistakable, immediate dramatic question with concrete stakes.
-- [ ] At least one active constraint (clock, dwindling resource, trap, or witness) squeezes choices.
-- [ ] Information flow intentionally uses either withholding or dramatic irony.
-- [ ] Obstacles escalate by narrowing options rather than repeating the same beat unchanged.
-- [ ] Sentence rhythm tightens during peaks and allows earned exhale beats afterward.
-
-## Core Rule
-Suspense is never loudness or explosions—it is making the reader dread the next second because they clearly see what could break.
+- [ ] Audience cares about stakes before threat hits.
+- [ ] Uses sustained suspense levers (dramatic irony, clock, narrowing exits) rather than cheap shock alone.
+- [ ] Characters act smart—zero idiot-plot contrivances.
+- [ ] Tension modulates with micro-reliefs and pays off fairly.

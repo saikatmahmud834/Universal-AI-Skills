@@ -1,0 +1,77 @@
+{
+  "id": "brand-identity",
+  "name": "Brand Identity & Cohesive Visual System",
+  "description": "Build a recognizable, accessible, multi-channel brand identity—positioning, voice traits, scalable logo specs, semantic color/type palettes, real-world channel tests, and trademark/license hygiene.",
+  "category": "11-design",
+  "license": "MIT",
+  "when_to_use": [
+    "Creating or refreshing a brand identity, logo direction, brand palette/typography, voice guide, or multi-platform brand guidelines."
+  ],
+  "when_not_to_use": [
+    "Interactive UI component states and CSS tokens alone (use design-systems) or single poster/thumbnail composition (use graphic-design)."
+  ],
+  "purpose": "Create a coherent, memorable strategic + visual brand system that stays unmistakably recognizable from a 16px favicon to a YouTube channel or mobile app.",
+  "decision_rules": [
+    {
+      "if": "Designing a logo or mark",
+      "then": "Test legibility at tiny favicon/avatar size (24px) AND pure 1-color monochrome FIRST—reject intricate gradients or fragile hairlines that turn into mud when scaled down."
+    },
+    {
+      "if": "Selecting a brand color palette",
+      "then": "Enforce strict role hierarchy (1 Primary, 1 optional Accent, calm Neutrals, semantic Status) AND verify >=4.5:1 WCAG contrast on real text/button pairs—never 5 competing neon accents."
+    },
+    {
+      "if": "Choosing brand typography",
+      "then": "Cap at 1-2 font families, verify licensing (SIL OFL/commercial clearance), fallback fonts, and full target-language glyphs (e.g., clean Bangla + Latin pairing if bilingual)."
+    },
+    {
+      "if": "Exploring brand names or marks",
+      "then": "Check cultural/linguistic meaning and obvious collisions, and explicitly note that formal legal clearance requires a qualified trademark search—never declare 'trademark safe' from a quick web query."
+    }
+  ],
+  "workflow": [
+    "1. Lock Positioning, Audience, Promise & 3-4 Voice Traits (with 'Is / Is Not' boundaries).",
+    "2. Define Visual Core: Logo variants (full/mark/mono/reversed + clearspace), Accessible Color Roles, Licensed Typography Hierarchy.",
+    "3. Stress-Test Across Real Surfaces (16px favicon, mobile app icon, YouTube banner/thumbnail, dark/light card, email).",
+    "4. Document Concise Brand Guidelines + Do/Don't Usage Examples + Asset/Font License Log."
+  ],
+  "output_contract": {
+    "brand_kit": [
+      "Positioning & Voice Traits (Is / Is Not)",
+      "Logo Specs & Scaling Rules",
+      "Accessible Color Palette (Hex + Roles + Contrast)",
+      "Licensed Typography & Real-Channel Application Specs"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Existing brand refresh risks alienating loyal users",
+      "action": "Preserve the most recognized anchor equity (signature hue or core silhouette) while cleaning up contrast, typography, and clutter gradually."
+    }
+  ],
+  "anti_patterns": [
+    "Designing a decorative logo before clarifying brand positioning and audience.",
+    "Five loud competing brand colors with failing text contrast.",
+    "Using pirated/unlicensed fonts or claiming trademark clearance from a basic Google search."
+  ],
+  "worked_example": {
+    "scenario": "Accessible color & voice core for a developer tools brand.",
+    "kit": "Voice: Direct, Calm, Evidence-First (Not sarcastic or hypey). Palette: Primary `#1D4ED8` (CTAs, white text >=6.7:1), Ink `#0F172A`, Surface `#F8FAFC`, Accent `#D97706` (alerts only). Font: Inter + JetBrains Mono (SIL OFL)."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Converting brand colors/type into UI design tokens",
+      "load_skill": "design-systems"
+    },
+    {
+      "condition": "Generating consistent brand visuals/thumbnails with AI",
+      "load_skill": "visual-style-and-art-direction"
+    }
+  ],
+  "verification_checklist": [
+    "Logo remains crisp at 24px and in 1-color monochrome.",
+    "Color roles have clear hierarchy and verified accessible contrast.",
+    "Fonts are licensed and support required scripts (Latin/Bangla).",
+    "Guidelines tested across real digital/social/mobile surfaces."
+  ]
+}

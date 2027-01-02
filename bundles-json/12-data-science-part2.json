@@ -1,0 +1,321 @@
+{
+  "bundle": "12-data-science-part2.json",
+  "category": "12-data-science",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "machine-learning-workflows",
+      "name": "End-to-End Disciplined Machine Learning Workflows",
+      "description": "Execute ML projects from problem framing and non-ML baselines through leakage-safe splitting, iterative modeling, error analysis, probability calibration, and reproducible deployment readiness.",
+      "category": "12-data-science",
+      "license": "MIT",
+      "when_to_use": [
+        "Planning or building supervised/unsupervised ML models (tabular, NLP, vision, ranking) from business goal to production handoff."
+      ],
+      "when_not_to_use": [
+        "Simple deterministic rules where ML is unnecessary overhead, or post-deploy drift monitoring alone (use model-evaluation-monitoring)."
+      ],
+      "purpose": "Ship reliable, simple, reproducible ML models that beat real heuristics on the metrics that matter instead of chasing fragile leaderboard complexity.",
+      "decision_rules": [
+        {
+          "if": "Starting an ML project",
+          "then": "Ask FIRST: does a simple deterministic rule/SQL heuristic solve 90% of this? Always build and benchmark a trivial + heuristic baseline BEFORE training complex models."
+        },
+        {
+          "if": "Choosing train/validation/test split",
+          "then": "Match real deployment structure: Time-ordered split for temporal data, GroupKFold for repeated users/entities (zero user overlap across train/test!), Stratified split for imbalanced classes; lock test set untouched until final evaluation."
+        },
+        {
+          "if": "Selecting model family on tabular data",
+          "then": "Start with simple interpretable baseline (Logistic/Ridge) -> strong Gradient Boosted Trees (LightGBM/XGBoost/CatBoost) before touching heavy deep neural nets."
+        },
+        {
+          "if": "Iterating after baseline",
+          "then": "Run ERROR ANALYSIS on the worst validation failures (false positives/negatives by slice) to guide data/feature fixes rather than blind random hyperparameter sweeps."
+        }
+      ],
+      "workflow": [
+        "1. Frame Problem: Decision action, target label, cost of FP vs FN, latency/compute budget, non-ML baseline.",
+        "2. Lock Leakage-Safe Split (Time/Group/Stratified) & Primary + Slice Metrics.",
+        "3. Ship Simple Working Baseline End-to-End (pinned seeds, versioned data/code).",
+        "4. Iterate via Error Analysis (data quality -> features -> model -> threshold/calibration).",
+        "5. Final Holdout Verification + Model Card (limitations, fairness slices, serving spec, monitoring triggers)."
+      ],
+      "output_contract": {
+        "ml_model_card": [
+          "Problem Framing, FP/FN Cost & Non-ML Baseline",
+          "Split Strategy & Leakage Audit",
+          "Experiment Ledger (Baseline -> Iterations on Same Split)",
+          "Holdout Metrics, Subgroup Slices, Calibration & Deployment Spec"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Complex tuned model barely beats simple heuristic (+0.3% AUC) at 10x latency/ops cost",
+          "action": "Ship the simpler interpretable model/heuristic honestly—complexity must pay for its maintenance burden."
+        }
+      ],
+      "anti_patterns": [
+        "Tuning hyperparameters repeatedly on the final test set (test leakage).",
+        "Randomly splitting time-series or multi-row-per-user data.",
+        "Evaluating imbalanced 1% fraud detection using raw Accuracy (99% dummy accuracy).",
+        "Shipping uncalibrated scores or undocumented non-reproducible notebooks."
+      ],
+      "worked_example": {
+        "scenario": "Churn prediction workflow on 120k SaaS users.",
+        "ledger": "Split: temporal cutoff + GroupBy user_id -> Baseline (rule: inactive 14d): PR-AUC 0.41 -> Logistic Regression: 0.56 -> LightGBM + leak-free rolling usage + Platt calibration: 0.72 -> Verified on untouched holdout month + top-decile precision checked."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Engineering leak-free domain features",
+          "load_skill": "feature-engineering"
+        },
+        {
+          "condition": "Setting production drift alerts and subgroup monitoring",
+          "load_skill": "model-evaluation-monitoring"
+        }
+      ],
+      "verification_checklist": [
+        "Simple baseline benchmarked before complex modeling.",
+        "Split matches real deployment (time/group/stratified) with untouched holdout test.",
+        "Error analysis and subgroup/imbalance metrics evaluated (not just raw accuracy).",
+        "Seeds, code, data snapshot, and preprocessing pipeline are reproducible."
+      ]
+    },
+    {
+      "id": "model-evaluation-monitoring",
+      "name": "ML Evaluation, Calibration & Production Monitoring",
+      "description": "Evaluate models beyond aggregate averages using cost-aligned metrics, probability calibration, worst-slice/fairness audits, and production drift/latency monitoring with clear rollback playbooks.",
+      "category": "12-data-science",
+      "license": "MIT",
+      "when_to_use": [
+        "Auditing a trained ML model before release, picking decision thresholds, or setting up production drift, quality, and rollback monitoring."
+      ],
+      "when_not_to_use": [
+        "Initial feature creation or baseline training (use machine-learning-workflows)."
+      ],
+      "purpose": "Prevent silent model decay, subgroup failures, and miscalibrated thresholds in production through rigorous slice audits and actionable drift/rollback gates.",
+      "decision_rules": [
+        {
+          "if": "Choosing evaluation metrics for imbalanced classification or regression",
+          "then": "Match real FP/FN business cost: Imbalanced classification -> PR-AUC, Precision@K, Recall at fixed FPR, Brier/ECE calibration (NEVER Accuracy alone); Regression -> MAE/RMSE/MAPE + tail p95 error."
+        },
+        {
+          "if": "Global test score looks strong (e.g., 0.88 AUC)",
+          "then": "Run SLICE & SUBGROUP EVALUATION (by region, device, cohort, rare class, demographic fairness where applicable)—never ship a model whose average hides catastrophic failure on a critical slice."
+        },
+        {
+          "if": "Using predicted probabilities for risk pricing, ranking, or thresholds",
+          "then": "Audit reliability/calibration curve (ECE/Brier) and optimize decision threshold explicitly on validation cost curve—NEVER assume default `0.5` is optimal."
+        },
+        {
+          "if": "Deploying a model into live production",
+          "then": "Monitor 4 pillars: (1) Pipeline health (null spikes, schema breaks, latency p95), (2) Input Feature Drift (PSI/KS), (3) Prediction Distribution Drift, (4) Delayed Ground-Truth Outcome Quality—paired with an instant fallback/rollback switch."
+        }
+      ],
+      "workflow": [
+        "1. Lock Cost-Aligned Offline Metrics + Threshold Operating Point + Calibration Audit.",
+        "2. Run Slice, Edge-Case & Adversarial/OOD Stress Tests.",
+        "3. Deploy Safely (Shadow / Canary rollout comparing live vs baseline).",
+        "4. Wire Automated Alerts (Schema/Null breaks -> Drift -> Ground-Truth decay) with hysteresis to avoid alert fatigue.",
+        "5. Document Retrain & Instant Rollback Runbook."
+      ],
+      "output_contract": {
+        "eval_monitoring_spec": [
+          "Cost-Aligned Metrics & Chosen Threshold",
+          "Subgroup/Slice Audit Table (highlighting worst slice)",
+          "Calibration & Stress-Test Results",
+          "Production Monitoring Thresholds + Fallback/Rollback Playbook"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Production feature drift spikes suddenly after an upstream app change",
+          "action": "Check upstream schema/logging bug FIRST (80% of 'drift' is broken ETL/nulls), switch safely to fallback model/heuristic if quality degrades, then fix pipeline before retraining."
+        }
+      ],
+      "anti_patterns": [
+        "Reporting only global Accuracy on skewed classes.",
+        "Leaving classification threshold at default 0.5 regardless of asymmetric FP/FN costs.",
+        "Deploying models with zero null/schema monitoring or no rollback fallback."
+      ],
+      "worked_example": {
+        "scenario": "Pre-release audit of a loan-default risk model.",
+        "audit": "Global ROC-AUC 0.84 hid poor recall (0.31) on thin-file rural applicants + overconfident probabilities (ECE 0.09). Fix: isotonic calibration + slice-specific review threshold + shadow deploy + PSI>0.2 alert with rule-based fallback."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Investigating root cause of production pipeline drift",
+          "load_skill": "root-cause-analysis"
+        },
+        {
+          "condition": "Validating online lift of new model vs champion via A/B test",
+          "load_skill": "experimentation-ab-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Metrics and threshold align with real FP/FN costs (not raw accuracy/default 0.5).",
+        "Worst-slice and subgroup performance audited alongside global averages.",
+        "Probability calibration and OOD/null edge cases checked.",
+        "Production health, drift, ground-truth alerts, and rollback playbook defined."
+      ]
+    },
+    {
+      "id": "sql-data-workflows",
+      "name": "Correct, Fast & Maintainable SQL Data Workflows",
+      "description": "Write crystal-clear, dialect-aware, bug-free SQL queries and transformations using modular CTEs, strict join-grain checks, window functions, safe NULL/date handling, and indexed execution plans.",
+      "category": "12-data-science",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing analytical SQL, ETL/dbt transforms, cohort/funnel queries, reporting tables, or debugging slow/inflated SQL aggregations."
+      ],
+      "when_not_to_use": [
+        "Android Room Kotlin DAO/Migration APIs specifically (use 03-android/room-database)."
+      ],
+      "purpose": "Eliminate silent join fan-out (double-counted revenue!), NULL traps, and slow full-table scans by enforcing grain-first modular SQL and EXPLAIN verification.",
+      "decision_rules": [
+        {
+          "if": "Joining two or more tables before aggregating (`SUM`/`COUNT`)",
+          "then": "Verify the EXACT GRAIN (1:1, N:1, N:M) first and assert `COUNT(*) before join == expected count after join`—aggregate many-side tables inside a CTE BEFORE joining to prevent silent fan-out double-counting!"
+        },
+        {
+          "if": "Writing multi-step analytics or transformations",
+          "then": "Use readable named CTEs (`WITH raw_orders AS (...), order_totals AS (...)`), explicit column lists (NEVER `SELECT *` in production pipelines), and standard `CASE`/window functions (`ROW_NUMBER()`, `LAG()`, `SUM() OVER`)."
+        },
+        {
+          "if": "Filtering nullable columns or comparing `NOT IN (SELECT ...)`",
+          "then": "Remember SQL 3-valued NULL logic: NEVER use `NOT IN` on a nullable subquery (returns 0 rows if any NULL exists!)—use `NOT EXISTS` or `LEFT JOIN ... WHERE right.id IS NULL`."
+        },
+        {
+          "if": "A query runs slow on large tables",
+          "then": "Inspect `EXPLAIN (ANALYZE)` first, keep predicates sargable (`created_at >= '2026-01-01'` instead of `YEAR(created_at) = 2026`), filter early before joins, and partition/index hot filter keys."
+        }
+      ],
+      "workflow": [
+        "1. Lock Exact SQL Dialect (Postgres/BigQuery/Snowflake/SQLite/DuckDB) & Output Grain.",
+        "2. Inspect Table Primary Keys, Join Cardinality & Timezone Conventions.",
+        "3. Build Modular CTEs (Filter Early -> Pre-Aggregate Many-Sides -> Join -> Window/Final Projection).",
+        "4. Run Sanity Checks (row-count conservation, NULL/zero-division `NULLIF`, duplicate PK check, total reconciliation).",
+        "5. Check `EXPLAIN` Plan & Document Assumptions."
+      ],
+      "output_contract": {
+        "sql_deliverable": [
+          "Pinned SQL Dialect & Output Grain",
+          "Clean Modular CTE Query (explicit columns, zero fan-out)",
+          "Reconciliation / Data-Quality Check Queries"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Revenue SUM doubles after adding a LEFT JOIN to shipments or coupons",
+          "action": "Inspect 1:N multiplicity on the joined table (`GROUP BY order_id HAVING COUNT(*) > 1`), pre-aggregate the child table to 1 row per `order_id` inside a CTE, then re-join and confirm totals match."
+        }
+      ],
+      "anti_patterns": [
+        "Joining two 1:N tables directly and summing revenue (silent catastrophic inflation).",
+        "Using `NOT IN (subquery)` when the subquery can contain NULLs.",
+        "Wrapping indexed timestamp columns in functions (`DATE(created_at) = ...`) destroying index usage.",
+        "Using `SELECT *` or unguarded division (`/ total` without `NULLIF(total, 0)`)."
+      ],
+      "worked_example": {
+        "scenario": "Preventing fan-out & division-by-zero in monthly cohort revenue (Postgres).",
+        "sql": "WITH item_rev AS (SELECT order_id, SUM(amount) AS rev FROM order_items GROUP BY 1), paid_orders AS (SELECT o.user_id, DATE_TRUNC('month', o.created_at) AS mo, r.rev FROM orders o JOIN item_rev r USING (order_id) WHERE o.status = 'paid') SELECT mo, COUNT(DISTINCT user_id) AS buyers, SUM(rev) / NULLIF(COUNT(DISTINCT user_id), 0) AS arpu FROM paid_orders GROUP BY 1 ORDER BY 1;"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Analyzing cleaned SQL outputs for trends and anomalies",
+          "load_skill": "data-analysis-fundamentals"
+        },
+        {
+          "condition": "Optimizing slow DB indexes and server query latency",
+          "load_skill": "performance-optimization"
+        }
+      ],
+      "verification_checklist": [
+        "Exact SQL dialect and output row grain stated explicitly.",
+        "Join cardinality verified with zero silent fan-out double-counting.",
+        "NULL traps (`NOT EXISTS`, `COALESCE`) and zero-division (`NULLIF`) guarded.",
+        "Predicates stay sargable; `EXPLAIN` and total reconciliation checked."
+      ]
+    },
+    {
+      "id": "statistics-inference",
+      "name": "Applied Statistics & Rigorous Inference",
+      "description": "Select valid statistical tests, quantify effect sizes and confidence intervals honestly, verify parametric assumptions, adjust for multiple comparisons, and prevent p-value misinterpretation.",
+      "category": "12-data-science",
+      "license": "MIT",
+      "when_to_use": [
+        "Choosing hypothesis tests, computing confidence intervals, checking power/sample size, interpreting p-values, or auditing statistical claims in research/business."
+      ],
+      "when_not_to_use": [
+        "Running full online product A/B rollout operations (use experimentation-ab-testing) or forecasting sequential time series (use time-series-forecasting)."
+      ],
+      "purpose": "Ensure every statistical conclusion states real effect size, uncertainty bounds, assumption validity, and exact scope of inference—never 'p < 0.05 = proven truth'.",
+      "decision_rules": [
+        {
+          "if": "Reporting ANY statistical test result",
+          "then": "ALWAYS report 4 numbers together: (1) Point Estimate / Effect Size (in real units), (2) Confidence/Credible Interval (e.g., 95% CI), (3) Sample Size `n`, and (4) p-value—NEVER report a bare p-value alone."
+        },
+        {
+          "if": "Choosing a test between groups",
+          "then": "Check distribution, independence, and variance FIRST: skewed continuous / outliers -> Mann-Whitney U, bootstrap CI, or Welch's t-test (prefer Welch's over equal-variance Student's t); binary proportions -> Fisher exact (small n) or two-proportion z/chi-square; clustered/repeated measures -> paired or mixed/clustered SE."
+        },
+        {
+          "if": "Running multiple subgroup tests or testing 10+ metrics simultaneously",
+          "then": "Apply explicit multiple-testing adjustment (Bonferroni / Holm / Benjamini-Hochberg FDR) OR label unadjusted findings strictly [Exploratory — Needs Confirmation]."
+        },
+        {
+          "if": "Observed `p = 0.24` on a small sample (`n = 30`)",
+          "then": "NEVER conclude 'there is no effect!'—inspect the 95% CI width and power; absence of evidence is NOT evidence of absence."
+        }
+      ],
+      "workflow": [
+        "1. Lock Exact Question, Estimand (mean diff, median diff, odds ratio) & Independence Unit.",
+        "2. Inspect Data & Check Assumptions (skew, clustering, missingness, sample size).",
+        "3. Pick Valid Parametric / Non-Parametric / Bootstrap Method + Multiple-Testing Correction.",
+        "4. Compute Effect Size, 95% CI & Practical Significance.",
+        "5. Translate Plainly for Decision-Makers (what is proven vs uncertain vs non-causal)."
+      ],
+      "output_contract": {
+        "stats_report": [
+          "Estimand, Independence Unit & Assumptions Checked",
+          "Method Chosen & Why (incl. Multiple-Testing Correction)",
+          "Effect Size + 95% CI + n + p-value",
+          "Plain-English Practical Verdict & Scope Limits"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Heavy skew or non-standard metric (e.g., ratio of sums / p95 latency) violates textbook formulas",
+          "action": "Use cluster-aware non-parametric Bootstrap confidence intervals (at the true independent user/entity level) instead of invalid normal-theory shortcuts."
+        }
+      ],
+      "anti_patterns": [
+        "Interpreting p < 0.05 as '95% chance the hypothesis is true' or 'large practical impact'.",
+        "Treating repeated events from the same user as independent rows (inflates false positives massively).",
+        "Concluding 'zero effect' from an underpowered tiny sample."
+      ],
+      "worked_example": {
+        "scenario": "Comparing skewed order values across 2 campaigns (n=400 vs 410).",
+        "analysis": "Heavy right skew detected -> Used Welch's t-test + 10,000-resample user-level Bootstrap CI -> Mean diff +$2.40 (95% CI [-$0.35, +$5.15], p=0.09); Median diff +$1.10 -> Verdict: inconclusive; wide CI includes meaningful upside and tiny loss, needs larger sample or clearer test."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Designing randomized product A/B tests and SRM checks",
+          "load_skill": "experimentation-ab-testing"
+        },
+        {
+          "condition": "Auditing study designs in peer-reviewed papers",
+          "load_skill": "scientific-literature-review"
+        }
+      ],
+      "verification_checklist": [
+        "Effect size, 95% CI, sample size n, and test method reported together.",
+        "Independence unit, skew, and test assumptions checked before applying formulas.",
+        "Multiple comparisons corrected or flagged [Exploratory].",
+        "Statistical vs practical significance and observational causality limits stated honestly."
+      ]
+    }
+  ]
+}

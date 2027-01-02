@@ -1,0 +1,72 @@
+{
+  "id": "documentation-template",
+  "name": "Reusable Diataxis Documentation Template Pack",
+  "description": "Ready-to-fill Markdown templates for Quickstarts/How-To Guides, Reference Pages, Runbooks, and READMEs ensuring verified prerequisites, exact commands, expected outputs, and troubleshooting.",
+  "category": "14-templates",
+  "license": "MIT",
+  "when_to_use": [
+    "Spinning up consistent READMEs, setup quickstarts, operational runbooks, or feature guides across repositories."
+  ],
+  "when_not_to_use": [
+    "Formal normative API/RFC specs (use technical-spec-template) or long analytical reports (use report-template)."
+  ],
+  "purpose": "Standardize documentation structure so users and operators get verified prerequisites, exact copy-paste steps, expected output checkpoints, and fast troubleshooting every time.",
+  "decision_rules": [
+    {
+      "if": "Selecting a doc skeleton from this pack",
+      "then": "Pick strictly ONE matching template: (A) Quickstart / How-To Guide, (B) Operational Runbook, or (C) Project README—trim unused sections instead of leaving empty stubs."
+    },
+    {
+      "if": "Filling commands, paths, or UI labels",
+      "then": "Verify against real live configs/files or explicitly tag `[VERIFY LOCALLY]`—zero invented flags."
+    }
+  ],
+  "workflow": [
+    "1. Select matching template (Quickstart | Runbook | README).",
+    "2. Fill Goal, Prerequisites, Verified Steps & Expected Output Checkpoints.",
+    "3. Add Top 2-3 Real Troubleshooting Fixes + Support/Ownership Links.",
+    "4. Delete all unused placeholder lines and verify Markdown/links."
+  ],
+  "output_contract": {
+    "quickstart_template": [
+      "# <Task / Guide Title>",
+      "**Goal:** <1 sentence outcome> | **Last Verified:** YYYY-MM-DD",
+      "## Prerequisites: <exact OS/tool versions & permissions>",
+      "## Steps: 1. <Action + exact cmd> -> Expected Output: `<snippet>`",
+      "## Verification: <how to confirm complete success>",
+      "## Troubleshooting: - **Error:** `<msg>` -> **Fix:** `<exact action>`",
+      "## Related Links: <next guide / reference>"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Doc grows beyond 1,000 words mixing concepts and setup steps",
+      "action": "Keep the Quickstart focused on steps only and link conceptual background to a separate Explanation page."
+    }
+  ],
+  "anti_patterns": [
+    "Leaving empty 'Coming soon' template headings in published docs.",
+    "Omitting prerequisites or expected outputs.",
+    "Including unverified guessed CLI flags or hardcoded private URLs/secrets."
+  ],
+  "worked_example": {
+    "scenario": "Filled Termux Skill Sync Quickstart.",
+    "filled": "Goal: Sync all skill.json -> SKILL.md + <=23KB JSON bundles. Prereqs: Termux + `pkg install python git`. Step 1: `python3 scripts/sync_json_skills.py` -> Expected: `SYNC PASSED`. Troubleshooting: `ValueError: exceeds 23000 bytes` -> trim oversized skill JSON."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Applying full Diataxis clarity and editing craft",
+      "load_skill": "documentation-writing"
+    },
+    {
+      "condition": "Writing strict API/schema specs",
+      "load_skill": "technical-spec-template"
+    }
+  ],
+  "verification_checklist": [
+    "Matched single clear doc mode (Quickstart / Runbook / README).",
+    "Exact prerequisites, verified commands, and expected outputs filled.",
+    "Top troubleshooting errors included; zero empty placeholder stubs.",
+    "Zero secrets or fabricated flags."
+  ]
+}

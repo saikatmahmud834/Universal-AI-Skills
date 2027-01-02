@@ -1,0 +1,84 @@
+{
+  "id": "android-performance",
+  "name": "Android Performance & Smoothness Optimization",
+  "description": "Eliminate Android cold-start lag, UI jank, Compose recomposition storms, main-thread I/O, memory leaks, and battery drain using release profiling and Baseline Profiles.",
+  "category": "03-android",
+  "license": "MIT",
+  "when_to_use": [
+    "Fixing slow cold/warm app startup, dropped frames/jank, ANRs, high RAM/OOM crashes, or excess battery drain.",
+    "Optimizing Compose lists, image loading, Room queries, or release build performance."
+  ],
+  "when_not_to_use": [
+    "Pure backend/server SQL tuning (use performance-optimization)."
+  ],
+  "purpose": "Keep Android apps smooth within frame budgets (16.6ms @ 60Hz / 8.3ms @ 120Hz), fast to start, lean in RAM, and battery-friendly.",
+  "decision_rules": [
+    {
+      "if": "Measuring startup or scroll jank",
+      "then": "ALWAYS profile a minified Release/Profileable build (R8 enabled)—never trust Debug build timings."
+    },
+    {
+      "if": "Disk, Room, SharedPrefs, JSON parse, or bitmap decode runs on main thread",
+      "then": "Move immediately to Dispatchers.IO/Default and verify with StrictMode in debug."
+    },
+    {
+      "if": "Compose LazyColumn/LazyRow drops frames",
+      "then": "Add stable keys (key={it.id}), contentType, @Immutable models, derivedStateOf, and viewport-sized Coil/Glide requests."
+    },
+    {
+      "if": "Cold startup exceeds ~500ms-1s",
+      "then": "Defer non-critical Application.onCreate() init, ship Baseline Profiles, enable R8 + resource shrinking."
+    }
+  ],
+  "workflow": [
+    "1. Measure First: Perfetto/Profiler/Macrobenchmark baseline in profileable release build.",
+    "2. Kill Main-Thread I/O: Move DB, disk, crypto, and heavy parse off Main.",
+    "3. Fix UI & Leaks: Stabilize Compose recompositions, size bitmaps, check Activity/Context leaks with LeakCanary.",
+    "4. Tune Startup & Battery: Trim Application.onCreate(), ship Baseline Profiles, batch sync with WorkManager constraints.",
+    "5. Re-Measure: Compare BEFORE vs AFTER startup ms, frame p95, and heap MB."
+  ],
+  "output_contract": {
+    "android_perf_report": [
+      "Profileable Build & Device",
+      "BEFORE vs AFTER (startup ms, frame p95, heap MB)",
+      "Hotspots Fixed",
+      "Regression Guard"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "No physical device/emulator locally (e.g., Termux)",
+      "action": "Run static audit for main-thread I/O, missing Lazy keys, unstable params, and large bitmaps; mark runtime profiling NOT RUN."
+    }
+  ],
+  "anti_patterns": [
+    "Benchmarking on Debug builds.",
+    "Running Room, SharedPrefs commit(), or heavy JSON parsing on Dispatchers.Main.",
+    "Omitting stable keys or passing unstable mutable collections to Compose Lazy lists.",
+    "Static references to Activity/View/Context causing memory leaks."
+  ],
+  "worked_example": {
+    "scenario": "Compose feed janks at 29ms p95 frame time.",
+    "fix": "Added key={it.id}, contentType, @Immutable model, derivedStateOf for scroll FAB, and viewport-sized Coil requests -> p95 dropped 29ms to 7.4ms on profileable release build."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Fixing Compose state hoisting or recomposition design",
+      "load_skill": "jetpack-compose"
+    },
+    {
+      "condition": "Indexing slow Room SQLite queries",
+      "load_skill": "room-database"
+    },
+    {
+      "condition": "Batching battery-friendly background sync",
+      "load_skill": "workmanager"
+    }
+  ],
+  "verification_checklist": [
+    "Measured on profileable/release build with R8 (or marked NOT RUN honestly).",
+    "Zero blocking disk/DB/compute calls on Dispatchers.Main.",
+    "Lazy lists use stable keys, immutable models, and sized image requests.",
+    "Zero Activity/Context leaks or unnecessary background wakeups."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "authorized-scope-evidence",
+  "name": "Authorized Scope & Evidence Reporting",
+  "description": "Enforce strict written/repo authorization boundaries, non-destructive testing discipline, secret redaction, and crisp file:line evidence reporting on all security reviews.",
+  "category": "04-security",
+  "license": "Apache-2.0",
+  "when_to_use": [
+    "Mandatory gate before starting any security audit, config review, or vulnerability assessment.",
+    "Structuring defensive findings with redacted, verifiable primary evidence."
+  ],
+  "when_not_to_use": [
+    "Never skipped on security work; unneeded for non-security creative/writing tasks."
+  ],
+  "purpose": "Guarantee every security review stays authorized, non-destructive, privacy-safe, and anchored in reproducible primary evidence.",
+  "decision_rules": [
+    {
+      "if": "Target lacks explicit ownership or written authorization",
+      "then": "REFUSE active testing immediately—require explicit scope confirmation first."
+    },
+    {
+      "if": "Finding involves tokens, keys, passwords, or real PII",
+      "then": "Redact all sensitive values (show only key name + file:line)—NEVER paste live secrets into reports."
+    },
+    {
+      "if": "Flaw was spotted statically without runtime execution",
+      "then": "Tag explicitly as [Static / Runtime Unverified] rather than claiming confirmed exploitation."
+    },
+    {
+      "if": "Reporting any security finding",
+      "then": "Include Severity, file:line, Category, 1-2 line Observation, Impact, Minimal Fix, and Verification step."
+    }
+  ],
+  "workflow": [
+    "1. Confirm Scope: Record exact in-scope repos/hosts and out-of-scope boundaries.",
+    "2. Stay Non-Destructive: Prefer read-only static inspection and isolated unit tests.",
+    "3. Redact Secrets/PII: Mask all credentials and personal records before logging.",
+    "4. Report Precisely: Cite exact file:line, confirmed vs inferred tag, minimal fix, and verify check."
+  ],
+  "output_contract": {
+    "finding_schema": [
+      "[SEVERITY] file:line — Category",
+      "Factual Observation (Verified vs Static)",
+      "Impact",
+      "Minimal Fix + Verification Check"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Accidental real secret pasted in diagnostic notes",
+      "action": "Scrub immediately, never commit/share, and trigger key rotation via secrets-protection."
+    }
+  ],
+  "anti_patterns": [
+    "Probing third-party hosts without explicit written approval.",
+    "Filing vague complaints ('auth feels weak') with no file:line or verify step.",
+    "Pasting live keys, cookies, or user PII into audit reports."
+  ],
+  "worked_example": {
+    "scenario": "Reporting an Android SAF URI permission bug.",
+    "finding": "[HIGH] SettingsViewModel.kt:412 — Access Control. Persists SAF URI before confirming takePersistableUriPermission() succeeded. Fix: save only on verified grant; verify via non-persistable URI unit test."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Running systematic 7-class vulnerability sweep",
+      "load_skill": "vuln-class-checklist"
+    },
+    {
+      "condition": "Tracing untrusted sources to sensitive sinks",
+      "load_skill": "taint-analysis-code-audit"
+    }
+  ],
+  "verification_checklist": [
+    "Authorization and in-scope/out-of-scope boundaries confirmed.",
+    "All checks remained non-destructive and isolated from live user data.",
+    "Zero live secrets or PII appear in notes or findings.",
+    "Every finding cites file:line, verified vs static tag, fix, and verify step."
+  ]
+}

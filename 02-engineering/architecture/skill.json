@@ -1,0 +1,89 @@
+{
+  "id": "architecture",
+  "name": "Software Architecture & System Design",
+  "description": "Design modular, evolvable software boundaries with deep modules, narrow interfaces, explicit tradeoffs, failure modes, and reversibility-first decisions.",
+  "category": "02-engineering",
+  "license": "MIT",
+  "when_to_use": [
+    "Designing a new system, service, module boundary, data flow, or API contract.",
+    "Evaluating major structural changes, scaling bottlenecks, or build-vs-buy tradeoffs."
+  ],
+  "when_not_to_use": [
+    "Localized single-file bugfixes (use surgical-code-repair).",
+    "Behavior-preserving local cleanup inside one module (use refactoring)."
+  ],
+  "purpose": "Prevent accidental complexity and irreversible lock-in by designing deep cohesive modules with narrow contracts, measured tradeoffs, and explicit failure boundaries.",
+  "decision_rules": [
+    {
+      "if": "A design decision is hard to reverse (DB schema, public API, auth model, storage layout)",
+      "then": "Compare >=2 concrete options with tradeoffs and record the final choice as an ADR before coding."
+    },
+    {
+      "if": "Tempted to split into microservices, queues, or generic plugin frameworks early",
+      "then": "Default to a clean modular monolith with clear internal interfaces unless measured load or team boundaries require distribution."
+    },
+    {
+      "if": "Two modules constantly change together for the same feature",
+      "then": "Merge or redraw the boundary—that is a leaky thin-module split."
+    },
+    {
+      "if": "Integrating external APIs, storage, or untrusted inputs",
+      "then": "Define explicit timeouts, retry bounds, idempotency keys, and trust-boundary validation upfront."
+    }
+  ],
+  "workflow": [
+    "Clarify functional goals, scale/latency/cost constraints, security boundaries, and explicit non-goals.",
+    "Inspect existing codebase architecture and constraints before proposing new patterns.",
+    "Define cohesive module boundaries (deep implementation, narrow interface) and data ownership.",
+    "Map happy path plus failure modes (partial failures, timeouts, concurrency, rollback/migration).",
+    "Compare top 2-3 viable designs honestly, pick the simplest evolvable option, and document key tradeoffs."
+  ],
+  "output_contract": {
+    "design_brief_fields": [
+      "Context, Constraints & Non-Goals",
+      "Component / Module Boundaries & Data Ownership",
+      "Options Compared & Why Chosen (Reversibility + Tradeoffs)",
+      "Failure Modes, Security Boundaries & Rollback Strategy"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Architecture proves overly rigid during early implementation",
+      "action": "Stop and simplify the boundary immediately during the walking-skeleton slice before dependents pile onto the wrong abstraction."
+    }
+  ],
+  "anti_patterns": [
+    "Resume-driven overengineering (Kafka/microservices for low-traffic single-team apps).",
+    "Thin-module fragmentation where one logical task requires touching 12 pass-through files.",
+    "Designing happy-path diagrams while ignoring partial failures, migrations, and rollback.",
+    "Introducing unverified dependencies or frameworks that contradict existing repo conventions."
+  ],
+  "worked_example": {
+    "scenario": "Supporting both Web AI JSON bundles and CI-validated SKILL.md in Universal-AI-Skills.",
+    "decision": [
+      "Boundary: skill.json is the single source of truth; scripts/sync_json_skills.py owns deterministic rendering to SKILL.md and <=23KB bundles-json/*.json.",
+      "Tradeoff: Slight build step added in exchange for zero manual drift and 100% CI backward compatibility.",
+      "Failure Mode: Oversized skill (>23KB) fails fast with explicit error rather than silently truncating."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Recording an irreversible architecture choice permanently",
+      "load_skill": "documentation-and-adrs"
+    },
+    {
+      "condition": "Modeling entities, invariants, and state machines",
+      "load_skill": "domain-modeling"
+    },
+    {
+      "condition": "Converting approved architecture into vertical milestones",
+      "load_skill": "planning"
+    }
+  ],
+  "verification_checklist": [
+    "Problem constraints, scale targets, and non-goals are explicit.",
+    "Simpler alternatives were honestly evaluated before adding complexity.",
+    "Module boundaries own clear data with narrow interfaces.",
+    "Failure modes, security trust boundaries, and migration/rollback paths are covered."
+  ]
+}

@@ -1,89 +1,59 @@
 ---
-name: academic-research
-description: Plan and conduct rigorous academic research with clear questions, scholarly sources, defensible methodology, proper attribution, and reproducible reporting.
+name: "academic-research"
+description: "Conduct rigorous scholarly research using primary peer-reviewed literature, explicit study-design appraisal, zero fabricated citations/DOIs, and honest synthesis of consensus and gaps."
+license: "MIT"
 ---
 
-# Academic Research
+# Academic Research & Scholarly Investigation
 
 ## When to Use
-When searching, appraising, and synthesizing peer-reviewed literature, theses, or scholarly claims.
+- Investigating scholarly questions, theoretical frameworks, empirical studies, or academic evidence before writing papers or reviews.
+- Appraising study quality, sample size, confounders, and conflicting findings.
 
-## 1. Research Question
-- Formulate a focused question.
-- Explain its academic significance.
-- Define the scope and key concepts.
-- Establish research objectives.
+## When Not to Use
+- Drafting final academic prose (use academic-writing) or quick SDK/product lookups (use technical-research/web-research).
 
-## 2. Literature Discovery
-- Search relevant scholarly databases.
-- Identify foundational and recent studies.
-- Use citation networks to discover related work.
-- Distinguish peer-reviewed papers from preprints and informal material.
+## Purpose
+Ground scholarly inquiry in verified primary studies and methodological rigor while eliminating fabricated citations and overclaimed causation.
 
-## 3. Literature Evaluation
-Assess:
-- Research design.
-- Methodological rigor.
-- Sample and data quality.
-- Statistical or analytical validity.
-- Reproducibility.
-- Conflicts of interest.
-- Limitations.
+## Decision Rules
+- **If** Citing any paper, author, year, DOI, or statistic -> **Then** Verify directly from a retrieved primary source or user text—NEVER invent plausible authors, DOIs, or journal titles.
+- **If** Studies conflict -> **Then** Weigh evidence hierarchy (meta-analysis/RCT > cohort/observational > small pilot/preprint) and inspect sample size (n) and confounders.
+- **If** A study is a preprint or observational correlation -> **Then** Label it explicitly as non-peer-reviewed or correlational—NEVER claim causal proof.
+- **If** Scholarly databases are inaccessible -> **Then** Tag [Unverified / Needs Database Lookup] and output exact Google Scholar/PubMed/arXiv query strings.
 
-Do not equate publication prestige with proof.
+## Workflow
+1. 1. Frame Question: Scope, inclusion criteria, and time window.
+2. 2. Locate Primary Literature: Peer-reviewed journals, proceedings, systematic reviews, official datasets.
+3. 3. Appraise Methods: Study design, sample size (n), controls, bias, funding conflicts.
+4. 4. Synthesize Themes: Group consensus, contradictions, boundary conditions, and gaps.
+5. 5. Audit Citations: Confirm every author, year, and claim matches source context accurately.
 
-## 4. Research Gap
-- Compare existing findings.
-- Identify unresolved questions.
-- Distinguish genuine gaps from unfamiliarity with the literature.
-- Explain why the proposed work contributes something useful.
+## Output Contract
+- **research_matrix:**
+  - Research Question & Criteria
+  - Study Table (Design & n | Finding | Limitations | Peer-Reviewed?)
+  - Thematic Consensus & Gaps
+  - Verified Sources + Lookup Flags
 
-## 5. Methodology
-- Choose qualitative, quantitative, experimental, or mixed methods as appropriate.
-- Justify the method.
-- Define sampling and measurement procedures.
-- Document analysis techniques.
-- Address ethics and required approvals.
+## Failure Recovery
+- **Failure:** Literature is sparse or underpowered -> **Recovery:** Report evidence scarcity honestly instead of stretching weak findings; specify exact methodological gaps.
 
-## 6. Academic Integrity
-- Cite borrowed ideas and evidence.
-- Never fabricate data or references.
-- Never misrepresent another author's findings.
-- Clearly identify original contributions.
-- Avoid plagiarism and inappropriate paraphrasing.
-
-## 7. Analysis
-- Follow the stated methodology.
-- Report negative and inconclusive results.
-- Distinguish observations from interpretations.
-- Explain uncertainty and limitations.
-
-## 8. Writing
-Use a clear structure appropriate to the discipline:
-- Abstract.
-- Introduction.
-- Literature review.
-- Methodology.
-- Results.
-- Discussion.
-- Limitations.
-- Conclusion.
-- References.
-
-## 9. Final Validation
-Verify every reference, figure, quotation, calculation, and methodological claim.
-
-## Core Rule
-Academic credibility comes from transparent methods, accurate attribution, and honest interpretation.
-
-## Anti-Patterns & Common Mistakes
-- Citing preprints or blogs as settled peer-reviewed consensus.
-- Fabricating DOIs, authors, or p-values.
+## Anti-Patterns
+- Hallucinating DOIs, author lists, page numbers, or study statistics.
+- Treating a single small preprint (n=18) as settled consensus.
+- Dumping isolated abstract summaries with zero cross-study synthesis.
 
 ## Worked Example
-Evidence row: `Study/Year | Design & n | Key finding | Limit | DOI/URL status (verified or placeholder)`.
+- **scenario:** Evaluating spaced repetition on medical exam retention.
+- **synthesis:** Consensus: RCTs/meta-analyses show medium-to-large gains on factual recall; Caveat: smaller transfer on complex clinical synthesis; Exact 2025 effect size flagged [Needs PubMed Lookup] until PDF verified.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running a formal PRISMA systematic review -> load `scientific-literature-review`
+- If Drafting the scholarly paper from verified notes -> load `academic-writing`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Zero fabricated citations, authors, DOIs, or statistics.
+- [ ] Peer-reviewed vs preprint and causal vs correlational designs clearly distinguished.
+- [ ] Contradictions, bias risks, and sample limitations reported honestly.
+- [ ] Findings synthesized thematically rather than as isolated summaries.

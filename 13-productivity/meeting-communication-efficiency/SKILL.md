@@ -1,80 +1,58 @@
 ---
-name: meeting-communication-efficiency
-description: "Run leaner meetings and clearer async updates using written agendas, decision-first briefs, owner/deadline action capture, and meeting pruning."
+name: "meeting-communication-efficiency"
+description: "Cut wasted meeting hours cleanly via async-first triage, crisp pre-reads and timed agendas, focused facilitation, and action-owner-deadline recaps sent within 15 minutes."
+license: "MIT"
 ---
 
-# Meeting and Communication Efficiency
+# High-Signal Meetings & Async Communication
 
 ## When to Use
-When preparing agendas, running crisp meetings, or converting chats into async updates with owners/dates. **When not to use:** Long formal reports (`07-writing/report-writing`).
+- Deciding whether a meeting is actually needed, preparing tight agendas/pre-reads, running focused team discussions, or turning messy calls into clear action recaps.
 
-Use this skill when deciding whether a meeting is necessary, preparing a tight agenda, summarizing outcomes and action items, writing concise async status updates, or trimming bloated calendars.
+## When Not to Use
+- Long formal executive reports (use report-writing) or solo time blocking (use time-management-focus).
 
-## Core Principles
+## Purpose
+Make every synchronous minute count—moving routine status updates async and ensuring live meetings produce unmistakable decisions, named owners, and hard deadlines.
 
-- **Default to async for information transfer:** Status updates and one-way briefings belong in concise written notes, not live calls.
-- **Meet for alignment, debate, and decisions:** Synchronous time is best spent resolving nuance, ambiguity, tradeoffs, or trust.
-- **No agenda, no clear outcome:** Every meeting needs a stated goal and desired output before invites go out.
-- **Leave every communication unambiguous:** State what is decided, who owns what, and by when.
+## Decision Rules
+- **If** About to schedule a meeting -> **Then** Run the ASYNC-FIRST GATE: if the goal is one-way status sharing, simple FYI, or clear single-question approval -> CANCEL the meeting and send a crisp async update/Loom/doc instead. Meet ONLY for live debate, complex alignment, creative unblock, or sensitive 1:1s.
+- **If** A meeting IS genuinely required -> **Then** Enforce 'No Agenda / No Goal = No Meeting': share 1-line Objective, desired Decision, timed agenda (default 25 or 50 min, not 30/60), and short pre-read >=4-24h ahead; invite ONLY decision-makers and essential contributors.
+- **If** Discussion drifts into a tangent or 2-person deep dive during a group call -> **Then** Log it in a visible PARKING LOT with owner + time, and steer the room back to the agenda decision immediately.
+- **If** Ending any meeting -> **Then** Reserve the final 5 minutes to read back Decisions Locked + Action Items (`Who | Does What | By Exact Date`) and post the written recap in chat/email immediately.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Async Gate: Confirm live sync genuinely beats an async message/doc.
+2. 2. Prep Lean Agenda: Objective, Decision Needed, Essential Attendees, Timed Blocks, Pre-Read.
+3. 3. Facilitate Tightly: Start on time, silence 3-min pre-read if needed, park tangents, call out decisions explicitly.
+4. 4. Close with 5-Min Readback: Owner + Deliverable + Exact Deadline per action.
+5. 5. Send 10-Line Written Recap immediately (and prune stale recurring meetings quarterly).
 
-### 1. Choose Async vs Live Meeting
-Use **Async (doc / message / short video)** when:
-- Sharing status, metrics, announcements, or straightforward updates.
-- Collecting independent feedback before discussion.
-- Documentation/precision matters more than immediate back-and-forth.
+## Output Contract
+- **meeting_recap:**
+  - Meeting Goal & Date
+  - Decisions Locked (bullet list)
+  - Action Items Table (Owner | Specific Action | Exact Due Date)
+  - Parking Lot / Open Questions
 
-Use a **Live Meeting** when:
-- Decisions stall after 2+ async rounds.
-- Complex multi-party tradeoffs need rapid convergence.
-- Sensitive, urgent, or high-conflict topics benefit from real-time tone and alignment.
+## Failure Recovery
+- **Failure:** Key decision-maker arrives unprepared or absent -> **Recovery:** Take 3 silent minutes to read the 1-page brief live if they are present; if absent, capture factual options async and end early rather than burning 45 minutes speculating.
 
-### 2. Write a Tight Pre-Meeting Agenda
-Keep invitations concise:
-- **Purpose & desired outcome:** One sentence (e.g., *"Decide launch scope for v1.2"*).
-- **Pre-read (if needed):** Short doc/links shared in advance (limit to essential context).
-- **Time-boxed items:** Topic + owner + minutes.
-- **Right attendee list:** Mark required decision-makers vs optional FYI attendees.
-
-### 3. Run the Meeting Toward Outcomes
-- Spend the first 2 minutes confirming the goal and any pre-read assumptions.
-- Time-box tangents; move off-topic items to a **Parking Lot** for async follow-up or a separate focused chat.
-- Reserve the **final 5 minutes** strictly to read back decisions, owners, and due dates—never end on a fuzzy "great chat!"
-
-### 4. Write Concise Action-Item & Decision Summaries
-Immediately after (while fresh), post a brief note:
-- **Decisions made** (with brief *why*).
-- **Action items:** `[Owner] — [Concrete Deliverable] — [Due Date]`.
-- **Open questions / blockers** needing follow-up.
-
-### 5. Write Scannable Async Updates
-Structure updates bottom-line-first (BLUF):
-- **Status:** `On Track` / `At Risk` / `Blocked`
-- **Done since last update:** 1–3 concrete outcomes
-- **Next:** Top 1–3 upcoming items
-- **Needs / Blockers:** Exact question, decision, or ask (plus default option and deadline if no reply)
-
-### 6. Prune Recurring Meetings
-Audit calendars regularly:
-- Cancel stale recurring meetings with no active decisions.
-- Shorten defaults (e.g., 60 → 45 min, 30 → 20 min) to restore buffers.
-- Replace check-in calls with a weekly written update + optional live slot "only if blockers arise."
-
-## Common Pitfalls
-
-- Reading slides aloud during live calls that everyone could skim in 3 minutes.
-- Recording action items without a single named owner or deadline ("team will look into it").
-- Burying a decision ask at the bottom of a 5-paragraph message.
-- Inviting 10 people when only 3 are needed to decide.
+## Anti-Patterns
+- Recurring 1-hour status meetings where 8 people recite what could be a 5-line chat post.
+- Meetings ending with 'great talk!' and zero named owners or dates.
+- Inviting 12 'just in case' spectators who stay silent.
 
 ## Worked Example
-Async replace: 'Need decision on API timeout (5s vs 10s) by Thu 14:00. Rec: 5s + retry. Reply only if blocked.'
+- **scenario:** 25-min Launch Go/No-Go Sync Agenda.
+- **agenda:** Goal: Decide Thu v2.4 launch. (0-5m) Silent brief read + crash metrics -> (5-18m) Debate Room migration risk -> (18-22m) Explicit Go/No-Go vote -> (22-25m) Lock Owners & Deadlines + post 6-line recap in Slack.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing crisp async memos instead of calling a meeting -> load `business-writing`
+- If Formatting standardized reusable meeting notes -> load `meeting-notes-template`
 
-- [ ] Async vs live format fits the communication goal.
-- [ ] Meetings include a single stated outcome, time-boxed agenda, and lean attendee list.
-- [ ] Decisions, named owners, and due dates are captured clearly.
-- [ ] Written updates put status and explicit asks first.
-- [ ] Stale or status-only recurring meetings are flagged to trim or convert to async.
+## Verification Checklist
+- [ ] Passed Async-First gate (genuinely needs live sync).
+- [ ] Clear objective, essential attendees only, and timed 25/50m agenda.
+- [ ] Tangents parked cleanly without derailing core decision.
+- [ ] Recap locks Decisions + single-Owner Action Items + exact Due Dates.

@@ -1,7 +1,249 @@
-# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 4/8)
+# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 4/10)
 
-> Auto-generated copyright-safe bundle. Contains 8 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
+
+---
+
+## Skill: `07-writing/editing-proofreading/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Multi-Pass Editing & Precision Proofreading
+
+## When to Use
+- Polishing articles, emails, reports, resumes, scripts, or docs (English or Bangla) before sending/publishing.
+- Fixing grammar, punctuation, redundancy, clarity, or consistency without erasing author voice.
+
+## When Not to Use
+- Drafting a brand-new document from zero notes.
+
+## Purpose
+Catch structural gaps, wordiness, consistency slips, and subtle typos systematically while keeping 100% of original facts, numbers, and voice intact.
+
+## Decision Rules
+- **If** User requests 'light proofread' vs 'deep edit' -> **Then** Light = fix ONLY spelling, grammar, punctuation, broken links (keep phrasing); Deep = also tighten structure, transitions, rhythm, and cut fluff.
+- **If** Editing technical, quoted, legal, or numerical copy -> **Then** NEVER alter numbers, direct quotes, code identifiers, or factual claims while smoothing grammar—flag suspected factual slips separately.
+- **If** Checking consistency across sections -> **Then** Unify US/UK spelling, date/number formats, heading parallelism, and terminology (don't swap terms randomly).
+- **If** Returning the edited text -> **Then** Provide the clean ready-to-use final text PLUS a short 3-5 bullet log of key improvements and flagged ambiguities.
+
+## Workflow
+1. 1. Pass 1 (Structure): Opening clarity, logical flow, transitions, audience fit.
+2. 2. Pass 2 (Line Edit): Cut filler, untangle nested clauses, sharpen verbs, vary cadence.
+3. 3. Pass 3 (Copyedit): Standardize terminology, tense, capitalization, list parallelism.
+4. 4. Pass 4 (Proofread): Typos, homophones, duplicated words, Markdown/links, Bangla spelling/juktakkhor.
+5. 5. Fact & Voice Check: Confirm zero meaning drift or voice flattening.
+
+## Output Contract
+- **editing_deliverables:**
+  - Clean Ready-to-Publish Draft
+  - Brief Log of Substantive Edits & Flagged Ambiguities
+
+## Failure Recovery
+- **Failure:** Original sentence is genuinely ambiguous with 2 opposite meanings -> **Recovery:** Choose the best context-supported phrasing in the clean draft AND explicitly tag `[AMBIGUITY CHECK]` for author confirmation.
+
+## Anti-Patterns
+- Flattening a distinctive human voice into bland corporate/AI prose.
+- Silently altering numbers, dates, quotes, or technical terms.
+- Doing an unrequested heavy rewrite when asked for light proofreading.
+
+## Worked Example
+- **scenario:** Line-editing a bloated status sentence.
+- **before:** In order to be able to successfully complete the migration of the database in a timely manner, our team is currently in the process of testing all of the scripts.
+- **after:** Our team is testing the database migration scripts to finish on schedule. (-54% words, active voice, zero meaning lost.)
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Specifically stripping recognizable AI clichés -> load `humanizer`
+- If Verifying questionable statistics spotted in a draft -> load `fact-checking`
+
+## Verification Checklist
+- [ ] Edit scope matched request (Light Proofread vs Deep Edit).
+- [ ] Zero typos, punctuation flaws, or terminology inconsistencies remain.
+- [ ] Original facts, quotes, numbers, code, and author voice preserved.
+- [ ] Any ambiguity or suspected factual slip flagged explicitly.
+
+---
+
+## Skill: `07-writing/newsletter-writing/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# High-Retention Email Newsletter Writing
+
+## When to Use
+- Drafting recurring creator, SaaS, educational, community, or curated email newsletters.
+- Improving open rates, read-throughs, replies, and clicks without spammy clickbait.
+
+## When Not to Use
+- 1-to-1 workplace/client emails (use professional-email-writing) or full landing pages (use copywriting).
+
+## Purpose
+Build lasting subscriber trust and reading habit by delivering focused, skimmable value in a warm human voice.
+
+## Decision Rules
+- **If** Writing Subject Line + Preview Text -> **Then** Keep subject <=55 chars, make Preview Text EXTEND (never repeat) the subject, and avoid spam triggers (ALL CAPS, 'FREE!!!', fake 'Re:').
+- **If** Structuring an issue -> **Then** Anchor around ONE core takeaway—even curated digests need one unifying lens so readers remember something concrete.
+- **If** Formatting for 60%+ mobile inbox readers -> **Then** Short 1-3 line paragraphs, generous whitespace, scannable subheads, and ONE unmistakable primary CTA.
+- **If** Opening says 'Hope you're having a great week!' or 'Welcome to Issue #14!' -> **Then** Delete the filler intro—open on line 1 with a sharp story, surprising fact, or concrete tension.
+
+## Workflow
+1. 1. Lock Target Reader, 1 Core Takeaway, Format (essay/digest/tutorial) & 1 Primary CTA.
+2. 2. Draft 3 Subject + Preview Pairs (curiosity, direct-benefit, story/contrarian).
+3. 3. Open Cold with immediate tension or value.
+4. 4. Build Mobile-Scannable Body: Core insight -> concrete example -> actionable step -> single CTA + reply prompt.
+5. 5. Voice & Spam Check: Strip AI transitions, verify honest promise-to-body match.
+
+## Output Contract
+- **newsletter_package:**
+  - 3 Subject + Preview Pairs
+  - Ready-to-Send Mobile-Scannable Body
+  - Single Primary CTA + Optional P.S./Reply Prompt
+
+## Failure Recovery
+- **Failure:** Issue crams 4 unrelated promos and 6 random links -> **Recovery:** Promote #1 highest-value insight as Lead Story and tuck secondary items into a tight 3-bullet Quick Links footer.
+
+## Anti-Patterns
+- Clickbait subjects that disappoint inside (kills long-term open rates).
+- Wasting top 5 lines on generic greetings or dense 8-line paragraphs.
+- Stuffing 5 competing CTAs into one email.
+
+## Worked Example
+- **scenario:** Creator newsletter on Image-First AI video workflows.
+- **preview:** Subject: Why 90% of AI videos fail in second 2 | Preview: Lock the still frame first—here is the 3-step fix. | Opening jumps straight into wasted-credit math and the 3-step keyframe method.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Stripping robotic tone for authentic personal voice -> load `humanizer`
+- If Repurposing newsletter insights into social threads -> load `social-media-writing`
+
+## Verification Checklist
+- [ ] Subject (<=55 chars) and Preview extend each other honestly without spam triggers.
+- [ ] Line 1 hooks immediately with zero pleasantry fluff.
+- [ ] Mobile-scannable paragraphs built around 1 core takeaway.
+- [ ] Single unmistakable primary CTA closes cleanly.
+
+---
+
+## Skill: `07-writing/professional-email-writing/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Professional & Action-Oriented Email Writing
+
+## When to Use
+- Writing client updates, outreach, follow-ups, escalations, apologies, scheduling, or approval emails.
+- De-escalating tense threads into calm, solution-focused replies.
+
+## When Not to Use
+- Mass subscriber newsletters (use newsletter-writing) or multi-page memos (use business-writing).
+
+## Purpose
+Win fast, clear replies and professional trust by making every email effortless to scan, respectful, and unmistakable about the ask and deadline.
+
+## Decision Rules
+- **If** Writing any email needing an action or reply -> **Then** Put exact purpose in Subject (`[Action Needed] Approve Q3 Budget by Thu 4 PM`) and state the ask in lines 1-2.
+- **If** Handling a delay, mistake, rejection, or tense conflict -> **Then** Own facts calmly without defensiveness or blame, offer a concrete fix immediately, and zero passive-aggressive jabs ('Per my last email...').
+- **If** Writing cold outreach or busy-exec follow-up -> **Then** Stay <=100-130 words with 1 specific personalization hook and 1 low-friction CTA ('Open to a 10-min call Thu?').
+- **If** Mentioning deadlines, meetings, or multiple owners -> **Then** Include explicit timezones (`2:00 PM BST / 08:00 UTC`), name exact owners, and double-check attachment mentions.
+
+## Workflow
+1. 1. Lock Recipient Relationship, Tone (warm/formal/firm) & Exact Outcome.
+2. 2. Craft Specific Subject (<=8 words conveying topic + action).
+3. 3. Open Cleanly & State Ask Upfront (skip 'I hope this email finds you well' filler).
+4. 4. Format for Easy Reply (2-4 short paragraphs or 3 crisp bullets; Yes/No or Option A/B).
+5. 5. Verify Names, Dates/Timezones, Attachments & Calm Tone.
+
+## Output Contract
+- **email_package:**
+  - Specific Subject Line
+  - Ready-to-Send Concise Body (clear ask + owner + deadline)
+  - Optional Short Follow-Up Variant
+
+## Failure Recovery
+- **Failure:** User's rough draft is angry or heated after a tough thread -> **Recovery:** Preserve the firm boundary and facts while stripping emotional heat and sarcasm so the recipient actually solves the problem.
+
+## Anti-Patterns
+- Vague subjects like 'Quick question', 'Update', or 'Hi'.
+- 500-word backstories burying the actual question at the bottom.
+- Passive-aggressive digs ('As I already mentioned twice...') or missing timezones.
+
+## Worked Example
+- **scenario:** Polite firm follow-up on overdue client launch approval.
+- **email:** Subject: Action needed by Wed 3 PM: Final sign-off for v2.4 launch | Body: Ready to push Thu morning pending your sign-off on attached copy. Reply 'Approved' or send edits by Wed 3:00 PM BST; otherwise we can cleanly shift to Monday.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing formal multi-section executive memos -> load `business-writing`
+- If Drafting full project/client proposals -> load `proposal-writing`
+
+## Verification Checklist
+- [ ] Subject line states specific topic and action/urgency.
+- [ ] Core ask, owner, and deadline (with timezone if relevant) are upfront.
+- [ ] Tone is calm, respectful, and free of passive-aggression or AI filler.
+- [ ] Concise enough to read and answer in 20 seconds on mobile.
+
+---
+
+## Skill: `07-writing/proposal-writing/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Persuasive Project & Client Proposal Writing
+
+## When to Use
+- Pitching freelance/agency client projects, internal budget requests, RFPs, or grant/partnership bids.
+- Combining persuasive value framing with airtight scope boundaries to stop scope creep.
+
+## When Not to Use
+- Short status memos (use business-writing) or post-approval engineering kickoffs (use project-planning-handoff).
+
+## Purpose
+Make 'yes' effortless for decision-makers by framing their exact pain, proving execution credibility, and locking scope, cost, timeline, and exclusions clearly.
+
+## Decision Rules
+- **If** Opening a proposal -> **Then** Start with the BUYER'S problem, cost of inaction, and target outcome—NEVER open with 3 paragraphs bragging about your own bio.
+- **If** Defining deliverables and pricing -> **Then** ALWAYS include explicit 'Out of Scope / Exclusions' AND client-side prerequisites (feedback turnaround, asset/access handoff).
+- **If** Budget sensitivity is unclear -> **Then** Offer 2-3 clean tiered options (Core MVP | Recommended Full | Premium) so buyers choose 'which tier' instead of 'yes/no'.
+- **If** Rates, timelines, or case studies are not provided -> **Then** Insert explicit `[INSERT RATE / TIMELINE / VERIFIED CASE STUDY]` slots—never fabricate clients or commitments.
+
+## Workflow
+1. 1. Capture Buyer Context: Pain, desired metrics, budget/timeline, decision-makers.
+2. 2. Frame Problem -> Tailored Approach in plain outcome-driven language.
+3. 3. Lock Scope: Deliverables, Phased Milestones, Pricing/Tiers, Assumptions, Out-of-Scope Exclusions.
+4. 4. Add Credibility & Top-2 Risk Controls.
+5. 5. Close with 1 Clear Sign-Off CTA + Proposal Validity Date.
+
+## Output Contract
+- **proposal_sections:**
+  - Executive Summary (Buyer Problem -> Outcome)
+  - Approach & Milestones
+  - Deliverables + Explicit Out-of-Scope Exclusions
+  - Tiered Pricing & Terms
+  - Proof, Risks & Sign-Off CTA
+
+## Failure Recovery
+- **Failure:** Client brief is too vague for accurate fixed-price quoting -> **Recovery:** Propose a small fixed-scope paid Discovery/Audit Phase 1 first instead of gambling on a blind fixed bid.
+
+## Anti-Patterns
+- Generic copy-paste templates barely mentioning the client's real problem.
+- Omitting Out-of-Scope exclusions and client dependencies (invites endless free revisions).
+- Fabricating past client logos, ROI stats, or unapproved pricing.
+
+## Worked Example
+- **scenario:** Proposal for an offline-first Android inventory MVP.
+- **highlights:** Pain: staff lose 40 min/day to internet dropouts. Tier 1 Core Offline + CSV (4 wks) vs Tier 2 Recommended + Auto Cloud Sync + Role Login (6 wks). Out-of-Scope: iOS app, ERP drivers.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing the delivery email accompanying the proposal -> load `professional-email-writing`
+- If Freezing an accepted proposal into an implementation kickoff -> load `project-planning-handoff`
+
+## Verification Checklist
+- [ ] Opens with buyer's exact problem and desired business outcome.
+- [ ] Deliverables, milestones, pricing/tiers, and Out-of-Scope exclusions are unmistakable.
+- [ ] Zero fabricated case studies, stats, or unapproved pricing commitments.
+- [ ] Closes with one clear acceptance CTA and validity/kickoff date.
 
 ---
 
@@ -10,72 +252,60 @@
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Report Writing
+# Analytical & Executive Report Writing
 
 ## When to Use
-When structuring formal analytical, audit, status, or research reports with exec summary and findings.
+- Turning research, audits, data analyses, or postmortems into formal shareable reports.
+- Writing reports read by both busy executives and technical specialists.
 
-## 1. Define the Report
-- Identify the report's purpose and audience.
-- Define scope and reporting period.
-- Establish the questions it must answer.
-- Determine required format and level of detail.
+## When Not to Use
+- 1-paragraph updates (use business-writing) or journal papers (use academic-writing).
 
-## 2. Collect Evidence
-- Use relevant and reliable sources.
-- Record dates, methods, and source references.
-- Distinguish measured results from estimates.
-- Identify missing or conflicting information.
+## Purpose
+Present complex evidence transparently so executives grasp the verdict in 60 seconds while specialists can verify every number, source, and limitation.
 
-## 3. Structure
-Use an appropriate structure:
-1. Title.
-2. Executive summary.
-3. Background and objectives.
-4. Scope and methodology.
-5. Findings.
-6. Analysis.
-7. Conclusions.
-8. Recommendations.
-9. References and appendices.
+## Decision Rules
+- **If** Report exceeds 2 pages -> **Then** Place a standalone 1-page Executive Summary FIRST (Context, Top 3 Findings, Verdict, Prioritized Actions)—must make complete sense on its own.
+- **If** Presenting numerical comparisons or audit findings -> **Then** Use clean structured tables and takeaway callouts instead of burying figures in 10-line prose blocks.
+- **If** Data has gaps, sample bias, or unchecked scope -> **Then** State exact date window, methodology, and Limitations transparently—never hide uncertainty.
+- **If** Writing recommendations -> **Then** Rank by Priority (P0/P1/P2) with impact, effort, owner role, and concrete verification metric.
 
-Adapt the structure to the report type.
+## Workflow
+1. 1. Lock Audience, Report Type, Scope & Exact Date Window.
+2. 2. Group Raw Evidence into 3-5 themes ordered highest-to-lowest impact.
+3. 3. Draft Body: Methodology & Caveats -> Thematic Findings (tables + inline citations) -> Prioritized Recommendations.
+4. 4. Write Standalone Executive Summary Last (Place First).
+5. 5. Cross-Check all table totals, units, dates, and body-to-summary parity.
 
-## 4. Findings
-- Present evidence accurately.
-- Use tables and charts where useful.
-- Label units and time periods.
-- Avoid changing the meaning of source data.
-- Include important negative or inconclusive findings.
+## Output Contract
+- **report_blueprint:**
+  - Title, Scope & Date Window
+  - Standalone Executive Summary
+  - Methodology & Explicit Limitations
+  - Evidence Tables & Takeaways
+  - Prioritized Recommendations (P0/P1/P2 | Owner | Verify Metric)
 
-## 5. Analysis
-- Explain what the findings mean.
-- Identify patterns and limitations.
-- Separate correlation from causation.
-- Consider alternative explanations.
-- Avoid conclusions unsupported by evidence.
+## Failure Recovery
+- **Failure:** Source data has missing periods or conflicting numbers -> **Recovery:** Present verified figures cleanly, isolate gaps/conflicts in a transparent Data Caveats table, and list follow-up checks.
 
-## 6. Recommendations
-- Connect recommendations to findings.
-- Explain benefits, costs, and risks.
-- Identify prerequisites and dependencies.
-- Distinguish required actions from optional improvements.
-
-## Anti-Patterns & Common Mistakes
-- Mixing unverified guesses inside confirmed findings.
-- Dumping raw tables with zero synthesis or recommendation.
+## Anti-Patterns
+- Hiding the core verdict until page 12 ('mystery novel report').
+- Dumping raw data tables with zero 'so what?' takeaway.
+- Ending with vague recommendations lacking priority, owner, or verify metric.
 
 ## Worked Example
-Exec block: headline verdict -> 3 ranked findings with evidence -> priority recs -> explicit limitations.
+- **scenario:** Q4 Mobile App Crash & Retention Audit.
+- **exec_summary:** Verdict: Two preventable bugs (Room migration crash + Compose jank) caused 68% of Q4 1-star reviews. P0 Fix (2d): tested Migration + LazyColumn keys -> projected crash-free sessions 97.1% -> >99.5%. Scope: Android Oct-Dec logs; iOS excluded.
 
-## 7. Quality Review
-Verify calculations, citations, references, dates, terminology, and consistency between summary and detailed findings.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Conducting the deep investigation prior to report writing -> load `deep-research`
+- If Auditing every statistic and claim before publishing -> load `fact-checking`
 
-## 8. Transparency
-Disclose methodology limitations, unavailable evidence, assumptions, and uncertainty.
-
-## Core Rule
-A report must allow its reader to trace conclusions back to evidence.
+## Verification Checklist
+- [ ] Executive Summary stands alone with clear verdict, top findings, and actions.
+- [ ] Every figure carries units, time windows, and verified source attribution.
+- [ ] Methodology, scope exclusions, and data limitations are transparent.
+- [ ] Recommendations are prioritized with impact, owner, and verification criteria.
 
 ---
 
@@ -84,481 +314,56 @@ A report must allow its reader to trace conclusions back to evidence.
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Resume and Cover Letter Writing
+# ATS-Clean Resume & Tailored Cover Letters
 
 ## When to Use
-When tailoring resumes/CVs and cover letters to a real role using ONLY verified user experience.
+- Writing, tailoring, or upgrading resumes/CVs, LinkedIn bios, or job-specific cover letters.
+- Converting flat duty lists ('responsible for...') into concrete accomplishment bullets.
 
-## 1. Understand the Candidate
-Use information supplied by the candidate:
-- Education.
-- Work history.
-- Projects.
-- Skills.
-- Certifications.
-- Achievements.
-- Career objectives.
+## When Not to Use
+- Long academic CV publication lists (pair with academic-writing) or client bids (use proposal-writing).
 
-Never invent qualifications, employment, dates, or accomplishments.
+## Purpose
+Pass both automated ATS parsers and 7-second human recruiter scans with truthful, role-aligned proof of impact.
 
-## 2. Understand the Role
-- Review the job description.
-- Identify required and preferred qualifications.
-- Extract relevant responsibilities and keywords.
-- Distinguish essential requirements from optional ones.
+## Decision Rules
+- **If** Rewriting a flat duty bullet ('Worked on Android app') -> **Then** Use XYZ Formula: Accomplished [X] as measured by [Y] by doing [Z]—ONLY with real candidate numbers; insert `[INSERT METRIC]` slots when missing rather than EVER inventing numbers.
+- **If** Formatting for ATS compatibility -> **Then** Use clean single-column layout, standard headings (Experience, Projects, Skills, Education), plain dates/bullets, and zero complex tables, text boxes, or star-rating bars.
+- **If** Tailoring to a Job Description (JD) -> **Then** Mirror truthful JD keywords naturally in Skills and Experience—NEVER claim unpossessed tools or inflated years.
+- **If** Writing a cover letter -> **Then** Cap at <=250-300 words (3 tight paragraphs): (1) Role + value hook, (2) 2 concrete relevant proofs matching JD pains, (3) Why this specific team + clean close.
 
-## 3. Resume Structure
-Choose sections appropriate to the candidate:
-- Contact information.
-- Professional summary.
-- Skills.
-- Work experience.
-- Projects.
-- Education.
-- Certifications.
-- Relevant achievements.
+## Workflow
+1. 1. Parse Target JD: Extract top 5 required skills, core problems, and seniority.
+2. 2. Audit Real Facts: Separate verified achievements from missing metrics (`[INSERT METRIC]`).
+3. 3. Craft Impact Bullets: Lead with strong action verbs (Built, Reduced, Automated, Audited), front-load top 3-5 relevant bullets per role.
+4. 4. Optimize Length & ATS Cleanliness: 1 page for <7-10y exp (2 max senior), grouped Skills.
+5. 5. Draft Tailored Cover Letter connecting 2 specific wins to the employer's pain.
 
-Do not force irrelevant sections into the resume.
+## Output Contract
+- **career_kit:**
+  - ATS-Clean Tailored Resume (Truthful XYZ + [INSERT METRIC] prompts)
+  - JD Keyword Match & Honest Gap Check
+  - 3-Paragraph Tailored Cover Letter (<=300 words)
 
-## 4. Describe Achievements
-- Prefer specific actions and outcomes.
-- Quantify results only when supported by real evidence.
-- Explain technical or business contributions clearly.
-- Avoid exaggerated claims.
+## Failure Recovery
+- **Failure:** Candidate is a fresh grad or career switcher with minimal paid roles -> **Recovery:** Elevate real shipped Projects, GitHub repos, open-source PRs, and measurable outcomes right above/beside Education using full XYZ rigor.
 
-## 5. Tailoring
-- Prioritize relevant experience.
-- Use terminology from the role naturally.
-- Preserve factual accuracy.
-- Avoid keyword stuffing.
-- Do not claim expertise based only on brief exposure.
-
-## 6. Cover Letter
-A strong cover letter should:
-- Address the employer appropriately.
-- Identify the role.
-- Explain relevant qualifications.
-- Connect experience to employer needs.
-- Provide a genuine reason for interest.
-- End with a professional closing.
-
-## 7. Formatting
-- Use readable headings and consistent dates.
-- Avoid unnecessarily complex layouts.
-- Keep formatting compatible with common applicant tracking systems when relevant.
-- Follow employer-specific submission requirements.
-
-## 8. Privacy
-Do not expose unnecessary sensitive personal information.
-Use placeholders for missing contact details.
-
-## 9. Final Review
-Verify dates, names, qualifications, links, spelling, consistency, and relevance to the role.
-
-## Core Rule
-Present the candidate's strongest relevant evidence without fabricating or exaggerating their background.
-
-## Anti-Patterns & Common Mistakes
-- Inventing degrees, job titles, employers, or fake percentages.
-- Keyword-stuffing unreadable paragraphs.
+## Anti-Patterns
+- Fabricating percentages ('increased sales 47%') the candidate cannot defend in interviews.
+- Generic Objective clichés ('Seeking a dynamic role to leverage my passion').
+- 2-column Canva templates, skill-progress bars, or copy-paste cover letters repeating the resume.
 
 ## Worked Example
-Before: 'Worked on backend APIs.' After: 'Built [verified endpoint/feature] reducing [verified metric or scope].'
+- **scenario:** Upgrading a weak Android resume bullet.
+- **before:** Responsible for fixing bugs and working on Jetpack Compose screens.
+- **after:** Migrated 4 core screens to stateless Jetpack Compose with stable LazyColumn keys and indexed Room migrations, cutting p95 scroll frame time from [INSERT BEFORE ms] to [INSERT AFTER ms] with zero migration crashes.
 
----
-
-## Skill: `07-writing/seo-writing/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# SEO Writing
-
-## When to Use
-When writing search-intent-matched articles with clean headings, helpful answers, and natural keywords.
-
-## 1. Understand Search Intent
-- Identify the target audience and search query.
-- Determine whether intent is informational, navigational, commercial, or transactional.
-- Understand what problem the reader wants to solve.
-- Match the content format to the actual intent.
-
-## 2. Research
-- Review authoritative and current sources.
-- Identify relevant subtopics and unanswered questions.
-- Verify facts and technical claims.
-- Avoid copying competitor content.
-- Do not invent keyword metrics or search-volume data.
-
-## 3. Content Planning
-- Define one primary topic.
-- Organize related subtopics logically.
-- Create a descriptive title and useful headings.
-- Identify internal and external references where appropriate.
-- Avoid unnecessary keyword repetition.
-
-## 4. Writing
-- Answer the main question clearly.
-- Put important information early.
-- Use natural language.
-- Include relevant examples and actionable explanations.
-- Write for people rather than search-engine manipulation.
-
-## 5. On-Page Optimization
-- Write accurate title tags and descriptions when requested.
-- Use descriptive headings.
-- Create meaningful URLs.
-- Add useful internal links.
-- Write descriptive image alternative text.
-- Use structured data only when accurate and supported.
-
-## Anti-Patterns & Common Mistakes
-- Robotic keyword stuffing hurting human readability.
-- Thin AI fluff rewording SERPs with zero original depth.
-
-## Worked Example
-Direct answer in first 2 lines -> H2s matching real user sub-questions -> internal links -> concise FAQ.
-
-## 6. Content Quality
-- Provide original value.
-- Keep information current.
-- Cite reliable sources.
-- Distinguish facts from opinions.
-- Avoid thin, repetitive, or misleading content.
-
-## 7. Ethical SEO
-- Do not keyword-stuff.
-- Do not create doorway pages.
-- Do not fabricate backlinks, reviews, or authority.
-- Do not promise search rankings.
-- Avoid deceptive search snippets.
-
-## 8. Review
-Check search intent, accuracy, usefulness, readability, originality, links, and technical requirements.
-
-## Core Rule
-Create the most useful answer for the reader; optimization should support usefulness, not replace it.
-
----
-
-## Skill: `07-writing/social-media-writing/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Social Media Writing
-
-## When to Use
-When writing platform-fit posts, threads, captions, and hooks tailored to audience and length limits.
-
-## 1. Define the Objective
-Identify:
-- Platform.
-- Target audience.
-- Content purpose.
-- Desired audience action.
-- Brand voice.
-- Relevant restrictions.
-
-## 2. Platform Adaptation
-Adapt format and length for each platform.
-Consider:
-- Audience expectations.
-- Character limits.
-- Visual context.
-- Link behavior.
-- Accessibility features.
-- Platform-specific rules.
-
-Do not assume one format works everywhere.
-
-## 3. Content Development
-- Start with a relevant opening.
-- Communicate one primary message.
-- Provide useful context or evidence.
-- Use a clear call to action when appropriate.
-- Avoid unnecessary filler.
-
-## 4. Engagement
-- Encourage genuine discussion.
-- Use questions only when relevant.
-- Respond respectfully to criticism.
-- Avoid fake engagement and artificial controversy.
-- Never impersonate real customers.
-
-## 5. Accuracy and Trust
-- Verify factual claims.
-- Label opinions clearly.
-- Disclose sponsorships or material relationships.
-- Do not fabricate testimonials or statistics.
-- Correct published mistakes transparently.
-
-## 6. Accessibility
-- Provide meaningful image descriptions.
-- Use readable formatting.
-- Avoid excessive emoji and hashtag use.
-- Ensure important information is not conveyed through visuals alone.
-
-## 7. Safety and Reputation
-- Avoid harassment and discriminatory language.
-- Respect privacy and copyright.
-- Check sensitive claims before publication.
-- Avoid posting confidential information.
-
-## 8. Review
-Check platform fit, factual accuracy, tone, clarity, accessibility, and requested action.
-
-## Core Rule
-Create content that earns attention through relevance and value rather than deception or manipulation.
-
-## Anti-Patterns & Common Mistakes
-- Posting identical walls of text across every platform.
-- Fabricated viral stats or engagement-bait lies.
-
-## Worked Example
-Hook: 'Most slow SQL dashboards share 1 mistake:' -> 3 punchy lines -> concrete tip -> optional calm CTA.
-
----
-
-## Skill: `07-writing/technical-writing/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Technical Writing
-
-## When to Use
-- Writing runbooks, engineering explainers, concept guides, configuration specs, or multi-step technical procedures.
-- Simplifying dense technical material while keeping commands, versions, units, and warnings exact.
-
-**When Not to Use:** Writing repo-verified READMEs/user docs directly from source inspection (pair with `documentation-writing`) or creating blank doc skeletons (use `14-templates/documentation-template`).
-
-## 1. Understand Audience & Accuracy First
-- Match vocabulary to the reader's background; classify the piece (instructional, explanatory, or analytical).
-- Verify claims against authoritative docs/code; preserve exact names, versions, commands, and units.
-- Never invent benchmarks, specs, or compatibility promises; separate facts from assumptions.
-
-## 2. Structure Clearly
-Use: **Title & Purpose -> Scope & Prerequisites -> Main Explanation -> Procedures / Examples -> Limitations & Warnings -> References & Next Steps.**
-- Introduce concepts before depending on them; define acronyms on first use.
-- Use diagrams for flows/relationships and tables for real comparisons (labeling units and conditions).
-
-## 3. Write Executable Instructions
-- Order steps chronologically and name the required environment/shell.
-- Show expected output so readers can verify success immediately.
-- Warn explicitly before destructive or irreversible commands; mark placeholders vs. real credentials.
-
-## Example: Before vs. After (Technical Procedure)
-- **Before (vague):** "Configure the database migration properly and restart the service."
-- **After (reproducible + verifiable):** Staging PostgreSQL 16. *Warning: brief lock on `orders`; run during maintenance window.* Run `cp .env.example .env` (fill `DB_URL` placeholder; never commit real credentials), then `npm run migrate:up`. Expected output: `Applied 20260105_add_order_idx in <2s`.
-
-## Anti-Patterns & Common Mistakes
-- **Curse of knowledge:** Skipping prerequisites, environment assumptions, or acronym definitions.
-- **Unverifiable steps:** Giving commands without expected output or failure clues.
-- **Invented specs/placeholders:** Passing guessed flags or version numbers off as verified behavior.
-- **Buried destructive warnings:** Placing a data-loss caveat *after* the dangerous command block.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Removing AI clichés from cover letters and LinkedIn bios -> load `humanizer`
+- If Final typo and date-consistency proofread -> load `editing-proofreading`
 
 ## Verification Checklist
-- [ ] Audience level, prerequisites, OS/runtime versions, and scope are stated up front.
-- [ ] Commands appear in executable order with expected output and clear placeholders.
-- [ ] Destructive operations show warnings *before* the command.
-- [ ] Acronyms are defined on first use; tables/diagrams match the prose exactly.
-- [ ] Zero invented specs, benchmarks, or real secrets appear anywhere.
-
-## Core Rule
-Technical writing must be understandable without sacrificing technical accuracy.
-
----
-
-## Skill: `07-writing/ux-writing/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# UX Writing
-
-## When to Use
-When writing microcopy—buttons, labels, empty states, onboarding, tooltips, and recovery-focused errors.
-
-## 1. Understand the User Journey
-- Identify the user, task, and interface context.
-- Understand what the user needs at each step.
-- Identify possible confusion and failure points.
-- Align text with actual product behavior.
-
-## 2. Interface Content
-Write appropriate text for:
-- Buttons and action labels.
-- Navigation.
-- Form labels and hints.
-- Empty states.
-- Confirmation messages.
-- Error messages.
-- Onboarding.
-- Permissions and settings.
-
-## 3. Clarity
-- Use familiar words.
-- Prefer concise, direct instructions.
-- Describe the action accurately.
-- Avoid ambiguous labels.
-- Keep one primary idea per message.
-
-## 4. Error Messages
-A useful error message should:
-- Explain what happened.
-- Avoid blaming the user.
-- Explain how to recover when possible.
-- Preserve relevant context.
-- Avoid exposing internal technical details or secrets.
-
-## 5. Accessibility and Inclusion
-- Use understandable language.
-- Avoid relying on color alone.
-- Write meaningful labels for assistive technologies.
-- Consider localization and text expansion.
-- Avoid assumptions about users' abilities or backgrounds.
-
-## 6. Consistency
-- Maintain a shared terminology system.
-- Use consistent action verbs.
-- Follow product voice and tone.
-- Avoid conflicting labels for the same action.
-
-## 7. Truthful Interface Content
-- Do not promise unavailable features.
-- Do not hide costs or important consequences.
-- Make destructive actions clear.
-- Explain permissions honestly.
-- Avoid manipulative dark patterns.
-
-## 8. Validation
-Review text in its actual interface context.
-Check readability, accessibility, localization, and behavior consistency.
-
-## Core Rule
-Every interface message should help users understand what is happening and what they can do next.
-
-## Anti-Patterns & Common Mistakes
-- Blaming the user ('Invalid input!') with no fix path.
-- Ambiguous buttons ('Submit'/'OK') instead of clear verbs ('Delete project').
-
-## Worked Example
-Before: 'Error 409.' After: 'That email already has an account. Sign in or reset your password.'
-
-## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
-
----
-
-## Skill: `08-storytelling/character-development/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Character Development
-
-## When to Use
-- Designing protagonists, antagonists, or supporting casts before drafting.
-- Diagnosing passive, inconsistent, or stereotypical characters whose choices feel forced by plot.
-
-**When Not to Use:** Polishing line-by-line spoken rhythm (use `dialogue-writing`) or tracking scene-by-scene historical facts across books (use `continuity-canon-management`).
-
-## 1. Anchor Core Engine (Want vs. Need)
-Define five pillars so choices generate plot naturally:
-- **External Want:** concrete goal they pursue on-page.
-- **Internal Need:** unspoken wound, lie, or flaw holding them back.
-- **Value vs. Flaw:** strength that turns destructive under pressure (e.g., loyalty → blind enabling).
-- **Fear / Stake:** what they refuse to lose.
-- **Contradiction:** two genuine traits that clash in crisis.
-
-## 2. Ground Behavior & Relationships
-- Show character through decisions under pressure, habits, and trade-offs—not adjective lists.
-- Build **dynamic relationships**: define what each character wants *from* the other, what they hide, and where values collide.
-- Give antagonists rational self-interest and real leverage; avoid cartoon evil.
-
-## 3. Shape Earned Arcs & Consistency
-- Track arc type intentionally: positive change, negative fall, or flat steadfast arc (changes others).
-- Every shift in belief requires a **costly turning point**—never an instant speech.
-- Track knowledge, skills, physical limits, and moral boundaries across chapters.
-
-## Example: Before vs. After (Character Sheet)
-- **Before (generic adjectives):** "Amina is a brave, smart, stubborn detective with a dark past."
-- **After (actionable conflict engine):**
-  - **Want:** Clear her brother's arson conviction before Friday's parole hearing.
-  - **Flaw / Lie:** Trusts no one with partial proof—buries allies' leads to keep control.
-  - **Pressure Test:** When a rival offers key CCTV footage only if she signs off on a dirty raid, her justice code collides with her family loyalty.
-
-## Anti-Patterns & Common Mistakes
-- **Plot puppet:** Making a smart character act stupidly just to trigger the next twist.
-- **CV syndrome:** Writing ten paragraphs of backstory that never affects present-scene choices.
-- **All-flaw or flaw-free:** Making heroes flawless "chosen ones" or villains pure evil with no coherent motive.
-- **Instant epiphany:** Flipping a lifelong belief after one pep talk with no sacrifice.
-
-## Verification Checklist
-- [ ] External want, internal need, core flaw, and fear create active tension.
-- [ ] Supporting characters and antagonists hold independent goals—not just prop roles.
-- [ ] Key decisions follow logically from established values, skills, and pressure.
-- [ ] Any character arc shift is earned through visible cost and consequence.
-- [ ] Speech patterns, habits, and blind spots distinguish the character from the rest of the cast.
-
-## Core Rule
-Characters become memorable when their deepest strength and flaw collide under real pressure.
-
----
-
-## Skill: `08-storytelling/continuity-canon-management/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Continuity & Canon Management
-
-## When to Use
-- Auditing drafts, outlines, or multi-book series for timeline, location, knowledge, or rule contradictions.
-- Building or updating a living Story Bible after major revisions or worldbuilding changes.
-
-**When Not to Use:** Inventing new world systems from scratch (use `worldbuilding`) or shaping character psychology/arcs (use `character-development`).
-
-## 1. Establish a Single Source of Truth
-Maintain a concise **Canon Ledger** with only facts that affect scenes:
-- **Timeline:** day/date, elapsed travel time, season, moon/weather if relevant.
-- **Character State:** age, location, injuries, stamina, relationships, active goals.
-- **Knowledge Matrix:** *who knows what, and in which scene did they learn it?*
-- **World Rules & Inventory:** magic/tech limits, costs, weapons, currency, key objects.
-
-## 2. Enforce Canon Tiers
-Separate confirmed truth from working ideas so revisions don't pollute facts:
-- **Locked Canon:** published or approved chapters (changing requires an explicit ripple audit).
-- **Working Draft:** changeable scene details pending edit lock.
-- **Cut / Retconned:** archived notes marked deprecated so they never sneak back in.
-
-## 3. Run Ripple-Impact Checks on Every Edit
-Whenever you move a scene, kill a character, or tweak a rule, check downstream dependencies:
-1. Who now hears the news too early—or never hears it?
-2. Do travel durations, daylight, and healing times still fit?
-3. Does an established prop or scar vanish or switch hands?
-
-## Example: Before vs. After (Canon Ledger Entry)
-- **Before (vague memory note):** "Tariq got hurt in Act 1 and later goes to the port."
-- **After (auditable ledger row):**
-  - `Ch 4 (Day 2, night)`: Tariq fractures **left** wrist at the warehouse; loses brass cipher key (taken by Nila).
-  - `Ch 6 (Day 3, dawn)`: **Conflict check** — draft had Tariq scaling the dock rope two-handed and unlocking the crate. **Fix:** use rigged hoist; force him to bargain with Nila for the key.
-
-## Anti-Patterns & Common Mistakes
-- **Instant healing:** Grievous wounds, exhaustion, or shattered ribs forgotten two scenes later.
-- **Telepathic knowledge leak:** Characters acting on secrets revealed only in another character's private scene.
-- **Teleporting travel:** Crossing two days of mountain road between breakfast and lunch without explanation.
-- **Silent retcons:** Overwriting earlier locked rules without logging or updating downstream references.
-
-## Verification Checklist
-- [ ] Timeline dates, elapsed travel times, and injury recovery durations match across chapters.
-- [ ] Every character acts strictly on facts they personally observed or were told on-page.
-- [ ] Key objects, clothing, scars, and inventories stay physically consistent from scene to scene.
-- [ ] World rules, costs, and limits obey previously locked canon (or log an explicit retcon).
-- [ ] Revised scenes were checked for downstream ripple contradictions.
-
-## Core Rule
-Readers forgive almost any invented rule—they rarely forgive a story breaking its own established facts.
+- [ ] Zero fabricated metrics, fake employers, or unpossessed skills.
+- [ ] Bullets use action-verb + concrete outcome (XYZ) with zero fluff.
+- [ ] Single-column ATS-clean layout with consistent dates.
+- [ ] Cover letter <=300 words tying 2 real wins directly to target role.

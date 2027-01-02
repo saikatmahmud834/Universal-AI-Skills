@@ -1,0 +1,77 @@
+{
+  "id": "vuln-class-checklist",
+  "name": "Vulnerability Class Sweep & Sibling Audit",
+  "description": "Audit apps systematically across 7 parent vulnerability classes (Access Control, Injection, Auth/Session, Crypto/Secrets, Config, Business Logic/Race, Supply Chain) and sweep sibling routes to close whole bug classes.",
+  "category": "04-security",
+  "license": "Apache-2.0",
+  "when_to_use": [
+    "Running a broad defensive security review of a PR, feature, mobile app, or API with zero blind spots.",
+    "After finding ONE bug, sweeping all sibling endpoints/handlers so the entire class is closed at once."
+  ],
+  "when_not_to_use": [
+    "Unauthorized external targets (confirm scope via authorized-scope-evidence)."
+  ],
+  "purpose": "Prevent tunnel vision in security reviews by sweeping all 7 parent classes and expanding every confirmed flaw to sibling code paths.",
+  "decision_rules": [
+    {
+      "if": "Starting a feature or code security review",
+      "then": "Sweep all 7 classes: (1) Access Control/IDOR, (2) Injection/Traversal/SSRF, (3) Auth/Session, (4) Crypto/Secrets, (5) Config/Headers/Exposure, (6) Business Logic/State/Race, (7) Supply Chain/Deserialization."
+    },
+    {
+      "if": "ONE bug is confirmed in a route (e.g., missing owner check on GET /orders/{id})",
+      "then": "IMMEDIATELY sweep EVERY sibling route (PUT/DELETE /orders/{id}, /invoices/{id}, /exports/{id}) for the same gap."
+    },
+    {
+      "if": "Auditing business logic and concurrency",
+      "then": "Explicitly test negative/zero amounts, skipped workflow steps, coupon/balance TOCTOU races, and mass assignment of privileged fields (`role`, `isAdmin`, `balance`)."
+    },
+    {
+      "if": "A class does not apply (e.g., no SQL DB in a static CLI)",
+      "then": "Mark N/A with 1-line reason instead of padding the report."
+    }
+  ],
+  "workflow": [
+    "1. Confirm Scope via authorized-scope-evidence.",
+    "2. Execute the 7-Class Sweep across target code and configs.",
+    "3. Expand Siblings: Grep all sibling handlers/sinks sharing any confirmed anti-pattern.",
+    "4. Prioritize by Exploitability x Blast Radius and attach minimal fixes + regression tests."
+  ],
+  "output_contract": {
+    "class_sweep_report": [
+      "7-Class Coverage Summary (Class | Checked/N/A | Count)",
+      "Confirmed Findings (Severity | Class | file:line | Siblings | Fix)",
+      "Regression Tests"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Scope is too large for full repo sweep in one session",
+      "action": "Prioritize internet-facing, auth, payment/export, and file-handling modules first; mark unchecked modules explicitly as Not Checked."
+    }
+  ],
+  "anti_patterns": [
+    "Looking only for SQLi/XSS while missing IDOR, mass assignment, or race conditions.",
+    "Patching one endpoint while leaving 4 sibling routes vulnerable.",
+    "Skipping business-logic abuse tests (negative amounts, double-spend races)."
+  ],
+  "worked_example": {
+    "scenario": "7-Class sweep of a Wallet Transfer API.",
+    "finding": "Class 6 (Business Logic/Race): [CRITICAL] `WalletService.kt:64` reads balance then updates in two non-transactional queries (double-spend TOCTOU); sibling `redeemVoucher()` had same bug. Fix: atomic SQL `UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?` inside transaction."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Deep Source->Sink taint tracing for Class 2 flaws",
+      "load_skill": "taint-analysis-code-audit"
+    },
+    {
+      "condition": "Scoring and prioritizing multi-system remediation backlogs",
+      "load_skill": "vulnerability-assessment"
+    }
+  ],
+  "verification_checklist": [
+    "All 7 parent vulnerability classes evaluated or marked N/A with reason.",
+    "Every confirmed bug triggered a sibling-endpoint sweep.",
+    "Business-logic and concurrency race abuse cases explicitly checked.",
+    "Findings cite file:line, severity, minimal fix, and regression check."
+  ]
+}

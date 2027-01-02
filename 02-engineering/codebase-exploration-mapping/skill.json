@@ -1,0 +1,84 @@
+{
+  "id": "codebase-exploration-mapping",
+  "name": "Codebase Exploration & Architecture Mapping",
+  "description": "Map an unfamiliar repository rapidly and accurately using top-down progressive search (manifests -> entry points -> data flows -> tests) without blowing context.",
+  "category": "02-engineering",
+  "license": "MIT",
+  "when_to_use": [
+    "Entering an unfamiliar repository or module before planning, debugging, or refactoring.",
+    "Tracing where a feature, API endpoint, UI screen, or background job lives end-to-end."
+  ],
+  "when_not_to_use": [
+    "When you already know the exact 1-2 target files to edit (read them directly)."
+  ],
+  "purpose": "Build a verified, low-token mental map of repo structure, entry points, contracts, and test commands so subsequent edits never miss callers or break conventions.",
+  "decision_rules": [
+    {
+      "if": "Entering a brand-new repo",
+      "then": "Read root directory, manifests (package.json/build.gradle/pyproject.toml), README/AGENTS.md, and .github/workflows/ first—never dump whole source trees."
+    },
+    {
+      "if": "Tracing a specific feature or bug",
+      "then": "Anchor on one concrete symbol, route, UI string, or error message via targeted grep/ripgrep, then follow callers and callees 1-2 hops."
+    },
+    {
+      "if": "Naming looks misleading or legacy folders exist",
+      "then": "Verify which paths are actually wired into entry points/build scripts instead of guessing from folder names."
+    }
+  ],
+  "workflow": [
+    "1. Macro Scan: List top-level directories, build/dependency manifests, and CI workflows to identify stack, modules, and real commands.",
+    "2. Entry-Point Trace: Locate main entry points (routes, Activities, CLI commands, workers, DB schemas).",
+    "3. Targeted Symbol Search: Use exact search to trace the requested feature across layers (UI -> service/domain -> storage/API -> tests).",
+    "4. Convention Check: Note naming, error handling, state patterns, and test frameworks already used.",
+    "5. Output Compact Map: Produce a verified file map marking read files vs unread areas."
+  ],
+  "output_contract": {
+    "repo_map_fields": [
+      "Stack, Build & Verified CI/Test Commands",
+      "Key Directories & Entry Points",
+      "End-to-End Trace for Target Feature (exact file:symbol hops)",
+      "Observed Conventions, Constraints & Uninspected Areas"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Repository is massive with thousands of files",
+      "action": "Scope search strictly to the relevant package/module and ignore generated/vendor/build directories."
+    }
+  ],
+  "anti_patterns": [
+    "Reading dozens of unrelated files randomly and flooding the context window.",
+    "Guessing architecture or file paths from folder names without opening entry points.",
+    "Ignoring .github/workflows/ and missing mandatory CI checks or linters."
+  ],
+  "worked_example": {
+    "scenario": "Mapping Universal-AI-Skills before adding JSON skills.",
+    "map": [
+      "Stack: Python 3.11+ stdlib scripts + Markdown skills across domain dirs.",
+      "CI Gates (.github/workflows/quality.yml): Requires valid YAML frontmatter (name+description) in every SKILL.md, SKILL-INDEX.md parity, and gitleaks pass.",
+      "Bundle Builder (scripts/build_bundles.py): Packs <=23KB bundles using scripts/license-allowlist.json.",
+      "Next Action: Preserve SKILL.md + frontmatter via sync script so CI stays 100% green."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Map is clear and ready to break work into steps",
+      "load_skill": "planning"
+    },
+    {
+      "condition": "Found a bug location and need live triage",
+      "load_skill": "debugging"
+    },
+    {
+      "condition": "Need to change symbols safely across many mapped files",
+      "load_skill": "multi-file-code-editing"
+    }
+  ],
+  "verification_checklist": [
+    "Manifests, CI workflows, and entry points were inspected directly.",
+    "Every cited file path and symbol was verified (zero guessed paths).",
+    "Observed repo conventions and test commands are documented.",
+    "Unexplored modules are explicitly marked rather than assumed."
+  ]
+}

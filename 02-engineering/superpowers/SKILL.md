@@ -1,87 +1,60 @@
 ---
-name: superpowers
-description: Use a disciplined software-development workflow for requirements, planning, implementation, debugging, testing, review, and delivery.
+name: "superpowers"
+description: "Deliver medium-to-large features with zero drift via Clarify Spec -> Design -> Vertical Plan -> Strict TDD -> Two-Stage Review (Spec + Quality) -> Evidence Gate."
+license: "MIT"
 ---
 
-# Structured Software Development
+# Spec-Driven Disciplined Delivery
 
 ## When to Use
-When running disciplined spec -> plan -> TDD -> verification engineering workflows on complex tasks.
+- Building complete non-trivial features or subsystems where zero requirement drift and high testability matter most.
+- When maximum end-to-end engineering rigor is needed beyond quick hotfixes.
 
-## 1. Understand the Task
-- Restate the requested outcome.
-- Identify acceptance criteria and constraints.
-- Inspect the existing repository before proposing changes.
-- Identify relevant project instructions and existing conventions.
-- Ask only for essential missing information.
+## When Not to Use
+- Trivial 1-file fixes or urgent hotfixes (use claude-code-master-workflow or surgical-code-repair).
 
-## 2. Plan Before Implementation
-- Break complex work into small verifiable tasks.
-- Identify dependencies, risks, and affected components.
-- Define the verification strategy.
-- Prefer incremental delivery over large unverified changes.
+## Purpose
+Unite crisp specs, vertical slices, Red-Green-Refactor TDD, and two-stage review (Spec Compliance + Code Quality) into one airtight delivery loop.
 
-## 3. Inspect Existing Code
-- Read relevant source files and configuration.
-- Understand interfaces and dependency relationships.
-- Check Git status before editing.
-- Preserve unrelated user modifications.
-- Do not assume a repository is clean.
+## Decision Rules
+- **If** Requirements have ambiguity or unstated edge cases -> **Then** Resolve upfront with focused questions BEFORE designing or coding.
+- **If** Implementing any planned slice -> **Then** Follow strict TDD: failing test FIRST (Red) -> minimal passing code (Green) -> clean Refactor.
+- **If** Reviewing a completed slice -> **Then** Run Two-Stage Review: Stage 1 = Spec Compliance (all requirements built, zero unrequested extras); Stage 2 = Code Quality/Security/Perf.
+- **If** Slice grows past one clean reviewable unit -> **Then** Split into smaller vertical checkpoints rather than shipping one unverified mega-diff.
 
-## 4. Implement Carefully
-- Make the smallest complete change.
-- Follow established project conventions.
-- Avoid unnecessary dependencies and abstractions.
-- Keep security, privacy, and compatibility requirements intact.
-- Do not replace working code without evidence and justification.
+## Workflow
+1. 1. Lock Spec & Non-Goals -> 2. Concise Design & Tradeoffs -> 3. Vertical Slice Plan with verify commands.
+2. 4. Execute each slice via strict Red-Green-Refactor TDD.
+3. 5. Run Stage 1 Spec Review, then Stage 2 Code Quality/Security Review.
+4. 6. Run fresh post-edit verification gate and report PASS/FAIL/NOT RUN honestly.
 
-## 5. Debug Systematically
-- Inspect the first meaningful error.
-- Reproduce the failure where practical.
-- Identify the root cause before editing.
-- Apply a targeted correction.
-- Never hide errors by disabling validation or tests.
+## Output Contract
+- **delivery_gates:**
+  - Locked Spec & Non-Goals
+  - Vertical Slice Plan
+  - TDD Red->Green Proof
+  - Two-Stage Review Sign-Off
+  - Final Verification Report
 
-## Anti-Patterns & Common Mistakes
-- Jumping straight to big edits skipping plan/verification.
-- Reporting 'done' before running checks on the final diff.
+## Failure Recovery
+- **Failure:** Stage 1 Spec Review detects missing requirement or scope creep -> **Recovery:** Fix spec mismatch BEFORE Stage 2 polish to prevent wasted rework.
 
-## 6. Verify Continuously
-- Run focused tests after relevant changes.
-- Run regression tests and applicable static checks.
-- Build the affected target.
-- Inspect the final diff.
-- Distinguish local success from remote CI success.
+## Anti-Patterns
+- Jumping into code before locking edge cases and non-goals.
+- Writing production code first and adding hollow afterthought tests.
+- Skipping Spec Compliance check and only reviewing code style.
 
-## 7. Git and Delivery
-- Keep changes organized and reviewable.
-- Never commit or push without authorization.
-- Never include secrets or signing credentials.
-- Do not bypass branch protection or required checks.
-- Report the exact commit or CI state only when verified.
+## Worked Example
+- **scenario:** Offline CSV Note Exporter feature.
+- **pipeline:** Locked RFC-4180 + Bangla UTF-8 + SAF spec -> Slice 1 TDD pure writer -> Slice 2 TDD SAF launcher -> Stage 1 verified zero extra permissions, Stage 2 verified IO streaming OOM safety -> PASS.
 
-## 8. Failure Recovery
-- Stop when evidence indicates an unsafe or destructive operation.
-- Preserve logs and relevant diagnostic evidence without secrets.
-- Fix the actual cause instead of repeatedly retrying unchanged failures.
-- Explain blockers and request approval when necessary.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running Red-Green-Refactor test steps -> load `tdd`
+- If Executing Stage 2 code/security review -> load `code-review`
+- If Final post-edit truth gate -> load `verification`
 
-## 9. User Control
-- Do not make irreversible changes without approval.
-- Do not silently expand task scope.
-- Explain important trade-offs.
-- Keep progress reports concise and factual.
-
-## 10. Completion Criteria
-A task is complete only when its acceptance criteria are met and the required verification has actually succeeded. Clearly identify anything not verified.
-
-## Core Rule
-Understand, plan, inspect, implement, verify, and report. Preserve working code throughout.
-
-## 11. Spec-Driven and Incremental Agentic Delivery
-
-- **Spec -> Acceptance Criteria First:** Before coding from a spec or feature prompt, extract explicit acceptance criteria, edge cases, and non-goals (pair with `14-templates/technical-spec-template`). Call out contradictions or missing constraints before writing code.
-- **Incremental Vertical Delivery:** Implement one small, testable slice at a time instead of generating large unverified batches across many files.
-- **Per-Slice Verification:** Compile/lint/test each slice before starting the next. Keep working tree diffs small enough to inspect line by line.
-- **Checkpoint Discipline:** Summarize completed slices cleanly with verified evidence so progress survives session resets or handoffs.
-- **Spec Sync:** If implementation uncovers a necessary change to the original spec, pause, flag the trade-off, and update the spec/plan rather than diverging silently.
+## Verification Checklist
+- [ ] Spec, edge cases, and non-goals locked before implementation.
+- [ ] Every slice followed Red-Green-Refactor TDD.
+- [ ] Both Stage 1 (Spec) and Stage 2 (Quality/Security) reviews passed.
+- [ ] Fresh post-edit verification backs completion.

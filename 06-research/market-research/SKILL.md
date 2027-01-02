@@ -1,86 +1,60 @@
 ---
-name: market-research
-description: Investigate customer needs, market size, demand, pricing, industry trends, and market opportunities using reliable evidence.
+name: "market-research"
+description: "Research customer segments, revealed willingness-to-pay signals, demand trends, and bottom-up TAM/SAM/SOM sizing with transparent Low/Base/High assumptions and dated primary data."
+license: "MIT"
 ---
 
-# Market Research
+# Market Research & Bottom-Up Demand Sizing
 
 ## When to Use
-When collecting market signals, industry sources, buyer pain quotes, trends, and pricing benchmarks.
+- Gathering primary and secondary market evidence on customer demand, segment sizing, pricing benchmarks, and trends.
+- Building defensible bottom-up TAM/SAM/SOM estimates before launching an app, SaaS, or content niche.
 
-## Scope & Disambiguation
-- **Use this skill for:** Collecting market evidence, industry reports, customer quotes, TAM/SAM source inputs, and trend verification.
-- **Do not confuse with:** Strategic market sizing synthesis, segmentation models, and business go/no-go recommendations — instead use `10-business/market-research-analysis`.
+## When Not to Use
+- Converting research into GTM/positioning strategy (use 10-business/market-research-analysis).
+- Deep competitor feature/pricing matrices (use competitive-analysis).
 
-## 1. Define the Market
-- Identify the product or service category.
-- Specify geography and target customer groups.
-- Define the research period.
-- Separate the addressable market from the realistically reachable market.
+## Purpose
+Ground product and business bets in verifiable demand and transparent bottom-up math rather than inflated top-down buzzwords.
 
-## 2. Understand Customers
-Research:
-- User needs and problems.
-- Existing alternatives.
-- Buying motivations.
-- Adoption barriers.
-- Willingness to pay.
-- Customer expectations.
+## Decision Rules
+- **If** Sizing a market (TAM/SAM/SOM) -> **Then** Build BOTTOM-UP math (Target Segment Count x Realistic Conversion % x Verified ARPU) FIRST; use top-down reports only as secondary sanity checks.
+- **If** Weighing customer demand signals -> **Then** Prioritize revealed behavior (existing spend, workarounds, search volume, rival churn complaints) 5x over polite 'would you buy?' survey compliments.
+- **If** Citing industry forecasts or growth rates -> **Then** Verify publisher authority, geography, currency, and year—reject SEO-farm forecast PDFs.
+- **If** Key inputs are uncertain -> **Then** Present Low / Base / High sensitivity scenarios tagging every input [Verified] vs [Assumed].
 
-Distinguish actual customer evidence from assumptions.
+## Workflow
+1. 1. Define Boundary: Exact buyer/user segment, geography, problem, and current substitutes.
+2. 2. Gather Demand Signals: Primary pain/spend evidence + credible public/trade datasets.
+3. 3. Build Bottom-Up Math: TAM -> SAM -> realistic 12-24m SOM with Low/Base/High table.
+4. 4. Map Buying Dynamics: Buyer vs user, switching costs, seasonality, adoption barriers.
+5. 5. Recommend Next Validation: List top untested assumptions and fastest real-world test.
 
-## 3. Estimate Market Size
-Use appropriate methods:
-- Top-down estimates from credible industry data.
-- Bottom-up estimates using customers and realistic revenue assumptions.
-- Comparable-market analysis.
+## Output Contract
+- **market_brief:**
+  - Target Segment & Geography
+  - Bottom-Up TAM/SAM/SOM Table (Verified vs Assumed | Low/Base/High)
+  - Revealed Demand Signals
+  - Adoption Barriers & Next Validation Test
 
-Document formulas, assumptions, data dates, and uncertainty. Never invent market-size figures.
+## Failure Recovery
+- **Failure:** No public market report exists for a narrow local niche -> **Recovery:** Estimate bottom-up using observable proxies (registries, app install bands, job boards, community sizes) tagged [Proxy] until direct interviews run.
 
-## 4. Demand Analysis
-- Identify demand indicators.
-- Examine seasonality and regional variation.
-- Distinguish interest from actual purchasing behavior.
-- Check whether survey samples represent the intended market.
-
-## 5. Pricing Research
-- Compare equivalent products and plans.
-- Include recurring, usage-based, and hidden costs.
-- Examine customer value and affordability.
-- Distinguish listed prices from actual transaction prices.
-
-## 6. Industry Trends
-- Verify trends using multiple sources.
-- Separate temporary attention from structural change.
-- Identify regulatory, technological, and economic influences.
-- Avoid extrapolating short-term growth indefinitely.
-
-## 7. Competitive Environment
-- Identify direct and indirect alternatives.
-- Evaluate differentiation and switching costs.
-- Investigate market concentration and entry barriers.
-- Support competitive claims with evidence.
-
-## 8. Validate Assumptions
-- Design interviews or surveys when appropriate.
-- Use representative samples where possible.
-- Avoid leading questions.
-- Test assumptions with real behavior or pilot experiments.
-
-## 9. Reporting
-Present market definition, customer evidence, sizing method, demand, pricing, competitors, risks, assumptions, and research date.
-
-## Core Rule
-Separate measured demand from estimates and assumptions.
-
-## Anti-Patterns & Common Mistakes
-- Treating vendor-sponsored hype reports as neutral truth.
-- Extrapolating one country's survey globally.
+## Anti-Patterns
+- Claiming 'just 1% of a $50B global market' with zero bottom-up channel math.
+- Citing fabricated SEO-farm market-forecast PDFs.
+- Confusing polite survey interest with genuine willingness to pay.
 
 ## Worked Example
-Log: `Signal | Source type (primary/secondary) | Date | Geography | Limitation` (separate quote vs inference).
+- **scenario:** Bottom-up sizing for a Bangla indie creator AI workflow toolkit.
+- **math:** 15,000 reachable active creators [Proxy] x 2% realistic paid conversion [Assumed] x $5/mo local ARPU = $1,500 MRR Base ($600 Low / $3,000 High) -> validate via pre-sell waitlist first.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Turning market findings into GTM and positioning strategy -> load `market-research-analysis`
+- If Validating demand with lean MVP experiments -> load `startup-validation`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Market sizing uses explicit bottom-up math with Low/Base/High sensitivity.
+- [ ] Verified inputs cleanly separated from proxies and assumptions.
+- [ ] Revealed spend/behavior signals prioritized over hypothetical survey compliments.
+- [ ] Geography, currency, and dates are consistent.

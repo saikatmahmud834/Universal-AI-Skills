@@ -1,74 +1,58 @@
 ---
-name: project-planning-template
-description: "Reusable project planning template for defining scope, goals, milestones, tasks, dependencies, risks, owners, and status tracking. Use when starting or structuring any software, research, business, or personal project."
+name: "project-planning-template"
+description: "Structured project planning template uniting objective, non-goals, locked assumptions, vertical milestones with owners and verify commands, RAID risk table, and rollback plan."
+license: "MIT"
 ---
 
-# Project Planning Template
+# Reusable Vertical-Slice Project Plan Template
 
 ## When to Use
-- Starting a new project, feature, campaign, or multi-phase initiative.
-- Turning a vague goal into clear milestones, deliverables, and owners.
-- Tracking execution status, blockers, and scope changes.
+- Drafting a clean `docs/PLAN.md` or project kickoff document for engineering, product, content, or cross-functional initiatives.
 
-## Instructions for AI Assistants
-- Fill only confirmed facts. Mark unknown dates, budgets, or owners as `TBD`.
-- Clearly separate in-scope items from out-of-scope items to prevent scope creep.
-- Break work into small, verifiable deliverables with explicit "Done when" criteria.
-- Keep milestones sequential where dependencies exist.
+## When Not to Use
+- Learning vertical-slicing strategy or critical-path methods (pair with 01-core-ai/planning or 10-business/project-management).
 
-## Template
+## Purpose
+Turn goals into an executable, scannable plan with zero ambiguity on scope boundaries, verification checks, risks, and rollback.
 
-```markdown
-# Project Plan: [Project Name]
+## Decision Rules
+- **If** Populating Milestones in this template -> **Then** Pair EVERY milestone with exact target files/deliverables, Owner, Dependency, and a runnable Verification Check—zero unverified horizontal 'do backend' lines.
+- **If** Target dates or effort estimates are uncertain -> **Then** Enter explicit confidence ranges (e.g., `3-5 days [Estimate]`) plus key assumptions rather than fabricated precision.
 
-**Owner:** [Name / TBD]
-**Date:** [YYYY-MM-DD]
-**Status:** [Draft / Planned / Active / Blocked / Complete]
-**Target Completion:** [YYYY-MM-DD / TBD]
+## Workflow
+1. 1. Fill Objective, Success Criteria & Explicit Non-Goals.
+2. 2. List Verified Constraints, Base State & Locked Decisions.
+3. 3. Populate Ordered Vertical Milestones (M1..Mn) with Files + Verify Checks.
+4. 4. Fill RAID Risk Table (Risk | Impact | Mitigation | Owner) + Rollback & Approval Gates.
 
-## 1. Objective & Success Criteria
-- **Problem / Opportunity:** [What problem are we solving and why now?]
-- **Goal:** [Clear outcome statement]
-- **Success Metrics:**
-  - [Metric 1 + target]
-  - [Metric 2 + target]
+## Output Contract
+- **template_markdown:**
+  - # Project Plan: <Name>
+  - - **Owner:** <name> | **Date:** YYYY-MM-DD | **Status:** Draft / Approved
+  - ## Objective & Success Criteria: <measurable outcome>
+  - ## Explicit Non-Goals (Out of Scope): <bullet list>
+  - ## Ordered Vertical Milestones: | ID | Deliverable / Scope | Files/Assets | Verify Check | Owner | Target |
+  - ## Risks, Dependencies & Rollback: | Risk/Dep | Severity | Mitigation | Owner | + Rollback Command/Plan
+  - ## Approval Gates: <actions requiring explicit human sign-off>
 
-## 2. Scope
-### In Scope
-- [Deliverable or capability]
+## Failure Recovery
+- **Failure:** Plan exceeds 2 pages because scope is massive -> **Recovery:** Split into Phase 1 MVP Plan (detailed milestones) + Phase 2 High-Level Backlog so active execution stays razor-sharp.
 
-### Out of Scope
-- [Explicitly excluded item]
+## Anti-Patterns
+- Omitting Non-Goals so scope silently doubles.
+- Milestones with zero verification commands or owners.
+- Leaving empty placeholder tables or guessing repo paths without checking.
 
-## 3. Milestones & Phases
-| Phase | Milestone | Deliverable | Dependencies | Target Date | Status |
-|---|---|---|---|---|---|
-| 01 | [Name] | [Output] | [None / Phase XX] | [Date / TBD] | [Not started] |
+## Worked Example
+- **scenario:** Filled Mini-Plan for Universal-AI-Skills V2.
+- **filled:** Objective: Upgrade 162 skills + add 33 AI Image/Video skills in dual-sync JSON <=23KB. Non-Goals: Do not break existing SKILL.md CI. M1: sync_json_skills.py -> Verify: exits 0. M2-M9: Domain batches -> Verify: SYNC PASSED + push branch. M10: Update quality.yml + merge main. Rollback: keep main untouched until final CI passes.
 
-## 4. Work Breakdown
-### Phase 01 — [Name]
-- [ ] **Task:** [Actionable description] | **Owner:** [Name / TBD] | **Done when:** [Verifiable condition]
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying full vertical-slice planning strategy -> load `planning`
+- If Freezing approved plan into a DoR-gated coding kickoff -> load `project-planning-handoff`
 
-## 5. Risks & Mitigations
-| Risk | Likelihood | Impact | Mitigation | Owner |
-|---|---|---|---|---|
-| [Risk] | [L/M/H] | [L/M/H] | [Preventive/fallback step] | [Name / TBD] |
-
-## 6. Assumptions & Open Questions
-- **Assumptions:** [List]
-- **Open Questions:** [Question — Owner — Needed by]
-
-## 7. Status Log
-- **[YYYY-MM-DD]:** [Completed / Next / Blocked]
-```
-
-## Anti-Patterns & Common Mistakes
-- **Missing out-of-scope list:** Leaving boundaries unstated so scope quietly doubles mid-phase.
-- **Fake precision:** Inventing target dates or budgets instead of marking unknowns `TBD`.
-- **Unverifiable tasks:** Writing "work on backend" without an objective "Done when" condition.
-
-## Quality Checklist
-- [ ] Objective has measurable or verifiable success criteria.
-- [ ] In-scope and out-of-scope items are both listed.
-- [ ] Every milestone has a clear deliverable and dependency check.
-- [ ] Unknown values are marked `TBD`, not fabricated.
+## Verification Checklist
+- [ ] Objective, measurable success criteria, and Non-Goals filled cleanly.
+- [ ] Every milestone is a vertical slice with an explicit verify check and owner.
+- [ ] Top risks, dependencies, approval gates, and rollback strategy populated.
+- [ ] Estimates/assumptions clearly tagged; zero empty template stubs.

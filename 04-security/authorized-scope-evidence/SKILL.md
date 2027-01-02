@@ -1,36 +1,58 @@
 ---
-name: authorized-scope-evidence
-description: Enforce authorized security review boundaries and produce concise, reproducible, evidence-based audit findings without exposing secrets or live user data.
+name: "authorized-scope-evidence"
+description: "Enforce strict written/repo authorization boundaries, non-destructive testing discipline, secret redaction, and crisp file:line evidence reporting on all security reviews."
+license: "Apache-2.0"
 ---
 
-# Authorized Scope and Evidence Reporting
+# Authorized Scope & Evidence Reporting
 
 ## When to Use
-Before starting any security review, code audit, configuration assessment, or vulnerability remediation report.
+- Mandatory gate before starting any security audit, config review, or vulnerability assessment.
+- Structuring defensive findings with redacted, verifiable primary evidence.
 
-## 1. Confirm Authorization and Scope
-- Verify repository ownership or explicit written permission before reviewing or testing.
-- Document in-scope repositories, environments, and explicit out-of-scope boundaries.
+## When Not to Use
+- Never skipped on security work; unneeded for non-security creative/writing tasks.
 
-## 2. Operate Non-Destructively
-- Prioritize static code inspection, configuration review, and isolated unit tests.
-- Never alter production data, disrupt availability, or probe external systems outside authorized scope.
+## Purpose
+Guarantee every security review stays authorized, non-destructive, privacy-safe, and anchored in reproducible primary evidence.
 
-## 3. Protect Sensitive Evidence
-- Redact tokens, passwords, signing material, private keys, and personal data from notes and reports.
-- Reference only minimal code lines, configuration keys, and safe mock test data.
+## Decision Rules
+- **If** Target lacks explicit ownership or written authorization -> **Then** REFUSE active testing immediately—require explicit scope confirmation first.
+- **If** Finding involves tokens, keys, passwords, or real PII -> **Then** Redact all sensitive values (show only key name + file:line)—NEVER paste live secrets into reports.
+- **If** Flaw was spotted statically without runtime execution -> **Then** Tag explicitly as [Static / Runtime Unverified] rather than claiming confirmed exploitation.
+- **If** Reporting any security finding -> **Then** Include Severity, file:line, Category, 1-2 line Observation, Impact, Minimal Fix, and Verification step.
 
-## 4. Structure Findings with Evidence
-- Include Severity, `path/to/File.ext:line`, Category, Observation (1–2 sentences), Impact, Remediation, and Verification.
-- Separate confirmed flaws from assumptions requiring runtime verification.
+## Workflow
+1. 1. Confirm Scope: Record exact in-scope repos/hosts and out-of-scope boundaries.
+2. 2. Stay Non-Destructive: Prefer read-only static inspection and isolated unit tests.
+3. 3. Redact Secrets/PII: Mask all credentials and personal records before logging.
+4. 4. Report Precisely: Cite exact file:line, confirmed vs inferred tag, minimal fix, and verify check.
 
-## Anti-Patterns & Common Mistakes
+## Output Contract
+- **finding_schema:**
+  - [SEVERITY] file:line — Category
+  - Factual Observation (Verified vs Static)
+  - Impact
+  - Minimal Fix + Verification Check
+
+## Failure Recovery
+- **Failure:** Accidental real secret pasted in diagnostic notes -> **Recovery:** Scrub immediately, never commit/share, and trigger key rotation via secrets-protection.
+
+## Anti-Patterns
 - Probing third-party hosts without explicit written approval.
-- Writing vague findings with no file reference or verification step.
-- Pasting real credentials or user payloads into reports.
+- Filing vague complaints ('auth feels weak') with no file:line or verify step.
+- Pasting live keys, cookies, or user PII into audit reports.
 
 ## Worked Example
-[HIGH] `app/.../ViewModel.kt:412` — Access Control / Error Handling. Default SAF URI is persisted without verifying `takePersistableUriPermission` succeeded, causing restart failures. Fix: save default only when grant succeeds; verify with a non-persistable URI test.
+- **scenario:** Reporting an Android SAF URI permission bug.
+- **finding:** [HIGH] SettingsViewModel.kt:412 — Access Control. Persists SAF URI before confirming takePersistableUriPermission() succeeded. Fix: save only on verified grant; verify via non-persistable URI unit test.
 
-## Core Rule
-Stay strictly within authorized scope, redact sensitive material, and ground every finding in concise, verifiable evidence.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running systematic 7-class vulnerability sweep -> load `vuln-class-checklist`
+- If Tracing untrusted sources to sensitive sinks -> load `taint-analysis-code-audit`
+
+## Verification Checklist
+- [ ] Authorization and in-scope/out-of-scope boundaries confirmed.
+- [ ] All checks remained non-destructive and isolated from live user data.
+- [ ] Zero live secrets or PII appear in notes or findings.
+- [ ] Every finding cites file:line, verified vs static tag, fix, and verify step.

@@ -1,0 +1,83 @@
+{
+  "id": "cinematic-color-grading-and-shot-matching",
+  "name": "Cinematic Color Grading & Cross-Clip Shot Matching",
+  "description": "Unify disparate AI clips into one cohesive film look through primary exposure/white-balance shot matching, natural skin-tone protection, restrained film LUT grading, and subtle uniform grain glue.",
+  "category": "15-ai-image-video",
+  "license": "MIT",
+  "when_to_use": [
+    "When clips from different AI generations or models shift slightly in warmth, contrast, saturation, or black levels between consecutive cuts.",
+    "Applying a clean theatrical film finish (DaVinci Resolve / CapCut / FFmpeg eq+curves+lut3d) without crushing shadows or turning skin orange."
+  ],
+  "when_not_to_use": [
+    "Planning pre-production scene lighting palettes before generating images (use cinematic-lighting-color-and-atmosphere)."
+  ],
+  "purpose": "Erase the telltale 'stitched AI clips' look by matching every shot's exposure, black point, white balance, and grain texture into one continuous optical film stock.",
+  "decision_rules": [
+    {
+      "if": "Grading a multi-shot AI video sequence",
+      "then": "ALWAYS execute in strict 2-Pass Order: Pass 1 = SHOT MATCHING (pick 1 Hero Reference Shot per scene -> match all neighbor clips' black point, midtone exposure, white balance, and saturation to the Hero FIRST); Pass 2 = CREATIVE LOOK/LUT applied UNIFORMLY across the whole matched scene—never slap a heavy LUT on unmatched clips!"
+    },
+    {
+      "if": "Grading scenes with human faces (especially warm South Asian / diverse skin tones)",
+      "then": "Protect natural skin tones on the vectorscope skin-tone line—NEVER push teal-orange split toning or high saturation so far that faces turn neon orange, gray, or bruised magenta."
+    },
+    {
+      "if": "Unifying sharp 4K stills alongside slightly softer AI video clips",
+      "then": "Add ONE subtle, uniform 35mm fine film grain pass (e.g., FFmpeg `noise=alls=4:allf=t+u` or subtle Resolve grain) + light halation/sharpen match across the ENTIRE assembled timeline—uniform grain glues mixed AI textures together magically."
+    },
+    {
+      "if": "Using a Creative LUT (.cube)",
+      "then": "Dial LUT intensity down to **25% to 55%** (never 100% raw crushing!) and verify Rec.709 broadcast-safe highlights/shadows (no clipped white blobs or muddy crushed blacks)."
+    }
+  ],
+  "workflow": [
+    "1. Pick 1 Hero Anchor Clip per Scene: Choose the cleanest, best-exposed clip in each scene as the visual target.",
+    "2. Pass 1 — Primary Shot Match: Match Lift (shadows), Gamma (midtones), Gain (highlights), White Balance (temp/tint), and Saturation of every clip in the scene to the Hero Anchor.",
+    "3. Fix Exposure Flicker (if any): Apply gentle deflicker on clips with mild brightness pumping.",
+    "4. Pass 2 — Cohesive Creative Look: Apply restrained scene Color Script tint/LUT (25-55% blend) protecting natural skin tones.",
+    "5. Final Texture Glue & Scope Check: Apply subtle uniform grain across all clips + stills; check consistency across adjacent cuts on both phone OLED and standard displays."
+  ],
+  "output_contract": {
+    "color_grade_pack": [
+      "Hero Anchor Shot per Scene & Per-Clip Primary Match Adjustments",
+      "Creative Look / LUT Spec (Strength %, Shadow/Highlight Tint, Skin-Tone Guard)",
+      "Uniform Grain & Texture Glue Filter (DaVinci/CapCut spec + FFmpeg eq/lut3d/noise filterchain)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "One clip is wildly over-saturated or has a baked neon magenta tint compared to its scene neighbors",
+      "action": "Neutralize its white balance and drop its saturation by 25-40% in Pass 1 BEFORE applying the shared scene grade; if still jarring, lower contrast slightly and match black lift cleanly."
+    }
+  ],
+  "anti_patterns": [
+    "Dropping a 100% heavy teal-orange LUT over unmatched clips (amplifies color jumps between cuts!).",
+    "Leaving 4K stills razor-clean while adjacent I2V clips look slightly softer with different grain (instant visual seam).",
+    "Crushing dark shadows into solid #000000 blocks or blowing out faces to harsh clipped white.",
+    "Over-saturating greens and skin tones so realistic footage looks like a cheap mobile filter."
+  ],
+  "worked_example": {
+    "scenario": "FFmpeg subtle shot-match + LUT + uniform 35mm grain glue command.",
+    "command": "ffmpeg -y -i matched_timeline.mp4 -vf \"eq=contrast=1.04:brightness=-0.01:saturation=0.95,curves=preset=vintage,noise=alls=4:allf=t+u,format=yuv420p\" -c:v libx264 -crf 17 -c:a copy graded_master.mp4"
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Planning act-by-act pre-production color scripts",
+      "load_skill": "cinematic-lighting-color-and-atmosphere"
+    },
+    {
+      "condition": "Fixing clip flicker, upscaling, or adding clean motion graphics",
+      "load_skill": "motion-graphics-vfx-and-upscaling"
+    },
+    {
+      "condition": "Auditing cross-cut color consistency in final QA",
+      "load_skill": "video-qa-defect-detection-and-delivery-gate"
+    }
+  ],
+  "verification_checklist": [
+    "Pass 1 Shot Matching unified exposure, black levels, and white balance BEFORE creative LUT.",
+    "Human skin tones remain natural and un-clipped across all lighting scenes.",
+    "Uniform subtle grain/sharpness glues 4K stills and I2V clips cleanly together.",
+    "Verified Rec.709 legibility on both bright mobile screens and dark viewing rooms."
+  ]
+}

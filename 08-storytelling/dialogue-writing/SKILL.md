@@ -1,56 +1,59 @@
 ---
-name: dialogue-writing
-description: Write natural, purposeful, voice-distinct dialogue powered by conflict, subtext, rhythm, and action beats. Use when drafting conversations or fixing wooden, repetitive, or expository lines.
+name: "dialogue-writing"
+description: "Write sharp, natural, conflict-driven dialogue with distinct character voices, unspoken subtext, purposeful silences/interruptions, and zero 'As you know, Bob' exposition dumps."
+license: "MIT"
 ---
 
-# Dialogue Writing
+# Subtext-Rich Dialogue Writing
 
 ## When to Use
-- Writing or revising spoken exchanges in novels, short stories, or audio/narrative prose.
-- Fixing "on-the-nose" emotional speeches, info-dumps, or interchangeable character voices.
+- Writing or punching up spoken conversations in novels, stories, comics, games, or narrative scripts.
+- Fixing stiff, robotic, overly polite, or exposition-heavy exchanges.
 
-**When Not to Use:** Formatting screenplay sluglines/cues (use `09-scriptwriting/screenplay-formatting` and `screen-character-dialogue`).
+## When Not to Use
+- Film screenplay layout/parentheticals (pair with screen-character-dialogue) or TTS pacing tags (use ai-voiceover-dialogue-and-lipsync).
 
-## 1. Give Every Exchange a Hidden Job
-Before writing a line, define what each speaker wants to **get, hide, or avoid**:
-- Spoken topic (**text**) vs. unspoken tension (**subtext**).
-- Power shift: who controls the room at line 1 vs. the exit line.
-- Every line should push conflict, reveal character, or shift status—cut empty small talk unless it creates contrast.
+## Purpose
+Make every spoken turn crackle with hidden agenda, unique character voice, and dramatic momentum instead of flat verbal ping-pong.
 
-## 2. Differentiate Voices Without Gimmicks
-Vary:
-- Sentence length, syntax, and directness.
-- Vocabulary shaped by occupation, age, class, and education.
-- Defensive habits (deflecting with humor, answering with questions, sudden formality, silence).
-- Do not rely solely on heavy phonetic spelling or repeated catchphrases.
+## Decision Rules
+- **If** A character states feelings or backstory directly ('I am angry because you betrayed him!') -> **Then** Rewrite with SUBTEXT—argue over a small surface proxy while the real wound leaks through evasions, deflections, and silence.
+- **If** Testing voice distinctiveness (Name-Cover Test) -> **Then** Hide speaker names—if cadence, diction, and attitude do not immediately reveal who is speaking, rewrite until voices diverge.
+- **If** Scene opens with polite small talk ('Hi, how are you?') -> **Then** Cut greetings—enter late where goals or secrets already collide and exit early on a sharp beat.
+- **If** Prose uses flashy tags ('hissed angrily', 'retorted sarcastically') -> **Then** Replace with invisible 'said', concrete action beats, or clean unmarked turns.
 
-## 3. Integrate Action Beats & Natural Rhythm
-- Use crisp physical beats to anchor blocking and emotional tension (`said` + clean beat beats bloated adverb tags).
-- Allow interruptions, incomplete thoughts, and evasions—real speech isn't polished essay paragraphs.
-- Hide exposition inside disagreement, leverage, or urgency rather than "As you know, Bob..." explanations.
+## Workflow
+1. 1. Lock Hidden Agendas: What A wants, what B hides, who holds status.
+2. 2. Enter Late / Leave Early: Strip filler greetings.
+3. 3. Layer Oblique Answers, Interruptions & Silences.
+4. 4. Pair with Physical Action Beats revealing lies or tension.
+5. 5. Read Aloud Check (English or Bangla spoken cadence).
 
-## Example: Before vs. After (Subtext Over On-the-Nose)
-- **Before (wooden, explains everything):**
-  "I am furious because you betrayed me by selling our father's shop without asking me first!"
-  "I'm sorry, I was scared we were going broke and I needed the money."
-- **After (subtext + action beat + status shift):**
-  "The sign painter's already on the ladder."
-  He didn't turn from the register. "Offer expired at noon."
-  She set the spare key beside the empty cash drawer. "Dad spent thirty years keeping the roof from leaking. You sold it in three weeks."
-  "And now it won't rain on you anymore."
+## Output Contract
+- **dialogue_standards:**
+  - Passes Name-Cover Test
+  - Clear Subtext & Agenda Clash
+  - Natural Spoken Rhythm + Silences
+  - Zero Info-Dump Exposition
 
-## Anti-Patterns & Common Mistakes
-- **As-you-know-Bob exposition:** Characters explaining facts both already know purely for the reader.
-- **On-the-nose therapy speak:** Every character calmly naming their exact psychological trauma mid-argument.
-- **Talking heads:** Long back-and-forth exchanges stripped of setting, props, or physical reaction.
-- **Adverb tag overload:** Spamming "snapped angrily," "whispered nervously," "exclaimed happily" when the line itself should carry the tone.
+## Failure Recovery
+- **Failure:** Mandatory plot facts MUST be spoken in conversation -> **Recovery:** Turn exposition into ammunition inside conflict—characters reveal facts only to accuse, bargain, or defend.
+
+## Anti-Patterns
+- 'As you know, Bob' speeches explaining shared history for the audience.
+- On-the-nose therapy-speak explaining exact emotions neatly.
+- Cluttered adverb dialogue tags ('whispered menacingly').
+
+## Worked Example
+- **scenario:** Son confronting father who skipped his graduation.
+- **after:** 'Your suit's still wet.' / 'Traffic by the bridge.' / 'Ceremony ended at four, Baba. It didn't rain till six.' / Silence. His father reaches for the kettle.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Adapting spoken lines for film/TV screenplays -> load `screen-character-dialogue`
+- If Writing audio-only drama or voiceover cues -> load `podcast-audio-drama`
 
 ## Verification Checklist
-- [ ] Covering character names still lets readers tell speakers apart by rhythm and diction.
-- [ ] Conversations carry conflict or subtext instead of merely relaying plot facts.
-- [ ] Zero unnatural exposition lines appear where characters lecture each other on shared knowledge.
-- [ ] Action beats ground physical space without excessive adverbs or repetitive nodding/sighing.
-- [ ] Lines sound believable and paced when read aloud.
-
-## Core Rule
-Great dialogue is never what people politely explain—it is what they do with words while hiding what they truly want.
+- [ ] Every speaker passes the Name-Cover Test with distinct voice.
+- [ ] Subtext and conflicting goals drive turns (not on-the-nose speeches).
+- [ ] Zero 'As you know, Bob' dumps or bloated adverb tags.
+- [ ] Reads naturally aloud in target language.

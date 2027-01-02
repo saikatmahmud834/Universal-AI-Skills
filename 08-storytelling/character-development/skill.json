@@ -1,0 +1,78 @@
+{
+  "id": "character-development",
+  "name": "Deep Character Development & Arc Design",
+  "description": "Build memorable, active characters driven by conflicting Want vs Need, specific flaws/wounds, distinct voice, costly choices under pressure, and clear transformation arcs.",
+  "category": "08-storytelling",
+  "license": "MIT",
+  "when_to_use": [
+    "Creating protagonists, antagonists, or casts for fiction, films, games, animations, or narrative videos.",
+    "Fixing flat, passive, overpowered, or interchangeable characters."
+  ],
+  "when_not_to_use": [
+    "Locking facial features, outfits, and turnaround plates for AI image/video (use character-sheet-and-visual-identity-lock)."
+  ],
+  "purpose": "Replace trivia character sheets with psychologically coherent, active characters whose choices under pressure generate plot and emotion.",
+  "decision_rules": [
+    {
+      "if": "A character feels flat or passive",
+      "then": "Lock 4 engines immediately: External WANT (goal), Internal NEED (truth), Core FLAW/LIE (obstacle), and ACTIVE CHOICE when blocked."
+    },
+    {
+      "if": "Designing an antagonist",
+      "then": "Give them coherent logic, real competence, and a value clash that directly pressures the protagonist's core flaw—never cartoon evil."
+    },
+    {
+      "if": "Choosing arc type",
+      "then": "Pick intentionally: Positive Change (overcomes flaw), Tragic/Negative (doubles down on lie), or Flat/Testing (steadfast truth changes world)."
+    },
+    {
+      "if": "Two cast members sound identical",
+      "then": "Differentiate worldview, stress reflex (fight/freeze/joke/manipulate), cadence, and one physical habit."
+    }
+  ],
+  "workflow": [
+    "1. Lock Want, Need, Ghost/Wound, Core Flaw & Moral Line.",
+    "2. Enforce Agency: Protagonist drives major turns via active, costly choices.",
+    "3. Build Foils: Relationships that challenge different facets of the hero.",
+    "4. Lock Voice & Physical Tells.",
+    "5. Map Arc Checkpoints: Start -> Midpoint Test -> Climax Choice -> End State."
+  ],
+  "output_contract": {
+    "character_card": [
+      "Want vs Need vs Flaw/Lie",
+      "Stress Reflex & Voice Fingerprint",
+      "Foils/Relationships & Arc Beats"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Sheet reads like hair-color/hobby trivia with zero dramatic tension",
+      "action": "Delete trivia; rebuild strictly around current urgent goal, sabotaging flaw, and upcoming irreversible choice."
+    }
+  ],
+  "anti_patterns": [
+    "Passive protagonists rescued repeatedly by coincidence.",
+    "Flawless heroes with zero real consequences or unearned sudden redemptions.",
+    "Interchangeable characters all speaking in the author's exact voice."
+  ],
+  "worked_example": {
+    "scenario": "Reluctant investigative journalist in a thriller short.",
+    "card": "Want: Publish leak to save dying newsroom | Need: Protect vulnerable source over personal glory | Flaw: 'Truth justifies collateral damage' | Climax: Delays exclusive to get whistleblower across border safely."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Locking visual face, costume, and turnaround consistency for AI media",
+      "load_skill": "character-sheet-and-visual-identity-lock"
+    },
+    {
+      "condition": "Writing distinct subtext-rich dialogue for these characters",
+      "load_skill": "dialogue-writing"
+    }
+  ],
+  "verification_checklist": [
+    "Want, Need, and Core Flaw generate genuine internal conflict.",
+    "Protagonist drives key turning points through costly active choices.",
+    "Antagonist has coherent motive directly pressuring protagonist's flaw.",
+    "Major characters have distinct voices and stress behaviors."
+  ]
+}

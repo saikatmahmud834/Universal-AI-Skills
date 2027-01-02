@@ -13,67 +13,83 @@
 6. **স্বচ্ছতা ও সত্যতা (Transparency & Honesty):** প্রতিটি ধাপে ছোট করে উল্লেখ করো **কোন স্কিলটি কাজে লাগাচ্ছো** (এবং নতুন/সুইচ করা স্কিল হাইলাইট করো)। কোনো বান্ডেল/URL পড়তে না পারলে বা টেস্ট রানার না থাকলে সরাসরি সত্যি বলো; কখনো না পড়ে লোড করার বা না চালিয়ে টেস্ট পাস করার দাবি করো না।
 
 ## Live Skill Bundles (Skill Names -> Direct URL)
-- **01-core-ai-part1.md** (21.6 KB) | Skills: ai-coding-project-setup, caveman, claude-code-master-workflow, context-management, handoff
+- **01-core-ai-part1.md** (19.4 KB) | Skills: ai-coding-project-setup, caveman, claude-code-master-workflow, context-management, handoff
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/01-core-ai-part1.md
-- **01-core-ai-part2.md** (21.0 KB) | Skills: hooks-and-automation, humanizer, karpathy-guidelines, mcp-server-integration, multi-agent-orchestration
+- **01-core-ai-part2.md** (19.8 KB) | Skills: hooks-and-automation, humanizer, karpathy-guidelines, mcp-server-integration, multi-agent-orchestration
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/01-core-ai-part2.md
-- **01-core-ai-part3.md** (21.8 KB) | Skills: planning, project-planning-handoff, reasoning, verification
+- **01-core-ai-part3.md** (16.1 KB) | Skills: planning, project-planning-handoff, reasoning, verification
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/01-core-ai-part3.md
-- **02-dev-android-sec-test-part1.md** (22.6 KB) | Skills: architecture, code-review, codebase-exploration-mapping, debugging, documentation-and-adrs
+- **02-dev-android-sec-test-part1.md** (20.3 KB) | Skills: architecture, code-review, codebase-exploration-mapping, debugging, documentation-and-adrs
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part1.md
-- **02-dev-android-sec-test-part2.md** (21.2 KB) | Skills: domain-modeling, multi-file-code-editing, performance-optimization, refactoring, root-cause-analysis, superpowers
+- **02-dev-android-sec-test-part2.md** (21.0 KB) | Skills: domain-modeling, multi-file-code-editing, performance-optimization, refactoring, root-cause-analysis, superpowers
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part2.md
-- **02-dev-android-sec-test-part3.md** (20.7 KB) | Skills: surgical-code-repair, tdd, android-performance, android-security, android-testing
+- **02-dev-android-sec-test-part3.md** (19.8 KB) | Skills: surgical-code-repair, tdd, android-performance, android-security, android-testing, jetpack-compose
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part3.md
-- **02-dev-android-sec-test-part4.md** (20.8 KB) | Skills: jetpack-compose, kotlin, room-database, workmanager, application-security-testing, authentication-authorization
+- **02-dev-android-sec-test-part4.md** (20.8 KB) | Skills: kotlin, room-database, workmanager, application-security-testing, authentication-authorization, authorized-scope-evidence
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part4.md
-- **02-dev-android-sec-test-part5.md** (19.5 KB) | Skills: authorized-scope-evidence, cicd-pipeline-security, cicd-security, dependency-supply-chain, git-repository-security, incident-response
+- **02-dev-android-sec-test-part5.md** (20.8 KB) | Skills: cicd-pipeline-security, cicd-security, dependency-supply-chain, git-repository-security, incident-response, privacy-data-protection
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part5.md
-- **02-dev-android-sec-test-part6.md** (20.6 KB) | Skills: privacy-data-protection, purple-team-detection, secrets-protection, secure-coding, security-audit-compliance
+- **02-dev-android-sec-test-part6.md** (21.3 KB) | Skills: purple-team-detection, secrets-protection, secure-coding, security-audit-compliance, taint-analysis-code-audit, threat-modeling
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part6.md
-- **02-dev-android-sec-test-part7.md** (20.2 KB) | Skills: taint-analysis-code-audit, threat-modeling, vuln-class-checklist, vulnerability-assessment, api-testing, end-to-end-testing, integration-testing
+- **02-dev-android-sec-test-part7.md** (19.5 KB) | Skills: vuln-class-checklist, vulnerability-assessment, api-testing, end-to-end-testing, integration-testing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part7.md
-- **02-dev-android-sec-test-part8.md** (13.8 KB) | Skills: performance-load-testing, regression-testing, test-automation, test-coverage-quality-gates, unit-testing
+- **02-dev-android-sec-test-part8.md** (19.8 KB) | Skills: performance-load-testing, regression-testing, test-automation, test-coverage-quality-gates, unit-testing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/02-dev-android-sec-test-part8.md
-- **03-research-writing-story-script-part1.md** (20.0 KB) | Skills: academic-research, competitive-analysis, data-research, deep-research, evidence-based-decision-making, fact-checking, market-research
+- **03-research-writing-story-script-part1.md** (20.7 KB) | Skills: academic-research, competitive-analysis, data-research, deep-research, evidence-based-decision-making, fact-checking
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part1.md
-- **03-research-writing-story-script-part2.md** (20.6 KB) | Skills: multi-source-research-agent, osint-research, scientific-literature-review, source-verification, technical-research, web-research, academic-writing
+- **03-research-writing-story-script-part2.md** (21.2 KB) | Skills: market-research, multi-source-research-agent, osint-research, scientific-literature-review, source-verification, technical-research
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part2.md
-- **03-research-writing-story-script-part3.md** (21.4 KB) | Skills: business-writing, copywriting, creative-writing, documentation-writing, editing-proofreading, newsletter-writing, professional-email-writing, proposal-writing
+- **03-research-writing-story-script-part3.md** (20.2 KB) | Skills: web-research, academic-writing, business-writing, copywriting, creative-writing, documentation-writing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part3.md
-- **03-research-writing-story-script-part4.md** (21.6 KB) | Skills: report-writing, resume-cover-letter, seo-writing, social-media-writing, technical-writing, ux-writing, character-development, continuity-canon-management
+- **03-research-writing-story-script-part4.md** (20.5 KB) | Skills: editing-proofreading, newsletter-writing, professional-email-writing, proposal-writing, report-writing, resume-cover-letter
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part4.md
-- **03-research-writing-story-script-part5.md** (20.2 KB) | Skills: dialogue-writing, emotional-storytelling, narrative-point-of-view, plot-development, scene-setting-writing, storytelling-fundamentals
+- **03-research-writing-story-script-part5.md** (20.8 KB) | Skills: seo-writing, social-media-writing, technical-writing, ux-writing, character-development, continuity-canon-management
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part5.md
-- **03-research-writing-story-script-part6.md** (21.7 KB) | Skills: suspense-and-tension, worldbuilding, action-thriller-writing, animation-scriptwriting, comedy-writing, documentary-scriptwriting, game-narrative-writing, podcast-audio-drama
+- **03-research-writing-story-script-part6.md** (20.8 KB) | Skills: dialogue-writing, emotional-storytelling, narrative-point-of-view, plot-development, scene-setting-writing, storytelling-fundamentals
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part6.md
-- **03-research-writing-story-script-part7.md** (21.5 KB) | Skills: scene-construction, screen-character-dialogue, screenplay-adaptation, screenplay-formatting, screenwriting-fundamentals, script-treatment-pitch, short-film-writing, tv-web-series-writing
+- **03-research-writing-story-script-part7.md** (19.2 KB) | Skills: suspense-and-tension, worldbuilding, action-thriller-writing, animation-scriptwriting, comedy-writing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part7.md
-- **03-research-writing-story-script-part8.md** (2.9 KB) | Skills: visual-storytelling
+- **03-research-writing-story-script-part8.md** (22.1 KB) | Skills: documentary-scriptwriting, game-narrative-writing, podcast-audio-drama, scene-construction, screen-character-dialogue, screenplay-adaptation
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part8.md
-- **04-business-design-data-prod-part1.md** (21.0 KB) | Skills: business-growth-scaling, business-model-design, business-planning, business-strategy
+- **03-research-writing-story-script-part9.md** (19.5 KB) | Skills: screenplay-formatting, screenwriting-fundamentals, script-treatment-pitch, short-film-writing, tv-web-series-writing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part9.md
+- **03-research-writing-story-script-part10.md** (4.2 KB) | Skills: visual-storytelling
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/03-research-writing-story-script-part10.md
+- **04-business-design-data-prod-part1.md** (22.5 KB) | Skills: business-growth-scaling, business-model-design, business-planning, business-strategy, competitive-strategy, market-research-analysis
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part1.md
-- **04-business-design-data-prod-part2.md** (22.6 KB) | Skills: competitive-strategy, market-research-analysis, operations-management, product-management
+- **04-business-design-data-prod-part2.md** (22.3 KB) | Skills: operations-management, product-management, project-management, startup-validation, accessibility-design, brand-identity
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part2.md
-- **04-business-design-data-prod-part3.md** (20.9 KB) | Skills: project-management, startup-validation, accessibility-design, brand-identity
+- **04-business-design-data-prod-part3.md** (22.1 KB) | Skills: design-fundamentals, design-systems, figma-workflow, graphic-design, mobile-app-design, presentation-design
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part3.md
-- **04-business-design-data-prod-part4.md** (21.4 KB) | Skills: design-fundamentals, design-systems, figma-workflow, graphic-design
+- **04-business-design-data-prod-part4.md** (19.8 KB) | Skills: ui-ux-pro-max, web-design, data-analysis-fundamentals, data-cleaning-wrangling, data-visualization
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part4.md
-- **04-business-design-data-prod-part5.md** (10.8 KB) | Skills: mobile-app-design, presentation-design
+- **04-business-design-data-prod-part5.md** (19.7 KB) | Skills: experimentation-ab-testing, feature-engineering, machine-learning-workflows, model-evaluation-monitoring, sql-data-workflows
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part5.md
-- **04-business-design-data-prod-part6.md** (20.3 KB) | Skills: ui-ux-pro-max
+- **04-business-design-data-prod-part6.md** (19.3 KB) | Skills: statistics-inference, time-series-forecasting, decision-making-frameworks, goal-setting-execution, habit-energy-systems
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part6.md
-- **04-business-design-data-prod-part7.md** (21.0 KB) | Skills: web-design, data-analysis-fundamentals, data-cleaning-wrangling, data-visualization
+- **04-business-design-data-prod-part7.md** (21.9 KB) | Skills: meeting-communication-efficiency, personal-knowledge-management, prioritization-planning, task-management, time-management-focus, weekly-review-reflection
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part7.md
-- **04-business-design-data-prod-part8.md** (21.6 KB) | Skills: experimentation-ab-testing, feature-engineering, machine-learning-workflows, model-evaluation-monitoring
+- **04-business-design-data-prod-part8.md** (3.9 KB) | Skills: workflow-automation
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part8.md
-- **04-business-design-data-prod-part9.md** (20.0 KB) | Skills: sql-data-workflows, statistics-inference, time-series-forecasting, decision-making-frameworks
-  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part9.md
-- **04-business-design-data-prod-part10.md** (20.7 KB) | Skills: goal-setting-execution, habit-energy-systems, meeting-communication-efficiency, personal-knowledge-management, prioritization-planning
-  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part10.md
-- **04-business-design-data-prod-part11.md** (16.6 KB) | Skills: task-management, time-management-focus, weekly-review-reflection, workflow-automation
-  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/04-business-design-data-prod-part11.md
-- **05-templates-part1.md** (21.1 KB) | Skills: ai-handoff-template, decision-record-template, documentation-template, meeting-notes-template, project-planning-template, prompt-workflow-template, report-template, research-template
+- **05-templates-part1.md** (20.0 KB) | Skills: ai-handoff-template, decision-record-template, documentation-template, meeting-notes-template, project-planning-template, prompt-workflow-template
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/05-templates-part1.md
-- **05-templates-part2.md** (6.2 KB) | Skills: review-checklist-template, technical-spec-template
+- **05-templates-part2.md** (13.8 KB) | Skills: report-template, research-template, review-checklist-template, technical-spec-template
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/05-templates-part2.md
+- **06-ai-image-video-part1.md** (22.2 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure, ai-video-director-orchestrator
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part1.md
+- **06-ai-image-video-part2.md** (20.1 KB) | Skills: ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync, av-script-narration-and-fact-citation-bridge, character-sheet-and-visual-identity-lock
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part2.md
+- **06-ai-image-video-part3.md** (20.7 KB) | Skills: cinematic-camera-movement-and-blocking, cinematic-color-grading-and-shot-matching, cinematic-lighting-color-and-atmosphere, cinematic-sound-design-and-foley
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part3.md
+- **06-ai-image-video-part4.md** (18.1 KB) | Skills: cinematic-storyboarding-and-shot-list, cinematic-video-prompt-compiler, hook-retention-and-emotional-pacing, image-composition-framing-and-style-direction
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part4.md
+- **06-ai-image-video-part5.md** (18.3 KB) | Skills: image-editing-inpainting-upscaling-and-restoration, image-quality-audit-and-regeneration-recovery, image-to-video-and-keyframe-animation, motion-action-and-physics-control
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part5.md
+- **06-ai-image-video-part6.md** (21.1 KB) | Skills: motion-graphics-vfx-and-upscaling, multi-format-mastering-and-reframing, music-scoring-and-audio-mixing, photorealism-optics-and-studio-lighting
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part6.md
+- **06-ai-image-video-part7.md** (19.7 KB) | Skills: subtitles-captions-and-localization, text-to-video-and-multi-shot-continuity, video-assembly-and-ffmpeg-rendering, video-concept-and-format-packaging
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part7.md
+- **06-ai-image-video-part8.md** (21.2 KB) | Skills: video-generation-failure-recovery, video-project-and-shot-budgeting, video-qa-defect-detection-and-delivery-gate, video-thumbnail-title-and-metadata
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part8.md
+- **06-ai-image-video-part9.md** (5.1 KB) | Skills: visual-bible-and-continuity-lock
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles/06-ai-image-video-part9.md

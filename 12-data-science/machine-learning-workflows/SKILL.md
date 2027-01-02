@@ -1,81 +1,59 @@
 ---
-name: machine-learning-workflows
-description: "End-to-end supervised and unsupervised ML workflows: problem framing, baseline-first modeling, leakage-free splitting, cross-validation, tuning, and error analysis."
+name: "machine-learning-workflows"
+description: "Execute ML projects from problem framing and non-ML baselines through leakage-safe splitting, iterative modeling, error analysis, probability calibration, and reproducible deployment readiness."
+license: "MIT"
 ---
 
-# Machine Learning Workflows
+# End-to-End Disciplined Machine Learning Workflows
 
 ## When to Use
-When building end-to-end supervised/unsupervised pipelines from baseline model to split design, tuning, and deployment handoff. **When not to use:** Simple descriptive reporting (`data-analysis-fundamentals`).
+- Planning or building supervised/unsupervised ML models (tabular, NLP, vision, ranking) from business goal to production handoff.
 
-Use this skill when framing a machine learning problem, designing training and validation pipelines, comparing models fairly, diagnosing underfitting/overfitting, or preparing a model for real-world deployment.
+## When Not to Use
+- Simple deterministic rules where ML is unnecessary overhead, or post-deploy drift monitoring alone (use model-evaluation-monitoring).
 
-## Core Principles
+## Purpose
+Ship reliable, simple, reproducible ML models that beat real heuristics on the metrics that matter instead of chasing fragile leaderboard complexity.
 
-- **Confirm ML is needed:** If a simple rule, SQL heuristic, or summary statistic solves the problem reliably, start there.
-- **Validation strategy mirrors deployment:** How you split data must match how the model will encounter future unseen data.
-- **Simple baseline first:** Never tune complex models before measuring a dummy baseline and a fast interpretable baseline.
-- **Iterate on errors and data quality, not just hyperparameters.**
+## Decision Rules
+- **If** Starting an ML project -> **Then** Ask FIRST: does a simple deterministic rule/SQL heuristic solve 90% of this? Always build and benchmark a trivial + heuristic baseline BEFORE training complex models.
+- **If** Choosing train/validation/test split -> **Then** Match real deployment structure: Time-ordered split for temporal data, GroupKFold for repeated users/entities (zero user overlap across train/test!), Stratified split for imbalanced classes; lock test set untouched until final evaluation.
+- **If** Selecting model family on tabular data -> **Then** Start with simple interpretable baseline (Logistic/Ridge) -> strong Gradient Boosted Trees (LightGBM/XGBoost/CatBoost) before touching heavy deep neural nets.
+- **If** Iterating after baseline -> **Then** Run ERROR ANALYSIS on the worst validation failures (false positives/negatives by slice) to guide data/feature fixes rather than blind random hyperparameter sweeps.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Frame Problem: Decision action, target label, cost of FP vs FN, latency/compute budget, non-ML baseline.
+2. 2. Lock Leakage-Safe Split (Time/Group/Stratified) & Primary + Slice Metrics.
+3. 3. Ship Simple Working Baseline End-to-End (pinned seeds, versioned data/code).
+4. 4. Iterate via Error Analysis (data quality -> features -> model -> threshold/calibration).
+5. 5. Final Holdout Verification + Model Card (limitations, fairness slices, serving spec, monitoring triggers).
 
-### 1. Frame the Problem & Success Criteria
-Document before coding:
-- **Real-world objective:** Decision or action powered by the prediction (and cost of false positives vs false negatives).
-- **Task type:** Binary/multiclass classification, regression, ranking, forecasting, anomaly detection, or clustering.
-- **Prediction unit & timing:** One prediction per what, when, and with what latency/batch budget?
-- **Primary offline metric:** Tied to business value (e.g., PR-AUC for rare positives, MAE/RMSE/Pinball for regression, NDCG@k for ranking).
-- **Minimum deployment bar & constraints:** Fairness, interpretability, memory/latency, privacy, and fallback behavior.
+## Output Contract
+- **ml_model_card:**
+  - Problem Framing, FP/FN Cost & Non-ML Baseline
+  - Split Strategy & Leakage Audit
+  - Experiment Ledger (Baseline -> Iterations on Same Split)
+  - Holdout Metrics, Subgroup Slices, Calibration & Deployment Spec
 
-### 2. Design Leakage-Free Data Splits
-Choose the split matching reality:
-- **Independent tabular rows:** Stratified K-fold (classification) or K-fold (regression).
-- **Repeated entities (multiple rows per user/patient/device):** `GroupKFold` / `StratifiedGroupKFold` so the same entity never appears in both train and validation.
-- **Temporal prediction (predicting future from past):** Time-based split or expanding/rolling window CV—never randomly shuffle future rows into training.
-- **Final untouched test set:** Lock a final holdout set used *once* for final reporting, never for tuning decisions.
+## Failure Recovery
+- **Failure:** Complex tuned model barely beats simple heuristic (+0.3% AUC) at 10x latency/ops cost -> **Recovery:** Ship the simpler interpretable model/heuristic honestly—complexity must pay for its maintenance burden.
 
-### 3. Build Baselines in Order
-1. **Sanity baseline:** Constant/majority/mean/naive persistence predictor (proves pipeline and metric direction).
-2. **Simple interpretable baseline:** Regularized linear/logistic regression or shallow decision tree with minimal clean features.
-3. **Strong tabular baseline:** Gradient boosted trees (LightGBM/XGBoost/CatBoost) or Random Forest.
-4. **Complex models (only if justified):** Deep learning, stacking, or ensembles—adopt only when measurable lift outweighs operational cost.
-
-### 4. Train, Tune, and Prevent Overfitting
-- Wrap preprocessing + estimator in a single reproducible pipeline (fixed seeds, pinned configs/versions).
-- Measure **train vs validation gap** across folds (mean and standard deviation, not just best fold).
-- Diagnose systematically:
-  - *High train & val error (underfitting):* Better features, lower regularization, richer model.
-  - *Low train error, high val error (overfitting):* More data, simpler model, stronger regularization, early stopping, feature pruning.
-- Tune systematically (random/Bayesian search on validation folds) *after* data, split, and features are solid.
-- Save exact hyperparameters, data snapshot/version, feature list, and validation scores for reproducibility.
-
-### 5. Conduct Error Analysis
-Before declaring victory:
-- Inspect the **worst predictions** (largest residuals, high-confidence wrong classifications).
-- Slice errors across key segments (time, region, frequency bucket, minority groups, rare classes).
-- Check whether errors come from label noise, missing features, distribution shift, class imbalance, or ambiguity in problem definition.
-- Tune **decision thresholds** on validation data for the actual cost matrix—do not blindly accept `0.5`.
-
-### 6. Prepare for Deployment
-- Define fallback behavior when inputs are missing, out-of-range, or model service fails.
-- Plan shadow deployment or A/B test comparing the ML model against the existing baseline in production.
-- Hand off monitoring specs (inputs, prediction distribution, delayed ground-truth metrics).
-
-## Common Pitfalls
-
-- Optimizing accuracy on heavily imbalanced datasets.
-- Random-splitting grouped or time-ordered data and reporting inflated offline metrics.
-- Tuning hyperparameters repeatedly on the test set (silent test-set overfitting).
-- Reporting a single split score without variance across folds or time windows.
-- Jumping to deep learning on small clean tabular datasets before trying simple/GBDT baselines.
+## Anti-Patterns
+- Tuning hyperparameters repeatedly on the final test set (test leakage).
+- Randomly splitting time-series or multi-row-per-user data.
+- Evaluating imbalanced 1% fraud detection using raw Accuracy (99% dummy accuracy).
+- Shipping uncalibrated scores or undocumented non-reproducible notebooks.
 
 ## Worked Example
-**Illustrative Example — Baseline First:** Before tuning gradient boosting, benchmark a naive rule and Logistic Regression on the same time-ordered split; ship complexity only when validation lift justifies maintenance cost.
+- **scenario:** Churn prediction workflow on 120k SaaS users.
+- **ledger:** Split: temporal cutoff + GroupBy user_id -> Baseline (rule: inactive 14d): PR-AUC 0.41 -> Logistic Regression: 0.56 -> LightGBM + leak-free rolling usage + Platt calibration: 0.72 -> Verified on untouched holdout month + top-decile precision checked.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Engineering leak-free domain features -> load `feature-engineering`
+- If Setting production drift alerts and subgroup monitoring -> load `model-evaluation-monitoring`
 
-- [ ] Task, unit, prediction timing, cost tradeoffs, and primary metric are defined.
-- [ ] Split strategy prevents group and temporal leakage; final holdout is untouched during tuning.
-- [ ] Simple heuristic and interpretable baselines were benchmarked first.
-- [ ] Cross-validation reports mean, spread, and train/val gap.
-- [ ] Error analysis and slice checks were completed before finalizing.
+## Verification Checklist
+- [ ] Simple baseline benchmarked before complex modeling.
+- [ ] Split matches real deployment (time/group/stratified) with untouched holdout test.
+- [ ] Error analysis and subgroup/imbalance metrics evaluated (not just raw accuracy).
+- [ ] Seeds, code, data snapshot, and preprocessing pipeline are reproducible.

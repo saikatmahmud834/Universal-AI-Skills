@@ -1,0 +1,100 @@
+{
+  "id": "project-planning-handoff",
+  "name": "Project Planning Handoff",
+  "description": "Freeze an approved plan into an ambiguity-free implementation Kickoff Packet with a 6-point Definition-of-Ready (DoR) gate, locked decisions, and vertical milestones.",
+  "category": "01-core-ai",
+  "license": "MIT",
+  "when_to_use": [
+    "Transitioning a new project, feature, or major refactor from approved plan/design into active implementation.",
+    "Ensuring an implementing human or AI agent starts Milestone 1 without re-debating resolved decisions."
+  ],
+  "when_not_to_use": [
+    "Designing the roadmap or comparing options (use planning or reasoning).",
+    "Pausing an already in-progress coding session mid-diff (use handoff)."
+  ],
+  "purpose": "Close the gap between approved plan and first clean commit using a strict Definition-of-Ready gate and a durable, version-controlled Kickoff Packet.",
+  "decision_rules": [
+    {
+      "if": "Any of the 6 Definition-of-Ready items is missing (goal/non-goals, locked decisions, vertical slices, file map, verify cmds, approval gates)",
+      "then": "BLOCK kickoff and resolve the missing item with the stakeholder first."
+    },
+    {
+      "if": "Feature is small (1-3 files)",
+      "then": "Use a 10-line inline Kickoff Block inside the task prompt."
+    },
+    {
+      "if": "Feature is medium/large (4+ files or multi-session)",
+      "then": "Commit docs/PLAN-<feature>.md (plus ADRs for irreversible decisions) before coding."
+    },
+    {
+      "if": "Implementing agent finds the real repo contradicts the Kickoff Packet",
+      "then": "STOP immediately, log the mismatch, and update the packet before improvising code."
+    }
+  ],
+  "workflow": [
+    "Run the 6-point Definition-of-Ready (DoR) gate against the approved plan.",
+    "Verify target repo branch, base commit SHA, and file paths against live files.",
+    "Write the standardized Kickoff Packet with locked decisions, non-goals, expected file map, and vertical milestones.",
+    "Attach exact runnable verification commands and explicit First Executable Action.",
+    "Scrub all secrets or private credentials before storing in version control."
+  ],
+  "output_contract": {
+    "kickoff_packet_fields": [
+      "Objective & Non-Goals",
+      "Repo / Branch / Base SHA",
+      "Locked Decisions + Rationale (do not re-litigate)",
+      "Expected File Map (Create / Modify / Do Not Touch)",
+      "Vertical Milestones + Exact Verify Command each",
+      "Risks & Human Approval Gates",
+      "Exact First Executable Action"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "A milestone hits an unexpected external blocker",
+      "action": "Split into an unblocked vertical slice + an explicitly tagged BLOCKED(reason, owner) item instead of stalling silently."
+    },
+    {
+      "failure": "New ideas appear mid-execution",
+      "action": "Log them under Deferred/Phase 2 instead of silently mutating active milestones."
+    }
+  ],
+  "anti_patterns": [
+    "Handing off a vague wishlist ('improve auth') with no file map or non-goals.",
+    "Starting code while irreversible schema or API choices remain undecided.",
+    "Confusing initial project kickoff with mid-session dirty-diff handoffs (handoff).",
+    "Committing secrets or unverified guessed commands into planning docs."
+  ],
+  "worked_example": {
+    "scenario": "Kickoff for Offline CSV Export in an Android Notes app.",
+    "packet": [
+      "Objective: Export filtered notes to UTF-8 CSV via Android SAF with zero network permissions. Non-Goals: Cloud sync, PDF.",
+      "Locked Decisions: Use ACTION_CREATE_DOCUMENT (no legacy storage perms); stream via BufferedWriter on Dispatchers.IO.",
+      "File Map: Create CsvNoteExporter.kt + Test; Modify SettingsScreen.kt; Do Not Touch AppDatabase.kt.",
+      "M1: Pure RFC-4180 writer + Bangla UTF-8 unit tests -> Verify: ./gradlew :app:testDebugUnitTest --tests '*CsvNoteExporterTest*'.",
+      "M2: Wire SAF launcher + snackbar errors -> Verify: ./gradlew :app:assembleDebug :app:lintDebug.",
+      "First Action: Read data/model/Note.kt, then build M1."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Repository lacks AGENTS.md or verified commands",
+      "load_skill": "ai-coding-project-setup"
+    },
+    {
+      "condition": "Starting active implementation of Milestone 1",
+      "load_skill": "claude-code-master-workflow"
+    },
+    {
+      "condition": "Pausing active coding mid-session later",
+      "load_skill": "handoff"
+    }
+  ],
+  "verification_checklist": [
+    "All 6 Definition-of-Ready criteria pass before implementation begins.",
+    "Non-goals, locked decisions, and do-not-touch zones are explicit.",
+    "Every milestone is a vertical slice with a real verify command.",
+    "File paths and base branch were verified against the actual repo.",
+    "Zero secrets or private credentials appear in the packet."
+  ]
+}

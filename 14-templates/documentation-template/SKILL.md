@@ -1,88 +1,58 @@
 ---
-name: documentation-template
-description: "Reusable technical and project documentation template covering README files, setup guides, SOPs/runbooks, architecture overviews, and troubleshooting sections. Use when documenting repositories, tools, APIs, or repeatable workflows."
+name: "documentation-template"
+description: "Ready-to-fill Markdown templates for Quickstarts/How-To Guides, Reference Pages, Runbooks, and READMEs ensuring verified prerequisites, exact commands, expected outputs, and troubleshooting."
+license: "MIT"
 ---
 
-# Documentation Template
-
-## Scope & Disambiguation
-- **Use this skill for:** Copying a clean fill-in-the-blank documentation template structure.
-- **Do not confuse with / See also:** `07-writing/documentation-writing` (clarity/editing craft) or `02-engineering/documentation-and-adrs` (engineering ADRs).
+# Reusable Diataxis Documentation Template Pack
 
 ## When to Use
-- Creating or updating a `README.md`, user guide, setup guide, or operational runbook.
-- Documenting architecture, configuration, or repeatable procedures.
-- Ensuring documentation matches the actual repository structure and commands.
+- Spinning up consistent READMEs, setup quickstarts, operational runbooks, or feature guides across repositories.
 
-## Instructions for AI Assistants
-- Verify every path, command, flag, and directory against actual repository files.
-- Never include real secrets, tokens, keys, or private credentials in examples (use placeholders like `YOUR_API_KEY`).
-- Write copy-pasteable commands with expected outputs where helpful.
-- Keep structure scannable with clear headings and concise steps.
+## When Not to Use
+- Formal normative API/RFC specs (use technical-spec-template) or long analytical reports (use report-template).
 
-## Template
+## Purpose
+Standardize documentation structure so users and operators get verified prerequisites, exact copy-paste steps, expected output checkpoints, and fast troubleshooting every time.
 
-```markdown
-# [Project / Tool / Procedure Name]
+## Decision Rules
+- **If** Selecting a doc skeleton from this pack -> **Then** Pick strictly ONE matching template: (A) Quickstart / How-To Guide, (B) Operational Runbook, or (C) Project README—trim unused sections instead of leaving empty stubs.
+- **If** Filling commands, paths, or UI labels -> **Then** Verify against real live configs/files or explicitly tag `[VERIFY LOCALLY]`—zero invented flags.
 
-[1–2 sentence summary of what this is and who it is for.]
+## Workflow
+1. 1. Select matching template (Quickstart | Runbook | README).
+2. 2. Fill Goal, Prerequisites, Verified Steps & Expected Output Checkpoints.
+3. 3. Add Top 2-3 Real Troubleshooting Fixes + Support/Ownership Links.
+4. 4. Delete all unused placeholder lines and verify Markdown/links.
 
-## Overview
-- **Purpose:** [What it solves]
-- **Key Capabilities:** [Bullet list]
-- **Status:** [Alpha / Beta / Stable / Deprecated]
-- **License:** [License / TBD]
+## Output Contract
+- **quickstart_template:**
+  - # <Task / Guide Title>
+  - **Goal:** <1 sentence outcome> | **Last Verified:** YYYY-MM-DD
+  - ## Prerequisites: <exact OS/tool versions & permissions>
+  - ## Steps: 1. <Action + exact cmd> -> Expected Output: `<snippet>`
+  - ## Verification: <how to confirm complete success>
+  - ## Troubleshooting: - **Error:** `<msg>` -> **Fix:** `<exact action>`
+  - ## Related Links: <next guide / reference>
 
-## Prerequisites
-- [OS / runtime / tool version]
-- [Required accounts or permissions — never include real secrets]
+## Failure Recovery
+- **Failure:** Doc grows beyond 1,000 words mixing concepts and setup steps -> **Recovery:** Keep the Quickstart focused on steps only and link conceptual background to a separate Explanation page.
 
-## Quick Start
-1. **Install / Clone**
-   ```bash
-   [exact command]
-   ```
-2. **Configure**
-   ```bash
-   [config command or env var names with placeholder values]
-   ```
-3. **Run / Verify**
-   ```bash
-   [exact verification command]
-   ```
-   Expected result: `[brief expected output]`
+## Anti-Patterns
+- Leaving empty 'Coming soon' template headings in published docs.
+- Omitting prerequisites or expected outputs.
+- Including unverified guessed CLI flags or hardcoded private URLs/secrets.
 
-## Project Structure / Key Components
-```text
-[actual directory tree or key files]
-```
+## Worked Example
+- **scenario:** Filled Termux Skill Sync Quickstart.
+- **filled:** Goal: Sync all skill.json -> SKILL.md + <=23KB JSON bundles. Prereqs: Termux + `pkg install python git`. Step 1: `python3 scripts/sync_json_skills.py` -> Expected: `SYNC PASSED`. Troubleshooting: `ValueError: exceeds 23000 bytes` -> trim oversized skill JSON.
 
-## Usage Examples
-### [Common Task]
-```bash
-[command or snippet]
-```
-[Brief explanation of behavior and options.]
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying full Diataxis clarity and editing craft -> load `documentation-writing`
+- If Writing strict API/schema specs -> load `technical-spec-template`
 
-## Troubleshooting
-| Symptom | Likely Cause | Fix |
-|---|---|---|
-| [Error message] | [Cause] | [Step to resolve] |
-
-## Security Notes
-- [Where secrets live (outside repo), permissions, safe defaults]
-
-## Contributing & Maintenance
-- [How to validate changes, run tests, and submit updates]
-```
-
-## Anti-Patterns & Common Mistakes
-- **Placeholder drift:** Publishing unverified paths, invented CLI flags, or commands never run cleanly.
-- **Real credentials in examples:** Leaving real keys or emails instead of `YOUR_API_KEY` placeholders.
-- **Skipping troubleshooting:** Omitting the top 2–3 real failure symptoms and exact fixes.
-
-## Quality Checklist
-- [ ] All paths, names, and commands match real files.
-- [ ] Zero real secrets or credentials appear in examples.
-- [ ] Setup steps work from a clean environment.
-- [ ] Troubleshooting covers the most likely failure modes.
+## Verification Checklist
+- [ ] Matched single clear doc mode (Quickstart / Runbook / README).
+- [ ] Exact prerequisites, verified commands, and expected outputs filled.
+- [ ] Top troubleshooting errors included; zero empty placeholder stubs.
+- [ ] Zero secrets or fabricated flags.

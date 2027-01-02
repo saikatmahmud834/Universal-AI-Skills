@@ -1,71 +1,57 @@
 ---
-name: review-checklist-template
-description: "Reusable review and checklist template for code reviews, pull requests, documentation audits, security checks, and release readiness. Use when verifying quality consistently before merging, publishing, or handing off work."
+name: "review-checklist-template"
+description: "Structured pre-merge, pre-publish, or pre-delivery QA checklist template using binary PASS/FAIL/N/A items, severity-ranked findings (`[BLOCKER]`/`[MAJOR]`/`[NIT]`), and explicit sign-off evidence."
+license: "MIT"
 ---
 
-# Review & Checklist Template
+# Reusable Multi-Domain Review & QA Checklist Template
 
 ## When to Use
-- Reviewing a pull request, skill bundle, document, or repository phase.
-- Performing pre-commit, pre-push, security, or release-readiness checks.
-- Producing consistent review notes with explicit pass/fail/unverified status.
+- Running structured code reviews, release readiness checks, document/script QA, or media delivery sign-offs with consistent severity standards.
 
-## Instructions for AI Assistants
-- Mark every item accurately as `[x]` (verified pass), `[ ]` (not done/fail), `N/A` (with reason), or `UNVERIFIED` (not checked).
-- Do not check off any box without inspecting actual files or command outputs.
-- Prioritize findings by severity (`Blocker`, `Major`, `Minor`, `Nit`).
-- Recommend concrete fixes with file/line references where possible.
+## When Not to Use
+- Deep domain review methodology itself (pair with code-review, security-audit-compliance, or video-qa-defect-detection-and-delivery-gate).
 
-## Template
+## Purpose
+Turn subjective 'looks fine' reviews into auditable binary pass/fail gates with exact evidence pointers and clear merge/ship verdicts.
 
-```markdown
-# Review Checklist: [Target / PR / Release / Phase]
+## Decision Rules
+- **If** Marking ANY checklist row -> **Then** Use strictly 4 statuses: `PASS` (verified with evidence), `FAIL` (concrete defect logged), `NOT RUN` (tool/access missing), or `N/A` (with 1-line reason)—NEVER silently tick PASS without checking.
+- **If** Logging discovered defects -> **Then** Assign exact severity: `[BLOCKER]` (must fix before ship/merge), `[MAJOR]` (high risk/quality gap), `[NIT]` (optional polish), plus exact location (`file:line` / `Shot ID` / `Section`) and concrete fix.
 
-**Reviewer:** [Name / AI]
-**Date:** [YYYY-MM-DD]
-**Scope:** [Files, branch, commit, or version]
-**Recommendation:** [Approve / Approve with Nits / Changes Requested / Blocked]
+## Workflow
+1. 1. Select Applicable Review Domains (Correctness, Security/Rights, Edge Cases/QA, Performance/Size, Verification).
+2. 2. Audit Every Item Against Real Primary Artifact (diff, file, build output, video frame).
+3. 3. Log Every `FAIL` With Severity, Exact Location & Concrete Fix.
+4. 4. Issue Final Sign-Off Verdict: `APPROVE` | `REQUEST CHANGES` | `BLOCKED` (0 Blockers required to Approve).
 
-## 1. Functional & Correctness
-- [ ] Meets stated requirements and acceptance criteria.
-- [ ] Edge cases and error states are handled safely.
-- [ ] No unintended side effects or duplicate files/definitions.
+## Output Contract
+- **template_markdown:**
+  - # Review & QA Checklist: <PR / Release / Deliverable>
+  - - **Reviewer:** <name/AI> | **Date:** YYYY-MM-DD | **Target Ref:** `<commit/version>`
+  - ## Gate Matrix: | Area | Check | Status (PASS/FAIL/NOT RUN/N/A) | Evidence |
+  - ## Findings: - **[BLOCKER|MAJOR|NIT]** `<location>` — <impact> -> **Fix:** <exact action>
+  - ## Unchecked Scope: <explicit list or None>
+  - ## Final Verdict: APPROVE | REQUEST CHANGES | BLOCKED
 
-## 2. Quality & Maintainability
-- [ ] Structure is clear, consistent, and matches repo conventions.
-- [ ] Naming, formatting, and links/paths are valid.
-- [ ] No dead code, placeholder junk, or unnecessary complexity.
+## Failure Recovery
+- **Failure:** Required automated test or visual check could not be run -> **Recovery:** Mark item `NOT RUN (<exact reason>)` in Gate Matrix and include exact command for human/CI to finish before final approval.
 
-## 3. Security & Privacy
-- [ ] No secrets, tokens, passwords, or signing keys in diff or history.
-- [ ] Inputs are validated; unsafe defaults fail closed.
-- [ ] External dependencies/sources have license and attribution recorded.
+## Anti-Patterns
+- Blanket-checking all 15 boxes PASS without reading the actual diff or running checks.
+- Approving a deliverable while an unresolved `[BLOCKER]` remains open.
+- Vague findings ('code feels messy') with zero location or concrete fix.
 
-## 4. Tests & Verification
-- [ ] Relevant automated checks ran and actual output confirmed.
-- [ ] Skipped/unverified checks are explicitly documented.
-- [ ] `git diff --check` shows no whitespace/conflict issues.
+## Worked Example
+- **scenario:** Pre-merge review gate for `upgrade/json-v2-suite`.
+- **filled:** Schema/JSON Sync: PASS (`195 skill.json <=23KB`) | YAML Frontmatter/Index CI: PASS (`quality.yml` local parity) | Gitleaks Secret Scan: NOT RUN locally (runs on GitHub push) | Blockers: 0 | Verdict: READY FOR MERGE PENDING CI GITLEAKS.
 
-## 5. Documentation
-- [ ] README, index, or handoff docs updated if structure or behavior changed.
-- [ ] Examples use accurate commands and placeholder secrets only.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Conducting deep code/security diff review -> load `code-review`
+- If Running final claim-to-evidence verification gate -> load `verification`
 
-## 6. Findings Log
-| Severity | Location | Issue | Suggested Fix |
-|---|---|---|---|
-| [Blocker/Major/Minor/Nit] | [path:line] | [Description] | [Fix] |
-
-## 7. Verification Evidence
-- [Command run + concise actual result]
-```
-
-## Anti-Patterns & Common Mistakes
-- **Rubber-stamp ticking:** Marking `[x]` without actually inspecting the file or command output.
-- **Flat severity:** Mixing style nits and security blockers with equal priority.
-- **Hiding skipped checks:** Leaving unrun tests unmarked instead of labeling `UNVERIFIED`.
-
-## Quality Checklist
-- [ ] Every checked item is backed by real inspection or command output.
-- [ ] Severity levels clearly separate blockers from minor style suggestions.
-- [ ] Security and secret-exposure checks are explicitly reviewed.
-- [ ] Unverified checks are labeled honestly.
+## Verification Checklist
+- [ ] Every gate row marked honestly as PASS, FAIL, NOT RUN, or N/A with evidence.
+- [ ] All findings tagged `[BLOCKER]`/`[MAJOR]`/`[NIT]` with exact location and fix.
+- [ ] Unchecked areas stated transparently.
+- [ ] Final Verdict aligns strictly with blocker count (0 Blockers = Approve).

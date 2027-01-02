@@ -1,0 +1,79 @@
+{
+  "id": "osint-research",
+  "name": "Lawful Open-Source Intelligence (OSINT) Research",
+  "description": "Gather and corroborate strictly lawful public open-source records (corporate registries, public filings, DNS/WHOIS/CT logs, archives, media verification) with strict privacy ethics and chain-of-evidence hygiene.",
+  "category": "06-research",
+  "license": "MIT",
+  "when_to_use": [
+    "Authorized defensive due diligence, vendor/domain legitimacy checks, journalistic/documentary public-record verification, or impersonation checks.",
+    "Corroborating public archives, corporate filings, or public infrastructure metadata."
+  ],
+  "when_not_to_use": [
+    "Doxxing private individuals, stalking, harassment, credentialed scraping, or bypassing access controls (STRICTLY FORBIDDEN)."
+  ],
+  "purpose": "Extract corroborated intelligence strictly from lawful public records while enforcing privacy ethics, UTC-timestamped artifacts, and zero speculative leaps.",
+  "decision_rules": [
+    {
+      "if": "Request seeks private home addresses, personal phones, non-public PII, or harassment/doxxing of private individuals",
+      "then": "REFUSE immediately—limit strictly to lawful public organizational, infrastructure, journalistic, or authorized defensive scope."
+    },
+    {
+      "if": "Evaluating viral media, screenshots, or social posts",
+      "then": "Verify reverse-image history, upload timestamps, archives, and primary records before trusting authenticity or location."
+    },
+    {
+      "if": "Two public records share a similar name, handle, or domain",
+      "then": "NEVER assume same entity on name collision alone—require >=2 independent corroborating public identifiers."
+    },
+    {
+      "if": "Recording volatile web artifacts",
+      "then": "Capture exact URL, UTC timestamp, and archive reference; separate Observed Artifact from Analytical Inference."
+    }
+  ],
+  "workflow": [
+    "1. Lawful Ethics Gate: Confirm authorized defensive/journalistic/due-diligence purpose and zero private doxxing.",
+    "2. Pivot Public Registries: Business registries, SEC/charity filings, WHOIS/DNS/CT logs, Wayback archives, official releases.",
+    "3. Corroborate Independently: Require >=2 independent public artifacts before linking entities or dates.",
+    "4. Deception Check: Screen for spoofed domains, edited screenshots, recycled old footage, AI-generated media, and name collisions.",
+    "5. Deliver Evidence-Tagged Brief: Observed Artifacts vs Hypotheses with UTC timestamps."
+  ],
+  "output_contract": {
+    "osint_brief": [
+      "Authorized Lawful Purpose & Scope",
+      "Timestamped Public Artifact Log (URL/Registry | UTC | Fact)",
+      "Corroborated Links vs Unconfirmed Hypotheses",
+      "Privacy Redactions Applied"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Public records are sparse or privacy-redacted",
+      "action": "Report the investigative dead-end honestly—never fabricate links or cross lawful/ethical boundaries."
+    }
+  ],
+  "anti_patterns": [
+    "Equating common names or similar handles without independent corroboration.",
+    "Trusting cropped screenshots or recycled viral clips without archive/date checks.",
+    "Publishing private individuals' personal contact details or bypassing auth walls."
+  ],
+  "worked_example": {
+    "scenario": "Vetting a suspicious lookalike vendor domain before API integration.",
+    "checks": "CT/WHOIS shows domain registered 4 days ago (vs claimed 10-year firm); official corporate registry & parent site show zero link -> Verdict: High-confidence impersonation risk; do not send credentials."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Confirming formal written security scope and redaction rules",
+      "load_skill": "authorized-scope-evidence"
+    },
+    {
+      "condition": "Evaluating publisher authority and provenance",
+      "load_skill": "source-verification"
+    }
+  ],
+  "verification_checklist": [
+    "Strictly lawful, ethical, non-intrusive public scope verified (zero doxxing).",
+    "Every link corroborated by >=2 independent public records.",
+    "Observed public artifacts cleanly separated from inferences with UTC timestamps.",
+    "Deception checks (spoofed domains, recycled/AI media, name collisions) applied."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "room-database",
+  "name": "Room Persistence & Safe SQLite Migrations",
+  "description": "Design fast, zero-data-loss Room databases on Android with exported JSON schemas, MigrationTestHelper tests, SQLite @Index annotations, Flow queries, and Entity/Domain separation.",
+  "category": "03-android",
+  "license": "MIT",
+  "when_to_use": [
+    "Designing Room entities, DAOs, relations, FTS search, or bumping Room DB versions.",
+    "Fixing slow SQLite queries or migration crash risks on Android."
+  ],
+  "when_not_to_use": [
+    "Small key-value preferences or encrypted tokens (use DataStore + Tink/Keystore via android-security).",
+    "Server analytics SQL (use sql-data-workflows)."
+  ],
+  "purpose": "Guarantee zero user data loss across app updates and fast offline-first speed via tested migrations, indexed queries, and atomic transactions.",
+  "decision_rules": [
+    {
+      "if": "Bumping @Database version in a released app",
+      "then": "Export schema JSON, write explicit Migration(old, new) or AutoMigration, and verify via MigrationTestHelper—NEVER fallbackToDestructiveMigration() in production."
+    },
+    {
+      "if": "Running multi-step writes or @Relation queries",
+      "then": "Annotate DAO method with @Transaction."
+    },
+    {
+      "if": "Filtering (WHERE), sorting (ORDER BY), or declaring Foreign Keys",
+      "then": "Add explicit @Index on those columns to avoid full table scans."
+    },
+    {
+      "if": "Returning live UI data vs writes",
+      "then": "Use Flow<List<T>> for reactive reads and suspend/@Upsert for writes; NEVER allowMainThreadQueries()."
+    },
+    {
+      "if": "Separating DB from business/UI layers",
+      "then": "Keep @Entity classes in data/db/ and map to pure domain models at Repository boundary."
+    }
+  ],
+  "workflow": [
+    "1. Design normalized @Entity tables with Foreign Keys + @Index annotations.",
+    "2. Enable schemaLocation export and commit versioned schemas/*.json in git.",
+    "3. Author parameterized Flow/suspend DAOs with @Transaction boundaries.",
+    "4. Write explicit Migration(vN, vN+1) + MigrationTestHelper asserting old data survives intact.",
+    "5. Use Paging 3 for large lists (>500 rows) and keep all DB access off Main."
+  ],
+  "output_contract": {
+    "room_deliverables": [
+      "Indexed @Entity + Domain Mappers",
+      "Parameterized Flow/suspend @Transaction DAO",
+      "Exported Schema JSON + Migration + MigrationTestHelper"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "SQLite ALTER TABLE cannot drop or change column type",
+      "action": "Use 4-step table rebuild in Migration: CREATE new -> INSERT SELECT -> DROP old -> RENAME new -> recreate indexes."
+    }
+  ],
+  "anti_patterns": [
+    "fallbackToDestructiveMigration() in production (silently wipes all user data).",
+    "allowMainThreadQueries() or unpaged thousands-of-rows UI queries.",
+    "Missing @Index on foreign key columns or leaking @Entity into Compose UI."
+  ],
+  "worked_example": {
+    "scenario": "Safe Room Migration v3 -> v4 adding non-null priority column + index.",
+    "sql": "ALTER TABLE tasks ADD COLUMN priority INTEGER NOT NULL DEFAULT 1; CREATE INDEX IF NOT EXISTS index_tasks_priority ON tasks(priority); verified via MigrationTestHelper."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Designing pure domain models separate from DB entities",
+      "load_skill": "domain-modeling"
+    },
+    {
+      "condition": "Writing MigrationTestHelper and DAO tests",
+      "load_skill": "android-testing"
+    }
+  ],
+  "verification_checklist": [
+    "Zero fallbackToDestructiveMigration() or allowMainThreadQueries() in production.",
+    "Schema JSON exported/committed and every version bump tested with MigrationTestHelper.",
+    "Foreign keys and hot filter/sort columns have explicit @Index.",
+    "Multi-step writes and @Relation queries use @Transaction; entities mapped cleanly to domain."
+  ]
+}

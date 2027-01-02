@@ -1,0 +1,78 @@
+{
+  "id": "web-research",
+  "name": "Fast Precision Web Research",
+  "description": "Retrieve accurate, current facts from the live web rapidly using targeted search operators, primary-source prioritization, date checks, and strict anti-hallucination citation hygiene.",
+  "category": "06-research",
+  "license": "MIT",
+  "when_to_use": [
+    "Looking up current facts, recent releases, live pricing/quotas, news updates, official docs, or time-sensitive questions.",
+    "Whenever training knowledge may be stale or exact current figures/dates are required."
+  ],
+  "when_not_to_use": [
+    "Complex multi-angle investigations (use deep-research) or formal peer-reviewed reviews (use scientific-literature-review)."
+  ],
+  "purpose": "Deliver verified, current, primary-backed web answers rapidly while filtering SEO spam, outdated posts, and snippet-only misreadings.",
+  "decision_rules": [
+    {
+      "if": "Query involves 'latest', 'current', pricing, versions, laws, or recent events",
+      "then": "ALWAYS search live primary sources first—never answer time-sensitive facts from stale memory."
+    },
+    {
+      "if": "Search returns SEO listicles alongside an official doc/gov/vendor page",
+      "then": "Open and cite the official primary page directly—skip ad-heavy aggregator blogs."
+    },
+    {
+      "if": "Only a snippet is visible and the page has NOT been opened",
+      "then": "Open the page before citing caveats/details; if fetch fails, tag explicitly as [Snippet-Only / Page Unread]."
+    },
+    {
+      "if": "First query misses authoritative sources",
+      "then": "Refine using targeted operators (`site:docs.*`, exact quotes, year, official entity name) instead of repeating vague queries."
+    }
+  ],
+  "workflow": [
+    "1. Craft Targeted Query with exact entities, official site filters, and year where recency matters.",
+    "2. Filter for Primary Sources (official docs, institutional portals, filings, original reporting).",
+    "3. Verify Date & Context by opening key pages to inspect footnotes and exact numbers.",
+    "4. Synthesize Tightly with exact as-of dates, clean links, and honest note of any unreadable URLs."
+  ],
+  "output_contract": {
+    "web_answer": [
+      "Direct Answer with As-Of Date",
+      "Verified Key Facts + Primary Links",
+      "Caveats / Unread URLs (if any)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "No live web search/browse tool exists in current environment",
+      "action": "State clearly 'Live web access unavailable'—never pretend to have searched or invent live URLs."
+    }
+  ],
+  "anti_patterns": [
+    "Citing search snippets out of context without reading the underlying page.",
+    "Trusting top SEO spam blogs for current pricing, legal rules, or medical facts.",
+    "Fabricating plausible URLs or hiding failed fetches.",
+    "Omitting exact dates on fast-changing figures or software releases."
+  ],
+  "worked_example": {
+    "scenario": "Checking current YouTube Shorts max length and aspect ratio.",
+    "execution": "Query `site:support.google.com/youtube shorts maximum length` -> open official YouTube Help doc -> verify updated policy date and 9:16/square specs -> report with exact date and official link."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Query expands into multi-hop deep investigation",
+      "load_skill": "deep-research"
+    },
+    {
+      "condition": "Need to audit publisher authenticity or trace viral claims",
+      "load_skill": "source-verification"
+    }
+  ],
+  "verification_checklist": [
+    "Time-sensitive claims verified live with exact dates (or explicitly flagged if offline).",
+    "Official/primary sources prioritized over SEO aggregators.",
+    "Key pages read in context rather than guessed from snippets.",
+    "Zero fabricated URLs or hidden fetch errors."
+  ]
+}

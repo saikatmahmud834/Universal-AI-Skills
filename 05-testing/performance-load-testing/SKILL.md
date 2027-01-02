@@ -1,79 +1,61 @@
 ---
-name: performance-load-testing
-description: Evaluate application performance, scalability, throughput, latency, resource consumption, and behavior under realistic load.
+name: "performance-load-testing"
+description: "Design and run realistic load, stress, soak, and spike tests against isolated non-production environments to verify p95/p99 latency, error budgets, saturation points, and memory stability."
+license: "MIT"
 ---
 
-# Performance and Load Testing
+# Performance, Load & Stress Testing
 
 ## When to Use
-When measuring latency percentiles (p50/p95/p99), throughput, saturation, and bottlenecks under realistic load.
+- Validating that an API, backend service, DB, or batch pipeline meets throughput and p95/p99 latency SLAs under expected or peak traffic.
+- Detecting memory leaks, connection-pool exhaustion, lock contention, or graceful degradation limits before launch.
 
-## 1. Define Performance Objectives
-- Identify critical user operations and system endpoints.
-- Establish measurable latency, throughput, and resource targets.
-- Define expected normal, peak, and stress workloads.
-- Record environment, hardware, and software versions.
+## When Not to Use
+- Running unauthorized traffic floods against third-party or live production hosts (STRICTLY FORBIDDEN—confirm isolated staging target first).
+- Single-user code micro-profiling (use performance-optimization).
 
-## 2. Establish a Baseline
-- Measure performance before optimization.
-- Use representative workloads and realistic data.
-- Record response times, throughput, CPU, memory, and error rates.
-- Repeat measurements to identify variability.
+## Purpose
+Measure true system breaking points, tail latency (p95/p99), and long-running stability under realistic traffic profiles BEFORE real users trigger outages.
 
-## 3. Test Types
-Use appropriate methods:
-- Load testing for expected traffic.
-- Stress testing for behavior beyond expected capacity.
-- Spike testing for sudden traffic increases.
-- Endurance testing for long-running stability.
-- Scalability testing for changing resource capacity.
+## Decision Rules
+- **If** Planning any load/stress test -> **Then** Target ONLY an isolated staging/test environment with realistic data volume and explicit abort/kill-switch thresholds—NEVER flood production without formal canary/capacity authorization.
+- **If** Reporting latency results -> **Then** ALWAYS report p50, p95, p99 latency, throughput (RPS), error rate %, and resource utilization (CPU/RAM/DB connections)—NEVER report only average latency (averages hide catastrophic tail spikes).
+- **If** Selecting test profile -> **Then** Match profile to goal: Load Test (expected peak), Stress Test (ramp until breaking point), Spike Test (sudden burst), Soak/Endurance Test (sustained load to catch memory/connection leaks).
+- **If** Synthetic requests hit the exact same 1 cached URL or 10-row DB -> **Then** Fix the workload immediately—parameterize realistic user mix, read/write ratios, think time, and production-like DB row counts.
 
-## 4. Test Design
-- Model realistic user behavior.
-- Use controlled concurrency and request rates.
-- Include warm-up and cooldown periods where appropriate.
-- Avoid generating uncontrolled traffic against production systems.
-- Obtain authorization before testing shared infrastructure.
+## Workflow
+1. 1. Lock SLAs & Safety: Define target RPS, p95/p99 latency caps, max error rate (e.g., <0.5%), target staging env, and emergency abort criteria.
+2. 2. Build Realistic Workload: Match real endpoint ratios (reads vs writes), varied payload IDs, warm-up phase, and realistic DB size.
+3. 3. Instrument System: Capture server CPU, RAM, GC, DB query latency, pool wait times, and client generator health (ensure load generator itself isn't the bottleneck).
+4. 4. Execute & Analyze: Run baseline -> target load -> ramp/soak; identify exact saturation bottleneck (DB pool, CPU, lock, GC, external API).
+5. 5. Re-Test After Fix: Verify improvements on the identical script and record BEFORE vs AFTER p95/p99.
 
-## 5. Metrics
-Measure:
-- Average and percentile latency.
-- Throughput and completed operations.
-- Error and timeout rates.
-- CPU and memory consumption.
-- Database and network bottlenecks.
-- Queue depth and resource saturation.
+## Output Contract
+- **load_test_report:**
+  - Target Env, Data Volume & Traffic Profile
+  - Metrics Table (RPS | p50 | p95 | p99 | Error % | Peak CPU/RAM/DB Pool)
+  - Saturation Bottleneck Identified
+  - Pass/Fail Against SLA
 
-Do not rely on averages alone.
+## Failure Recovery
+- **Failure:** Load generator hits OS socket/CPU limit and fakes high latency -> **Recovery:** Monitor generator CPU/open-file limits separately; scale/tune generator before trusting measured server latency.
 
-## 6. Bottleneck Analysis
-- Correlate latency with resource utilization.
-- Identify the slowest component in the execution path.
-- Inspect database queries, locks, network calls, and allocations.
-- Distinguish application bottlenecks from infrastructure limits.
-
-## 7. Safe Optimization
-- Change only the verified bottleneck.
-- Preserve correctness and security.
-- Make one measurable optimization at a time.
-- Compare results against the baseline.
-- Avoid speculative micro-optimizations.
-
-## Anti-Patterns & Common Mistakes
-- Looking only at average latency while p99 times out.
-- Running load tests against prod without permission or caps.
+## Anti-Patterns
+- Reporting only mean/average latency while p99 sits at 8 seconds.
+- Load-testing against an empty 20-row DB or hitting one hot cached endpoint repeatedly.
+- Running stress tests against live production without authorization or abort gates.
+- Forgetting warm-up period so cold-start JIT/cache fills distort steady-state numbers.
 
 ## Worked Example
-Baseline 50 RPS -> ramp 200 RPS 5m -> soak; pass gate: p95 < 250ms, error rate < 0.5%, zero steady memory climb.
+- **scenario:** k6 load test on /api/v1/search before launch.
+- **result:** Profile: 500k DB rows, 2m warmup -> 10m @ 200 RPS (80% search / 20% write). Run 1 failed SLA: p95=920ms, DB connections saturated at 20/20 -> added composite index + pool size tuning -> Run 2 PASS: p95=68ms, p99=140ms, 0.0% errors.
 
-## 8. Verification
-- Repeat the same workload after changes.
-- Compare equivalent environments and conditions.
-- Check for regressions and resource leaks.
-- Report measurement uncertainty.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Profiling and fixing the discovered code/query bottleneck -> load `performance-optimization`
+- If Verifying functional API contracts before load testing -> load `api-testing`
 
-## 9. Reporting
-Include workload, environment, baseline, measurements, bottlenecks, changes, results, and limitations.
-
-## Core Rule
-Measure realistic workloads, locate bottlenecks with evidence, and prove improvements through repeatable tests.
+## Verification Checklist
+- [ ] Executed strictly against authorized isolated staging with realistic data volume.
+- [ ] Reports p50, p95, p99, RPS, error rate, and resource saturation (not just averages).
+- [ ] Workload uses realistic parameterized traffic mix and warm-up window.
+- [ ] Load generator health checked so client limits did not skew results.

@@ -1,76 +1,60 @@
 ---
-name: end-to-end-testing
-description: Validate complete user journeys across application interfaces, services, persistence, and external integrations.
+name: "end-to-end-testing"
+description: "Design focused, resilient end-to-end user-journey tests covering critical revenue/safety flows using semantic selectors, deterministic wait conditions, and zero sleep()-based flakiness."
+license: "MIT"
 ---
 
-# End-to-End Testing
+# Lean, Flake-Free End-to-End (E2E) Testing
 
 ## When to Use
-When verifying critical user journeys across UI, API, and DB in a browser/device harness.
+- Verifying critical full-stack user journeys (signup/login, core create-edit-export flow, checkout, permissions) across real UI + API + DB.
+- Fixing slow, brittle, flaky Playwright/Cypress/Espresso/Compose E2E suites.
 
-## 1. Objective
-Verify that complete user workflows behave as expected from entry point to final outcome.
+## When Not to Use
+- Testing exhaustive permutations, math edge cases, or error codes (push those down to fast unit-testing and api-testing).
 
-## 2. Define User Journeys
-- Identify critical user workflows.
-- Define expected starting conditions and final states.
-- Include important success and failure paths.
-- Prioritize workflows based on user impact.
+## Purpose
+Catch real cross-layer integration and UI wiring failures on critical user journeys without creating a slow, flaky E2E maintenance nightmare.
 
-## 3. Environment Preparation
-- Use dedicated test environments.
-- Use synthetic accounts and data.
-- Control external dependencies where possible.
-- Avoid production credentials and personal data.
-- Ensure test environments can be reset safely.
+## Decision Rules
+- **If** Deciding what belongs in E2E vs Unit/API tests -> **Then** Keep E2E strictly to the top 5-15 highest-value user journeys (the 'smoke & critical path' tip of the pyramid)—NEVER duplicate 50 input-validation permutations in slow E2E browsers/emulators.
+- **If** Selecting UI elements in E2E tests -> **Then** Use user-visible accessible locators first (role, label, text, contentDescription), then stable explicit `data-testid`/`testTag`—NEVER brittle CSS classes, deep XPaths, or nth-child indexes.
+- **If** Waiting for async UI or network updates -> **Then** Use deterministic condition waits (element visible, network response completed, idling resource)—FORBID hardcoded `sleep(3000)` waits.
+- **If** An E2E test fails in CI -> **Then** Capture screenshot, DOM/accessibility trace, console errors, and network logs automatically on failure so diagnosis takes seconds.
 
-## 4. Test Execution
-- Exercise workflows through realistic interfaces.
-- Verify visible state and persisted outcomes.
-- Validate navigation and transitions.
-- Check loading, empty, error, and success states.
-- Verify permissions and authentication boundaries.
+## Workflow
+1. 1. Pick Critical Journeys Only: Auth, core user value flow, critical write/export, and key error recovery.
+2. 2. Isolate Clean State: Seed fresh synthetic test account/data via API/fixture before each test (skip slow UI login setup when testing downstream flows).
+3. 3. Use Resilient Selectors & Waits: Accessible role/label selectors + explicit condition waits (zero arbitrary sleeps).
+4. 4. Assert Real User Outcomes: Visible confirmation, persisted state after reload, and zero uncaught console/crash errors.
+5. 5. Quarantine & Fix Flakes Immediately: Never leave a flaky E2E test silently eroding CI trust.
 
-## 5. Reliability
-- Avoid arbitrary timing delays.
-- Prefer explicit state and condition waits.
-- Make test setup and cleanup repeatable.
-- Prevent tests from depending on execution order.
-- Handle external service instability explicitly.
+## Output Contract
+- **e2e_suite_spec:**
+  - Critical User Journeys Covered (5-15 max)
+  - Locator & Deterministic Wait Standards
+  - Failure Artifacts Enabled (Trace/Screenshot/Logs)
+  - Exact Runner Command & Status
 
-## 6. Coverage
-Prioritize:
-- Registration and authentication.
-- Critical transactions.
-- Data creation and retrieval.
-- File upload and download.
-- Background processing.
-- Recovery and cancellation.
-- Logout and access revocation.
+## Failure Recovery
+- **Failure:** E2E test passes locally but flakes intermittently in CI -> **Recovery:** Inspect failure trace/screenshot for race between animation/network response and click; replace blind wait with explicit readiness assertion and verify 5 consecutive runs pass.
 
-Use only workflows relevant to the application.
-
-## 7. Failure Diagnosis
-- Identify the first failed user action or assertion.
-- Capture safe diagnostic logs and screenshots where useful.
-- Trace the failure across application and service boundaries.
-- Separate environment failures from product defects.
-
-## 8. Safe Repair
-- Fix only the verified defect.
-- Preserve unrelated working functionality.
-- Do not weaken user-journey assertions to force a pass.
-- Re-run the original scenario after correction.
-
-## Anti-Patterns & Common Mistakes
-- Hard `sleep(5000)` waits causing flaky CI runs.
-- Duplicating 100 unit checks as slow brittle E2E specs.
+## Anti-Patterns
+- Writing 200 slow E2E tests for edge cases that belong in millisecond unit tests (inverted ice-cream cone).
+- Using fragile XPaths (`div > div:nth-child(3) > span`) or hardcoded `sleep(5000)`.
+- Sharing one mutable test user across parallel E2E workers.
+- Ignoring flaky E2E retries instead of fixing the underlying race condition.
 
 ## Worked Example
-Flow: signup -> add item -> mock payment success -> verify order row + confirmation email state; use `data-testid` selectors.
+- **scenario:** Playwright E2E critical journey: Create -> Export -> Reload verification.
+- **flow:** Seed clean user via API -> `page.getByRole('button', { name: 'New Note' }).click()` -> fill title -> click `Save` -> wait for POST 201 + toast visible -> `page.reload()` -> assert note persists.
 
-## 9. Verification Report
-Record test environment, user journey, steps, expected and actual results, evidence, and unresolved limitations.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Pushing exhaustive logic/API checks down into faster layers -> load `api-testing`
+- If Writing Android Compose/Espresso UI tests specifically -> load `android-testing`
 
-## Core Rule
-Validate complete user-visible workflows, not just isolated functions, and report only observed outcomes.
+## Verification Checklist
+- [ ] E2E scope stays focused on high-value critical user journeys (not unit-level permutations).
+- [ ] Zero hardcoded sleep() waits or brittle CSS/XPath selectors exist.
+- [ ] Each test owns isolated state and verifies persisted user-visible outcomes.
+- [ ] Failure traces/screenshots/logs are captured automatically.

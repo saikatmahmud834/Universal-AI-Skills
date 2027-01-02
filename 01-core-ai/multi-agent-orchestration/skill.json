@@ -1,0 +1,93 @@
+{
+  "id": "multi-agent-orchestration",
+  "name": "Multi-Agent Orchestration",
+  "description": "Coordinate hub-and-spoke sub-agents cleanly using strict Task Packets, read-only parallel fan-out, serialized writes, conflict resolution, and failure circuit breakers.",
+  "category": "01-core-ai",
+  "license": "MIT",
+  "when_to_use": [
+    "Large independent tasks where parallel read-only exploration, research, or multi-perspective review saves significant time.",
+    "Separating specialized roles (explorer, reviewer, tester, writer) under one coordinating orchestrator."
+  ],
+  "when_not_to_use": [
+    "Small sequential tasks, single-file fixes, or tightly coupled edits where one focused agent is faster and less error-prone."
+  ],
+  "purpose": "Gain parallelism without chaos, file collisions, or hallucinated consensus by enforcing narrow Task Packets, serialized writes, and evidence-based merging.",
+  "decision_rules": [
+    {
+      "if": "Subtasks are read-only and independent (e.g., auditing 3 modules or comparing 2 docs)",
+      "then": "Fan out in parallel with strict per-worker file/topic scope and concise output schema."
+    },
+    {
+      "if": "Multiple workers need to modify files",
+      "then": "Serialize writes through a single writer OR assign strictly disjoint file ownership with zero overlap."
+    },
+    {
+      "if": "Sub-Agent A and Sub-Agent B return contradictory findings",
+      "then": "Never average or guess—inspect the underlying primary file/command evidence directly to resolve the conflict."
+    },
+    {
+      "if": "A worker stalls, loops, or misses its output contract twice",
+      "then": "Terminate/discard that worker, narrow the packet, or complete the step directly in the orchestrator."
+    }
+  ],
+  "workflow": [
+    "Confirm multi-agent overhead is genuinely justified over a single-agent pass.",
+    "Decompose work into independent units and issue each worker a strict Task Packet.",
+    "Run read-only exploration/review workers in parallel; keep writes serialized or strictly non-overlapping.",
+    "Collect worker results, verify key claims against primary files/outputs, and resolve conflicts by evidence.",
+    "Synthesize one coherent result or apply one verified patch, then run unified verification."
+  ],
+  "output_contract": {
+    "worker_task_packet_schema": [
+      "Role & Single Objective (1 sentence)",
+      "Exact Allowed Scope (files/URLs/tools permitted)",
+      "Read-Only or Owned Write Paths",
+      "Required Return Format (max bullets/JSON fields)",
+      "Stop Condition (when to halt and report blocked)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Two workers accidentally propose conflicting edits to the same file",
+      "action": "Reject both raw merges; synthesize one clean patch in the orchestrator and re-run full verification."
+    },
+    {
+      "failure": "Worker returns verbose dump instead of structured findings",
+      "action": "Extract only verified file:line evidence before merging into main context."
+    }
+  ],
+  "anti_patterns": [
+    "Spawning 5 agents for a trivial 10-line bugfix.",
+    "Letting two parallel agents edit the same files simultaneously.",
+    "Trusting a sub-agent's 'looks good' claim without verifying primary evidence.",
+    "Giving workers vague open-ended prompts with no scope or output cap."
+  ],
+  "worked_example": {
+    "scenario": "Pre-release audit of a new Android sync feature.",
+    "orchestration": [
+      "Parallel Read-Only Fan-Out: Worker A (security audit on auth/storage files) + Worker B (concurrency/edge-case review on WorkManager files).",
+      "Orchestrator verifies reported file:line issues directly and resolves 1 disagreement on retry backoff.",
+      "Single Writer applies one clean consolidated patch and runs ./gradlew :app:testDebugUnitTest :app:lintDebug."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Breaking a complex feature into ordered vertical milestones first",
+      "load_skill": "planning"
+    },
+    {
+      "condition": "Keeping main orchestrator context lean while merging worker outputs",
+      "load_skill": "context-management"
+    },
+    {
+      "condition": "Final sign-off after merging agent outputs",
+      "load_skill": "verification"
+    }
+  ],
+  "verification_checklist": [
+    "Multi-agent approach clearly beat single-agent execution for this task.",
+    "Every worker received a bounded Task Packet with scope and output format.",
+    "No parallel overlapping file writes occurred.",
+    "All merged findings and final changes were verified against primary evidence."
+  ]
+}

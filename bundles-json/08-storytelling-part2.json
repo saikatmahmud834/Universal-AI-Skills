@@ -1,0 +1,402 @@
+{
+  "bundle": "08-storytelling-part2.json",
+  "category": "08-storytelling",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "plot-development",
+      "name": "Causal Plot Architecture & Pacing",
+      "description": "Engineer propulsive story plots using causal 'Therefore / But' turns, active protagonist choices, midpoint paradigm shifts, converging subplots, and earned climaxes.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Outlining novels, films, short stories, web series, games, or narrative videos from premise to climax.",
+        "Fixing sagging Act 2 middles, episodic filler, weak stakes, or coincidence-driven endings."
+      ],
+      "when_not_to_use": [
+        "Individual scene blocking (use scene-construction) or pure dialogue polish (use dialogue-writing)."
+      ],
+      "purpose": "Convert loose premises into airtight cause-and-effect narratives where every beat raises stakes and leads inevitably yet surprisingly to the climax.",
+      "decision_rules": [
+        {
+          "if": "Auditing beats in an outline (Therefore / But Test)",
+          "then": "Every beat transition MUST be 'THEREFORE' (consequence) or 'BUT' (reversal/complication)—cut or re-link any aimless 'AND THEN' episodic filler."
+        },
+        {
+          "if": "Act 2 middle feels flat or repetitive",
+          "then": "Insert a true MIDPOINT SHIFT (false victory or revelation turning hero from reactive to proactive) plus a ticking clock or narrowing exits."
+        },
+        {
+          "if": "Resolving the climax",
+          "then": "Protagonist MUST decide the outcome through an active costly choice using earlier planted setups—FORBID deus-ex-machina rescues."
+        },
+        {
+          "if": "Including a B-plot / subplot",
+          "then": "Force the subplot to collide with and complicate the main A-plot before the climax."
+        }
+      ],
+      "workflow": [
+        "1. Lock Premise, Central Dramatic Question, Opposition, Ticking Clock & Stakes.",
+        "2. Build Spine: Hook -> Inciting Incident -> Point of No Return -> Complications -> Midpoint Shift -> Rising Cost -> All-Is-Lost -> Active Climax -> Earned Resolution.",
+        "3. Run 'Therefore / But' Causal Audit across every turn.",
+        "4. Plant Setups naturally in Act 1/early Act 2 for every Act 3 payoff.",
+        "5. Verify Climax resolves both external plot and internal character arc."
+      ],
+      "output_contract": {
+        "plot_blueprint": [
+          "Premise, Dramatic Question & Stakes",
+          "Causal Beat Sheet (THEREFORE / BUT tagged)",
+          "Midpoint, All-Is-Lost & Active Climax",
+          "Subplot Convergence & Setup/Payoff Map"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Outline stalls because opposition feels too weak",
+          "action": "Give antagonist an active counter-move after each hero action, remove easy exits, and tighten the ticking clock."
+        }
+      ],
+      "anti_patterns": [
+        "Episodic 'and then...' chains where scenes could be shuffled randomly.",
+        "Coincidence solving the climax (coincidence may START trouble, never END it).",
+        "Disconnected subplots that vanish without affecting the finale."
+      ],
+      "worked_example": {
+        "scenario": "Causal chain for a 5-min sci-fi short.",
+        "beats": "Archivist finds deleted 10s memory -> THEREFORE restores it -> BUT triggers lockdown -> THEREFORE flees via vents -> BUT Midpoint reveals SHE erased it to protect her daughter -> THEREFORE must choose truth vs safety before breach."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Deepening character arc driving plot choices",
+          "load_skill": "character-development"
+        },
+        {
+          "condition": "Breaking plot beats into dramatic scenes",
+          "load_skill": "scene-construction"
+        }
+      ],
+      "verification_checklist": [
+        "Major beats connect via causal THEREFORE / BUT (zero aimless 'and then').",
+        "Midpoint shifts stakes and moves protagonist from reactive to proactive.",
+        "Climax resolved by protagonist's costly active choice using planted setups.",
+        "Subplots converge into the central conflict."
+      ]
+    },
+    {
+      "id": "scene-setting-writing",
+      "name": "Active Scene Setting & Atmospheric Grounding",
+      "description": "Ground every scene instantly with 2-3 sharp multi-sensory details, clear spatial blocking, and active environment-as-mood-and-obstacle—eliminating white-room syndrome and static wallpaper dumps.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Opening new scenes, establishing vivid physical locations, or fixing 'white-room syndrome' (floating dialogue with no physical grounding).",
+        "Making weather, lighting, architecture, sound, and props interact actively with scene tension."
+      ],
+      "when_not_to_use": [
+        "Macro universe history/magic laws (use worldbuilding) or AI still-image optics/lighting prompts (use photorealism-optics-and-studio-lighting)."
+      ],
+      "purpose": "Make every location feel tangibly alive within 2 sentences while keeping room geography clear and tying setting directly to conflict.",
+      "decision_rules": [
+        {
+          "if": "Opening any new scene or location",
+          "then": "Anchor Who, Where, When, and Spatial Layout inside the first 2-3 sentences using 2-3 telling details (never a 3-paragraph catalog)."
+        },
+        {
+          "if": "Choosing sensory cues",
+          "then": "Include >=1 non-visual sense (sound, smell, humidity/heat, tactile texture) alongside sharp light/visual specifics."
+        },
+        {
+          "if": "Setting feels like passive decorative wallpaper",
+          "then": "Make environment ACTIVE: let props, noise, heat, rain, or crowds obstruct/aid character goals or create ironic mood contrast."
+        },
+        {
+          "if": "Writing inside a specific POV",
+          "then": "Filter setting through that character's mood and expertise—a doctor and a thief notice totally different details in the same room."
+        }
+      ],
+      "workflow": [
+        "1. Lock Spatial Geography (exits, light sources, distances between characters).",
+        "2. Pick 2-3 Culture/Era-Authentic Sensory Details (visual + non-visual).",
+        "3. Weave Environment Into Action (reveal place as characters move/touch props).",
+        "4. Align or Contrast Atmosphere with emotional tension.",
+        "5. Cut generic weather/scenery clichés."
+      ],
+      "output_contract": {
+        "scene_grounding": [
+          "Instant Spatial & Time-of-Day Anchor",
+          "2-3 Multi-Sensory Telling Details",
+          "Active Environmental / Prop Interaction"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Draft has 20 lines of floating dialogue in a 'white room'",
+          "action": "Weave 3 brief grounded physical beats (light shift, ambient sound, prop action) between dialogue turns."
+        }
+      ],
+      "anti_patterns": [
+        "White-room syndrome (disembodied talking heads).",
+        "Multi-paragraph static scenery dumps pausing the story.",
+        "Breaking spatial layout or teleporting props mid-scene."
+      ],
+      "worked_example": {
+        "scenario": "Midnight meeting at a Dhaka river ghat.",
+        "prose": "Diesel exhaust hung over the wet planks of Sadarghat as a launch horn vibrated through Kabir's shoes. Under one flickering sodium bulb, only two rusted benches sat between the ticket gate and the black Buriganga—and the stranger had taken the one with his back to the wall."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Designing macro world history and universe laws",
+          "load_skill": "worldbuilding"
+        },
+        {
+          "condition": "Translating atmosphere into AI video lighting/environment prompts",
+          "load_skill": "cinematic-lighting-color-and-atmosphere"
+        }
+      ],
+      "verification_checklist": [
+        "Location, time/light, and spatial positions clear within opening lines.",
+        "Uses 2-3 concrete multi-sensory details (no bloated wallpaper dumps).",
+        "Environment actively interacts with mood, POV, or conflict.",
+        "Spatial geography and props remain consistent."
+      ]
+    },
+    {
+      "id": "storytelling-fundamentals",
+      "name": "Storytelling Fundamentals & Narrative Engine",
+      "description": "Master the universal core of gripping storytelling across any medium (fiction, film, documentary, YouTube, speeches, brand): Character + Goal + Obstacle + Stakes + Transformation + Theme-through-Action.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Starting any narrative project (story, video, presentation, case study, pitch) from a rough idea and verifying it has a real story engine.",
+        "Diagnosing why a piece feels boring, unfocused, or preachy before diving into specialized writing skills."
+      ],
+      "when_not_to_use": [
+        "Deep single-craft polish when structure is already solid (switch directly to plot-development, dialogue-writing, or hook-retention-and-emotional-pacing)."
+      ],
+      "purpose": "Ensure every narrative—from a 60-second Short to a novel—locks the 6 universal pillars that hook attention, sustain tension, and deliver a memorable transformation.",
+      "decision_rules": [
+        {
+          "if": "Testing whether an idea is a real STORY vs just a topic or sequence of events",
+          "then": "Run the 1-Sentence Engine Check: '[Protagonist] wants [Specific Goal], BUT [Active Obstacle] threatens [Personal Stakes], forcing a [Costly Choice] that transforms [Outcome/Truth].' If any piece is missing, fix it BEFORE drafting."
+        },
+        {
+          "if": "Story feels preachy or like a lecture",
+          "then": "Express THEME as a dramatic question tested through conflicting choices and consequences—NEVER state a moral sermon directly."
+        },
+        {
+          "if": "Audience loses interest early",
+          "then": "Establish empathy, an open curiosity question, and an active disturbance immediately on page 1 / seconds 0-10."
+        },
+        {
+          "if": "Choosing pacing and structure",
+          "then": "Match medium constraints: Shorts/Reels = micro-hook -> turn -> punchy payoff; Long-form/Film = multi-act escalation -> midpoint -> climax -> resonance."
+        }
+      ],
+      "workflow": [
+        "1. Lock the 6 Pillars: Protagonist, Urgent Goal, Active Opposition, Personal Stakes, Key Choice, Transformation.",
+        "2. Formulate Core Dramatic Question (what keeps the audience watching/reading until the end?).",
+        "3. Design Open-Loop Hook -> Escalating Beats -> Meaningful Turn -> Earned Payoff.",
+        "4. Embed Theme Through Consequence (show both sides of the value clash honestly).",
+        "5. Route to Specialized Craft Skills (plot, character, dialogue, visual/video pacing) for full execution."
+      ],
+      "output_contract": {
+        "story_engine_card": [
+          "1-Sentence Logline / Story Engine",
+          "Central Dramatic Question & Personal Stakes",
+          "Thematic Value Clash (Question, Not Sermon)",
+          "Beginning-Middle-End Transformation Spine"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "User brings only a cool setting or historical topic ('Ancient Bengal ships') with no story engine",
+          "action": "Anchor it around a specific human protagonist, urgent mission/mystery, real obstacle, and personal stakes so facts transform into a gripping narrative."
+        }
+      ],
+      "anti_patterns": [
+        "Confusing a topic ('AI is changing jobs') or lore dump with an actual story.",
+        "Zero active opposition or zero real cost if the protagonist fails.",
+        "Preaching the theme explicitly instead of proving it through action and consequence."
+      ],
+      "worked_example": {
+        "scenario": "Turning a dry topic ('History of Muslin fabric') into a gripping 3-min cinematic video story.",
+        "engine": "Protagonist/Lens: 18th-century Dhaka master weaver -> Goal: produce gossamer muslin finer than silk under extreme seasonal humidity -> Obstacle: colonial trade monopoly & shattered looms -> Stakes: erasure of a centuries-old craft -> Payoff: how modern botanists & weavers fought to revive the lost Phuti Karpas cotton."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Expanding the story engine into a full causal beat sheet",
+          "load_skill": "plot-development"
+        },
+        {
+          "condition": "Packaging the story for AI-feasible YouTube/Shorts video",
+          "load_skill": "video-concept-and-format-packaging"
+        }
+      ],
+      "verification_checklist": [
+        "Passes the 1-Sentence Story Engine check (Protagonist + Goal + Obstacle + Stakes + Choice + Change).",
+        "Clear Central Dramatic Question pulls audience forward from the opening.",
+        "Theme emerges through conflicting choices and consequences (zero preaching).",
+        "Structure fits exact target medium and runtime."
+      ]
+    },
+    {
+      "id": "suspense-and-tension",
+      "name": "Suspense, Dread & Tension Engineering",
+      "description": "Sustain gripping page-turning or edge-of-seat tension using dramatic irony (Hitchcock's bomb), ticking clocks, narrowing options, delayed answers, and controlled micro-releases.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Building thrillers, mysteries, horror, high-stakes dramas, or suspenseful documentary/YouTube hooks.",
+        "Fixing flat predictable scenes or cheap shock-only jump scares that fail to sustain dread."
+      ],
+      "when_not_to_use": [
+        "Cozy low-stakes slice-of-life or straight reference documentation."
+      ],
+      "purpose": "Keep audiences leaning forward relentlessly by controlling information asymmetry, escalating time pressure, and making every escape hatch close one by one.",
+      "decision_rules": [
+        {
+          "if": "Choosing Surprise vs Suspense (Hitchcock Bomb Rule)",
+          "then": "Surprise = sudden unexpected explosion (15 seconds of shock); Suspense = show the audience the ticking bomb under the table while the characters chat unknowingly (15 minutes of agony). Default to Suspense for sustained grip."
+        },
+        {
+          "if": "A tense sequence starts going numb or exhausting",
+          "then": "Modulate tension like a sine wave—give a brief micro-relief or false safety beat, THEN drop a sharper complication immediately."
+        },
+        {
+          "if": "Raising stakes inside a trapped scene",
+          "then": "Combine 3 levers: (1) Hard Ticking Clock (visible countdown), (2) Narrowing Exits (Plan A fails -> Plan B costs more -> Plan C risks everything), (3) Personal Moral Dilemma (saving X endangers Y)."
+        },
+        {
+          "if": "Building mystery/curiosity tension",
+          "then": "Answer one small question while opening a deeper, higher-stakes question right behind it—never withhold unfairly or cheat established clues."
+        }
+      ],
+      "workflow": [
+        "1. Establish Vulnerability & Care: Make audience care what happens BEFORE introducing danger.",
+        "2. Plant Information Asymmetry or Countdown: Dramatic irony, looming threat, or hard deadline.",
+        "3. Close Exits Progressively: Let smart character plans fail realistically due to active opposition.",
+        "4. Control Rhythm: Slow down micro-beats right before irreversible moments (stretching time); snap fast at impact.",
+        "5. Pay Off Honestly: Deliver a shocking yet fair twist/resolution that honors every planted clue."
+      ],
+      "output_contract": {
+        "tension_blueprint": [
+          "Suspense Lever Used (Dramatic Irony | Ticking Clock | Narrowing Exits | Mystery)",
+          "Escalation Curve (Tension -> Micro-Relief -> Higher Spike)",
+          "Fair Clue / Payoff Check"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Tension collapses because protagonist behaves stupidly just to stay in danger ('idiot plot')",
+          "action": "Make the character act smart AND let the antagonist/environment outmaneuver or trap them through genuine constraints."
+        }
+      ],
+      "anti_patterns": [
+        "Idiot plots where danger only exists because smart characters refuse to communicate or make obviously dumb choices.",
+        "Relentless 10/10 screaming intensity with zero contrast or quiet dread.",
+        "Fake-out cliffhangers or unearned twists that contradict earlier clues."
+      ],
+      "worked_example": {
+        "scenario": "Raising suspense in a 2-minute heist escape scene.",
+        "beats": "Audience sees guard's keycard already deactivated (dramatic irony) while hero calmly approaches exit -> 45s countdown -> card flashes red -> hero pivots to service stair -> hears footsteps climbing up from below."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying suspense to high-tempo action thriller set-pieces",
+          "load_skill": "action-thriller-writing"
+        },
+        {
+          "condition": "Engineering retention hooks and curiosity gaps for video",
+          "load_skill": "hook-retention-and-emotional-pacing"
+        }
+      ],
+      "verification_checklist": [
+        "Audience cares about stakes before threat hits.",
+        "Uses sustained suspense levers (dramatic irony, clock, narrowing exits) rather than cheap shock alone.",
+        "Characters act smart—zero idiot-plot contrivances.",
+        "Tension modulates with micro-reliefs and pays off fairly."
+      ]
+    },
+    {
+      "id": "worldbuilding",
+      "name": "Cohesive Worldbuilding & Iceberg Lore Design",
+      "description": "Design believable, lived-in fictional, sci-fi, fantasy, or historical worlds using first-order ripple effects, hard rule/cost systems, cultural texture, and iceberg delivery (zero lore dumps).",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Building fantasy, sci-fi, dystopian, alt-history, animation, or game universes.",
+        "Making settings feel lived-in, internally consistent, and culturally grounded without drowning readers in encyclopedias."
+      ],
+      "when_not_to_use": [
+        "Single-room contemporary scene grounding (use scene-setting-writing) or AI environment reference plates alone (use visual-bible-and-continuity-lock)."
+      ],
+      "purpose": "Create original, believable worlds where every magic/tech/social rule produces logical ripple effects on economy, politics, daily life, and story conflict.",
+      "decision_rules": [
+        {
+          "if": "Introducing ANY big world premise (magic, AI ubiquity, scarce water, immortal elites)",
+          "then": "Trace 3 Second-Order Ripple Effects immediately: how does it reshape (1) Economy/Work, (2) Law/Power/Factions, and (3) Ordinary Daily Habits/Slang/Architecture?"
+        },
+        {
+          "if": "Designing a magic or sci-fi technology system",
+          "then": "Define HARD LIMITS, COSTS, and FAILURE MODES first—limits create far better story tension than limitless powers."
+        },
+        {
+          "if": "Revealing lore inside a story or script (Iceberg Rule)",
+          "then": "Know 100% in the World Bible, show only the 15-20% directly needed for active scenes through lived artifacts, slang, and conflict—FORBID 3-page prologue history lectures."
+        },
+        {
+          "if": "Creating cultures, factions, or regions",
+          "then": "Avoid monolithic 'Planet of Hats' stereotypes—give every culture internal factions, disagreements, everyday food/architecture, and authentic non-Western/diverse inspiration."
+        }
+      ],
+      "workflow": [
+        "1. Define Core Premise & Thematic Lens (what central tension does this world amplify?).",
+        "2. Build Rule/Cost Engine: Hard laws of tech, magic, ecology, scarcity, and governance.",
+        "3. Trace Everyday Ripple Effects: Economy, trade, architecture, transit, religion/customs, slang, class divides.",
+        "4. Design Active Factions with competing goals and internal fractures.",
+        "5. Package Compact World Bible + Iceberg Integration Rules for scenes and visual design."
+      ],
+      "output_contract": {
+        "world_bible": [
+          "Core Premise & Hard Rules/Costs",
+          "Ripple Effects (Economy | Power | Daily Life)",
+          "Competing Factions & Internal Tensions",
+          "Sensory & Visual Signature (for Art Direction)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Worldbuilding becomes endless procrastination with 50 pages of lore and zero story",
+          "action": "Freeze lore immediately; keep ONLY rules touching the protagonist's active conflict and move straight to plot-development."
+        }
+      ],
+      "anti_patterns": [
+        "Opening with a 2-page encyclopedia history lecture ('A thousand years ago, the five kingdoms...').",
+        "Monolithic 'Planet of Hats' cultures where every citizen shares one personality.",
+        "Limitless magic/tech systems with zero cost that kill story stakes.",
+        "Unexamined world premises (e.g., teleportation exists yet medieval caravans still haul grain unchanged)."
+      ],
+      "worked_example": {
+        "scenario": "Delta-city sci-fi world where fresh water is currency.",
+        "ripples": "Rule: desalination requires rare salt-moss reactors -> Economy: wages paid in liter-chits -> Power: dam guilds control high-ground terraces -> Daily Life: rain-catching roofs are sacred, wasteful fountains signal ruthless wealth."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Locking visual art direction, architecture, and color palette for AI media",
+          "load_skill": "visual-style-and-art-direction"
+        },
+        {
+          "condition": "Tracking world rules and canon consistency across episodes",
+          "load_skill": "continuity-canon-management"
+        }
+      ],
+      "verification_checklist": [
+        "Core rules have clear limits, costs, and failure modes.",
+        "Second-order ripples on economy, power, and daily life are consistent.",
+        "Cultures/factions have internal nuance (no monolithic stereotypes).",
+        "Lore follows Iceberg delivery—woven into action, zero encyclopedia dumps."
+      ]
+    }
+  ]
+}

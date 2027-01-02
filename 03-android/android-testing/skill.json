@@ -1,0 +1,86 @@
+{
+  "id": "android-testing",
+  "name": "Android Testing Strategy & Deterministic Suites",
+  "description": "Build fast, flake-free Android test suites across JVM unit tests (Coroutines/Flow/ViewModel), Room migrations, and Compose UI semantics without Thread.sleep.",
+  "category": "03-android",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing or fixing Android unit tests, ViewModel/Flow tests, Room DAO/migration tests, or Compose UI tests.",
+    "Eliminating flaky instrumented tests or setting up fast CI/Termux test pyramids."
+  ],
+  "when_not_to_use": [
+    "Non-Android web/API testing (use unit-testing or api-testing)."
+  ],
+  "purpose": "Catch Android regressions fast and deterministically via JVM unit tests, controlled Coroutine dispatchers/Turbine, and lean semantic UI tests.",
+  "decision_rules": [
+    {
+      "if": "Testing domain logic, ViewModels, repos, or mappers",
+      "then": "Run as fast JVM unit tests (src/test/) with injected dispatchers, runTest, and lightweight fakes—skip slow emulators."
+    },
+    {
+      "if": "Testing Kotlin Flows or ViewModel UiState",
+      "then": "Use StandardTestDispatcher + runTest + Turbine test {}—NEVER use Thread.sleep()."
+    },
+    {
+      "if": "Testing Compose UI",
+      "then": "Query by accessible semantics (onNodeWithContentDescription, onNodeWithText, stable testTag) and Compose idling."
+    },
+    {
+      "if": "Bumping Room DB version",
+      "then": "ALWAYS write MigrationTestHelper tests against exported schema JSONs (vN -> vN+1)."
+    },
+    {
+      "if": "Running on Termux without emulator",
+      "then": "Run ./gradlew :app:testDebugUnitTest and report connectedDebugAndroidTest honestly as NOT RUN."
+    }
+  ],
+  "workflow": [
+    "1. Pick Fastest Layer: JVM Unit (70-80%) -> Room/Robolectric Integration (15-20%) -> Focused Compose Smoke (5-10%).",
+    "2. Inject Dependencies: CoroutineDispatcher, Clock, and Repo interfaces.",
+    "3. Assert Behavior: Loading -> Success/Error states, edge inputs, config survival, accessibility semantics.",
+    "4. Remove Flakes: Replace Thread.sleep() and wall-clock checks with advanceUntilIdle().",
+    "5. Run & Report Honestly: Separate JVM PASS from Instrumented NOT RUN."
+  ],
+  "output_contract": {
+    "android_test_suite": [
+      "JVM Unit Tests (Domain + ViewModel)",
+      "Room Migration / Compose Semantics Tests",
+      "Exact Gradle PASS/FAIL/NOT RUN Output"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Coroutine test hangs or misses StateFlow emission",
+      "action": "Confirm MainDispatcherRule is installed, call advanceUntilIdle(), and launch infinite collectors in backgroundScope."
+    }
+  ],
+  "anti_patterns": [
+    "Using Thread.sleep(2000) to wait for coroutines or UI.",
+    "Hardcoding Dispatchers.IO/Main inside ViewModels.",
+    "Skipping Room migration tests on DB version bumps."
+  ],
+  "worked_example": {
+    "scenario": "Deterministic ViewModel Flow test.",
+    "pattern": "MainDispatcherRule(StandardTestDispatcher()) + FakeNoteRepo -> inside runTest collect uiState with Turbine -> assert Loading -> call load() -> assert Success -> PASS in <1s on JVM."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Driving implementation with Red-Green-Refactor",
+      "load_skill": "tdd"
+    },
+    {
+      "condition": "Testing Room SQLite migrations",
+      "load_skill": "room-database"
+    },
+    {
+      "condition": "Designing testable stateless Compose screens",
+      "load_skill": "jetpack-compose"
+    }
+  ],
+  "verification_checklist": [
+    "Domain and ViewModels tested on fast JVM with injected dispatchers.",
+    "Zero Thread.sleep() or flaky wall-clock dependencies.",
+    "Room bumps verified with MigrationTestHelper.",
+    "Compose tests assert accessible semantics; Gradle results reported truthfully."
+  ]
+}

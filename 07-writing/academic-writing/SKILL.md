@@ -1,46 +1,60 @@
 ---
-name: academic-writing
-description: Write defensible, clearly structured scholarly papers, essays, and literature-based analyses with precise language, honest limitations, and verified citations. Use for academic assignments, theses, and research manuscripts.
+name: "academic-writing"
+description: "Write rigorous, thesis-driven academic papers, abstracts, essays, and methodology sections with calibrated epistemic hedging, crisp prose, and zero fabricated citations."
+license: "MIT"
 ---
 
-# Academic Writing
+# Academic & Scholarly Writing
 
 ## When to Use
-- Drafting or editing essays, term papers, literature reviews, methods/discussion sections, or scholarly abstracts.
-- Strengthening thesis clarity, counterarguments, formal tone, and citation integrity.
+- Drafting or revising academic papers, abstracts, thesis chapters, research essays, or scholarly critiques.
+- Improving clarity, formal register, and logical cohesion without inflating wordiness.
 
-**When Not to Use:** Locating/appraising new studies before drafting (use `06-research/academic-research` or `scientific-literature-review`) or formatting raw empirical lab notes without a thesis.
+## When Not to Use
+- Screening literature databases (use scientific-literature-review) or marketing copy (use copywriting).
 
-## 1. Frame the Argument & Structure
-- Confirm discipline, audience, word limit, citation style (APA/IEEE/MLA/Chicago), and central thesis/research question.
-- Adapt standard sections as required: **Introduction -> Background / Literature Review -> Methodology / Argument -> Evidence & Analysis -> Discussion & Limitations -> Conclusion -> References.**
-- Address credible counterarguments directly rather than ignoring conflicting findings.
+## Purpose
+Produce defensible scholarly prose where every claim matches its evidence strength, paragraphs flow logically, and zero citations are invented.
 
-## 2. Enforce Scholarly Language & Integrity
-- Use precise, measured wording; define key terms; separate established evidence from interpretation.
-- Distinguish peer-reviewed studies from preprints, working papers, or gray literature.
-- Never fabricate citations, DOIs, authors, page numbers, statistics, or results; never claim certainty beyond the evidence.
+## Decision Rules
+- **If** Drafting an empirical paper vs humanities/analytical essay -> **Then** Use IMRaD (Abstract, Intro, Methods, Results, Discussion/Limitations) for empirical work; use Thesis -> Literature Context -> Arguments + Counterarguments -> Conclusion for essays.
+- **If** Describing empirical or observational findings -> **Then** Calibrate epistemic verbs strictly ('suggests', 'is associated with', 'indicates within this sample')—NEVER claim causal 'proves' from correlational data.
+- **If** Inserting references in APA/IEEE/MLA/Chicago -> **Then** Cite ONLY user-supplied or verified sources; insert `[CITATION NEEDED: <topic>]` for unsupplied claims rather than inventing citations.
+- **If** Prose feels stiff or padded with nominalizations -> **Then** Prefer crisp active scholarly prose ('We evaluate X using Y') over bloated passive jargon.
 
-## 3. Attribute Cleanly & Revise Rigorously
-- Cite every borrowed idea, dataset, figure, and quotation; paraphrase genuinely to avoid patchwriting/plagiarism.
-- Disclose methodological limits, sample constraints, and contradictory findings transparently.
+## Workflow
+1. 1. Lock Thesis, Venue/Rubric, Citation Style & Word Cap.
+2. 2. Outline Topic-Sentence Spine so reading topic sentences alone conveys the full argument.
+3. 3. Draft with Evidence Discipline: Support every major claim, engage counterarguments fairly, state limitations candidly.
+4. 4. Tighten Register: Cut redundancy, AI clichés ('delve', 'tapestry'), and journalistic hype.
+5. 5. Audit Citations: Verify 1-to-1 match between in-text cites and reference list with zero fabrications.
 
-## Example: Before vs. After (Claim Calibration)
-- **Before (overclaimed, unverified):** "AI tutors definitely prove that students learn twice as fast everywhere (Smith, 2024)."
-- **After (measured, verifiable):** "In a single-semester undergraduate sample (n = 120), [verified citation placeholder] reported faster problem completion; however, longer-term retention and non-STEM transfer remain untested."
+## Output Contract
+- **scholarly_deliverable:**
+  - Clear Thesis/Contribution
+  - Cohesive Section Spine
+  - Explicit Limitations & Counterarguments
+  - Verified Citations + [CITATION NEEDED] Placeholders
 
-## Anti-Patterns & Common Mistakes
-- **Fabricated / hallucinated references:** Inventing plausible titles, authors, years, or DOIs.
-- **Overclaiming causality:** Turning small correlational results into universal "proves" statements.
-- **Quote-dumping:** Pasting block quotes without analysis connecting them to the thesis.
-- **One-sided advocacy:** Omitting strong counter-evidence or methodological weaknesses.
+## Failure Recovery
+- **Failure:** User notes lack citations or exact stats -> **Recovery:** Draft argument cleanly with explicit `[CITATION NEEDED]` / `[VERIFY DATA]` markers—never invent references.
+
+## Anti-Patterns
+- Fabricating authors, DOIs, journal names, or statistics.
+- Padding sentences with convoluted jargon to 'sound academic'.
+- Burying limitations or using hype adjectives ('groundbreaking', 'revolutionary').
+
+## Worked Example
+- **scenario:** Tightening a bloated AI academic abstract.
+- **before:** In today's evolving educational landscape, this study delves into spaced repetition and definitively proves it revolutionizes outcomes.
+- **after:** This study evaluates whether mobile spaced-repetition quizzes improve 30-day recall among medical undergraduates (n=142) vs massed review. Results indicate significant gains on factual recall, with smaller transfer to clinical synthesis.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Conducting systematic literature screening first -> load `scientific-literature-review`
+- If Final grammar and citation-format polish -> load `editing-proofreading`
 
 ## Verification Checklist
-- [ ] Central thesis or research question answers the exact assignment prompt within word limits.
-- [ ] Every factual claim, figure, and quotation ties to a verified source (or clear placeholder if source unprovided).
-- [ ] Counterarguments, contradictory results, and study limitations are addressed honestly.
-- [ ] Tone stays precise and measured with zero patchwriting or unsupported certainty.
-- [ ] Citation format matches the requested style consistently in-text and in references.
-
-## Core Rule
-Academic writing must communicate a defensible argument through transparent and accurately attributed evidence.
+- [ ] Thesis/contribution is unmistakable in abstract and intro.
+- [ ] Claims proportionally hedged to evidence strength.
+- [ ] Zero fabricated citations; missing references flagged `[CITATION NEEDED]`.
+- [ ] Limitations and counterarguments addressed in crisp formal prose.

@@ -1,337 +1,7 @@
-# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 2/11)
+# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 2/8)
 
-> Auto-generated copyright-safe bundle. Contains 4 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
-
----
-
-## Skill: `10-business/competitive-strategy/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Competitive Strategy
-
-## When to Use
-When converting competitive findings into positioning, differentiation, moat, and counter-moves. **When not to use:** Collecting raw competitor facts (`06-research/competitive-analysis`).
-
-## Scope & Disambiguation
-- **Use this skill for:** Strategic positioning, differentiation, moat decisions, pricing posture, and trade-offs based on competitive dynamics.
-- **Do not confuse with:** Raw factual data collection and competitor teardown research — instead use `06-research/competitive-analysis`.
-
-## Purpose
-Help organizations understand their competitive environment and choose a defensible market position. Focus on customer value, strategic differentiation, and sustainable business advantages.
-
-## Core Principles
-- Analyze competition from the customer's perspective.
-- Include direct competitors, indirect alternatives, and doing nothing.
-- Use lawful, verifiable public information.
-- Compare competitors using consistent criteria.
-- Distinguish temporary advantages from durable capabilities.
-- Avoid unsupported claims about competitors.
-- Focus on creating customer value rather than harming rivals.
-
-## Workflow
-
-### Step 1: Define the Competitive Arena
-Clarify the product category, customer segment, geographic market, purchasing situation, and relevant alternatives.
-
-### Step 2: Identify Competitors and Substitutes
-Identify:
-- Direct competitors.
-- Indirect competitors.
-- Emerging alternatives.
-- Substitute products and services.
-- Manual workarounds.
-- The option of doing nothing.
-
-Explain why each alternative matters to the customer.
-
-### Step 3: Gather Competitive Evidence
-Use lawful public sources:
-- Official product and pricing pages.
-- Public company reports.
-- Product documentation.
-- Public customer reviews.
-- Industry reports.
-- Public announcements.
-- Independent research.
-
-Record source dates, confidence levels, and evidence limitations.
-
-### Step 4: Build a Competitor Comparison
-Compare:
-- Target customers.
-- Value proposition.
-- Features and service quality.
-- Pricing and total cost.
-- Distribution and availability.
-- Customer experience.
-- Reliability and support.
-- Brand trust.
-- Strengths and weaknesses.
-
-Use equivalent criteria and disclose missing information.
-
-### Step 5: Understand Industry Structure
-Evaluate relevant:
-- Supplier power.
-- Customer bargaining power.
-- Threat of new entrants.
-- Threat of substitutes.
-- Competitive rivalry.
-
-Use Porter's Five Forces only when it improves the analysis.
-
-### Step 6: Identify Differentiation Opportunities
-Look for underserved customer needs, poor existing experiences, costly workflows, accessibility gaps, reliability problems, or unmet service expectations.
-
-Prioritize opportunities based on customer importance and organizational ability to deliver.
-
-### Step 7: Evaluate Competitive Advantage
-Assess potential advantages such as:
-- Proprietary capabilities.
-- Operational excellence.
-- Customer relationships.
-- Network effects.
-- Distribution access.
-- Brand trust.
-- Cost structure.
-- Specialized expertise.
-- Switching costs that are fair and transparent.
-
-Do not assume an advantage is defensible without evidence.
-
-### Step 8: Select Strategic Responses
-Consider differentiation, focused segmentation, cost efficiency, partnerships, product improvement, service quality, or entering an underserved niche.
-
-Explain trade-offs, resources, risks, and expected customer outcomes.
-
-### Step 9: Monitor Changes
-Track competitor product changes, pricing, customer feedback, market entry, regulation, and shifts in customer preferences.
-
-Update conclusions when new evidence appears.
-
-## Competitor Matrix
-For each competitor record:
-- Name and category.
-- Target customer.
-- Main offering.
-- Publicly stated price.
-- Strengths and weaknesses.
-- Source and observation date.
-- Confidence level.
-- Strategic implications.
-
-## Deliverables
-1. Competitive landscape.
-2. Direct and indirect competitor list.
-3. Competitor comparison matrix.
-4. Customer choice criteria.
-5. Industry structure assessment.
-6. Differentiation opportunities.
-7. Competitive positioning statement.
-8. Advantage and defensibility assessment.
-9. Strategic response options.
-10. Monitoring plan.
-
-## Worked Example
-**Illustrative Example — Wedge Positioning:** Instead of fighting incumbents on enterprise features, position around *10-minute setup + transparent flat pricing* for 5–20 person teams where incumbent onboarding takes 6 weeks.
-
-## Quality Checklist
-- [ ] Competitive boundaries are clear.
-- [ ] Substitutes are included.
-- [ ] Evidence comes from lawful sources.
-- [ ] Comparisons use consistent criteria.
-- [ ] Pricing has a source and date.
-- [ ] Claims distinguish facts from estimates.
-- [ ] Differentiation matters to customers.
-- [ ] Strategic choices are feasible.
-- [ ] Monitoring indicators are defined.
-
-## Common Mistakes
-- Looking only at obvious direct competitors.
-- Copying competitor features without customer evidence.
-- Comparing different pricing models unfairly.
-- Assuming public marketing claims are verified performance.
-- Treating temporary popularity as durable advantage.
-- Ignoring customer switching behavior.
-- Making hostile or unsupported competitor claims.
-
-## Ethical Requirements
-Never recommend stealing trade secrets, impersonating customers to access restricted information, bypassing access controls, coordinating prices or markets illegally, spreading false claims, or misusing personal data.
-
----
-
-## Skill: `10-business/market-research-analysis/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Market Research Analysis
-
-## When to Use
-When sizing segments, evaluating demand drivers, and turning validated inputs into go/no-go recommendations. **When not to use:** Gathering primary/secondary citations (`06-research/market-research`).
-
-## Scope & Disambiguation
-- **Use this skill for:** Analyzing market attractiveness, customer segments, demand drivers, and turning validated evidence into business decisions.
-- **Do not confuse with:** Primary/secondary web evidence collection and citation checks — instead use `06-research/market-research`.
-
-## Purpose
-Help businesses make informed decisions using reliable market evidence. Research should clarify customer needs, market opportunities, competitive conditions, and commercial risks.
-
-## Core Principles
-- Define the research question before collecting information.
-- Prefer credible, current, and relevant sources.
-- Distinguish primary research from secondary research.
-- Separate observed facts from assumptions and estimates.
-- Disclose sampling limitations and uncertainty.
-- Avoid overstating market size or demand.
-- Protect research participants and personal information.
-
-## Workflow
-
-### Step 1: Define the Research Objective
-Clarify:
-- The decision the research must support.
-- Product or service category.
-- Geographic market.
-- Target customer groups.
-- Research timeframe.
-- Required level of confidence.
-
-Turn broad questions into specific research questions.
-
-### Step 2: Establish Market Boundaries
-Define what is included and excluded from the market. Identify relevant customer segments, product categories, geographic boundaries, and substitutes.
-
-Avoid combining unrelated markets simply to produce a larger estimate.
-
-### Step 3: Evaluate Sources
-Use relevant sources such as:
-- Government statistics.
-- Regulatory publications.
-- Industry reports.
-- Company filings and public disclosures.
-- Academic research.
-- Trade associations.
-- Customer interviews and surveys.
-- Credible public market data.
-
-For every important source, record its publisher, publication date, methodology, geographic coverage, and limitations.
-
-### Step 4: Conduct Customer Research
-Investigate:
-- Customer needs and pain points.
-- Purchase frequency and behavior.
-- Existing alternatives.
-- Spending patterns and budgets.
-- Decision-makers and buying processes.
-- Adoption barriers.
-- Unmet needs and willingness to switch.
-
-Use interviews, surveys, observation, and behavioral evidence where appropriate.
-
-### Step 5: Analyze Market Demand
-Assess customer counts, purchasing frequency, average spending, adoption patterns, seasonality, and relevant growth drivers.
-
-Explain the calculation method and avoid unsupported demand forecasts.
-
-### Step 6: Estimate Market Size
-Use clearly defined measures:
-
-- TAM: Total Addressable Market.
-- SAM: Serviceable Available Market.
-- SOM: Serviceable Obtainable Market.
-
-Use a transparent calculation method. Show assumptions, source data, units, geographic limits, and time periods.
-
-Where possible, compare top-down estimates with bottom-up calculations.
-
-### Step 7: Analyze Competitors
-Identify direct competitors, indirect competitors, substitutes, and the option of doing nothing.
-
-Compare:
-- Customer segments.
-- Product and service offerings.
-- Pricing.
-- Positioning.
-- Distribution.
-- Customer experience.
-- Strengths and weaknesses.
-
-Use lawful public information and record the date of comparison.
-
-### Step 8: Identify Trends and Opportunities
-Assess relevant changes in technology, customer behavior, regulation, economic conditions, distribution, and industry structure.
-
-Separate established trends from early signals and speculation.
-
-### Step 9: Interpret Findings
-Connect research evidence to business decisions. Identify:
-- Attractive customer segments.
-- Unmet needs.
-- Competitive gaps.
-- Market-entry barriers.
-- Pricing opportunities.
-- Important uncertainties.
-- Further research requirements.
-
-### Step 10: Prepare Recommendations
-Present evidence-based conclusions, practical options, risks, and recommended next steps. Explain what additional evidence could change the recommendation.
-
-## Research Methods
-- Desk research.
-- Customer interviews.
-- Surveys.
-- Focus groups.
-- Observational research.
-- Competitor benchmarking.
-- Trend analysis.
-- Market sizing.
-- Pricing research.
-- Pilot and behavioral experiments.
-
-Select methods according to the research question, available resources, and required confidence.
-
-## Deliverables
-1. Research objective and scope.
-2. Market definition.
-3. Source register.
-4. Customer segment profiles.
-5. Customer needs and behavior analysis.
-6. Demand and market-size estimates.
-7. TAM, SAM, and SOM calculations.
-8. Competitor comparison.
-9. Market trends and opportunities.
-10. Findings, limitations, and recommendations.
-
-## Worked Example
-**Illustrative Example — Bottom-Up Sizing (Illustrative):** 12,000 target clinics x 8% reachable annually x $1,200/yr ACV = $1.15M realistic SAM slice (assumptions labeled; verify conversion from pilot).
-
-## Quality Checklist
-- [ ] Research questions are clearly defined.
-- [ ] Market boundaries are explicit.
-- [ ] Sources are credible and dated.
-- [ ] Customer segments are evidence-based.
-- [ ] Sampling limitations are disclosed.
-- [ ] Market-size calculations are reproducible.
-- [ ] Competitor comparisons use consistent criteria.
-- [ ] Facts and assumptions are separated.
-- [ ] Recommendations follow from the evidence.
-
-## Common Mistakes
-- Using outdated market reports.
-- Treating survey responses as actual purchases.
-- Double-counting customer groups.
-- Confusing TAM with realistic obtainable revenue.
-- Ignoring indirect competitors.
-- Using inconsistent competitor pricing.
-- Presenting estimates as verified facts.
-- Ignoring geographic and regulatory differences.
-
-## Ethical Requirements
-Obtain appropriate consent for primary research. Do not fabricate responses, misrepresent research findings, misuse personal information, access restricted competitor information, or use deceptive research practices.
 
 ---
 
@@ -340,156 +10,58 @@ Obtain appropriate consent for primary research. Do not fabricate responses, mis
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Operations Management
+# Operations, SOPs, Bottlenecks & SLA Resilience
 
 ## When to Use
-When mapping SOPs, SLAs, bottlenecks, capacity, QA controls, and incident recovery. **When not to use:** Setting company-wide market positioning (`business-strategy`).
+- Mapping SOPs, fixing recurring delivery delays/rework, setting SLAs, planning capacity, managing supplier risk, or building operational continuity plans.
+
+## When Not to Use
+- Choosing corporate market positioning (use business-strategy) or one-off finite project schedules (use project-management).
 
 ## Purpose
-Help organizations deliver products and services reliably, efficiently, safely, and consistently. Improve operational performance while balancing cost, quality, customer experience, employee well-being, and resilience.
+Deliver consistent quality on time at sustainable cost by eliminating real workflow bottlenecks and handoff friction rather than automating broken processes.
 
-## Core Principles
-- Design operations around customer and business outcomes.
-- Understand the current process before changing it.
-- Measure performance using reliable operational data.
-- Address root causes instead of repeatedly treating symptoms.
-- Balance efficiency with quality and resilience.
-- Involve employees who perform the work.
-- Document responsibilities, controls, and procedures.
-- Improve processes continuously.
+## Decision Rules
+- **If** Improving a slow or error-prone operational workflow -> **Then** Map the CURRENT end-to-end process and measure wait vs work time FIRST (Theory of Constraints)—optimize ONLY the true bottleneck, never non-bottleneck steps.
+- **If** Tempted to automate a chaotic manual workflow immediately -> **Then** SIMPLIFY and STANDARDIZE the process first (clear intake, single owner, checklist)—automating a broken process just creates faster chaos.
+- **If** Writing an SOP or operational checklist -> **Then** Keep it runnable by a new operator under pressure: Trigger -> Exact Numbered Steps -> Owner -> Expected SLA -> Escalation/Fallback path.
+- **If** One vendor, tool, or single team member is a Single Point of Failure -> **Then** Flag concentration risk immediately and establish cross-training, backup vendor/tool, and recovery priority RTO/RPO.
 
 ## Workflow
+1. 1. Define Operating Model & Customer SLA Promises.
+2. 2. Map Value Stream (steps, handoffs, queues, rework loops, owners).
+3. 3. Measure Baseline (cycle time, wait time, first-pass yield, defect rate).
+4. 4. Fix #1 Bottleneck via controlled PDCA trial & measure delta.
+5. 5. Standardize Runnable SOP + Backup/Resilience Controls.
 
-### Step 1: Define the Operating Model
-Clarify:
-- Products and services delivered.
-- Customer expectations and service promises.
-- Operating locations and hours.
-- Internal teams and responsibilities.
-- Suppliers and external dependencies.
-- Applicable quality and compliance requirements.
+## Output Contract
+- **ops_pack:**
+  - Process & Bottleneck Map (Work vs Wait Time)
+  - Baseline vs Target SLA Metrics
+  - Runnable SOP (Trigger | Steps | Owner | Escalation)
+  - Single-Point-of-Failure & Continuity Plan
 
-### Step 2: Map Existing Processes
-Document the workflow from demand or customer request through delivery and support.
+## Failure Recovery
+- **Failure:** Team ignores a 15-page SOP because it is too slow to follow -> **Recovery:** Compress into a 1-page executable checklist embedded right inside the actual tool/form they already use.
 
-Identify:
-- Process steps.
-- Inputs and outputs.
-- Handoffs and approvals.
-- Decision points.
-- Waiting time.
-- Rework and failure points.
-- Process owners.
-
-Use process maps or value-stream maps where useful.
-
-### Step 3: Establish Performance Baselines
-Select relevant metrics:
-- Throughput.
-- Cycle time.
-- Lead time.
-- Capacity utilization.
-- First-pass yield.
-- Defect and rework rates.
-- On-time delivery.
-- Service-level performance.
-- Operating cost.
-- Customer complaints.
-
-Define formulas, measurement periods, data sources, and ownership.
-
-### Step 4: Identify Bottlenecks
-Analyze demand, capacity, queues, variability, resource constraints, and dependencies.
-
-Prioritize bottlenecks based on their effect on customer outcomes, cost, delivery, and quality.
-
-### Step 5: Standardize Work
-Create clear procedures, role definitions, checklists, training materials, and escalation paths for important recurring processes.
-
-Allow controlled flexibility where local judgment or customer needs require it.
-
-### Step 6: Plan Capacity and Resources
-Forecast demand and evaluate staffing, equipment, inventory, facilities, infrastructure, suppliers, and maintenance requirements.
-
-Consider seasonality, unexpected demand, absenteeism, and supplier delays.
-
-### Step 7: Manage Quality
-Define quality standards, inspection methods, defect classification, corrective actions, and prevention controls.
-
-Use root-cause analysis to prevent recurring problems.
-
-### Step 8: Improve Processes
-Run measured improvement cycles:
-1. Identify a problem.
-2. Establish a baseline.
-3. Form a testable hypothesis.
-4. Implement a controlled improvement.
-5. Measure the result.
-6. Standardize or reverse the change.
-7. Record lessons.
-
-### Step 9: Manage Suppliers
-Evaluate supplier reliability, quality, cost, lead times, contractual obligations, concentration risk, and contingency options.
-
-Maintain appropriate documentation and performance reviews.
-
-### Step 10: Build Operational Resilience
-Prepare for disruptions involving technology, staff, facilities, suppliers, security, and demand.
-
-Define backups, recovery priorities, incident ownership, communication procedures, and continuity plans.
-
-## Useful Methods
-- Lean Management.
-- Value Stream Mapping.
-- Theory of Constraints.
-- PDCA Cycle.
-- 5 Whys.
-- Pareto Analysis.
-- Process Mapping.
-- Standard Operating Procedures.
-- Failure Mode and Effects Analysis.
-
-Use methods proportionate to operational complexity.
-
-## Deliverables
-1. Operating model overview.
-2. Process maps.
-3. Roles and responsibilities.
-4. Performance baseline.
-5. Bottleneck assessment.
-6. Standard operating procedures.
-7. Capacity and resource plan.
-8. Quality improvement plan.
-9. Supplier risk assessment.
-10. Operational resilience plan.
+## Anti-Patterns
+- Optimizing a fast upstream step that only piles bigger queues onto the real bottleneck.
+- Automating an unclear broken workflow.
+- Measuring busyness/utilization while customer delivery SLAs slip.
 
 ## Worked Example
-**Illustrative Example — Bottleneck Fix:** Support tickets wait 18h in triage before 15m resolution. Adding a 3-category intake form + auto-routing template cuts handoff wait without hiring.
+- **scenario:** Support tickets wait 18h in triage before a 15m fix.
+- **fix:** Bottleneck is untriaged intake, not engineer speed -> Added 3-category intake form + auto-routing template + clear SLA owner -> cut triage wait 18h -> 2h without hiring.
 
-## Quality Checklist
-- [ ] Customer service expectations are defined.
-- [ ] Critical processes have owners.
-- [ ] Processes and handoffs are documented.
-- [ ] Metrics have consistent definitions.
-- [ ] Bottlenecks are evidence-based.
-- [ ] Capacity matches realistic demand.
-- [ ] Quality issues have root-cause analysis.
-- [ ] Suppliers have performance controls.
-- [ ] Disruption and recovery plans exist.
-- [ ] Employees receive suitable training.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Investigating recurring defect root causes deeply -> load `root-cause-analysis`
+- If Automating a now-standardized workflow cleanly -> load `workflow-automation`
 
-## Common Mistakes
-- Optimizing one department while harming the whole process.
-- Measuring utilization without measuring customer outcomes.
-- Automating a broken workflow.
-- Ignoring process variation.
-- Treating symptoms instead of root causes.
-- Overlooking supplier concentration.
-- Creating procedures that employees cannot realistically follow.
-- Cutting costs at the expense of safety or quality.
-
-## Ethical Requirements
-Never recommend unsafe working conditions, falsified quality records, discriminatory operational practices, unlawful surveillance, or deliberate concealment of product and service defects. Apply proportionate privacy, security, safety, financial, and regulatory controls.
+## Verification Checklist
+- [ ] Current workflow mapped and true bottleneck proven by wait/defect data.
+- [ ] Process simplified before automation.
+- [ ] SOP has clear trigger, owner, SLA, and escalation path.
+- [ ] Single points of failure and disruption fallbacks documented.
 
 ---
 
@@ -498,145 +70,300 @@ Never recommend unsafe working conditions, falsified quality records, discrimina
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Product Management
+# Outcome-Driven Product Management & PRDs
 
 ## When to Use
-When defining user problems, PRDs, roadmap prioritization, metrics, and release scope. **When not to use:** Low-level technical system design (`02-engineering/architecture`).
+- Writing PRDs, prioritizing product backlogs/roadmaps, framing user problems, defining release metrics/guardrails, or cutting feature bloat.
+
+## When Not to Use
+- Low-level software module/database design (use 02-engineering/architecture) or day-to-day sprint schedule tracking (use project-management).
 
 ## Purpose
-Help product teams identify meaningful customer problems, define product direction, prioritize improvements, coordinate delivery, and measure outcomes throughout the product lifecycle.
+Ensure engineering builds the highest-impact solution to a real validated user problem—with crisp acceptance criteria, non-goals, and ethical UX guardrails.
 
-## Core Principles
-- Start with customer problems, not feature requests.
-- Connect product decisions to business objectives.
-- Balance customer value, feasibility, cost, and risk.
-- Use evidence rather than assumptions.
-- Prioritize outcomes over output volume.
-- Make trade-offs and dependencies explicit.
-- Include accessibility, privacy, security, and reliability in product quality.
+## Decision Rules
+- **If** Stakeholder submits a raw feature request ('Add AI chatbot to Settings') -> **Then** Reframe back to the UNDERLYING USER PROBLEM first (Who? What pain? Frequency? Evidence? Current workaround?) before committing to any solution.
+- **If** Prioritizing competing roadmap items -> **Then** Score transparently on User Impact, Strategic Fit, Evidence Confidence, and Effort/Risk—and state explicitly what is DEFERRED and why.
+- **If** Writing a Product Requirements Doc (PRD) -> **Then** Include MUST-HAVE sections: Problem & Evidence, Explicit Non-Goals, Testable Acceptance Criteria, Edge/Empty/Error States, Accessibility/Privacy/Security NFRs, and Primary Metric + Guardrail Metric.
+- **If** Defining a launch metric (e.g., +15% conversion) -> **Then** ALWAYS pair with a GUARDRAIL metric (refund rate, crash rate, support tickets, opt-out complaints) so short-term hacks never silently destroy user trust.
 
 ## Workflow
+1. 1. Frame Problem & User Evidence (separate requests from root needs).
+2. 2. Prioritize ruthlessly with explicit Non-Goals.
+3. 3. Author Lean Testable PRD (user flows, edge/error states, NFRs, rollout/rollback).
+4. 4. Lock Metric Formulas (numerator, denominator, cohort, window) + Guardrails.
+5. 5. Review Post-Launch Actuals vs Hypothesis & Iterate.
 
-### Step 1: Define Product Vision
-Describe the target users, problems, intended value, market position, and long-term direction.
+## Output Contract
+- **prd_template:**
+  - Problem Statement & User Evidence
+  - Goal, Primary Metric & Guardrail Metric
+  - Scope & Explicit Non-Goals
+  - Testable Acceptance Criteria + Empty/Error/A11y/Security States
+  - Rollout, Support Readiness & Rollback Plan
 
-### Step 2: Conduct Product Discovery
-Use customer interviews, surveys, usage analytics, support feedback, usability testing, and market research to identify unmet needs.
+## Failure Recovery
+- **Failure:** Shipped feature moves neither activation nor retention after rollout -> **Recovery:** Inspect funnel drop-off and user feedback honestly—iterate core friction or sunset cleanly instead of piling more features onto a dead bet.
 
-### Step 3: Frame the Problem
-Document:
-- Target user.
-- User context.
-- Problem or unmet need.
-- Frequency and severity.
-- Current workaround.
-- Desired outcome.
-- Supporting evidence.
-
-Separate customer requests from the underlying problem.
-
-### Step 4: Map the User Experience
-Understand the customer journey, major interactions, friction points, accessibility barriers, onboarding, and retention challenges.
-
-### Step 5: Prioritize Opportunities
-Evaluate opportunities using relevant factors:
-- Customer impact.
-- Strategic alignment.
-- Confidence in evidence.
-- Implementation effort.
-- Technical complexity.
-- Operational cost.
-- Risk and dependencies.
-
-Explain why important work is prioritized or deferred.
-
-### Step 6: Define Requirements
-Write clear requirements covering:
-- User stories or use cases.
-- Expected behavior.
-- Acceptance criteria.
-- Edge cases and failure states.
-- Accessibility requirements.
-- Performance and reliability.
-- Security and privacy.
-- Analytics and measurement.
-
-### Step 7: Coordinate Delivery
-Work with design, engineering, research, marketing, operations, and support teams. Clarify ownership, dependencies, decisions, and release readiness.
-
-### Step 8: Plan Releases
-Define release scope, rollout strategy, documentation, support readiness, testing, rollback conditions, and stakeholder communication.
-
-### Step 9: Measure Product Outcomes
-Track relevant measures such as activation, adoption, task completion, retention, conversion, customer satisfaction, reliability, and support burden.
-
-Define metric formulas, event meanings, cohorts, denominators, and measurement windows.
-
-### Step 10: Learn and Iterate
-Compare actual outcomes with expected results. Investigate failures, review customer feedback, and update priorities.
-
-## Roadmap Guidelines
-A roadmap should communicate:
-- Desired outcomes.
-- Strategic themes.
-- Major initiatives.
-- Dependencies.
-- Time horizons.
-- Confidence levels.
-- Important assumptions.
-
-Avoid presenting uncertain delivery dates as guaranteed commitments.
-
-## Product Metrics
-Use metrics that reflect real customer and business outcomes.
-
-Examples:
-- Activation rate.
-- Feature adoption.
-- Task success rate.
-- Retention by cohort.
-- Conversion rate.
-- Repeat usage.
-- Customer satisfaction.
-- Defect rate.
-- Availability and response time.
-- Support requests per active customer.
-
-Use guardrail metrics to detect negative effects on privacy, accessibility, reliability, complaints, and refunds.
-
-## Deliverables
-1. Product vision and strategy.
-2. Customer research summary.
-3. Problem statements.
-4. User journey maps.
-5. Opportunity prioritization.
-6. Product requirements.
-7. Roadmap and release plan.
-8. Acceptance criteria.
-9. Product metrics and dashboards specification.
-10. Post-release evaluation.
+## Anti-Patterns
+- Building every loud stakeholder request without user evidence.
+- Measuring shipped feature count (output) instead of user behavior change (outcome).
+- PRDs omitting empty/error states, privacy, accessibility, or rollback.
+- Using dark patterns (hidden cancels, forced upsells) to inflate metrics.
 
 ## Worked Example
-**Illustrative Example — Prioritization Brief:** Problem: 40% drop-off at invoice tax setup. Hypothesis: auto-default tax by country cuts abandonment. Success metric: +12% completed invoices; Guardrail: support error tickets <= baseline.
+- **scenario:** PRD brief for fixing 40% invoice tax-setup drop-off.
+- **brief:** Problem: 40% new users abandon at manual tax code screen. Hypothesis: auto-default country tax with 1-click edit. Primary Metric: +12% completed first invoices (7d cohort). Guardrail: tax-error support tickets <= baseline. Non-Goal: multi-jurisdiction ERP filing.
 
-## Quality Checklist
-- [ ] Product direction supports business goals.
-- [ ] Problems are supported by customer evidence.
-- [ ] Requirements are testable.
-- [ ] Prioritization explains trade-offs.
-- [ ] Accessibility and security are considered.
-- [ ] Release ownership is clear.
-- [ ] Metrics have precise definitions.
-- [ ] Customer feedback informs iteration.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Converting approved PRD into engineering architecture -> load `architecture`
+- If Validating unproved feature hypotheses with A/B tests -> load `experimentation-ab-testing`
 
-## Common Mistakes
-- Treating every customer request as a priority.
-- Measuring output instead of outcomes.
-- Creating roadmaps without strategic reasoning.
-- Ignoring edge cases and non-functional requirements.
-- Launching without support readiness.
-- Using vanity metrics.
-- Ignoring negative customer feedback.
+## Verification Checklist
+- [ ] Anchored to verified user problem (not unexamined feature request).
+- [ ] Explicit Non-Goals, testable acceptance criteria, and edge/error/NFR states included.
+- [ ] Primary metric paired with explicit guardrail metrics and denominators.
+- [ ] Zero deceptive dark patterns.
 
-## Ethical Requirements
-Do not use deceptive interface patterns, manipulate users into unwanted purchases, conceal material limitations, or collect unnecessary personal information. Make cancellation, consent, and important product choices understandable.
+---
+
+## Skill: `10-business/project-management/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Project Delivery, Critical Path & RAID Control
+
+## When to Use
+- Planning and tracking cross-functional projects with deadlines, external dependencies, budgets, risks, and stakeholder sign-offs.
+
+## When Not to Use
+- Pure single-developer software task slicing (use 01-core-ai/planning) or recurring operational SOPs (use operations-management).
+
+## Purpose
+Make delivery predictable and transparent by exposing critical-path blockers early, controlling scope changes formally, and reporting accepted deliverables instead of optimistic percentages.
+
+## Decision Rules
+- **If** Estimating project timelines -> **Then** Use explicit confidence ranges (Optimistic / Likely / Pessimistic + explicit assumptions & review buffers)—NEVER present rough estimates as guaranteed fixed dates.
+- **If** Tracking progress on a milestone -> **Then** Measure ACCEPTED DELIVERABLES (binary Done against acceptance criteria)—NEVER vague '85% done' status theater.
+- **If** Stakeholder requests a mid-project scope addition -> **Then** Run Formal Change Control: show exact impact on Timeline, Cost, or What Gets Cut BEFORE accepting—never absorb silent scope creep.
+- **If** Managing project uncertainty -> **Then** Maintain a live RAID Register (Risks, Assumptions, Issues, Dependencies) where every High item has 1 named Owner, Trigger Indicator, and Mitigation plan.
+
+## Workflow
+1. 1. Charter: Measurable goal, sponsor, scope + exclusions, budget/deadline constraints.
+2. 2. WBS & Critical Path: Break into owner-assigned deliverables with acceptance criteria and dependency order.
+3. 3. Assign RACI Ownership (strictly 1 Accountable owner per deliverable).
+4. 4. Track Live RAID Register + Honest GREEN/YELLOW/RED Status Updates.
+5. 5. Control Changes & Formally Close (acceptance sign-off, operational handover, lessons learned).
+
+## Output Contract
+- **pm_pack:**
+  - Charter (Scope, Exclusions, Acceptance Criteria)
+  - Milestone Schedule & Critical Path (with Confidence Ranges)
+  - RACI Matrix & Live RAID Register
+  - Change Log & Operational Handover Checklist
+
+## Failure Recovery
+- **Failure:** Critical-path external dependency slips and threatens launch date -> **Recovery:** Trigger escalation immediately: present 3 clear executive options (descope non-critical items | add parallel capacity/mock | shift launch date honestly) instead of hiding delay until launch week.
+
+## Anti-Patterns
+- Hiding schedule slips behind fake GREEN status until the day before launch.
+- Multiple co-owners ('Team') where nobody is truly accountable.
+- Absorbing 'just one small addition' silently until timeline implodes.
+
+## Worked Example
+- **scenario:** RAID Risk entry for payment integration.
+- **row:** Risk: Payment sandbox keys delayed | Likelihood: Med | Impact: High (blocks QA) | Owner: Ops Lead | Trigger: Unissued by Day 5 | Mitigation: Build mock payment adapter on Day 2 so dev/unit tests proceed unblocked.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing crisp executive status updates on YELLOW/RED risks -> load `business-writing`
+- If Handing off an approved tech plan to coding agents -> load `project-planning-handoff`
+
+## Verification Checklist
+- [ ] Measurable goals, scope exclusions, and acceptance criteria locked.
+- [ ] Every deliverable and High risk has 1 named Accountable owner.
+- [ ] Critical-path dependencies and range estimates (not false certainties) documented.
+- [ ] Change control and honest accepted-deliverable tracking enforced.
+
+---
+
+## Skill: `10-business/startup-validation/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Lean Startup & Pre-Build Demand Validation
+
+## When to Use
+- Validating a new startup, indie app, SaaS, or paid product idea BEFORE investing months building full software.
+- Designing smallest-viable experiments to prove real problem pain and willingness to pay.
+
+## When Not to Use
+- Scaling an already proven repeatable channel (use business-growth-scaling).
+
+## Purpose
+Save months of wasted building by proving real problem frequency, reachable distribution, and real commitment (time/money) through fast honest experiments.
+
+## Decision Rules
+- **If** Conducting customer discovery interviews (Mom Test Rule) -> **Then** Ask strictly about PAST concrete behavior ('Walk me through the last time X happened; what did you pay or build to fix it?')—NEVER pitch your idea and ask 'Would you use/buy this?'
+- **If** Evaluating validation strength (Evidence Hierarchy) -> **Then** Prepaid pilot / real purchase > Signed LOI / active concierge usage > Time commitment (upload real data) > Specific past-pain interview >>> Polite survey 'yes' or social likes (zero weight).
+- **If** Running ANY smoke test, landing page, or concierge MVP -> **Then** Lock exact PASS, ITERATE, PIVOT, and STOP thresholds BEFORE launching—never move goalposts afterward to justify weak results.
+- **If** Testing riskiest assumptions first -> **Then** Validate Demand & Problem BEFORE building automated backend infrastructure—deliver manually (Concierge/Wizard-of-Oz) for the first 5-10 users.
+
+## Workflow
+1. 1. State Crisp Hypothesis (Customer + Urgent Problem + Solution + Price).
+2. 2. Rank Riskiest Assumptions (Demand -> Problem -> Distribution -> Economics -> Tech).
+3. 3. Run Non-Leading Past-Behavior Discovery Interviews.
+4. 4. Run Smallest Behavioral Experiment (Concierge / Clickable Prototype / Smoke Test / Prepaid Pilot) with pre-set Pass/Stop thresholds.
+5. 5. Decide Honestly: Continue | Iterate | Pivot | Stop (with exact sample size & limits).
+
+## Output Contract
+- **validation_pack:**
+  - Startup Hypothesis & Ranked Assumption Register
+  - Non-Leading Interview Guide
+  - Experiment Card (Method | Sample | Duration | Pre-Set Pass/Pivot/Stop Threshold)
+  - Evidence-Based Verdict
+
+## Failure Recovery
+- **Failure:** Experiment misses pass threshold cleanly (e.g., 0/50 paid commits) -> **Recovery:** Honor the threshold—interview the non-converters to diagnose Wrong Pain vs Wrong Price vs Wrong Audience, then pivot cleanly instead of coding blindly.
+
+## Anti-Patterns
+- Spending 6 months coding before talking to 10 real target buyers.
+- Asking friends 'Do you like my app idea?' and counting compliments as validation.
+- Lowering pass criteria after a failed test to stay optimistic.
+- Faking traction, testimonials, or waitlists.
+
+## Worked Example
+- **scenario:** Validating a B2B WhatsApp invoice-reminder tool before coding.
+- **experiment:** Reach 50 local shop owners -> offer 1-month manual concierge service at 500 BDT/mo. Pre-set Pass: >=5 owners pay upfront and hand over real invoice lists within 14 days (0 likes counted).
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Sizing the broader market after initial demand validates -> load `market-research-analysis`
+- If Stress-testing unit economics and pricing tiers -> load `business-model-design`
+
+## Verification Checklist
+- [ ] Riskiest assumptions ranked and tested before heavy engineering.
+- [ ] Discovery questions target real past behavior (zero leading pitches).
+- [ ] Pass/Pivot/Stop thresholds locked BEFORE running experiment.
+- [ ] Verdict relies on real behavioral commitment with zero fabricated traction.
+
+---
+
+## Skill: `11-design/accessibility-design/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Inclusive & WCAG 2.2 AA Accessibility Design
+
+## When to Use
+- Designing or auditing web apps, Android/iOS screens, design systems, forms, modals, or media for accessibility.
+- Writing accessibility acceptance criteria or fixing keyboard/screen-reader barriers.
+
+## When Not to Use
+- Pure backend/CLI algorithms with zero user interface.
+
+## Purpose
+Ensure every user—including keyboard-only, screen-reader, low-vision, colorblind, motor, and mobile-sunlight users—can complete core tasks effortlessly.
+
+## Decision Rules
+- **If** Checking text and UI contrast (WCAG 2.2 AA) -> **Then** Enforce >=4.5:1 for normal text, >=3:1 for large text (>=18pt/24px or 14pt bold) and meaningful UI borders/icons—NEVER communicate error/success state by color alone (always pair icon + text).
+- **If** Building interactive controls, modals, or custom widgets -> **Then** Prefer native semantic elements (`<button>`, `<a>`, native Compose/iOS controls), guarantee full keyboard Tab/Enter/Esc operability, visible focus rings, logical focus trapping inside modals, and focus restoration on close.
+- **If** Sizing touch/click targets -> **Then** Enforce >=44x44px (web/iOS) / >=48x48dp (Android) with >=8px spacing so adjacent controls never trigger accidental taps.
+- **If** Using animations, icons, or media -> **Then** Respect `prefers-reduced-motion`, add explicit `aria-label`/`contentDescription` on icon-only buttons, empty alt (`alt=''`) on decorative images, and captions/transcripts for video/audio.
+- **If** Auditing accessibility compliance -> **Then** Combine automated scans (axe/Lighthouse) WITH manual keyboard + screen-reader + 200% zoom testing—NEVER claim full WCAG compliance from automated scans alone.
+
+## Workflow
+1. 1. Audit Semantic Structure (headings H1->H3, landmarks, native controls, accessible names).
+2. 2. Check Contrast, 200% Zoom/Reflow & Non-Color State Cues.
+3. 3. Keyboard & Focus Walkthrough (Tab order, visible focus, Esc close, zero traps, focus restore).
+4. 4. Form & Error Audit (persistent labels—never placeholder-only, inline field-linked errors, password-manager paste allowed).
+5. 5. Media, Motion & Severity Report (Blocker | Major | Minor with exact fix & verification).
+
+## Output Contract
+- **a11y_audit:**
+  - Severity-Ranked Barrier List (Component | WCAG Criterion | User Impact | Exact Fix)
+  - Keyboard & Focus Order Spec
+  - Automated vs Manual Test Coverage (explicitly noting manual checks)
+
+## Failure Recovery
+- **Failure:** Custom JS/Compose widget breaks screen-reader announcements or focus -> **Recovery:** Replace with native semantic control wherever possible; otherwise explicitly implement ARIA/Semantics role, state, name, and keyboard handlers and verify manually.
+
+## Anti-Patterns
+- Removing browser focus outlines (`outline: none`) with no visible replacement.
+- Color-only red borders for form errors with no icon or clear message.
+- Placeholder text masquerading as persistent field labels.
+- Claiming 'WCAG Compliant' solely from a 100% Lighthouse score.
+
+## Worked Example
+- **scenario:** Accessible icon-only modal close button.
+- **spec:** Native `<button aria-label='Close dialog'>`, min 44x44px / 48x48dp hit target, visible 2px >=3:1 focus ring, Esc key closes modal and returns focus cleanly to the triggering button.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing clear screen-reader labels and error microcopy -> load `ux-writing`
+- If Enforcing accessible color/type tokens across components -> load `design-systems`
+
+## Verification Checklist
+- [ ] Text >=4.5:1 and UI >=3:1 contrast; zero color-only status cues.
+- [ ] 100% keyboard operable with visible focus and zero modal traps.
+- [ ] Icon buttons labeled; forms have persistent labels and field-linked errors.
+- [ ] Touch targets >=44px/48dp, reduced-motion respected, manual checks separated from automated scans.
+
+---
+
+## Skill: `11-design/brand-identity/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Brand Identity & Cohesive Visual System
+
+## When to Use
+- Creating or refreshing a brand identity, logo direction, brand palette/typography, voice guide, or multi-platform brand guidelines.
+
+## When Not to Use
+- Interactive UI component states and CSS tokens alone (use design-systems) or single poster/thumbnail composition (use graphic-design).
+
+## Purpose
+Create a coherent, memorable strategic + visual brand system that stays unmistakably recognizable from a 16px favicon to a YouTube channel or mobile app.
+
+## Decision Rules
+- **If** Designing a logo or mark -> **Then** Test legibility at tiny favicon/avatar size (24px) AND pure 1-color monochrome FIRST—reject intricate gradients or fragile hairlines that turn into mud when scaled down.
+- **If** Selecting a brand color palette -> **Then** Enforce strict role hierarchy (1 Primary, 1 optional Accent, calm Neutrals, semantic Status) AND verify >=4.5:1 WCAG contrast on real text/button pairs—never 5 competing neon accents.
+- **If** Choosing brand typography -> **Then** Cap at 1-2 font families, verify licensing (SIL OFL/commercial clearance), fallback fonts, and full target-language glyphs (e.g., clean Bangla + Latin pairing if bilingual).
+- **If** Exploring brand names or marks -> **Then** Check cultural/linguistic meaning and obvious collisions, and explicitly note that formal legal clearance requires a qualified trademark search—never declare 'trademark safe' from a quick web query.
+
+## Workflow
+1. 1. Lock Positioning, Audience, Promise & 3-4 Voice Traits (with 'Is / Is Not' boundaries).
+2. 2. Define Visual Core: Logo variants (full/mark/mono/reversed + clearspace), Accessible Color Roles, Licensed Typography Hierarchy.
+3. 3. Stress-Test Across Real Surfaces (16px favicon, mobile app icon, YouTube banner/thumbnail, dark/light card, email).
+4. 4. Document Concise Brand Guidelines + Do/Don't Usage Examples + Asset/Font License Log.
+
+## Output Contract
+- **brand_kit:**
+  - Positioning & Voice Traits (Is / Is Not)
+  - Logo Specs & Scaling Rules
+  - Accessible Color Palette (Hex + Roles + Contrast)
+  - Licensed Typography & Real-Channel Application Specs
+
+## Failure Recovery
+- **Failure:** Existing brand refresh risks alienating loyal users -> **Recovery:** Preserve the most recognized anchor equity (signature hue or core silhouette) while cleaning up contrast, typography, and clutter gradually.
+
+## Anti-Patterns
+- Designing a decorative logo before clarifying brand positioning and audience.
+- Five loud competing brand colors with failing text contrast.
+- Using pirated/unlicensed fonts or claiming trademark clearance from a basic Google search.
+
+## Worked Example
+- **scenario:** Accessible color & voice core for a developer tools brand.
+- **kit:** Voice: Direct, Calm, Evidence-First (Not sarcastic or hypey). Palette: Primary `#1D4ED8` (CTAs, white text >=6.7:1), Ink `#0F172A`, Surface `#F8FAFC`, Accent `#D97706` (alerts only). Font: Inter + JetBrains Mono (SIL OFL).
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Converting brand colors/type into UI design tokens -> load `design-systems`
+- If Generating consistent brand visuals/thumbnails with AI -> load `visual-style-and-art-direction`
+
+## Verification Checklist
+- [ ] Logo remains crisp at 24px and in 1-color monochrome.
+- [ ] Color roles have clear hierarchy and verified accessible contrast.
+- [ ] Fonts are licensed and support required scripts (Latin/Bangla).
+- [ ] Guidelines tested across real digital/social/mobile surfaces.

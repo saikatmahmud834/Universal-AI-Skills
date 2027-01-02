@@ -1,86 +1,58 @@
 ---
-name: api-testing
-description: Validate API contracts, authentication, authorization, input handling, error responses, reliability, and backward compatibility.
+name: "api-testing"
+description: "Test REST/GraphQL/RPC APIs thoroughly across schemas, status codes, authz/IDOR negative paths, pagination, idempotency, rate limits, and clean deterministic fixtures."
+license: "MIT"
 ---
 
-# API Testing
+# API Contract, Negative & Reliability Testing
 
 ## When to Use
-When testing REST/GraphQL endpoints for status codes, schemas, authz, edge inputs, and error contracts.
+- Writing or auditing automated HTTP/REST/GraphQL API test suites before shipping backend changes.
+- Verifying response contracts, error envelopes, auth boundaries, and retry/idempotency safety.
 
-## 1. Understand the Contract
-- Inspect API documentation and schemas.
-- Identify methods, paths, parameters, headers, and response formats.
-- Understand authentication and authorization requirements.
-- Identify versioning and compatibility expectations.
+## When Not to Use
+- Pure in-memory single-function logic tests (use unit-testing) or high-concurrency stress tests (use performance-load-testing).
 
-## 2. Positive Testing
-- Verify valid requests.
-- Check response status codes and schemas.
-- Validate returned data and side effects.
-- Confirm expected persistence and state transitions.
+## Purpose
+Catch breaking API contracts, missing authz checks, inconsistent error formats, and duplicate-write bugs automatically without brittle test data.
 
-## 3. Negative Testing
-- Test missing and malformed parameters.
-- Test invalid data types and boundary values.
-- Test unsupported methods and content types.
-- Verify consistent and safe error responses.
-- Ensure internal secrets and stack traces are not exposed.
+## Decision Rules
+- **If** Testing any API endpoint -> **Then** Cover ALL 5 categories: (1) Happy path + schema/type check, (2) Validation errors (400/422 missing/wrong/boundary fields), (3) Auth & AuthZ (no token -> 401, non-owner/wrong role -> 403/404), (4) Missing resource -> 404, (5) Idempotency/duplicate write safety.
+- **If** Testing endpoints with side effects (POST/PUT/PATCH/DELETE) -> **Then** Assert BOTH HTTP response body/headers AND actual persisted DB/state change (and verify invalid writes leave state unchanged).
+- **If** Tests depend on pre-existing shared database rows or execution order -> **Then** Refactor immediately—each API test must seed its own isolated fixture data and clean up or run inside a rolled-back transaction/fresh test DB.
+- **If** Checking error responses -> **Then** Assert consistent machine-readable error envelope AND confirm zero raw SQL errors or stack traces leak to clients.
 
-## 4. Authentication and Authorization
-- Test missing, invalid, expired, and revoked credentials.
-- Verify role and resource ownership restrictions.
-- Test unauthorized access to protected operations.
-- Confirm authorization is enforced by the trusted service.
+## Workflow
+1. 1. Lock Contract Matrix: Enumerate endpoints, HTTP methods, schemas, status codes, auth rules, and pagination/filter params.
+2. 2. Isolate Test Fixtures: Seed deterministic synthetic data per test; mock/stub unstable external third-party APIs at HTTP boundary.
+3. 3. Implement Positive & Negative Suites: Happy path, boundary values, malformed JSON, 401/403/IDOR, 404, 409/idempotency, and pagination edges.
+4. 4. Assert Full Invariants: Verify status, Content-Type, schema fields, side-effect persistence, and zero leaked internals.
+5. 5. Run Independently & Twice: Confirm tests pass in random order and across repeated runs with zero state leakage.
 
-## 5. Security Testing
-- Test input validation and injection defenses.
-- Check rate limiting and abuse controls.
-- Validate redirect and URL handling.
-- Ensure sensitive fields are not leaked.
-- Never use real credentials in test fixtures.
+## Output Contract
+- **api_test_matrix:**
+  - Endpoint | Positive Contract | Validation 400/422 | Auth/IDOR 401/403 | Idempotency/Edge
+  - Exact Runner Command & PASS/FAIL/NOT RUN
 
-## 6. Reliability
-- Test timeouts and unavailable services.
-- Verify retry and idempotency behavior.
-- Test duplicate requests where relevant.
-- Check pagination and large responses.
-- Verify appropriate error handling for partial failures.
+## Failure Recovery
+- **Failure:** API test flakes intermittently when run in parallel -> **Recovery:** Eliminate shared hardcoded emails/IDs/ports—generate unique per-test IDs and isolate DB schemas/transactions.
 
-## 7. Compatibility
-- Validate documented API versions.
-- Check backward compatibility for existing clients.
-- Review schema changes.
-- Verify serialization and date/time formats.
-- Do not silently break established contracts.
-
-## 8. Automation
-- Use repeatable test collections or contract tests.
-- Keep environments and test data isolated.
-- Avoid arbitrary sleeps.
-- Store test credentials securely.
-- Redact tokens and personal information from logs.
-
-## 9. Diagnosis and Repair
-- Locate the failing request-response boundary.
-- Separate server defects, client defects, and environment issues.
-- Fix only the verified cause.
-- Preserve unrelated code and API behavior.
-
-## 10. Reporting
-Record endpoint, scenario, expected response, actual response, evidence, security impact, and verification status.
-
-## Core Rule
-Test API contracts, access boundaries, errors, and compatibility with repeatable requests and evidence.
-
-## Anti-Patterns & Common Mistakes
-- Testing only HTTP 200 happy paths.
-- Skipping negative authz, pagination, and rate-limit cases.
+## Anti-Patterns
+- Asserting only `assert response.status_code == 200` without verifying response schema or DB state.
+- Testing only happy paths while skipping 401, 403/IDOR, malformed payloads, and duplicate retries.
+- Hitting live third-party paid/production APIs inside automated test runs.
+- Chaining tests where Test 2 silently relies on a record created by Test 1.
 
 ## Worked Example
-Assert `POST /orders` without auth -> `401`; with user A token on user B ID -> `403/404`; invalid qty `-1` -> `400` + schema check.
+- **scenario:** API test matrix for POST /api/v1/orders.
+- **cases:** 201 valid order (persisted + exact JSON schema) | 400 negative qty (0 rows written) | 401 missing JWT | 403 using another user's cartId | 200/201 replay with same Idempotency-Key returns original order without double-charging.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening auth/JWT/RBAC logic uncovered during negative tests -> load `authentication-authorization`
+- If Stress-testing API throughput and latency under load -> load `performance-load-testing`
 
 ## Verification Checklist
-- [ ] Scope, inputs, and pass/fail criteria are explicit.
-- [ ] Edge cases and failure paths are verified.
-- [ ] Output/test evidence is reported honestly (never claim unrun checks passed).
+- [ ] Positive schema, validation errors, 401/403/IDOR, 404, and idempotency cases covered.
+- [ ] Tests verify both HTTP response AND persisted state changes.
+- [ ] Error responses contain zero raw stack traces or SQL leaks.
+- [ ] Each test owns isolated fixtures and passes cleanly in any order.

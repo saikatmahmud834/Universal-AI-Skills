@@ -1,92 +1,59 @@
 ---
-name: screenplay-adaptation
-description: Adapt novels, short stories, articles, plays, real events, and other source material into original, coherent screenplays while respecting rights and source context.
+name: "screenplay-adaptation"
+description: "Adapt novels, short stories, articles, or true histories into cinematic scripts by preserving thematic soul, externalizing internal monologue into visual action, compressing subplots/cast, and respecting rights/facts."
+license: "MIT"
 ---
 
-# Screenplay Adaptation
+# Book, Article & True-Story Screenplay Adaptation
 
 ## When to Use
-When adapting novels, articles, or true stories into dramatizable visual scripts.
+- Adapting a novel, short story, biography, article, or podcast into a feature, short film, web series, or AI video.
+- Solving heavy internal-thought prose or sprawling casts for tight runtimes.
 
-## 1. Purpose
+## When Not to Use
+- Original screenplays with zero source material (use screenwriting-fundamentals).
 
-Transform source material into effective cinematic storytelling while preserving its essential meaning and dramatic identity.
+## Purpose
+Stay faithful to the emotional soul of the source rather than making a lifeless page-by-page photocopy.
 
-## Anti-Patterns & Common Mistakes
-- Keeping unfilmable inner monologue as lazy VO.
-- Trying to squeeze every subplot chapter into 90 minutes.
+## Decision Rules
+- **If** Source prose relies heavily on internal monologue -> **Then** EXTERNALIZE into physical behavior, prop choices, confrontations, or visual contrast—use VO only for ironic counterpoint.
+- **If** Adapting a large book/history into a tight screen runtime -> **Then** Apply ruthless COMPRESSION: merge minor characters, collapse redundant beats into 1 high-stakes scene, cut disconnected subplots.
+- **If** Adapting living people or real historical events -> **Then** Flag defamation/privacy/rights risks and separate documented facts from dramatized composites explicitly.
+- **If** Adapting copyrighted work commercially -> **Then** Verify Public Domain status, written license/option rights, or fair-commentary limits first.
+
+## Workflow
+1. 1. Distill the Untouchable Emotional Core.
+2. 2. Check Copyright/Public Domain & Fact Boundaries.
+3. 3. Compress Cast, Timelines & Subplots.
+4. 4. Externalize Internal Prose into visual scenes.
+5. 5. Deliver Compression Map (Kept | Merged | Cut | Externalized) + Outline.
+
+## Output Contract
+- **adaptation_brief:**
+  - Untouchable Core
+  - Compression Map (Kept | Merged | Cut)
+  - Internal->Visual Externalization Table
+  - Rights & Fact Notes
+
+## Failure Recovery
+- **Failure:** Adaptation still runs 2x over target runtime -> **Recovery:** Cut one secondary subplot entirely and enter main conflict 15 minutes earlier.
+
+## Anti-Patterns
+- Cramming every book chapter into a rushed highlight reel.
+- Using nonstop VO narration as a crutch for unadapted prose.
+- Assuming online text is copyright-free to adapt.
 
 ## Worked Example
-Internal novel line 'She doubted him for years' -> Visual cut: she swaps the lock cylinder right after waving goodbye.
+- **scenario:** Adapting a 20-page public-domain story into a 4-min short.
+- **map:** Merged 3 gossips into 1 shopkeeper; cut 6-page backstory; externalized guilt by showing protagonist obsessively scrubbing a clean ledger before burning it.
 
-## 2. Rights and Source Verification
+## Auto-Switch Triggers (Load Next Skill When)
+- If Converting thoughts into silent visual cinema -> load `visual-storytelling`
+- If Checking rights and AI disclosure compliance -> load `ai-media-copyright-license-and-disclosure`
 
-Before adaptation:
-- Identify the original source and its creator.
-- Determine whether permission or a license is required.
-- Verify public-domain status when applicable.
-- Respect contractual and attribution requirements.
-- Do not assume that online availability means free adaptation rights.
-- Distinguish factual inspiration from direct adaptation.
-
-## 3. Source Analysis
-
-Identify:
-- Central premise.
-- Main characters.
-- Core conflict.
-- Important themes.
-- Essential events.
-- Distinctive relationships.
-- Narrative perspective.
-- Elements that must be preserved.
-
-## 4. Medium Transformation
-
-Screenplays may require:
-- Converting internal thoughts into visible behavior.
-- Combining or removing characters when justified.
-- Condensing timelines.
-- Reordering events.
-- Replacing exposition with action.
-- Creating cinematic transitions.
-- Restructuring scenes for dramatic clarity.
-
-Do not change essential meaning without a deliberate creative reason.
-
-## 5. Adaptation Strategy
-
-1. Study the source.
-2. Identify its dramatic core.
-3. Define the intended audience and format.
-4. Select what to preserve.
-5. Plan necessary changes.
-6. Build a screenplay outline.
-7. Draft scenes.
-8. Compare the draft with the source.
-9. Review continuity and adaptation integrity.
-
-## 6. Adaptation Integrity
-
-Maintain clarity about:
-- Direct quotations.
-- Newly invented scenes.
-- Changed character details.
-- Altered chronology.
-- Fictionalized events.
-- Material omitted from the source.
-
-Never present invented material as a verified historical fact.
-
-## 7. Quality Checklist
-
-- Is the source material understood?
-- Are adaptation rights appropriately addressed?
-- Does the screenplay work as an independent film?
-- Are major themes preserved?
-- Are changes intentional?
-- Is the result cinematic rather than merely summarized?
-
-## Core Rule
-
-Adapt the dramatic essence of the source, not just its sequence of events. Respect both creative integrity and legal rights.
+## Verification Checklist
+- [ ] Emotional soul of source preserved.
+- [ ] Internal thoughts externalized visually (zero lazy VO).
+- [ ] Cast/subplots compressed cleanly to runtime.
+- [ ] Copyright and fact-vs-dramatization boundaries noted.

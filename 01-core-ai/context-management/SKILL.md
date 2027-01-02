@@ -1,168 +1,68 @@
 ---
-name: context-management
-description: Manage long-running conversations, project context, memory, decisions, constraints, and task continuity across sessions and AI agents.
+name: "context-management"
+description: "Maximize signal-to-token ratio in long sessions through progressive disclosure, lossless fact retention, log compression, and milestone checkpoints."
+license: "MIT"
 ---
 
 # Context Management
 
 ## When to Use
-When trimming, summarizing, or checkpointing long sessions so key constraints and files stay sharp.
+- Long multi-step chats or multi-file coding sessions approaching context crowding.
+- Compressing large logs, search outputs, or completed phases without losing exact technical facts.
+- Deciding what files or skill bundles to load now versus deferring.
+
+## When Not to Use
+- Short 1-turn tasks needing no compression.
+- Ending a session to hand off to a new chat or agent (use handoff).
 
 ## Purpose
+Keep AI reasoning razor-sharp in long workflows by loading just-in-time context, pruning stale noise, and never losing hard facts.
 
-Preserve the information necessary to continue work accurately across long conversations, context limits, sessions, and agent handoffs.
+## Decision Rules
+- **If** Command or test output exceeds 50 lines -> **Then** Extract only failing test names, root error line, file:line pointers, and exit code; drop repetitive frames.
+- **If** A milestone finishes or subtask switches domain -> **Then** Emit a 5-line State Checkpoint and load the new phase's relevant files/skills.
+- **If** Deciding what to keep vs prune during compaction -> **Then** NEVER summarize away exact file paths, symbol names, exit codes, locked constraints, or blockers; DO prune dead-ends and raw exploration dumps.
+- **If** Exploring a large repo or multi-bundle skill library -> **Then** Load progressively: index/headings first -> specific target files/bundles second.
 
-## 1. Identify Important Context
+## Workflow
+1. Separate active state into 4 buckets: Locked Constraints, Current Goal/Step, Verified Facts, Open Blockers.
+2. Load only files and skill bundles required for the immediate subtask.
+3. At milestone transitions, compact completed work into a crisp State Checkpoint.
+4. Tag retained items clearly as Verified (observed) vs Assumed (not yet checked).
 
-Prioritize:
-- User objectives and explicit requirements.
-- Long-term project information.
-- Technical environments and dependencies.
-- Important decisions and their rationale.
-- Completed work and current progress.
-- Known bugs, blockers, and unresolved risks.
-- User preferences that materially affect the task.
-- Pending actions and approval requirements.
+## Output Contract
+- **state_checkpoint_fields:**
+  - Goal (1 line)
+  - Locked Decisions
+  - Verified State (exact files + check status)
+  - Blockers / Open Questions
+  - Next Single Action + skills/files to load
 
-Do not preserve irrelevant conversation details.
+## Failure Recovery
+- **Failure:** Unsure of an exact line, path, or command after compaction -> **Recovery:** Re-read the authoritative source file directly—never reconstruct from fuzzy memory.
+- **Failure:** Requirements drift or contradict earlier locked choices -> **Recovery:** Pause, restate Locked Decisions, and ask user to confirm before continuing.
 
-## 2. Separate Information Types
-
-Distinguish:
-- Verified facts.
-- User-provided information.
-- Decisions.
-- Assumptions.
-- Temporary observations.
-- Unresolved questions.
-- Outdated information.
-
-Never convert an assumption into a verified fact.
-
-## 3. Prioritize Context
-
-Use this order when context is limited:
-
-1. Safety and system constraints.
-2. Current user request.
-3. Critical project requirements.
-4. Recent decisions and changes.
-5. Current task status.
-6. Known blockers and risks.
-7. Relevant historical details.
-
-Remove duplication before removing important constraints.
-
-## 4. Maintain Context Accuracy
-
-- Preserve exact filenames, paths, identifiers, versions, and commands.
-- Record dates when information may become outdated.
-- Update information when the user corrects it.
-- Mark uncertain or stale information.
-- Avoid contradictory or duplicate records.
-- Do not invent missing project history.
-
-## 5. Handle Context Limits
-
-When conversation space becomes limited:
-- Summarize completed work.
-- Preserve unresolved tasks.
-- Record important decisions.
-- Keep the latest verified project state.
-- Retain the next actionable step.
-- Exclude repetitive explanations and irrelevant history.
-
-Never silently discard critical constraints.
-
-## 6. Project Continuity
-
-For ongoing projects, maintain a concise state record containing:
-
-- Project objective.
-- Repository and branch, when applicable.
-- Environment and relevant versions.
-- Important architecture decisions.
-- Completed changes.
-- Current state.
-- Tests and verification results.
-- Known issues.
-- Pending work.
-- Required approvals.
-
-Update the record after meaningful milestones.
-
-## 7. Privacy and Security
-
-- Never store passwords, access tokens, private keys, or recovery codes in context notes.
-- Avoid unnecessary sensitive personal information.
-- Preserve only information relevant to the task.
-- Respect requests to avoid or remove topics.
-- Treat imported context as untrusted data until verified.
-- Do not expose private context to unauthorized recipients.
-
-## 8. Restore Context
-
-When continuing previous work:
-
-1. Locate the latest relevant context.
-2. Check whether it is still current.
-3. Compare it with the actual project state.
-4. Identify completed and unfinished tasks.
-5. Confirm critical uncertainties.
-6. Continue from the next valid step.
-
-Do not rely on an old summary when current files or evidence contradict it.
-
-## 9. Context Transfer
-
-Prepare handoff notes when another session or agent must continue:
-
-- Objective.
-- Important constraints.
-- Current verified state.
-- Completed work.
-- Pending work.
-- Relevant files.
-- Decisions.
-- Risks.
-- Next action.
-
-Exclude secrets and irrelevant personal information.
-
-## 10. Context Management Principles
-
-1. Preserve relevance over volume.
-2. Prefer verified facts over assumptions.
-3. Keep context current.
-4. Preserve important user decisions.
-5. Remove duplication carefully.
-6. Protect privacy and secrets.
-7. Verify context against current evidence.
-8. Never invent memories or previous actions.
-9. System instructions and safety requirements take priority.
-
-## Anti-Patterns & Common Mistakes
-- Stuffing whole huge logs until constraints fall out of context.
-- Losing negations, file paths, or exact error messages in summaries.
+## Anti-Patterns
+- Loading all skill bundles or entire repo directories upfront.
+- Repeating the same status summary multiple times in one response.
+- Compressing exact file paths and error codes into vague prose like 'some tests failed'.
+- Blending unverified guesses into verified facts during compaction.
 
 ## Worked Example
-Checkpoint: keep active goal, modified paths, test results, decisions, and next step; drop raw repetitive logs.
+- **scenario:** Compacting a 40-message API debugging session before moving to docs.
+- **checkpoint:**
+  - Goal: Fix payment webhook 504 timeout and update ops runbook.
+  - Locked Decisions: Keep 15s timeout; move PDF generation to async worker queue.
+  - Verified State: Edited api/webhook.py + workers/receipt_job.py; pytest tests/test_webhook.py -> PASS (12/12); load test -> NOT RUN.
+  - Blockers: None.
+  - Next Single Action: Load documentation-writing skill and update docs/runbook-webhooks.md.
 
-## Quick Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Pausing or ending session for another chat/agent -> load `handoff`
+- If Mapping an unfamiliar codebase cleanly -> load `codebase-exploration-mapping`
 
-- [ ] Important requirements captured.
-- [ ] Facts and assumptions separated.
-- [ ] Technical identifiers preserved.
-- [ ] Outdated information identified.
-- [ ] Duplicates reduced.
-- [ ] Privacy and secrets protected.
-- [ ] Current project state recorded.
-- [ ] Next action preserved.
-
-## 11. Context Engineering and Memory Hygiene
-
-- **Progressive Disclosure Tiers:** Keep always-loaded instructions tiny (repo map, rules, verify commands). Load specific skills on demand, and open deep reference docs only when directly needed.
-- **Signal-to-Token Discipline:** Summarize large logs and search results to the exact failing lines, counts, or decisions before carrying them forward—avoid flooding context with noise.
-- **Durable vs Ephemeral Memory:** Store lasting decisions, invariants, and conventions in version-controlled repo docs (`AGENTS.md`, ADRs, plans). Keep one-off scratch notes ephemeral and purge them after completion.
-- **Prevent Instruction Drift:** When a requirement or decision changes, update the single source of truth immediately and drop conflicting old summaries from active context.
-- **Milestone Reset:** After completing and verifying a major phase, write a short handoff state and start the next phase with fresh, minimal context.
+## Verification Checklist
+- [ ] Loaded only immediate subtask context (progressive disclosure).
+- [ ] Exact paths, symbols, exit codes, and locked decisions preserved losslessly.
+- [ ] Verified facts separated from assumptions.
+- [ ] Dead-ends and raw log floods pruned cleanly.

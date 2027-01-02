@@ -1,76 +1,60 @@
 ---
-name: cicd-security
-description: Secure CI/CD workflows, automation permissions, build validation, signing credentials, and release publication.
+name: "cicd-security"
+description: "Enforce fail-closed release gates, protected deployment environments, deterministic signed artifacts, SHA-256 checksums, OIDC publishing, and safe rollback readiness."
+license: "MIT"
 ---
 
-# CI/CD Release-Gate & Artifact Integrity
+# CI/CD Release Integrity & Artifact Provenance
 
-## Scope & Disambiguation
-- **Use this skill for:** Release-gate & artifact integrity policy—dev-to-release promotion gates, commit provenance, APK/package signing verification, SHA-256 checksums, and fail-closed branch protection.
-- **Do not confuse with / See also:** `04-security/cicd-pipeline-security` (use that for workflow YAML hardening, GitHub Actions permissions, PR triggers, and Action SHA pinning).
-## 1. Pipeline Design
-- Separate validation, testing, building, and publishing stages.
-- Use explicit dependencies between stages.
-- Apply least privilege to every workflow.
-- Minimize external actions and executable scripts.
-- Protect workflow configuration from unauthorized modification.
+## When to Use
+- Designing or auditing release pipelines, production promotion gates, APK/package signing, artifact checksums, and provenance.
+- Ensuring shipped artifacts trace cleanly to audited commits on protected tags/main.
 
-## Anti-Patterns & Common Mistakes
-- Allowing manual prod deploys bypassing failed QA gates.
-- Distributing unsigned artifacts or unverified commit builds.
+## When Not to Use
+- Hardening PR trigger YAMLs and Action SHA pinning (use cicd-pipeline-security).
+- Local pre-commit or agent hooks (use hooks-and-automation).
+
+## Purpose
+Guarantee only verified, reproducible, signed artifacts built from approved commits reach production with a tested rollback path.
+
+## Decision Rules
+- **If** Publishing a release (Play Store, npm, PyPI, GitHub Release) -> **Then** Build ONLY from protected main or signed tags inside a protected Deployment Environment with required human approval.
+- **If** Shipping downloadable binaries, APKs, or bundles -> **Then** Emit verified SHA-256 checksums and cryptographic signatures directly from clean CI—never upload hand-built laptop binaries.
+- **If** Handling release signing keys or publish tokens -> **Then** Prefer short-lived OIDC Trusted Publishing; isolate keystores strictly to the release environment and shred temp files in `if: always()`.
+- **If** Any release quality, test, license, or secret gate fails -> **Then** Fail closed and block promotion.
+
+## Workflow
+1. 1. Lock Release Source: Restrict release builds to protected tags/main with passing checks.
+2. 2. Isolate Release Secrets: Bind signing keys/OIDC strictly to protected Environment with reviewers.
+3. 3. Build & Sign Cleanly: Deterministic build from lockfiles, sign artifact, emit SHA256SUMS.txt.
+4. 4. Verify Before Upload: Confirm signature (`apksigner verify` / cosign) and checksums match.
+5. 5. Confirm Rollback: Document exact staged-rollout halt, version revert, or package yank command.
+
+## Output Contract
+- **release_gate:**
+  - Protected Source & Approval Check
+  - Signing/OIDC Isolation
+  - SHA-256 & Signature Proof
+  - Rollback Procedure
+
+## Failure Recovery
+- **Failure:** Shipped release has critical bug or bad artifact -> **Recovery:** Halt staged rollout immediately, ship patched higher version or yank broken artifact, preserve logs, run root-cause-analysis.
+
+## Anti-Patterns
+- Uploading manually built laptop release APKs/packages.
+- Using debug keys in production or sharing release secrets with PR jobs.
+- Static forever-lived publish tokens when OIDC Trusted Publishing exists.
 
 ## Worked Example
-Release gate: build from protected tag -> verify `sha256sum -c` + APK/package signature -> block promote if any check fails.
+- **scenario:** Android Release AAB/APK GitHub Release pipeline.
+- **controls:** Triggers strictly on tag `v*` inside `production` env (human reviewer), decodes keystore to temp runner path, signs, verifies `apksigner verify`, shreds temp keystore in `if: always()`, publishes `SHA256SUMS.txt`.
 
-## 2. Development Validation Gate
-- Run secret scanning before sensitive build operations.
-- Validate dependencies and build configuration.
-- Run unit tests, lint, and required static checks.
-- Build the development or debug target.
-- Fail the workflow when any required check fails.
-- Never treat skipped required checks as successful.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening CI workflow YAMLs and PR triggers -> load `cicd-pipeline-security`
+- If Auditing lockfiles and third-party package supply chain -> load `dependency-supply-chain`
 
-## 3. Release Gate
-- Release generation must depend on successful development validation.
-- Validate the exact source commit being released.
-- Do not release from an unverified or failed commit.
-- Require appropriate authorization for production publishing.
-- Record source commit SHA and build provenance.
-
-## 4. Secret Management
-- Store signing passwords and private keys in secure secret storage.
-- Never embed credentials in workflow YAML or repository files.
-- Restrict secret access to trusted release jobs.
-- Do not expose signing secrets to untrusted pull requests.
-- Never print secrets or upload them as artifacts.
-
-## 5. Workflow Permissions
-- Set minimum required GITHUB_TOKEN permissions.
-- Avoid broad write access.
-- Pin sensitive third-party actions to verified immutable SHAs.
-- Review external scripts and downloaded tools.
-- Protect privileged workflow triggers.
-
-## 6. Artifact Security
-- Publish only artifacts from validated builds.
-- Verify APK or package signatures.
-- Generate SHA-256 checksums where appropriate.
-- Avoid including debug symbols or sensitive configuration unintentionally.
-- Preserve build metadata and provenance.
-
-## 7. Failure Handling
-- Stop release publication when validation fails.
-- Inspect the first meaningful workflow error.
-- Fix the actual cause with a minimal patch.
-- Never disable mandatory checks to force a successful release.
-- Distinguish local test success from remote CI success.
-
-## 8. Verification
-- Test workflow conditions and job dependencies.
-- Confirm release jobs cannot bypass required validation.
-- Review logs for secret exposure.
-- Verify branch protection and required status checks.
-- Report any enforcement that could not be confirmed.
-
-## Core Rule
-No unverified source reaches release. Protect credentials, restrict workflow permissions, and fail closed.
+## Verification Checklist
+- [ ] Releases build strictly from protected branches/tags with human environment approval.
+- [ ] Signing secrets/OIDC isolated from PR and non-release jobs.
+- [ ] Every shipped artifact carries verified SHA-256 checksums and signatures.
+- [ ] Release gates fail closed with a clear rollback procedure.

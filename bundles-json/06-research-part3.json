@@ -1,0 +1,245 @@
+{
+  "bundle": "06-research-part3.json",
+  "category": "06-research",
+  "schema_version": "2.0",
+  "skill_count": 3,
+  "skills": [
+    {
+      "id": "source-verification",
+      "name": "Source Credibility & Provenance Verification",
+      "description": "Audit source authority, primary-vs-secondary lineage, recency/version, conflicts of interest, retractions, and manipulated media signals before trusting any citation.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Evaluating whether a site, report, study, video, quote, or dataset is trustworthy enough to cite or act on.",
+        "Tracing viral stats, screenshots, or blog summaries back to their true primary origin."
+      ],
+      "when_not_to_use": [
+        "Reading your own local repo source files directly (the repo is ground truth)."
+      ],
+      "purpose": "Stop misinformation, outdated specs, vendor bias, and circular reporting at the gate by grading source provenance rigorously.",
+      "decision_rules": [
+        {
+          "if": "A blog, news piece, or social post cites 'a study' or 'official data'",
+          "then": "Trace upstream to the PRIMARY origin (official doc, paper, law, dataset, transcript)—grade credibility on the primary source."
+        },
+        {
+          "if": "Auditing source authority (SIFT / Lateral Reading)",
+          "then": "Check 4 pillars: (1) Publisher & exact domain legitimacy, (2) Primary vs secondary lineage, (3) Date/version & retraction/deprecation status, (4) Financial/vendor/ideological conflicts of interest."
+        },
+        {
+          "if": "Source is vendor marketing, SEO farm, anonymous social post, or AI summary",
+          "then": "Grade Low Trust / Secondary—NEVER rely on it alone for high-stakes technical, medical, legal, or documentary claims."
+        },
+        {
+          "if": "Source link is dead or unreadable",
+          "then": "Flag [UNVERIFIED SOURCE] explicitly and seek an official archive or alternate primary authority."
+        }
+      ],
+      "workflow": [
+        "1. Audit Publisher & Domain (spoof check, editorial standards, funding).",
+        "2. Trace Primary Origin vs Secondary commentary.",
+        "3. Check Recency, Version & Retractions/Deprecations.",
+        "4. Corroborate Laterally across >=1 independent authority.",
+        "5. Assign Trust Tier: Tier 1 (Primary Authority) | Tier 2 (Corroborated Secondary) | Tier 3 (Biased/Caution) | Reject."
+      ],
+      "output_contract": {
+        "source_audit_row": [
+          "Source & Domain",
+          "Primary vs Secondary Lineage",
+          "Date/Version & Retraction Check",
+          "Bias/Conflict Note",
+          "Trust Tier + Safe Usage Rule"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Only a single vendor blog exists for a brand-new launch",
+          "action": "Cite transparently as [Vendor Claim / Unverified Independently] with exact date rather than neutral consensus."
+        }
+      ],
+      "anti_patterns": [
+        "Trusting a site because it ranks #1 on search or looks polished.",
+        "Citing Wikipedia or AI summaries directly instead of inspecting underlying primary citations.",
+        "Ignoring dates on fast-changing APIs, laws, or AI model pricing."
+      ],
+      "worked_example": {
+        "scenario": "Vetting a blog claiming 'Android EncryptedSharedPreferences is the 2026 standard'.",
+        "audit": "Official Android Developers / Jetpack Security release notes confirm EncryptedSharedPreferences is deprecated -> Blog graded [OUTDATED / REJECT]; cite official docs recommending Keystore + Tink / encrypted DataStore."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Grading every atomic claim across a full draft",
+          "load_skill": "fact-checking"
+        },
+        {
+          "condition": "Corroborating domains, archives, or public registries",
+          "load_skill": "osint-research"
+        }
+      ],
+      "verification_checklist": [
+        "Secondary claims traced back to primary origins.",
+        "Domain legitimacy, publication date, version, and conflicts audited.",
+        "Vendor claims tagged transparently rather than treated as neutral proof.",
+        "Unreadable or dead links flagged honestly."
+      ]
+    },
+    {
+      "id": "technical-research",
+      "name": "Technical Documentation & Engineering Research",
+      "description": "Research frameworks, APIs, SDKs, standards, and bugs from version-pinned official docs, source code, release notes, and issue trackers—zero hallucinated flags or deprecated APIs.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Evaluating libraries, SDKs, CLI flags, cloud limits, API breaking changes, or unfamiliar technical errors.",
+        "Verifying exact syntax or behavior for a specific pinned runtime/library version."
+      ],
+      "when_not_to_use": [
+        "Exploring your own local repo files (use codebase-exploration-mapping) or non-technical market research (use market-research)."
+      ],
+      "purpose": "Eliminate stale training-memory hallucinations (invented CLI flags, deprecated APIs, wrong defaults) by anchoring answers to version-exact official sources.",
+      "decision_rules": [
+        {
+          "if": "Answering any API, CLI, SDK, or library question",
+          "then": "Pin the EXACT version in use (e.g., Python 3.12, Room 2.7, FFmpeg 7.x) and verify against official docs, changelogs, or source—never mix v1 and v3 syntax."
+        },
+        {
+          "if": "Evaluating a library for production adoption",
+          "then": "Audit 6 concrete signals: active maintenance, open critical issues, breaking-change cadence, license (MIT/Apache vs GPL), footprint/deps, and real failure modes—not just GitHub stars."
+        },
+        {
+          "if": "Blog or StackOverflow conflicts with official docs or source",
+          "then": "Trust version-matched official docs/source/repro FIRST."
+        },
+        {
+          "if": "Cannot access docs or `--help` to confirm an obscure flag",
+          "then": "State [Unverified Flag — Check `<tool> --help` or Official Docs] rather than guessing plausible options."
+        }
+      ],
+      "workflow": [
+        "1. Pin Environment & Exact Version (OS, ARM64/Termux, minSdk, runtime).",
+        "2. Inspect Primary Technical Sources (official docs, RFCs, changelogs, source code).",
+        "3. Check Breaking Changes, Deprecations, Rate/Memory Limits & Known Regressions.",
+        "4. Compare top 2-3 viable options fairly across complexity, maintenance, and lock-in.",
+        "5. Deliver Verified Spec: Exact commands/signatures, version tag, gotchas, and test command."
+      ],
+      "output_contract": {
+        "tech_research_brief": [
+          "Pinned Version & Env Constraints",
+          "Verified API/CLI Syntax (with Official Source)",
+          "Limits, Deprecations & Gotchas",
+          "Tradeoff Recommendation + Verify Cmd"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Official docs lag behind latest release",
+          "action": "Read upstream GitHub release notes, source code, and test files directly—source is ground truth."
+        }
+      ],
+      "anti_patterns": [
+        "Inventing plausible CLI flags or API params from fuzzy memory.",
+        "Copying deprecated 2021 tutorial APIs without checking current release notes.",
+        "Picking libraries by star count while ignoring license or ARM/Termux compatibility."
+      ],
+      "worked_example": {
+        "scenario": "Checking FFmpeg loudness normalization flags for YouTube -14 LUFS.",
+        "brief": "Official FFmpeg `loudnorm` docs: target `I=-14:TP=-1.0:LRA=11` (2-pass for accuracy). Gotcha: `loudnorm` upsamples to 192kHz internally—pass `-ar 48000` explicitly for YouTube compliance."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Turning technical research into system architecture or ADR",
+          "load_skill": "architecture"
+        },
+        {
+          "condition": "Auditing package license and CVE supply-chain risk",
+          "load_skill": "dependency-supply-chain"
+        }
+      ],
+      "verification_checklist": [
+        "Exact tool/library version and platform constraints pinned.",
+        "Commands, flags, and signatures verified against official primary docs/source (or tagged Unverified).",
+        "Deprecations, limits, licenses, and platform gotchas checked.",
+        "Concrete verification command included."
+      ]
+    },
+    {
+      "id": "web-research",
+      "name": "Fast Precision Web Research",
+      "description": "Retrieve accurate, current facts from the live web rapidly using targeted search operators, primary-source prioritization, date checks, and strict anti-hallucination citation hygiene.",
+      "category": "06-research",
+      "license": "MIT",
+      "when_to_use": [
+        "Looking up current facts, recent releases, live pricing/quotas, news updates, official docs, or time-sensitive questions.",
+        "Whenever training knowledge may be stale or exact current figures/dates are required."
+      ],
+      "when_not_to_use": [
+        "Complex multi-angle investigations (use deep-research) or formal peer-reviewed reviews (use scientific-literature-review)."
+      ],
+      "purpose": "Deliver verified, current, primary-backed web answers rapidly while filtering SEO spam, outdated posts, and snippet-only misreadings.",
+      "decision_rules": [
+        {
+          "if": "Query involves 'latest', 'current', pricing, versions, laws, or recent events",
+          "then": "ALWAYS search live primary sources first—never answer time-sensitive facts from stale memory."
+        },
+        {
+          "if": "Search returns SEO listicles alongside an official doc/gov/vendor page",
+          "then": "Open and cite the official primary page directly—skip ad-heavy aggregator blogs."
+        },
+        {
+          "if": "Only a snippet is visible and the page has NOT been opened",
+          "then": "Open the page before citing caveats/details; if fetch fails, tag explicitly as [Snippet-Only / Page Unread]."
+        },
+        {
+          "if": "First query misses authoritative sources",
+          "then": "Refine using targeted operators (`site:docs.*`, exact quotes, year, official entity name) instead of repeating vague queries."
+        }
+      ],
+      "workflow": [
+        "1. Craft Targeted Query with exact entities, official site filters, and year where recency matters.",
+        "2. Filter for Primary Sources (official docs, institutional portals, filings, original reporting).",
+        "3. Verify Date & Context by opening key pages to inspect footnotes and exact numbers.",
+        "4. Synthesize Tightly with exact as-of dates, clean links, and honest note of any unreadable URLs."
+      ],
+      "output_contract": {
+        "web_answer": [
+          "Direct Answer with As-Of Date",
+          "Verified Key Facts + Primary Links",
+          "Caveats / Unread URLs (if any)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "No live web search/browse tool exists in current environment",
+          "action": "State clearly 'Live web access unavailable'—never pretend to have searched or invent live URLs."
+        }
+      ],
+      "anti_patterns": [
+        "Citing search snippets out of context without reading the underlying page.",
+        "Trusting top SEO spam blogs for current pricing, legal rules, or medical facts.",
+        "Fabricating plausible URLs or hiding failed fetches.",
+        "Omitting exact dates on fast-changing figures or software releases."
+      ],
+      "worked_example": {
+        "scenario": "Checking current YouTube Shorts max length and aspect ratio.",
+        "execution": "Query `site:support.google.com/youtube shorts maximum length` -> open official YouTube Help doc -> verify updated policy date and 9:16/square specs -> report with exact date and official link."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Query expands into multi-hop deep investigation",
+          "load_skill": "deep-research"
+        },
+        {
+          "condition": "Need to audit publisher authenticity or trace viral claims",
+          "load_skill": "source-verification"
+        }
+      ],
+      "verification_checklist": [
+        "Time-sensitive claims verified live with exact dates (or explicitly flagged if offline).",
+        "Official/primary sources prioritized over SEO aggregators.",
+        "Key pages read in context rather than guessed from snippets.",
+        "Zero fabricated URLs or hidden fetch errors."
+      ]
+    }
+  ]
+}

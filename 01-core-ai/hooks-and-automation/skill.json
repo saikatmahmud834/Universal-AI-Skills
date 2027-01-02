@@ -1,0 +1,90 @@
+{
+  "id": "hooks-and-automation",
+  "name": "Hooks and Automation",
+  "description": "Design fast, deterministic, portable pre-tool, post-edit, git, and completion hooks with explicit exit-code contracts and loop-prevention guardrails.",
+  "category": "01-core-ai",
+  "license": "MIT",
+  "when_to_use": [
+    "Configuring deterministic guardrails (secret-write blockers, post-edit formatters/linters, git pre-commit hooks, stop-time checks).",
+    "Replacing fragile prompt reminders with automated mechanical enforcement."
+  ],
+  "when_not_to_use": [
+    "One-off manual scripts or slow multi-minute CI/CD deployment pipelines (use cicd-pipeline-security).",
+    "Soft subjective style advice that cannot be checked deterministically."
+  ],
+  "purpose": "Enforce safety and code quality automatically across CLI, IDE, and Termux with fast, idempotent, auditable hooks that never freeze sessions or hide failures.",
+  "decision_rules": [
+    {
+      "if": "AI agent might violate a boundary mid-session (editing .env, running rm -rf)",
+      "then": "Use an Agent PreToolUse hook that fails closed (exit 2)."
+    },
+    {
+      "if": "Rule must apply equally to humans and all AI tools before commit",
+      "then": "Use a version-controlled Git pre-commit hook."
+    },
+    {
+      "if": "Check takes >10 seconds or requires clean runners",
+      "then": "Place it in CI pipeline, not in PreToolUse/PostToolUse."
+    },
+    {
+      "if": "Rule requires human judgment (naming, architecture)",
+      "then": "Keep it in AGENTS.md prompt rules, not a hook."
+    }
+  ],
+  "workflow": [
+    "Select the right enforcement layer (Agent Hook vs Git Hook vs CI vs Prompt Rule).",
+    "Define exit-code contract: 0 = pass (quiet), 2 = policy block, 1 = runtime error; emit <=3 actionable lines on failure ([WHAT] | [TARGET] | [FIX]).",
+    "Enforce latency (<3s) and hard timeout (<10s) plus 1-pass auto-fix cap to prevent infinite PostToolUse loops.",
+    "Write POSIX-portable script inside scripts/hooks/ (compatible with Linux, macOS, Termux) with zero network mutations.",
+    "Test both pass and block cases explicitly before enabling."
+  ],
+  "output_contract": {
+    "required_artifacts": [
+      "Version-controlled portable hook script under scripts/hooks/",
+      "Documented exit-code contract and timeout/fail-closed policy",
+      "Verified pass + block test cases"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Hook causes a false-positive block",
+      "action": "Narrow the exact matcher in version control with a reason comment; never disable security hooks globally."
+    },
+    {
+      "failure": "Required scanner binary is missing locally",
+      "action": "Security hooks MUST fail closed with BLOCKED: missing <tool>; optional formatters may warn and pass."
+    }
+  ],
+  "anti_patterns": [
+    "Running 2-minute test suites inside PostToolUse on every single edit.",
+    "Dumping 300 lines of linter noise into hook stdout and poisoning context.",
+    "Allowing auto-fix hooks to loop infinitely when two rules conflict.",
+    "Swallowing security check failures with '|| true' or running git push inside hooks."
+  ],
+  "worked_example": {
+    "scenario": "POSIX Pre-Edit Secret Guard (scripts/hooks/guard-secrets.sh).",
+    "script_lines": [
+      "#!/usr/bin/env sh",
+      "case \"${1:-}\" in *.env|*.env.*|*.pem|*.key|*.keystore|*google-services.json)",
+      "  echo \"BLOCKED: sensitive path ${1:-} | FIX: edit .env.example or ask human\" >&2; exit 2 ;;",
+      "esac; exit 0"
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Hardening full GitHub Actions or CI/CD pipelines",
+      "load_skill": "cicd-pipeline-security"
+    },
+    {
+      "condition": "Auditing secrets across git commits and configs",
+      "load_skill": "secrets-protection"
+    }
+  ],
+  "verification_checklist": [
+    "Correct enforcement layer selected (Agent Hook vs Git Hook vs CI vs Prompt).",
+    "Script is POSIX-portable, version-controlled, fast (<3s), and idempotent.",
+    "Pass output is quiet; block output gives exact fix in <=3 lines.",
+    "Security hooks fail closed; auto-fix hooks cap retries against infinite loops.",
+    "Zero network mutations or unapproved destructive actions inside hooks."
+  ]
+}

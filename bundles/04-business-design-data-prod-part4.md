@@ -1,631 +1,308 @@
-# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 4/11)
+# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 4/8)
 
-> Auto-generated copyright-safe bundle. Contains 4 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 5 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
 
-## Skill: `11-design/design-fundamentals/SKILL.md`
+## Skill: `11-design/ui-ux-pro-max/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Design Fundamentals
-
-## Purpose
-
-Create visual communication that helps people understand information and complete tasks. Good design is intentional, consistent, legible, and appropriate to its audience and context.
+# UI/UX Pro Max — Complete Design Intelligence
 
 ## When to Use
+- Designing complete web/mobile UIs, landing pages, dashboards, or component systems where elevated visual craft, interaction polish, and zero generic template sameness are required.
+- Running full-spectrum UI/UX pre-delivery quality audits.
 
-- Creating a new visual composition.
-- Reviewing an existing interface or layout.
-- Improving visual hierarchy and readability.
-- Choosing typography, colors, spacing, and alignment.
-- Diagnosing clutter, imbalance, inconsistency, or poor contrast.
-- Explaining design decisions to stakeholders.
+## When Not to Use
+- Pure backend APIs, DB migrations, or non-visual CLI scripts.
 
-## 1. Understand the Design Problem
+## Purpose
+Unify top-tier visual taste, strict usability/accessibility priorities, responsive performance, and honest tooling discipline into one high-craft UI/UX engine.
 
-Before designing, identify:
+## Decision Rules
+- **If** Auditing or building ANY UI (10-Tier Priority Order) -> **Then** Enforce strictly in priority order: (1) Accessibility (4.5:1, keyboard, focus, aria), (2) Touch & Feedback (44-48px, >=8px gap, loading states), (3) Performance/CLS (WebP/AVIF, reserved dimensions, CLS<0.1), (4) Cohesive Style & SVG icons (zero emoji-as-UI-icons), (5) Mobile-First Responsive (zero horizontal scroll), (6) Type & Semantic Color Tokens (16px base, 1.5 lh), (7) Purposeful Motion + reduced-motion, (8) Forms (visible labels, inline field errors), (9) Predictable Nav (<=5 bottom tabs, deep links), (10) Accessible Charts.
+- **If** Tuning layout character via Design Dials (1-10) -> **Then** Set intentionally per product: Variance (1-3 centered minimal | 4-7 balanced | 8-10 editorial/bento/asymmetric), Density (1-3 spacious marketing | 4-7 standard app | 8-10 dense ops dashboard app-shell with zero heavy blur), Motion (1-3 crisp micro | 4-7 standard | 8-10 choreographed).
+- **If** Building RTL interfaces (Arabic/Hebrew/Urdu/Persian) or Bangla bilingual UI -> **Then** Use CSS logical properties (`margin-inline-start`, `text-align: start`), audit directional icons/carousels for RTL mirroring, and leave +35% width headroom for Bangla/long strings.
+- **If** Loaded in Web AI or an environment WITHOUT local `scripts/search.py` or CSV reference files mounted -> **Then** Apply all 10 priority tiers and taste guardrails directly—explicitly state local search scripts are not mounted and NEVER claim you ran `scripts/search.py`.
 
-- Objective: What must the design communicate or help users accomplish?
-- Audience: Who will see or use it?
-- Context: Where, when, and on what device will it appear?
-- Content: What information is essential?
-- Constraints: Brand rules, platform conventions, accessibility, time, budget, and technical limits.
-- Success criteria: What observable outcome indicates that the design works?
+## Workflow
+1. 1. Lock Product Type, Audience, Detected Stack (read package.json/Gradle—never assume) & Design Dials (Variance/Density/Motion).
+2. 2. Define Cohesive System: 1 focal aesthetic direction (zero generic purple-gradient card-grid slop), semantic Light/Dark tokens, clean font pairing, SVG icon set.
+3. 3. Design Realistic Full States: Real-length copy, Empty, Loading Skeleton, Error, Keyboard Focus, Mobile 360px + Desktop 1440px.
+4. 4. Run Priority 1->10 Audit (Accessibility -> Touch -> CLS -> Visual Restraint -> Forms -> Nav).
+5. 5. Independent Detached Review: Flag Blocker / Should / Nit and verify fixes.
 
-Separate mandatory requirements from preferences.
+## Output Contract
+- **uiux_deliverable:**
+  - Product Direction, Detected Stack & Design Dials
+  - Semantic Token & Typography Spec (Light/Dark Verified)
+  - Layout, Component States & Interaction/Motion Spec
+  - Priority 1-10 Pre-Delivery QA Sign-Off
 
-## 2. Establish Visual Hierarchy
+## Failure Recovery
+- **Failure:** Generated UI looks like generic AI purple-gradient SaaS template slop -> **Recovery:** Strip neon gradients and unnecessary glass/blur cards; lock 1 calm neutral surface system + 1 disciplined primary accent + sharp typographic hierarchy + generous whitespace.
 
-Organize information according to importance.
-
-Use:
-- Size and weight to distinguish primary and secondary content.
-- Position and spacing to establish relationships.
-- Contrast to emphasize important information.
-- Grouping to show which elements belong together.
-- Consistent alignment to create structure.
-
-A viewer should be able to identify the primary message without studying every element.
-
-Do not make every element visually prominent. Too many competing focal points weaken hierarchy.
-
-## 3. Apply Core Composition Principles
-
-### Contrast
-Use meaningful differences in size, weight, color, shape, or spacing. Verify that contrast improves comprehension rather than adding decoration.
-
-### Alignment
-Use consistent edges, baselines, grids, and reference lines. Avoid accidental misalignment.
-
-### Proximity
-Place related elements near one another. Separate unrelated groups with sufficient space.
-
-### Repetition
-Repeat visual patterns, styles, and component treatments to create consistency.
-
-### Balance
-Distribute visual weight intentionally. Symmetrical and asymmetrical compositions can both work.
-
-### Whitespace
-Treat empty space as a structural tool. Do not fill every available area.
-
-### Gestalt relationships
-Consider proximity, similarity, continuity, closure, and figure-ground separation when grouping information.
-
-## 4. Typography
-
-Choose typefaces based on readability, language support, context, and personality.
-
-Define:
-- Display and heading styles.
-- Body text.
-- Supporting text and captions.
-- Numeric and data styles where needed.
-- Weight and line-height rules.
-- Maximum readable line lengths.
-
-Guidelines:
-- Use a limited type family and weight range.
-- Maintain clear size differences between hierarchy levels.
-- Avoid long passages in decorative typefaces.
-- Check real content, not only placeholder text.
-- Test multilingual text, punctuation, and number rendering.
-- Do not reduce text size merely to force content into a layout.
-
-## 5. Color
-
-Use color to communicate meaning and establish hierarchy.
-
-Define:
-- Primary and secondary colors.
-- Neutral surfaces and text.
-- Semantic success, warning, error, and information colors.
-- Interactive states.
-- Light and dark surface relationships.
-
-Rules:
-- Never communicate meaning through color alone.
-- Verify text and component contrast.
-- Consider color-vision differences.
-- Test colors on actual devices and backgrounds.
-- Avoid adding accent colors without a clear purpose.
-
-## 6. Spacing and Layout
-
-Create a consistent spacing scale and use it systematically.
-
-- Align related elements.
-- Keep component padding predictable.
-- Use whitespace to distinguish sections.
-- Define content width and readable line length.
-- Adapt layouts to available space.
-- Prevent unintended overlap and clipping.
-
-A grid is a guide for consistency, not a reason to force every design into identical columns.
-
-## 7. Shape, Imagery, and Visual Assets
-
-- Use imagery that supports the message.
-- Preserve image aspect ratios unless intentional cropping is required.
-- Use consistent icon families.
-- Avoid decorative imagery that competes with essential information.
-- Verify image licensing and usage rights.
-- Provide meaningful text alternatives where images communicate information.
-
-## 8. Interaction and Feedback
-
-For interactive designs, define:
-- Default state.
-- Hover state where relevant.
-- Focus state.
-- Pressed state.
-- Disabled state.
-- Loading state.
-- Success and error feedback.
-
-Do not rely exclusively on hover. Touch, keyboard, and assistive technology users need equivalent access.
-
-## 9. Design Review Procedure
-
-1. Restate the design objective.
-2. Identify the primary user and context.
-3. Check information hierarchy.
-4. Inspect typography and readability.
-5. Check contrast and color semantics.
-6. Review alignment, grouping, and spacing.
-7. Inspect imagery and icon consistency.
-8. Check responsive behavior.
-9. Evaluate accessibility.
-10. Test realistic content and interaction states.
-11. Record issues by severity.
-12. Verify corrections against the original objective.
-
-## 10. Common Failure Modes
-
-Avoid:
-- Decorative complexity without purpose.
-- Inconsistent spacing and typography.
-- Weak or competing hierarchy.
-- Low-contrast text.
-- Overuse of colors, shadows, gradients, and borders.
-- Unreadable text over imagery.
-- Arbitrary alignment.
-- Excessively dense layouts.
-- Treating aesthetic preference as usability evidence.
-
-## Deliverables
-
-When asked to design or review, provide:
-- Design objective and assumptions.
-- Visual direction.
-- Hierarchy and layout rationale.
-- Typography and color decisions.
-- Accessibility concerns.
-- Responsive considerations.
-- Identified problems and recommended corrections.
-
-## Anti-Patterns & Common Mistakes
-- Uniform bolding everywhere (zero hierarchy).
-- Random non-grid padding (7px, 13px, 19px).
-- Cramped walls of text over 75ch wide.
+## Anti-Patterns
+- Generic AI purple-gradient SaaS sameness or using emojis instead of crisp SVG icons.
+- Animating layout-thrashing width/height instead of GPU transform/opacity.
+- Ignoring dark-mode contrast, reduced-motion, mobile overflow, or empty/error states.
+- Claiming local `scripts/search.py` ran when unmounted.
 
 ## Worked Example
-Hierarchy fix: title 28px/700, body 16px/400, meta 13px/muted; group related fields 8px apart, sections 32px.
+- **scenario:** Internal Analytics Ops Console (Variance 4, Density 8, Motion 2).
+- **direction:** App-shell sidebar + high-contrast crisp neutral surface (zero glass blur), 8-32px dense spacing tokens, tabular numerals for KPI alignment, colorblind-safe Okabe-Ito chart series, keyboard shortcuts + visible focus rings, realistic empty/error states.
 
-## Quality Gate
+## Auto-Switch Triggers (Load Next Skill When)
+- If Implementing semantic token architecture -> load `design-systems`
+- If Deep WCAG 2.2 AA accessibility audit -> load `accessibility-design`
 
-A design is ready for handoff only when:
-- The primary message or task is immediately understandable.
-- Visual hierarchy is coherent.
-- Text is readable.
-- Color is not the sole carrier of meaning.
-- Alignment and spacing are intentional.
-- Assets have appropriate rights and alternatives.
-- Relevant interaction states are considered.
-- The design has been checked at realistic sizes.
+## Verification Checklist
+- [ ] Priority 1-3 (Accessibility, Touch/Feedback, Performance/CLS) verified first.
+- [ ] Zero generic template slop, zero emoji-as-UI-icons, realistic copy & all edge states tested.
+- [ ] Stack detected honestly; never claimed unmounted scripts ran.
+- [ ] Responsive 360px->1440px, semantic tokens, and reduced-motion verified.
 
 ---
 
-## Skill: `11-design/design-systems/SKILL.md`
+## Skill: `11-design/web-design/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Design Systems
-
-## Purpose
-Create a shared visual and interaction language that makes products consistent, accessible, scalable, and maintainable. A design system includes foundations, tokens, components, patterns, documentation, implementation rules, and governance.
+# Responsive Web Design & Independent EGM Critique
 
 ## When to Use
-- Building a reusable component library.
-- Standardizing inconsistent interfaces.
-- Defining design tokens and themes.
-- Connecting design specifications to code.
-- Establishing contribution and release processes.
+- Designing or reviewing websites, SaaS marketing pages, web apps, sitemaps, responsive grids, or conversion forms.
+- Running an independent post-build design critique across mobile, tablet, and desktop viewports.
 
-## 1. Discovery
-Identify product goals, users, platforms, existing components, brand rules, accessibility needs, localization requirements, and technical constraints. Inventory existing patterns before creating replacements.
+## When Not to Use
+- Native Android/iOS mobile app patterns (use mobile-app-design) or pure SEO keyword content drafting (use seo-writing).
 
-## 2. System Architecture
+## Purpose
+Build websites that clarify value within 3 seconds, work flawlessly across every viewport and keyboard/screen-reader, load fast without layout shift, and convert ethically.
 
-### Foundations
-Color, typography, spacing, sizing, grid, shape, elevation, motion, and iconography.
+## Decision Rules
+- **If** Designing above-the-fold Hero & Page Structure -> **Then** Pass the 3-Second Clarity Test at BOTH 1440px and 390px: unmistakable value headline + 1-line subhead + 1 dominant primary CTA + calm visual proof—NEVER 2 competing loud CTAs.
+- **If** Implementing responsive layouts -> **Then** Design mobile-first using fluid grids/containers, intrinsic media aspect ratios (CLS < 0.1), zero horizontal overflow, readable line length (<=75ch), and NEVER disable browser pinch-zoom.
+- **If** Choosing HTML elements for interaction -> **Then** Links (`<a href>`) navigate; Buttons (`<button>`) trigger actions—NEVER build fake clickable `<div>` controls lacking keyboard focus/semantics.
+- **If** Running post-build Independent Design Review (EGM) -> **Then** Critique detached from coding across 4 checks—(1) 3-sec Clarity, (2) Viewports + Empty/Loading/Error/Long-Text/Focus states, (3) Anti-Slop Consistency, (4) A11y & Speed—ranking findings strictly as `Blocker` | `Should` | `Nit` (or `NO FINDINGS`).
 
-### Semantic Tokens
-Use tokens that describe intent rather than isolated appearance. Examples:
-- `color.text.primary`
-- `color.surface.default`
-- `color.action.primary`
-- `color.status.error`
-- `spacing.component.padding`
-- `typography.heading.large`
+## Workflow
+1. 1. Lock Site Goal, Sitemap/IA, Audience Journeys & Technical Constraints.
+2. 2. Wireframe Page Hierarchy & Content Structure before styling.
+3. 3. Build Fluid Responsive System (390px / 768px / 1440px) with semantic HTML, WCAG AA contrast, and reserved media space (Core Web Vitals).
+4. 4. Harden Forms & Conversion (persistent labels, inline validation, honest claims, zero dark patterns).
+5. 5. Execute Detached EGM Critique across real viewports and states before shipping.
 
-Separate primitive values from semantic roles.
+## Output Contract
+- **web_design_pack:**
+  - Sitemap & Page IA
+  - Responsive Layout & Semantic HTML Spec (390px / 768px / 1440px)
+  - Form, State & Core Web Vitals Checklist
+  - Detached EGM Review (Blocker | Should | Nit | NO FINDINGS)
 
-### Components
-Examples include buttons, text fields, cards, dialogs, menus, navigation, tabs, notifications, and data displays.
+## Failure Recovery
+- **Failure:** Mobile viewport develops horizontal overflow or clipped buttons -> **Recovery:** Inspect fixed pixel widths, overflowing code/tables, and unwrapping long strings; switch to fluid `min(100%, ...)`, `overflow-wrap: anywhere`, and stack flex/grid cleanly.
 
-### Patterns
-Document repeatable solutions such as authentication, search, filtering, empty states, form validation, and multi-step workflows.
+## Anti-Patterns
+- Competing dual primary CTAs with identical loud styling.
+- Desktop-only layouts causing hidden horizontal scroll on 390px mobile.
+- Clickable `<div>`s, disabled browser zoom, heavy auto-playing hero videos, or fake scarcity countdowns.
 
-## 3. Token Specifications
-Each token should have a unique name, value, type, semantic purpose, supported themes, and usage guidance.
+## Worked Example
+- **scenario:** EGM review of a SaaS landing page hero.
+- **findings:** [Blocker] Mobile 390px overflows 28px horizontally due to fixed 420px pricing card width -> switch to `w-full max-w-[420px]`. [Should] Two identical solid primary buttons in hero compete -> demote secondary button to calm ghost/outline style.
 
-Rules:
-- Avoid unexplained magic numbers.
-- Reference semantic tokens instead of duplicating literals.
-- Keep naming predictable.
-- Document token dependencies.
-- Validate contrast in every supported theme.
-- Document deprecated tokens and migration paths.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying full 10-tier UI/UX craft and design dials -> load `ui-ux-pro-max`
+- If Writing high-converting ethical hero and landing copy -> load `copywriting`
 
-Example token:
-```json
-{
-  "color": {
-    "text": {
-      "primary": {
-        "$value": "#202124",
-        "$type": "color"
-      }
-    }
-  }
-}
-```
-This is illustrative, not a universal color recommendation.
-
-## 4. Component Specifications
-For every component document:
-1. Purpose and anatomy.
-2. Properties and variants.
-3. Interaction behavior.
-4. Applicable states.
-5. Responsive behavior.
-6. Accessibility semantics.
-7. Content rules.
-8. Usage examples and anti-patterns.
-9. Implementation notes.
-
-Do not add variants without a real use case.
-
-## 5. State Matrix
-Consider applicable states: default, hover, focus-visible, pressed, disabled, loading, selected, error, success, empty, and read-only. Document which states apply to each component.
-
-## 6. Accessibility
-- Define contrast requirements.
-- Document keyboard behavior and focus management.
-- Include accessible names and semantic roles.
-- Support text scaling.
-- Avoid color-only communication.
-- Respect reduced-motion preferences.
-- Document touch target expectations.
-- Test with assistive technologies.
-
-Accessibility belongs in component acceptance criteria, not a later cleanup phase.
-
-## 7. Themes and Platforms
-Plan for light and dark themes, responsive layouts, localization, RTL direction, different input methods, and platform conventions. Do not blindly copy web interaction patterns into native mobile applications.
-
-## 8. Design-to-Code Workflow
-1. Agree on the proposed change.
-2. Update the design specification.
-3. Update tokens or components in code.
-4. Add or update tests.
-5. Verify accessibility and visual behavior.
-6. Update documentation and examples.
-7. Communicate migration requirements.
-
-Never claim design and code are synchronized without checking both.
-
-## 9. Governance
-Define maintainers, contribution process, review requirements, naming conventions, versioning, release notes, deprecation policy, breaking-change policy, and migration instructions.
-
-## 10. Change Management
-For each change, identify affected consumers, determine compatibility impact, check accessibility and visual regression, document migration, update examples, test representative products, and communicate the release.
-
-## 11. Common Failure Modes
-Avoid building a huge library before validating demand, tokens without semantic meaning, duplicate components, undocumented exceptions, optional documentation, token changes without migration planning, designing for one viewport only, and postponing accessibility.
-
-## Deliverables
-- System architecture and token taxonomy.
-- Foundation and component specifications.
-- Component state matrix.
-- Accessibility standards.
-- Contribution guidelines.
-- Versioning and migration policy.
-
-## Anti-Patterns & Common Mistakes
-- Hardcoded hex codes duplicated across screens.
-- Shipping components missing error/empty/disabled states.
-- Over-abstracting one-off layouts too early.
-
-## Quality Gate
-The system is ready when tokens, components, documentation, implementation, accessibility expectations, and governance rules are consistent and independently testable.
+## Verification Checklist
+- [ ] Passes 3-second clarity test at both 1440px desktop and 390px mobile.
+- [ ] Zero horizontal overflow, zero disabled zoom, semantic `<a>`/`<button>` HTML.
+- [ ] Empty, loading, error, long-text, and keyboard-focus states verified.
+- [ ] Detached EGM critique run with severity-ranked findings or clean NO FINDINGS.
 
 ---
 
-## Skill: `11-design/figma-workflow/SKILL.md`
+## Skill: `12-data-science/data-analysis-fundamentals/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Figma Workflow
-
-## Purpose
-
-Use Figma as a structured collaboration environment for interface design, prototyping, documentation, and developer handoff.
-
-The goal is a maintainable source of design intent, not merely a collection of attractive frames.
+# Evidence-First Data Analysis & EDA
 
 ## When to Use
+- Exploring a dataset (EDA), investigating KPI drops/spikes, building analytical summaries, or auditing stakeholder numbers.
 
-- Starting or organizing a Figma project.
-- Building reusable components.
-- Creating interactive prototypes.
-- Maintaining design systems.
-- Preparing implementation handoff.
-- Reviewing collaborative design changes.
+## When Not to Use
+- Sourcing external public datasets from the web (use 06-research/data-research) or heavy SQL warehouse pipeline engineering (use sql-data-workflows).
 
-## 1. File and Page Organization
+## Purpose
+Deliver reproducible, decision-ready analytical insights where row grain, missingness, skew, outliers, and confounding segments are checked before drawing conclusions.
 
-Use a predictable file structure.
+## Decision Rules
+- **If** Receiving a new table or CSV for analysis -> **Then** Audit ROW GRAIN, date range, row count, primary-key uniqueness, null rates, units, and exact denominator BEFORE computing a single KPI.
+- **If** Distribution is skewed or contains extreme outliers (income, latency, order size) -> **Then** Report MEDIAN + IQR (or p50/p95/p99) alongside Mean—never summarize heavy-tailed data with Mean alone.
+- **If** An aggregate KPI shifts sharply -> **Then** Segment immediately by key cohorts (geo, device, channel, new vs returning) to check for mix-shift or Simpson's Paradox before blaming product quality.
+- **If** Data is observational (no randomized experiment) -> **Then** NEVER claim causal impact ('X caused Y')—report associations transparently with alternative confounders and propose a controlled check.
 
-Possible pages:
-- Cover and project overview.
-- Foundations and variables.
-- Components.
-- User flows.
-- Feature designs.
-- Prototypes.
-- Archive.
+## Workflow
+1. 1. Lock Decision Question & Exact Metric Formulas (numerator, denominator, cohort, window).
+2. 2. Run Data Audit (grain, duplicates, nulls, timezones, units).
+3. 3. Exploratory & Segmented Analysis (distributions, medians/percentiles, cohort slices, outliers).
+4. 4. Sanity-Check Totals & Confounders (cross-check against authoritative source counts).
+5. 5. Deliver Decision Brief: Headline Finding -> Evidence Table -> Caveats/Limitations -> Next Action.
 
-Name pages, frames, and layers descriptively. Keep obsolete explorations separate from approved designs.
+## Output Contract
+- **analysis_brief:**
+  - Decision Question & Exact Metric Definitions
+  - Data Audit Summary (Grain, Window, Caveats)
+  - Segmented Findings (Medians/Percentiles + Sample Sizes)
+  - Limitations & Recommended Next Step
 
-## 2. Frames and Layout
+## Failure Recovery
+- **Failure:** Source data has silent duplicate joins or missing recent days -> **Recovery:** Stop analysis immediately, isolate raw vs cleaned row counts via data-cleaning-wrangling, and exclude incomplete trailing periods.
 
-- Use frames to represent meaningful screens or sections.
-- Apply Auto Layout for content-driven structures.
-- Use constraints and resizing rules intentionally.
-- Avoid unnecessary absolute positioning.
-- Test long text and variable content.
-- Organize layers in a logical hierarchy.
-- Keep reusable sections as components where appropriate.
-
-## 3. Variables and Tokens
-
-Use variables for reusable design values such as:
-- Colors.
-- Spacing.
-- Dimensions.
-- Typography-related values where supported.
-- Modes such as light and dark.
-
-Use semantic names that describe purpose.
-
-Document:
-- Token meaning.
-- Allowed values.
-- Modes.
-- Dependencies.
-- Usage restrictions.
-
-Do not create variables for every isolated value without a reuse or governance reason.
-
-## 4. Components and Variants
-
-Create components for repeated interface patterns.
-
-For each component:
-- Define its purpose.
-- Use clear property names.
-- Keep variants meaningful.
-- Represent relevant interaction states.
-- Document intended use.
-- Include accessibility notes.
-- Avoid excessive variant combinations.
-
-Use component properties to express real configuration differences, not arbitrary naming complexity.
-
-## 5. Prototyping
-
-Prototype important user journeys rather than every decorative interaction.
-
-Define:
-- Starting points.
-- Navigation links.
-- Overlays and dialogs.
-- Interaction triggers.
-- Transitions.
-- Error and success paths.
-- Back and cancellation behavior.
-
-Use prototypes to validate flow and comprehension. Do not present a prototype as proof that production code will behave identically.
-
-## 6. Responsive and Content Testing
-
-Create representative frames for narrow, medium, and wide layouts where relevant.
-
-Test:
-- Long and short labels.
-- Empty states.
-- Error messages.
-- Large text.
-- Localization.
-- RTL content.
-- Different image proportions.
-- Dynamic content.
-
-Avoid designing only with ideal placeholder text.
-
-## 7. Collaboration and Review
-
-Establish:
-- File ownership.
-- Naming conventions.
-- Review status.
-- Comment resolution.
-- Version history practices.
-- Approval responsibilities.
-
-Separate draft, review, and approved work clearly.
-
-Do not overwrite another contributor's work without coordination.
-
-## 8. Developer Handoff
-
-Provide:
-- Approved screen and component links.
-- Layout and spacing intent.
-- Token references.
-- Interaction behavior.
-- State definitions.
-- Responsive rules.
-- Asset exports.
-- Accessibility requirements.
-- Unresolved questions.
-
-Use inspect and export features as aids, but communicate behavior that cannot be inferred from visual properties.
-
-## 9. Asset Export
-
-Before exporting:
-- Confirm intended dimensions.
-- Choose an appropriate format.
-- Preserve transparency where required.
-- Use meaningful filenames.
-- Avoid unnecessary duplicate exports.
-- Check SVG and raster output.
-- Verify licensing and ownership.
-
-Reopen exported assets to confirm they render correctly.
-
-## 10. Maintenance
-
-- Remove or archive obsolete experiments.
-- Update components when approved patterns change.
-- Keep documentation aligned with current components.
-- Record breaking changes.
-- Avoid detached copies of shared components where reuse is intended.
-- Review library updates before adopting them.
-
-## 11. Common Failure Modes
-
-Avoid vague layer names, detached components, duplicated tokens, overcomplicated variants, prototypes without clear starting points, unreviewed changes, missing responsive examples, and handoff that omits interaction behavior.
-
-## Deliverables
-
-Provide an organized Figma file, reusable components, variables, representative prototypes, review notes, export assets, and implementation handoff documentation.
-
-## Anti-Patterns & Common Mistakes
-- Absolute-positioned cards that break on resize.
-- Unlabeled `Frame 482` layers blocking dev handoff.
-- Detaching shared components instead of adding a variant.
+## Anti-Patterns
+- Reporting percentages without sample size `n` or baseline counts.
+- Using Mean alone on skewed latency/revenue data.
+- Claiming causation from observational correlations or slicing 20 subgroups to cherry-pick noise.
 
 ## Worked Example
-Page order: `00_Cover -> 01_Components -> 02_Flows -> 03_Archive`; frames use Auto Layout + named tokens.
+- **scenario:** Overall conversion fell 12% -> 9.6% week-over-week.
+- **audit:** Segmented by platform: Web stayed 12.1%, Android stayed 11.9%, but a new low-intent ad campaign tripled unqualified mobile traffic (mix-shift / Simpson's Paradox)—product funnel was NOT broken.
 
-## Quality Gate
+## Auto-Switch Triggers (Load Next Skill When)
+- If Repairing messy raw files, duplicates, or mixed types first -> load `data-cleaning-wrangling`
+- If Validating formal hypothesis tests and confidence intervals -> load `statistics-inference`
 
-A Figma project is ready for handoff when its approved designs are organized, reusable patterns are clear, important flows are demonstrated, responsive cases are represented, and developers have the information needed beyond static appearance.
+## Verification Checklist
+- [ ] Exact metric definitions, row grain, units, and sample sizes stated.
+- [ ] Skewed data summarized with median/percentiles alongside mean.
+- [ ] Key segments checked for mix-shift / Simpson's Paradox.
+- [ ] Observational findings strictly avoid false causal claims.
 
 ---
 
-## Skill: `11-design/graphic-design/SKILL.md`
+## Skill: `12-data-science/data-cleaning-wrangling/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Graphic Design
-
-## Purpose
-Communicate a message through deliberate composition, typography, color, imagery, and production choices. Every graphic should serve an audience, message, context, and delivery format.
+# Reproducible Data Cleaning & Wrangling
 
 ## When to Use
-- Posters, flyers, banners, and advertisements.
-- Social media graphics and editorial layouts.
-- Infographics and promotional visuals.
-- Digital campaign assets and print-ready artwork.
-- Graphic asset reviews.
+- Cleaning messy real-world datasets (broken dates, duplicates, encoding/UTF-8 glitches, mixed units, inconsistent categories, nulls) before analysis or ML.
 
-## 1. Establish the Brief
-Identify the objective, audience, main and supporting messages, call to action, dimensions, orientation, platform or print process, brand constraints, deadline, and production limits. Resolve conflicting requirements before composition.
+## When Not to Use
+- Creating ML target encodings or model-specific features (use feature-engineering).
 
-## 2. Content Hierarchy
-Organize content by importance:
-1. Primary message.
-2. Supporting message.
-3. Essential details.
-4. Call to action.
-5. Legal or attribution information.
+## Purpose
+Eliminate garbage-in-garbage-out errors cleanly through scripted, auditable cleaning pipelines that never overwrite raw files or silently distort distributions.
 
-Do not let decoration overpower the message.
+## Decision Rules
+- **If** Starting ANY cleaning task -> **Then** Treat RAW data as 100% IMMUTABLE—write deterministic scripted transforms (Python/SQL) outputting to a separate cleaned target with a full row-count reconciliation log.
+- **If** Handling missing values (nulls, '', 'N/A', -999) -> **Then** Diagnose missingness type FIRST (MCAR/MAR/MNAR)—NEVER blindly drop all rows or fill nulls with 0/mean when missingness itself carries signal (add explicit `_is_missing` flag if informative).
+- **If** Deduplicating records -> **Then** Define an explicit deterministic survivorship rule (e.g., keep latest `updated_at` with tie-breaker `id`) and log exact duplicate counts removed—never drop arbitrary rows silently.
+- **If** Encountering extreme outliers -> **Then** Separate impossible entry/sensor errors (age = -5, year = 2099) from genuine extreme values (whale customers)—document every cap/exclusion rule and never delete valid extremes silently.
+- **If** Cleaning text, dates, currencies, or multilingual/Bangla data -> **Then** Enforce UTF-8 encoding, ISO-8601 UTC timestamps, explicit currency/unit columns, and trimmed normalized lookup categories.
 
-## 3. Composition
-Choose a suitable grid-based, symmetrical, asymmetrical, modular, editorial, full-bleed, layered, or minimal composition. Apply alignment, proximity, contrast, repetition, scale, negative space, and visual balance. Test at actual display size.
+## Workflow
+1. 1. Lock Target Schema & Invariants (grain, primary key, types, allowed bounds/enums).
+2. 2. Profile Raw Anomalies (nulls, hidden placeholders, duplicates, mixed date/unit formats, encoding).
+3. 3. Script Deterministic Cleaning Pipeline (idempotent, zero manual spreadsheet clicks).
+4. 4. Reconcile Row Counts & Totals (`raw_rows = clean_rows + deduped + quarantined_invalid`).
+5. 5. Run Automated Schema Assertions before handing off cleaned data.
 
-## 4. Typography
-- Limit the number of type families.
-- Establish clear hierarchy and readable line lengths.
-- Check line breaks, spacing, and language support.
-- Verify font licensing.
-- Preserve legibility over images.
-- Avoid artificial font distortion.
+## Output Contract
+- **cleaning_log:**
+  - Target Schema & Grain Contract
+  - Deterministic Cleaning Script (Raw Immutable)
+  - Row-Count Reconciliation Table (Raw | Deduped | Quarantined | Final)
+  - Missingness & Outlier Rules Documented
 
-For multilingual work, inspect actual script rendering and line wrapping.
+## Failure Recovery
+- **Failure:** Cleaning script silently drops >10% of rows due to unexpected malformed format -> **Recovery:** Quarantine rejected rows into a `rejected_rows.csv` file with exact failure reason so zero data vanishes silently.
 
-## 5. Color and Image Treatment
-Define a purposeful palette, use contrast to separate content, maintain consistency, check exposure and color balance, avoid excessive filters, and verify text readability over backgrounds. Never use color alone to communicate essential meaning.
-
-## 6. Asset Rights
-Before using assets, confirm ownership or license, permitted commercial use, required attribution, and releases where applicable. Record sources and do not remove copyright notices. Never claim an asset is royalty-free without evidence.
-
-## 7. Digital Production
-Use target platform dimensions, preserve safe areas, optimize image size and format, check mobile readability, consider light and dark surfaces, inspect reduced-size legibility, and verify export dimensions.
-
-## 8. Print Production
-Confirm requirements with the printer:
-- Physical dimensions.
-- Color mode and profile.
-- Bleed and safe margins.
-- Image resolution at final size.
-- Font embedding or outlining.
-- Required export format.
-
-Never assume one universal print specification. Inspect the exported file, not only the working canvas.
-
-## 9. Infographics and Data Graphics
-Verify source data, preserve accurate proportions, label units and time periods, explain visual encoding, provide accessible text alternatives, avoid misleading scales, and separate facts from interpretation. Visual attractiveness never justifies distorted data.
-
-## 10. Production Workflow
-1. Review the brief.
-2. Gather appropriately licensed assets.
-3. Create rough composition options.
-4. Select a direction based on the objective.
-5. Establish hierarchy and typography.
-6. Refine color and imagery.
-7. Check copy and factual details.
-8. Review at final size.
-9. Export to the requested specification.
-10. Reopen and inspect the exported file.
-11. Deliver source files when requested.
-
-## 11. Common Failure Modes
-Avoid too many fonts, inconsistent alignment, low-resolution images, weak contrast, unclear hierarchy, excessive decoration, tiny text, unlicensed assets, incorrect dimensions, print bleed errors, and misleading data visualization.
-
-## Deliverables
-Provide creative direction, composition rationale, palette, typography, asset licensing notes, final dimensions, export settings, and editable source format when requested.
-
-## Anti-Patterns & Common Mistakes
-- Cramming full paragraphs onto a small card.
-- Busy gradients/shadows killing text contrast.
-- Missing safe margins or print bleed.
+## Anti-Patterns
+- Overwriting the raw data file directly with manual Excel edits.
+- Replacing missing numeric values blindly with 0 (turning 'unknown income' into zero income).
+- Silently dropping rows on join mismatches without reconciling row totals.
 
 ## Worked Example
-Thumbnail layout: 1 focal subject + <=4 high-contrast words + clean breathing room; verify legibility at 120px wide.
+- **scenario:** Cleaning 50,000 raw order rows before cohort analysis.
+- **log:** Raw: 50,000 -> Standardized ISO UTC dates & trimmed UTF-8 -> Deduped 412 exact order_id retries (kept latest status) -> Quarantined 18 negative-price corrupt test rows -> Clean: 49,570 rows (100% reconciled; revenue delta explained).
 
-## Quality Gate
-Confirm that the graphic communicates the intended message, remains legible at its actual size, uses appropriately licensed assets, and satisfies its digital or print production requirements.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running exploratory analysis on the clean dataset -> load `data-analysis-fundamentals`
+- If Building leak-free ML features from clean data -> load `feature-engineering`
+
+## Verification Checklist
+- [ ] Raw input remains untouched; cleaning is 100% scripted and reproducible.
+- [ ] Row counts and key totals reconcile cleanly between raw, quarantined, and cleaned outputs.
+- [ ] Missing values, duplicates, and outliers follow explicit documented rules.
+- [ ] Post-clean schema checks pass (unique keys, valid types/ranges, UTF-8/ISO dates).
+
+---
+
+## Skill: `12-data-science/data-visualization/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Honest, High-Clarity Data Visualization
+
+## When to Use
+- Designing charts, executive dashboards, documentary data graphics, or auditing misleading graphs.
+
+## When Not to Use
+- Raw exploratory SQL/stats before deciding the message (use data-analysis-fundamentals).
+
+## Purpose
+Make real data patterns unmistakable in 3 seconds with zero visual distortion, zero 3D clutter, and accessible contrast/color encoding.
+
+## Decision Rules
+- **If** Selecting a chart type -> **Then** Match strictly to relationship: Category comparison -> horizontal/vertical Bar; Time trend -> Line; Distribution -> Histogram/Box/Violin; Correlation -> Scatter; Part-of-whole (<=4 slices) -> Stacked Bar (avoid crowded Pie/3D charts).
+- **If** Setting Y-axis scale on Bar Charts vs Line Charts -> **Then** BAR charts MUST start at ZERO (bar length encodes magnitude—truncating lies visually); LINE charts MAY zoom Y-axis cleanly ONLY with an unmistakable axis label/break.
+- **If** Using color to encode data -> **Then** Use 1 muted neutral for context + 1 high-contrast focal color for the headline series, use colorblind-safe palettes (Okabe-Ito / Viridis), and pair direct labels/line styles—NEVER rainbow spaghetti.
+- **If** Tempted to use dual Y-axes or 3D tilt/exploded slices -> **Then** FORBIDDEN—replace dual Y-axes with aligned small multiples or indexed % change, and eliminate all 3D distortion.
+
+## Workflow
+1. 1. Lock 1 Core Takeaway & Audience.
+2. 2. Pick Honest Geometry matching data type & cardinality.
+3. 3. Strip Chartjunk (heavy gridlines, redundant legends -> direct end-labels, noisy borders).
+4. 4. Stamp Units, Time Window, Sample Size (n) & Primary Source clearly in subtitle/footer.
+5. 5. Check Grayscale/Colorblind & Mobile Readability.
+
+## Output Contract
+- **chart_spec:**
+  - Action Title (Takeaway) + Subtitle (Units, Scope, n)
+  - Chart Type & Honest Axis Rules
+  - Colorblind-Safe Palette & Direct Labels
+  - Exact Source & Date Footer
+
+## Failure Recovery
+- **Failure:** Line chart has 14 overlapping series creating unreadable spaghetti -> **Recovery:** Highlight 1-2 focal lines in color with direct end-labels and mute remaining context lines in light gray—or split into clean aligned small multiples.
+
+## Anti-Patterns
+- Truncated Y-axes on bar charts exaggerating tiny 2% differences.
+- 3D pie charts, dual-axis correlation traps, or rainbow palettes.
+- Charts missing units, dates, sample size `n`, or source attribution.
+
+## Worked Example
+- **scenario:** Visualizing monthly active users across 5 regions.
+- **spec:** Small-multiple line charts sharing identical Y-axis scale (0-50k), direct final-point labels, single focal blue highlight on top-growing region, footer: 'Source: Telemetry DB, Jan-Dec 2026, unique active devices'.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Placing the finished chart into an executive slide deck -> load `presentation-design`
+- If Verifying underlying statistical uncertainty/intervals -> load `statistics-inference`
+
+## Verification Checklist
+- [ ] Chart geometry fits data relationship; bar charts start strictly at zero.
+- [ ] Colorblind-safe palette with direct labels and zero 3D/dual-axis distortion.
+- [ ] Units, time window, sample size (n), and source are clearly printed.
+- [ ] Core insight reads cleanly in <3 seconds on mobile and grayscale.

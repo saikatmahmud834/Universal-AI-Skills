@@ -1,0 +1,77 @@
+{
+  "id": "market-research-analysis",
+  "name": "Market Attractiveness & Commercial Decision Analysis",
+  "description": "Turn validated market research into segment attractiveness scores, reproducible bottom-up TAM/SAM/SOM commercial models, pricing insights, and crisp go/no-go market-entry recommendations.",
+  "category": "10-business",
+  "license": "MIT",
+  "when_to_use": [
+    "Evaluating which customer segment to enter, sizing commercial attractiveness, and translating validated market data into go/no-go business bets."
+  ],
+  "when_not_to_use": [
+    "Collecting raw primary/secondary web citations (use 06-research/market-research first)."
+  ],
+  "purpose": "Bridge raw market data and commercial bets cleanly—ranking segments by willingness-to-pay, reachability, switching friction, and honest uncertainty bounds.",
+  "decision_rules": [
+    {
+      "if": "Comparing 2+ candidate customer segments",
+      "then": "Score each objectively across Pain Urgency, Budget/WTP, Reachable Distribution, Competition Intensity, and Time-to-Revenue—pick ONE beachhead segment first."
+    },
+    {
+      "if": "Estimating commercial market size (TAM/SAM/SOM)",
+      "then": "Show reproducible bottom-up formulas with units, geography, time period, and Low/Base/High sensitivity—NEVER confuse global TAM with reachable 12-month SOM."
+    },
+    {
+      "if": "Primary customer interviews show polite interest ('cool idea!')",
+      "then": "Discount compliments heavily—base go/no-go strictly on observed pain spend, workarounds, or paid-pilot commitments."
+    },
+    {
+      "if": "Evidence is incomplete for a key variable",
+      "then": "Separate Verified Data vs `[Assumed]` inputs and define the cheapest next experiment that could flip the go/no-go verdict."
+    }
+  ],
+  "workflow": [
+    "1. Lock Commercial Decision & Market Boundaries.",
+    "2. Profile Candidate Segments (pain, current spend, buyer vs user, switching barrier).",
+    "3. Model Reproducible Bottom-Up TAM/SAM/SOM (Low/Base/High).",
+    "4. Weigh Trends, Regulation & Competitive Intensity.",
+    "5. Issue Go / Pilot / No-Go Verdict + Revisit Triggers."
+  ],
+  "output_contract": {
+    "market_decision_brief": [
+      "Beachhead Segment Scorecard",
+      "Reproducible Bottom-Up Sizing Table (Verified vs Assumed)",
+      "Go / Pilot / No-Go Verdict & Key Uncertainties"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "All segments look huge on paper but lack a clear acquisition channel",
+      "action": "Pick the smallest segment you can reach directly this week (communities, directories, partnerships) for a fast paid validation pilot."
+    }
+  ],
+  "anti_patterns": [
+    "Double-counting overlapping segments to inflate TAM.",
+    "Treating survey 'yes' clicks as proven commercial revenue.",
+    "Ignoring regional pricing power or regulatory barriers."
+  ],
+  "worked_example": {
+    "scenario": "Beachhead sizing for clinic appointment SaaS.",
+    "math": "12,000 target clinics x 8% reachable yr1 [Assumed] x $1,200/yr ACV = $1.15M addressable slice -> Verdict: Run 30-day pilot with 15 clinics to verify conversion before scaling sales."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Gathering raw dated market citations first",
+      "load_skill": "market-research"
+    },
+    {
+      "condition": "Validating demand with lean pre-build experiments",
+      "load_skill": "startup-validation"
+    }
+  ],
+  "verification_checklist": [
+    "Beachhead segment chosen via transparent criteria.",
+    "Bottom-up TAM/SAM/SOM math is reproducible with Low/Base/High bounds.",
+    "Verified data separated cleanly from assumptions.",
+    "Go/Pilot/No-Go verdict includes what evidence would flip it."
+  ]
+}

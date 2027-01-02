@@ -1,0 +1,78 @@
+{
+  "id": "screen-character-dialogue",
+  "name": "Screenplay Character Voice & Lean Film Dialogue",
+  "description": "Write actor-ready, concise screen dialogue where spoken lines act as tactical behavior, never repeat visible screen action, avoid cluttering parentheticals, and reveal character under pressure.",
+  "category": "09-scriptwriting",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing or punching up dialogue for film, TV, short-film, or AI-video screenplays.",
+    "Trimming wordy speeches into playable screen lines."
+  ],
+  "when_not_to_use": [
+    "Prose novel dialogue tags/punctuation (use 08-storytelling/dialogue-writing)."
+  ],
+  "purpose": "Make every spoken screen line short, actable, subtext-loaded, and distinct—letting faces, silences, and cuts carry half the meaning.",
+  "decision_rules": [
+    {
+      "if": "A screen dialogue block exceeds 3-4 lines",
+      "then": "Trim or break with physical action/reaction beats unless it is an intentional earned climax monologue."
+    },
+    {
+      "if": "Dialogue describes what the viewer ALREADY sees on screen",
+      "then": "DELETE the redundant line—let visuals carry the object and dialogue carry subtext or silence."
+    },
+    {
+      "if": "Tempted to add actor line-reading parentheticals (`(angrily)`) on every turn",
+      "then": "DELETE 90% of parentheticals—keep ONLY when literal words mean the opposite (`(deadpan)`, `(to phone)`)."
+    },
+    {
+      "if": "Checking speakability for actors or AI TTS",
+      "then": "Read aloud in one breath; strip tongue-twisters and essay syntax."
+    }
+  ],
+  "workflow": [
+    "1. Lock Verbal Action Verb (deflect, corner, bluff, soothe).",
+    "2. Cut visual-action duplication.",
+    "3. Compress to <=3-line turns with loaded silences.",
+    "4. Strip 90% of parentheticals + run Name-Cover Voice Test.",
+    "5. Read aloud for breath and subtext."
+  ],
+  "output_contract": {
+    "screen_dialogue": [
+      "<=3-line tight turns",
+      "Zero visual duplication",
+      "Minimal essential parentheticals",
+      "Distinct playable voices"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Scene feels slow despite sharp lines",
+      "action": "Cut 2 exchanges off the top, replace 1 verbal reply with a silent close-up reaction, and sharpen the closing sting."
+    }
+  ],
+  "anti_patterns": [
+    "10-line podcast-essay speeches.",
+    "Micromanaging actors via `(sarcastically)` on every cue.",
+    "Explaining visible props aloud."
+  ],
+  "worked_example": {
+    "scenario": "Tightening a betrayal beat.",
+    "after": "Nadia drops the passport onto the table.\nNADIA: Flight leaves in forty minutes.\nRAFIQ (doesn't look up): Then you're late."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Applying Fountain/industry screenplay formatting",
+      "load_skill": "screenplay-formatting"
+    },
+    {
+      "condition": "Syncing dialogue with AI TTS and lip-sync",
+      "load_skill": "ai-voiceover-dialogue-and-lipsync"
+    }
+  ],
+  "verification_checklist": [
+    "Dialogue turns <=3-4 lines with zero visual redundancy.",
+    "Parentheticals used sparingly for true irony/clarity.",
+    "Passes Name-Cover Voice Test aloud."
+  ]
+}

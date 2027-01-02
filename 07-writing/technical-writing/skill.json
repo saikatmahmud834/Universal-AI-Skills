@@ -1,0 +1,81 @@
+{
+  "id": "technical-writing",
+  "name": "Precision Technical & API Specification Writing",
+  "description": "Author unambiguous engineering specs, API references, RFCs, SDK guides, and JSON schemas using exact normative language, tested runnable examples, parameter/error tables, and pinned versions.",
+  "category": "07-writing",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing REST/GraphQL/CLI/SDK API references, RFCs, JSON schemas, migration guides, or system contracts.",
+    "Removing ambiguity from specs where vague prose causes implementation bugs."
+  ],
+  "when_not_to_use": [
+    "Beginner onboarding tutorials or help-center guides (use documentation-writing).",
+    "Internal architectural decision records (use 02-engineering/documentation-and-adrs)."
+  ],
+  "purpose": "Deliver exact, testable, zero-ambiguity technical specs that engineers and machines can implement identically on the first try.",
+  "decision_rules": [
+    {
+      "if": "Specifying mandatory vs optional rules",
+      "then": "Use explicit normative terms (MUST / MUST NOT / SHOULD / MAY) and exact data types, units, encodings (UTF-8, ISO-8601 UTC, bytes vs KB), bounds, and defaults."
+    },
+    {
+      "if": "Documenting an API endpoint, CLI command, or schema",
+      "then": "Include ALL 5 elements: (1) Signature/Schema, (2) Parameter Table (Name | Type | Req | Default | Bounds), (3) Minimal runnable Request/Cmd, (4) Exact Success Output, (5) Error Codes & Failure Modes table."
+    },
+    {
+      "if": "Writing code or CLI examples",
+      "then": "Verify every flag and field against real source or `--help`—never invent undocumented flags."
+    },
+    {
+      "if": "Documenting breaking changes",
+      "then": "Pin exact version (`Since v2.0`, `Deprecated in v2.1`) with explicit Before -> After migration diffs."
+    }
+  ],
+  "workflow": [
+    "1. Inspect Ground Truth (source code, schemas, CLI parsers, RFCs).",
+    "2. Pin Versions, Units, Encodings, Auth Preconditions & Non-Goals.",
+    "3. Author Precision Reference Tables, Error Contracts & Minimal Runnable Examples.",
+    "4. Replace vague words ('fast', 'large', 'handles properly') with measurable specs ('<=23,000 UTF-8 bytes', 'exits 2').",
+    "5. Syntactically validate every JSON/YAML/CLI example against code."
+  ],
+  "output_contract": {
+    "tech_spec": [
+      "Version, Units & Auth Preconditions",
+      "Schema/Signature + Parameter Table",
+      "Verified Minimal Request & Success Example",
+      "Error Codes & Edge Cases Table",
+      "Migration/Compatibility Notes"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Source code is unavailable to verify an exact API field or CLI flag",
+      "action": "Document known contract cleanly and mark unverified fields `[VERIFY AGAINST SOURCE]` rather than guessing."
+    }
+  ],
+  "anti_patterns": [
+    "Vague prose ('returns an error if invalid') instead of exact HTTP/exit code and JSON error shape.",
+    "Omitting units, timezones, nullability, defaults, or byte caps.",
+    "Broken pseudo-code examples with invented flags or missing error handling."
+  ],
+  "worked_example": {
+    "scenario": "Specifying the `skill.json` contract for `sync_json_skills.py`.",
+    "spec": "UTF-8 RFC-8259 JSON; bundle MUST NOT exceed 23,000 UTF-8 bytes; 16 required keys; missing key, duplicate `id`, or oversized bundle MUST raise ValueError and exit non-zero (fail-closed)."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Researching exact upstream SDK/CLI versions first",
+      "load_skill": "technical-research"
+    },
+    {
+      "condition": "Testing documented API contracts and error envelopes",
+      "load_skill": "api-testing"
+    }
+  ],
+  "verification_checklist": [
+    "Exact types, units, defaults, versions, and error contracts specified unambiguously.",
+    "All code/CLI/JSON snippets verified against source or tagged `[VERIFY]`.",
+    "Normative wording separates mandatory from optional behavior.",
+    "Zero marketing fluff or vague hand-waving."
+  ]
+}

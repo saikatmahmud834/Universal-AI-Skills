@@ -1,53 +1,60 @@
 ---
-name: performance-optimization
-description: Cross-stack performance optimization using baseline measurement, bottleneck profiling, targeted single-change improvements, regression guards, and memory/latency/cost trade-off analysis.
+name: "performance-optimization"
+description: "Eliminate latency, throughput, memory, and query bottlenecks using measure-first profiling, targeted root fixes, and before/after benchmarks without breaking correctness."
+license: "MIT"
 ---
 
-# General Performance Optimization
+# Evidence-Driven Performance Optimization
 
 ## When to Use
-When diagnosing measured latency, CPU, memory, N+1 query, or bundle bottlenecks and verifying gains.
+- Fixing measured slow latency, high CPU/RAM usage, N+1 DB queries, UI jank, or throughput ceilings.
+- Meeting a concrete p95 latency, memory, or query-count SLA.
+
+## When Not to Use
+- Speculative micro-optimizations on cold paths with zero profiling evidence.
+- Android startup/Compose/battery profiling (pair with android-performance).
 
 ## Purpose
+Achieve real 2x-100x speedups by profiling first, fixing algorithmic/I/O/query bottlenecks before syntax tweaks, and proving gains numerically.
 
-Improve speed, memory, battery, throughput, or cost based on **evidence rather than guesses**. Complements `03-android/android-performance` (Android-specific) and `05-testing/performance-load-testing` (load-testing methodology).
+## Decision Rules
+- **If** No baseline measurement or profiler trace exists -> **Then** STOP—measure baseline (p50/p95, RAM, query count) on a realistic workload before editing.
+- **If** Bottleneck is algorithmic (O(n^2)) or I/O-bound (N+1 queries, unindexed scans, sequential calls) -> **Then** Fix algorithm/index/batching FIRST before micro-tuning code syntax.
+- **If** Adding a cache -> **Then** Define cache key, TTL/invalidation rule, max size/eviction policy, and stampede handling upfront.
+- **If** Optimization adds heavy complexity for <5% measured gain -> **Then** Revert it unless that 5% protects a hard SLA or major cost.
 
-## 1. Golden Rule: Measure Before Changing
+## Workflow
+1. 1. Lock Target: Exact metric + goal (e.g., p95 < 150ms, <=2 SQL queries).
+2. 2. Profile Baseline: Measure realistic data volume and concurrency.
+3. 3. Fix #1 Hotspot: Optimize algorithm, DB index/join, streaming, or bounded caching.
+4. 4. Prove Gain & Correctness: Re-run identical benchmark + full tests; record BEFORE vs AFTER.
+5. 5. Add Regression Guard: Add query-count check or benchmark threshold for hot paths.
 
-- Define the exact metric and target (e.g., p95 latency, startup time, peak RAM, bundle size, query count, build duration).
-- Capture a reproducible **baseline** using realistic data volume and environment—never optimize purely on tiny toy inputs.
-- Confirm the optimization actually matters to users or costs before adding complexity.
+## Output Contract
+- **optimization_report:**
+  - Workload & Metric Target
+  - BEFORE vs AFTER Numbers
+  - Root Hotspot Fixed
+  - Correctness & Cache-Bound Verification
 
-## 2. Locate the Real Bottleneck
+## Failure Recovery
+- **Failure:** Change yields no measurable speedup -> **Recovery:** Revert immediately and re-profile—the true bottleneck lies elsewhere.
 
-Check the highest-leverage layers first:
-- **Algorithmic / Work elimination:** Redundant loops, N+1 queries, repeated parsing, unnecessary serialization, missing early exits.
-- **I/O & Network:** Chatty requests, missing batching, unbounded payloads, synchronous blocking on hot paths, unindexed DB queries.
-- **Memory & Allocation:** Unbounded caches, huge full-file reads instead of streaming, object churn causing GC pauses.
-- **Concurrency & Contention:** Lock contention, oversubscribed thread pools, uncancelled background work.
-- **Frontend / Payload:** Oversized assets, unnecessary re-renders, blocking scripts, layout thrashing.
+## Anti-Patterns
+- Guessing hotspots and micro-optimizing readable code with zero profiling data.
+- Unbounded in-memory caches with no TTL or eviction cap (causes OOM).
+- Benchmarking on tiny 10-row toy datasets that hide O(n^2) or full table scans.
 
-## 3. Apply One Targeted Change at a Time
+## Worked Example
+- **scenario:** GET /orders p95 takes 1.8s for 50 orders.
+- **fix:** Baseline showed 1+50 N+1 queries and missing index on line_items(order_id). Added index + batch WHERE order_id IN (...) -> p95 dropped 1.8s to 42ms (42x faster), 2 queries total, 28 tests PASS.
 
-1. Form a falsifiable hypothesis: *"Changing X should reduce Y because Z."*
-2. Make **one isolated optimization** without mixing unrelated refactors.
-3. Re-measure under identical conditions (watch out for cold vs warm cache bias).
-4. Keep the change only if the measured gain justifies the added complexity and maintenance cost.
-5. Verify correctness—faster wrong answers are regressions.
-
-## 4. Guard Against Regressions
-
-- Add a lightweight benchmark, query-count assertion, bundle-size budget, or CI check where practical.
-- Document trade-offs clearly (e.g., memory used to buy latency, cache invalidation rules, TTL limits).
-- Revisit optimizations when dependencies, hardware, or traffic patterns change.
-
-## 5. Optimization Anti-Patterns
-
-- Micro-optimizing cold paths while ignoring I/O or N+1 queries.
-- Adding caching without defining invalidation, memory bounds, and staleness tolerance.
-- Dropping validation, error handling, or security checks just to gain speed.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Profiling Android startup, Compose jank, or leaks -> load `android-performance`
+- If Testing throughput under concurrent traffic -> load `performance-load-testing`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] BEFORE and AFTER measured on identical realistic workload.
+- [ ] Top algorithmic/I/O/query bottleneck fixed before micro-tuning.
+- [ ] Any added cache has explicit max size, eviction, and invalidation rules.
+- [ ] All correctness and regression tests pass.

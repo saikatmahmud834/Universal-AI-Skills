@@ -1,76 +1,60 @@
 ---
-name: application-security-testing
-description: Test applications for security weaknesses using threat modeling, static analysis, dynamic testing, and verified remediation.
+name: "application-security-testing"
+description: "Execute authorized, non-destructive security testing across SAST, dependency checks, auth/IDOR boundaries, and input validation with reproducible redacted evidence."
+license: "MIT"
 ---
 
-# Application Security Testing
+# Application Security Testing (SAST / DAST / AuthZ)
 
 ## When to Use
-When planning or running authorized SAST/DAST/manual security checks across inputs, authz, sessions, and APIs.
+- Testing web apps, APIs, or mobile backends for broken access control, injection, session flaws, or misconfigurations within authorized scope.
+- Combining static checks (SAST), dependency audits (SCA), and safe dynamic checks (DAST) before release.
 
-## 1. Scope and Authorization
-- Test only systems and applications the user owns or is authorized to assess.
-- Define application scope, assets, trust boundaries, and testing limitations.
-- Avoid destructive tests against production systems.
+## When Not to Use
+- Unauthorized third-party targets (strictly forbidden—verify scope first via authorized-scope-evidence).
+- Pure functional QA without security focus (use api-testing or end-to-end-testing).
 
-## 2. Threat Modeling
-- Identify sensitive assets and entry points.
-- Map trust boundaries and data flows.
-- Consider authentication, authorization, storage, networking, and external dependencies.
-- Prioritize realistic threats based on impact and likelihood.
+## Purpose
+Uncover real exploitable application vulnerabilities safely in controlled environments and pair every confirmed flaw with a minimal fix and regression test.
 
-## 3. Static Application Security Testing
-- Inspect source code for insecure patterns.
-- Use maintained SAST tools where appropriate.
-- Review input validation, access control, cryptography, and error handling.
-- Investigate findings instead of blindly trusting scanner output.
+## Decision Rules
+- **If** Scope or written authorization is unclear or target is live production -> **Then** STOP immediately—confirm scope via authorized-scope-evidence and test only against isolated staging/local targets.
+- **If** Automated scanner emits 30 warnings -> **Then** Verify reachability, auth preconditions, and real impact before reporting—never dump unverified noise as confirmed flaws.
+- **If** Testing authorization boundaries -> **Then** Explicitly test horizontal (User A -> User B IDOR/BOLA) and vertical (regular user -> admin) privilege boundaries.
+- **If** A vulnerability is confirmed -> **Then** Add an automated security regression test proving fail-closed behavior; redact all real secrets/PII from PoCs.
 
-## 4. Dynamic Security Testing
-- Test application behavior in an authorized environment.
-- Check authentication and authorization boundaries.
-- Test malformed inputs and unexpected states.
-- Inspect session handling, file operations, and network behavior.
-- Avoid exposing real user data.
+## Workflow
+1. 1. Lock Scope & Safety: Confirm authorized targets, synthetic test accounts, and non-destructive boundaries.
+2. 2. Static & Dependency Pass: Run SAST, secret, and dependency scans first.
+3. 3. Boundary & AuthZ Verification: Test unauthenticated access, tampered tokens, IDOR/BOLA, mass assignment, SSRF, traversal, and injection safely.
+4. 4. Triage & Prioritize: Separate confirmed exploitable flaws from false positives by blast radius.
+5. 5. Patch & Sweep Siblings: Fix root issue plus sibling routes and verify regression tests pass.
 
-## 5. API Security
-- Verify authentication and authorization on sensitive endpoints.
-- Test object-level and function-level access controls.
-- Validate request schemas and input sizes.
-- Check rate limiting and abuse protections.
-- Prevent sensitive information from appearing in responses.
+## Output Contract
+- **appsec_report:**
+  - Authorized Scope & Env
+  - Confirmed Findings (Severity | file:line | Safe Repro | Fix)
+  - Unverified Warnings Separated
+  - Post-Fix Regression Status
 
-## 6. Mobile Application Security
-- Inspect exported Android components and permissions.
-- Review deep links, WebViews, local storage, and backup behavior.
-- Verify secure network communication.
-- Check debug settings and release configuration.
+## Failure Recovery
+- **Failure:** No staging server or DAST runner available locally -> **Recovery:** Run static code/config/taint checks and unit security tests; mark live DAST explicitly as NOT RUN.
 
-## 7. Findings and Remediation
-- Record affected component, evidence, impact, and severity.
-- Separate confirmed vulnerabilities from suspected issues.
-- Recommend the smallest effective correction.
-- Preserve unrelated working code.
-- Never weaken security controls to silence findings.
-
-## Anti-Patterns & Common Mistakes
-- Testing unauthorized targets without written scope.
-- Reporting scanner noise without verifying exploitability.
+## Anti-Patterns
+- Running destructive payloads against live production or unauthorized hosts.
+- Reporting raw scanner alerts without verifying reachability.
+- Testing happy-path login while skipping cross-user IDOR and role checks.
 
 ## Worked Example
-IDOR test: swap `order_id=101` with user B's `102` using user A JWT -> expect `403/404`, zero leaked fields.
+- **scenario:** Safe IDOR check on GET /api/v1/invoices/{id}.
+- **check:** Synthetic User A hits User B invoice #102 in test DB -> returned 200 -> Confirmed [HIGH] IDOR. Fix: scope query by `WHERE id=? AND owner_id=?` + regression test asserting 404.
 
-## 8. Verification
-- Re-test the original finding after remediation.
-- Run relevant regression tests.
-- Confirm that the vulnerability is no longer reproducible.
-- Record any limitations or untested areas.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Confirming authorization scope and evidence format -> load `authorized-scope-evidence`
+- If Tracing untrusted inputs to dangerous code sinks -> load `taint-analysis-code-audit`
 
-## Core Rule
-Use authorized testing, evidence-based findings, minimal remediation, and repeatable verification.
-
-## 9. Evidence-Based Finding Validation
-
-- **Proof of Reachability:** Record the exact entry point, data flow, precondition, and affected boundary for every reported vulnerability.
-- **Filter False Positives:** Distinguish safe defaults, test-only fixtures, and dead code from production-reachable flaws before raising blocker findings.
-- **Isolated Testing Only:** Never run untrusted exploit payloads or third-party scanners directly against production systems or host machines containing real secrets.
-- **Boundary & Negative Cases:** Explicitly test unauthenticated access, cross-tenant IDs (IDOR), malformed payloads, missing headers, expired tokens, and oversized inputs.
+## Verification Checklist
+- [ ] Authorization and non-destructive isolated environment confirmed.
+- [ ] Horizontal (IDOR) and vertical privilege boundaries explicitly tested.
+- [ ] Confirmed flaws separated from unverified scanner alerts.
+- [ ] Zero real secrets or production PII in PoCs.

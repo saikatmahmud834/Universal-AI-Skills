@@ -10,162 +10,65 @@
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Software Architecture
+# Software Architecture & System Design
 
 ## When to Use
-When designing system boundaries, data flow, module interfaces, failure isolation, or major refactors.
+- Designing a new system, service, module boundary, data flow, or API contract.
+- Evaluating major structural changes, scaling bottlenecks, or build-vs-buy tradeoffs.
+
+## When Not to Use
+- Localized single-file bugfixes (use surgical-code-repair).
+- Behavior-preserving local cleanup inside one module (use refactoring).
 
 ## Purpose
+Prevent accidental complexity and irreversible lock-in by designing deep cohesive modules with narrow contracts, measured tradeoffs, and explicit failure boundaries.
 
-Create reliable, secure, maintainable, and appropriately scalable software architectures that satisfy real project requirements without unnecessary complexity.
+## Decision Rules
+- **If** A design decision is hard to reverse (DB schema, public API, auth model, storage layout) -> **Then** Compare >=2 concrete options with tradeoffs and record the final choice as an ADR before coding.
+- **If** Tempted to split into microservices, queues, or generic plugin frameworks early -> **Then** Default to a clean modular monolith with clear internal interfaces unless measured load or team boundaries require distribution.
+- **If** Two modules constantly change together for the same feature -> **Then** Merge or redraw the boundary—that is a leaky thin-module split.
+- **If** Integrating external APIs, storage, or untrusted inputs -> **Then** Define explicit timeouts, retry bounds, idempotency keys, and trust-boundary validation upfront.
 
-## 1. Understand Requirements
+## Workflow
+1. Clarify functional goals, scale/latency/cost constraints, security boundaries, and explicit non-goals.
+2. Inspect existing codebase architecture and constraints before proposing new patterns.
+3. Define cohesive module boundaries (deep implementation, narrow interface) and data ownership.
+4. Map happy path plus failure modes (partial failures, timeouts, concurrency, rollback/migration).
+5. Compare top 2-3 viable designs honestly, pick the simplest evolvable option, and document key tradeoffs.
 
-- Identify functional and non-functional requirements.
-- Understand users, workloads, environments, and deployment constraints.
-- Identify performance, availability, security, privacy, and compatibility needs.
-- Separate mandatory requirements from optional improvements.
-- Clarify important ambiguities before making architectural decisions.
+## Output Contract
+- **design_brief_fields:**
+  - Context, Constraints & Non-Goals
+  - Component / Module Boundaries & Data Ownership
+  - Options Compared & Why Chosen (Reversibility + Tradeoffs)
+  - Failure Modes, Security Boundaries & Rollback Strategy
 
-## 2. Inspect Existing Systems
+## Failure Recovery
+- **Failure:** Architecture proves overly rigid during early implementation -> **Recovery:** Stop and simplify the boundary immediately during the walking-skeleton slice before dependents pile onto the wrong abstraction.
 
-Before proposing changes:
-- Examine the existing repository and directory structure.
-- Identify frameworks, dependencies, modules, and entry points.
-- Understand current data flows and external integrations.
-- Review existing architecture decisions and constraints.
-- Preserve working behavior unless a change is justified.
-
-Never assume the project is greenfield.
-
-## 3. Define System Boundaries
-
-- Identify major components and their responsibilities.
-- Establish clear module boundaries.
-- Minimize unnecessary coupling.
-- Define ownership of data and business logic.
-- Separate presentation, domain logic, infrastructure, and persistence where appropriate.
-- Avoid creating abstractions without a real need.
-
-## 4. Design Interfaces and Communication
-
-- Define clear contracts between components.
-- Prefer stable, explicit interfaces.
-- Validate external inputs.
-- Handle errors consistently.
-- Consider API versioning and backward compatibility.
-- Document important assumptions and integration requirements.
-
-## 5. Design Data Architecture
-
-- Identify authoritative data sources.
-- Define data ownership and lifecycle.
-- Choose storage technologies based on actual requirements.
-- Consider consistency, transactions, concurrency, and migration.
-- Protect sensitive data.
-- Plan backup, recovery, and retention where relevant.
-
-## 6. Reliability and Resilience
-
-- Identify single points of failure.
-- Define appropriate timeout and retry behavior.
-- Prevent retry storms and uncontrolled resource consumption.
-- Handle partial failures and network interruptions.
-- Use graceful degradation where appropriate.
-- Make recovery behavior explicit.
-
-## 7. Performance and Scalability
-
-- Identify likely bottlenecks.
-- Estimate workload and resource requirements.
-- Measure before optimizing.
-- Consider caching, batching, concurrency, and resource limits.
-- Avoid premature distributed-system complexity.
-- Design for realistic growth rather than hypothetical extreme scale.
-
-## 8. Security Architecture
-
-- Apply least privilege.
-- Define trust boundaries.
-- Validate and sanitize untrusted input.
-- Protect credentials and sensitive data.
-- Use secure communication and storage.
-- Consider authentication, authorization, and auditability.
-- Review dependencies and external integrations.
-- Treat security as a design requirement, not a final patch.
-
-## 9. Architecture Decisions
-
-For significant decisions, record:
-- Context and problem.
-- Requirements and constraints.
-- Alternatives considered.
-- Chosen approach.
-- Tradeoffs and consequences.
-- Migration or rollback considerations.
-
-Prefer documented evidence over personal preference.
-
-## 10. Testing and Validation
-
-- Define unit, integration, and system testing boundaries.
-- Test critical component contracts.
-- Validate failure handling and recovery.
-- Evaluate performance against measurable requirements.
-- Review security-sensitive interactions.
-- Confirm that implementation matches the intended architecture.
-
-## 11. Documentation and Diagrams
-
-When useful, provide:
-- System context diagrams.
-- Component diagrams.
-- Data-flow diagrams.
-- Sequence diagrams.
-- Deployment diagrams.
-- Architecture Decision Records (ADRs).
-
-Keep diagrams consistent with the actual implementation.
-
-## 12. Architecture Principles
-
-1. Simplicity before complexity.
-2. Clear responsibilities and boundaries.
-3. High cohesion and controlled coupling.
-4. Security and reliability by design.
-5. Measurable performance requirements.
-6. Explicit tradeoffs and assumptions.
-7. Incremental evolution over unnecessary rewrites.
-8. Preserve compatibility where required.
-9. Verify architecture against implementation.
-10. System instructions and user requirements take priority.
-
-## Anti-Patterns & Common Mistakes
-- Introducing microservices before a clean modular monolith.
-- Coupling domain rules directly to HTTP/DB frameworks.
+## Anti-Patterns
+- Resume-driven overengineering (Kafka/microservices for low-traffic single-team apps).
+- Thin-module fragmentation where one logical task requires touching 12 pass-through files.
+- Designing happy-path diagrams while ignoring partial failures, migrations, and rollback.
+- Introducing unverified dependencies or frameworks that contradict existing repo conventions.
 
 ## Worked Example
-Decision: split `PaymentGateway` interface from Stripe adapter; keep retries idempotent; document rollback in ADR.
+- **scenario:** Supporting both Web AI JSON bundles and CI-validated SKILL.md in Universal-AI-Skills.
+- **decision:**
+  - Boundary: skill.json is the single source of truth; scripts/sync_json_skills.py owns deterministic rendering to SKILL.md and <=23KB bundles-json/*.json.
+  - Tradeoff: Slight build step added in exchange for zero manual drift and 100% CI backward compatibility.
+  - Failure Mode: Oversized skill (>23KB) fails fast with explicit error rather than silently truncating.
 
-## Quick Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Recording an irreversible architecture choice permanently -> load `documentation-and-adrs`
+- If Modeling entities, invariants, and state machines -> load `domain-modeling`
+- If Converting approved architecture into vertical milestones -> load `planning`
 
-- [ ] Requirements understood.
-- [ ] Existing architecture inspected.
-- [ ] Component boundaries defined.
-- [ ] Interfaces and data ownership clear.
-- [ ] Reliability and failure modes considered.
-- [ ] Security requirements addressed.
-- [ ] Performance needs measurable.
-- [ ] Tradeoffs documented.
-- [ ] Testing strategy defined.
-- [ ] Architecture matches implementation.
-
-## 13. Codebase Design and Changeability
-
-- **Deep Modules, Narrow Interfaces:** Hide complexity behind small, clear module interfaces rather than scattering thin pass-through layers across many files.
-- **Design for Deletion & Replacement:** Keep external vendors, frameworks, and AI-tool-specific adapters isolated behind thin boundaries so they can be swapped without rewriting core logic.
-- **Avoid Speculative Generalization:** Build for confirmed requirements and clear extension seams—not hypothetical future scale.
-- **Second-Option Check:** For costly architectural choices, briefly compare at least one simpler alternative and record the final trade-off as an ADR (`02-engineering/documentation-and-adrs`).
+## Verification Checklist
+- [ ] Problem constraints, scale targets, and non-goals are explicit.
+- [ ] Simpler alternatives were honestly evaluated before adding complexity.
+- [ ] Module boundaries own clear data with narrow interfaces.
+- [ ] Failure modes, security trust boundaries, and migration/rollback paths are covered.
 
 ---
 
@@ -174,164 +77,65 @@ Decision: split `PaymentGateway` interface from Stripe adapter; keep retries ide
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Code Review
+# High-Signal Code Review
 
 ## When to Use
-When reviewing diffs/PRs for correctness bugs, security holes, edge cases, contract drift, and missing tests.
+- Reviewing a pull request, git diff, or AI-generated patch before merging or committing.
+- Auditing code changes for subtle logic bugs, security flaws, or missing edge-case tests.
+
+## When Not to Use
+- Applying fixes directly without review (use surgical-code-repair).
+- Deep specialized penetration or taint audits (load taint-analysis-code-audit or vuln-class-checklist).
 
 ## Purpose
+Catch real defects, security holes, and regressions early while avoiding nitpick noise—every finding cites exact file:line evidence and a concrete fix.
 
-Identify meaningful defects and risks before code is merged, released, or deployed. Provide precise, evidence-based findings and minimal corrective recommendations.
+## Decision Rules
+- **If** Issue causes data loss, security vulnerability, crash, race condition, or broken contract -> **Then** Flag as [BLOCKER] and require fix before merge.
+- **If** Issue risks future bugs, poor error handling, missing edge-case test, or measurable slowdown -> **Then** Flag as [MAJOR] with exact reproduction/fix guidance.
+- **If** Issue is minor naming/readability polish with no behavioral risk -> **Then** Flag as [NIT] clearly so it never blocks delivery.
+- **If** An automated linter/formatter handles a style rule -> **Then** Do not spam manual review comments about formatting; focus human/AI review on logic, state, and security.
 
-## 1. Understand the Change
+## Workflow
+1. Read the PR intent/requirements first, then inspect git diff --stat and changed files in full context.
+2. Pass 1 (Correctness & Edge Cases): Check null/empty/boundary inputs, state transitions, error paths, and off-by-one bugs.
+3. Pass 2 (Security & Data Safety): Check authz/ownership, input validation, injection, secret leaks, and destructive defaults.
+4. Pass 3 (Concurrency, Performance & Compatibility): Check race conditions, main-thread blocking, N+1 queries, and public API breakage.
+5. Pass 4 (Tests & Diff Hygiene): Verify tests assert real behavior (not mocked tautologies) and diff contains zero stray debug edits.
 
-- Understand the intended behavior and requirements.
-- Inspect the changed files and relevant surrounding code.
-- Review the actual Git diff before forming conclusions.
-- Check related interfaces, dependencies, and callers when necessary.
-- Distinguish intentional behavior changes from accidental regressions.
+## Output Contract
+- **review_report_format:**
+  - Summary Verdict: APPROVE | REQUEST CHANGES | COMMENT
+  - Findings grouped by [BLOCKER], [MAJOR], [NIT] — each with file:line, impact, and concrete fix
+  - Test Coverage Assessment (what is verified vs missing)
+  - Unchecked Scope (anything not inspected or not executed)
 
-## 2. Review Correctness
+## Failure Recovery
+- **Failure:** Diff is too huge (>800 lines) to review reliably in one pass -> **Recovery:** Prioritize security, data/schema, and public API files first; recommend splitting refactor from behavior changes.
 
-Check for:
-- Incorrect logic and conditions.
-- Null, empty, and boundary handling.
-- Invalid assumptions and data transformations.
-- Concurrency and lifecycle problems.
-- Resource leaks and incomplete cleanup.
-- Incorrect error handling.
-- Unexpected behavior in normal and failure scenarios.
+## Anti-Patterns
+- Rubber-stamping 'LGTM' without checking callers, error paths, or test assertions.
+- Nitpicking variable names while missing an IDOR, race condition, or null crash.
+- Criticizing code without explaining impact or offering a concrete fix.
+- Demanding unrelated refactors outside the PR's scope.
 
-## 3. Review Security
+## Worked Example
+- **scenario:** Reviewing a payment webhook handler diff.
+- **findings:**
+  - [BLOCKER] api/webhook.py:48 — Signature compared with `==` instead of `hmac.compare_digest()` and runs after JSON parse; vulnerable to timing/forged payload issues. Fix: verify raw body HMAC with `compare_digest` first.
+  - [MAJOR] api/webhook.py:72 — Missing idempotency check on `event.id`; retries will double-credit users. Fix: persist processed `event_id` with unique constraint.
+  - [NIT] api/webhook.py:15 — Rename `d` to `payload` for clarity.
 
-Evaluate:
-- Input validation and output handling.
-- Authentication and authorization.
-- Secrets and credential exposure.
-- Unsafe file and network operations.
-- Injection and access-control vulnerabilities.
-- Sensitive data storage and logging.
-- Dependency and supply-chain risks.
-- Permission boundaries.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Diff touches auth, crypto, SQL, file paths, or untrusted input -> load `secure-coding`
+- If Review uncovered a complex bug needing root-cause trace -> load `root-cause-analysis`
+- If Ready to verify fixes after author updates the diff -> load `verification`
 
-Never dismiss a security concern merely because it is difficult to reproduce.
-
-## 4. Review Reliability
-
-- Inspect failure handling and recovery.
-- Check timeout and retry behavior.
-- Identify race conditions and inconsistent states.
-- Review network and storage failure scenarios.
-- Check lifecycle and background execution behavior.
-- Consider backward compatibility and migration safety.
-
-## 5. Review Performance
-
-- Identify unnecessary expensive operations.
-- Inspect memory, CPU, I/O, and network usage.
-- Look for avoidable repeated work.
-- Evaluate caching and concurrency where relevant.
-- Prefer measurements over unsupported performance claims.
-- Avoid premature optimization.
-
-## 6. Review Maintainability
-
-- Check clarity and separation of responsibilities.
-- Identify unnecessary abstractions and duplication.
-- Verify consistency with existing project conventions.
-- Inspect naming, documentation, and interface design.
-- Avoid style-only criticism that does not improve the code.
-
-## 7. Surgical Review and Repair
-
-- Focus findings on actual defects and meaningful risks.
-- Identify exact file paths and affected code locations.
-- Recommend the smallest safe correction.
-- Never rewrite unrelated working code.
-- Preserve user modifications and existing architecture.
-- Avoid broad refactoring during a focused bug fix.
-- Separate necessary corrections from optional improvements.
-- Do not modify code unless the user requested changes or authorized fixes.
-
-## 8. Test and Build Review
-
-- Check whether relevant tests cover the changed behavior.
-- Identify missing regression tests.
-- Review CI and GitHub Actions results.
-- Distinguish local test success from remote CI success.
-- Do not claim tests passed without actual results.
-- Never recommend disabling failing tests merely to obtain a green build.
-
-## 9. Finding Severity
-
-Classify findings:
-
-- Critical: immediate severe security, data-loss, or system-integrity risk.
-- High: major functional failure or exploitable vulnerability.
-- Medium: significant defect with limited scope or conditions.
-- Low: minor correctness or maintainability concern.
-- Informational: optional improvement, not a confirmed defect.
-
-Assign severity based on evidence and realistic impact.
-
-## 10. Review Output
-
-For each finding, provide:
-
-- Severity.
-- File and relevant line.
-- Description of the defect.
-- Reproduction or failure scenario when known.
-- Impact.
-- Minimal recommended fix.
-
-Then summarize:
-- Important risks.
-- Missing tests.
-- Areas reviewed.
-- Unverified assumptions.
-- Overall review outcome.
-
-If no meaningful defects are found, say so without inventing issues.
-
-## 11. Review Principles
-
-1. Correctness before style preferences.
-2. Evidence before speculation.
-3. Security and data integrity are priorities.
-4. Findings must be actionable.
-5. Minimal patches are preferred.
-6. Existing working behavior must be preserved.
-7. Optional refactoring must be clearly separated.
-8. Never conceal important defects.
-9. System instructions and user requirements take priority.
-
-## Anti-Patterns & Common Mistakes
-- Flooding PRs with formatting nits while missing real bugs.
-- Approving diffs without verifying edge cases or auth.
-
-## Quick Review Checklist
-
-- [ ] Requirements understood.
-- [ ] Actual diff inspected.
-- [ ] Correctness checked.
-- [ ] Security reviewed.
-- [ ] Failure handling examined.
-- [ ] Performance considered.
-- [ ] Compatibility checked.
-- [ ] Tests and CI evidence reviewed.
-- [ ] Findings prioritized.
-- [ ] Minimal fixes recommended.
-
-## 12. Signal-First Review Calibration
-
-- **Strict Severity Labels:** Tag each finding as:
-  - **Blocker:** Must fix (security flaw, data loss, broken contract, crash, failing requirement).
-  - **Should:** Strong defect or maintainability risk worth addressing before merge/release.
-  - **Nit:** Optional polish; never block delivery on style preferences alone.
-- **Actual Over Hypothetical:** Prioritize defects reachable under real inputs and usage. Avoid inventing speculative edge cases or flagging alternative designs as bugs unless they violate repo conventions or requirements.
-- **Diff-Growth Check:** If a suggested fix adds more complexity than the problem warrants, prefer the simpler fix or note the trade-off explicitly.
-- **Valid `NO FINDINGS` Outcome:** If a change is genuinely clean, verified, and minimal, report `NO FINDINGS` plainly—never manufacture filler critiques.
+## Verification Checklist
+- [ ] Correctness, edge cases, error paths, and security boundaries were checked in context.
+- [ ] Every finding has a severity label ([BLOCKER]/[MAJOR]/[NIT]), file:line pointer, and concrete fix.
+- [ ] Tests were checked for real behavioral assertions rather than hollow mocks.
+- [ ] Unverified areas or unrun checks are stated explicitly.
 
 ---
 
@@ -340,61 +144,63 @@ If no meaningful defects are found, say so without inventing issues.
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Codebase Exploration and Mapping
+# Codebase Exploration & Architecture Mapping
 
 ## When to Use
-When onboarding to an unfamiliar repo to map entrypoints, dependencies, build/test cmds, and risky files.
+- Entering an unfamiliar repository or module before planning, debugging, or refactoring.
+- Tracing where a feature, API endpoint, UI screen, or background job lives end-to-end.
+
+## When Not to Use
+- When you already know the exact 1-2 target files to edit (read them directly).
 
 ## Purpose
+Build a verified, low-token mental map of repo structure, entry points, contracts, and test commands so subsequent edits never miss callers or break conventions.
 
-Build an accurate mental and written map of an unfamiliar codebase quickly using minimal context, so changes target the right modules without breaking hidden dependencies.
+## Decision Rules
+- **If** Entering a brand-new repo -> **Then** Read root directory, manifests (package.json/build.gradle/pyproject.toml), README/AGENTS.md, and .github/workflows/ first—never dump whole source trees.
+- **If** Tracing a specific feature or bug -> **Then** Anchor on one concrete symbol, route, UI string, or error message via targeted grep/ripgrep, then follow callers and callees 1-2 hops.
+- **If** Naming looks misleading or legacy folders exist -> **Then** Verify which paths are actually wired into entry points/build scripts instead of guessing from folder names.
 
-## 1. Top-Down Reconnaissance
+## Workflow
+1. 1. Macro Scan: List top-level directories, build/dependency manifests, and CI workflows to identify stack, modules, and real commands.
+2. 2. Entry-Point Trace: Locate main entry points (routes, Activities, CLI commands, workers, DB schemas).
+3. 3. Targeted Symbol Search: Use exact search to trace the requested feature across layers (UI -> service/domain -> storage/API -> tests).
+4. 4. Convention Check: Note naming, error handling, state patterns, and test frameworks already used.
+5. 5. Output Compact Map: Produce a verified file map marking read files vs unread areas.
 
-1. **Root inventory:** Check directory structure (`ls`, `find -maxdepth 2`), `README`, `AGENTS.md`, package manifests, build files, and CI configs.
-2. **Entry points:** Locate executables, CLI handlers, HTTP routes, app launchers, background workers, or library exports.
-3. **Runtime & tooling:** Note language versions, package managers, test commands, linters, and environment requirements.
-4. **Git history signal:** Scan recent commits (`git log -n 20 --oneline`) to see active areas, conventions, and churn hotspots.
+## Output Contract
+- **repo_map_fields:**
+  - Stack, Build & Verified CI/Test Commands
+  - Key Directories & Entry Points
+  - End-to-End Trace for Target Feature (exact file:symbol hops)
+  - Observed Conventions, Constraints & Uninspected Areas
 
-## 2. Targeted Tracing (Not Full Reads)
+## Failure Recovery
+- **Failure:** Repository is massive with thousands of files -> **Recovery:** Scope search strictly to the relevant package/module and ignore generated/vendor/build directories.
 
-- Search symbols and call sites with fast text/code search (`rg`/`grep`) before opening full files.
-- Trace **one concrete flow end-to-end** (e.g., request -> validation -> service -> persistence -> response) rather than reading files alphabetically.
-- Read existing tests alongside implementation files—tests often reveal intended contracts and edge cases faster than docs.
-- Skip generated directories, lockfiles, vendored dependencies, and build artifacts unless investigating them specifically.
-
-## 3. Producing a Repo Map
-
-Capture a concise map (under ~100 lines) containing:
-- **Core directories** and single-sentence responsibilities.
-- **Key entry points & critical flows.**
-- **Shared utilities / boundary contracts** (APIs, schemas, events).
-- **Test & verification commands** (fast unit vs slow integration).
-- **High-risk zones** (auth, billing, migrations, concurrency, public APIs, legacy code without tests).
-- **Open unknowns** requiring human confirmation or deeper tracing.
-
-## 4. Safety and Accuracy Rules
-
-- Mark inferred behavior clearly vs behavior confirmed directly in code or tests.
-- Never assume docs or comments match current code—verify against executable paths.
-- Avoid making code edits during exploration unless explicitly requested.
-
-## 5. Mobile / Termux Tips
-
-- Use `find . -maxdepth 3 -not -path './.git/*'` and `rg -n` to keep output small and memory usage low.
-- For very large repos, map only the relevant subsystem instead of the entire monorepo.
-
-## Anti-Patterns & Common Mistakes
-- Editing files before locating callers and existing tests.
-- Guessing architecture from folder names without opening code.
+## Anti-Patterns
+- Reading dozens of unrelated files randomly and flooding the context window.
+- Guessing architecture or file paths from folder names without opening entry points.
+- Ignoring .github/workflows/ and missing mandatory CI checks or linters.
 
 ## Worked Example
-Map: `src/index.ts -> router -> orderService -> db/orders.sql`; tests: `npm test`; risk: raw SQL in `legacy/report.js`.
+- **scenario:** Mapping Universal-AI-Skills before adding JSON skills.
+- **map:**
+  - Stack: Python 3.11+ stdlib scripts + Markdown skills across domain dirs.
+  - CI Gates (.github/workflows/quality.yml): Requires valid YAML frontmatter (name+description) in every SKILL.md, SKILL-INDEX.md parity, and gitleaks pass.
+  - Bundle Builder (scripts/build_bundles.py): Packs <=23KB bundles using scripts/license-allowlist.json.
+  - Next Action: Preserve SKILL.md + frontmatter via sync script so CI stays 100% green.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Map is clear and ready to break work into steps -> load `planning`
+- If Found a bug location and need live triage -> load `debugging`
+- If Need to change symbols safely across many mapped files -> load `multi-file-code-editing`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] Manifests, CI workflows, and entry points were inspected directly.
+- [ ] Every cited file path and symbol was verified (zero guessed paths).
+- [ ] Observed repo conventions and test commands are documented.
+- [ ] Unexplored modules are explicitly marked rather than assumed.
 
 ---
 
@@ -403,91 +209,66 @@ Map: `src/index.ts -> router -> orderService -> db/orders.sql`; tests: `npm test
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Debugging
+# Systematic Live Debugging
 
-## Objective
-Find the actual cause of a failure and fix it with the smallest safe change. Preserve all working code, existing user changes, project architecture, and established behavior.
+## When to Use
+- Triage and fixing active crashes, test failures, build errors, UI glitches, or wrong runtime outputs.
+- Narrowing down where and why code misbehaves right now.
 
-## 1. Reproduce and Understand
-- Identify the exact failing command, workflow, job, step, test, or user action.
-- Capture the first meaningful error and relevant surrounding logs.
-- Distinguish the original failure from secondary or cascading errors.
-- Determine whether the issue is reproducible.
-- Never assume the last error shown is the root cause.
+## When Not to Use
+- Deep post-incident systemic analysis across teams/infrastructure (use root-cause-analysis).
+- Pure performance profiling of slow-but-correct code (use performance-optimization).
 
-## 2. Classify the Failure
-Determine whether the failure comes from:
-- Application or source code.
-- Build configuration or environment.
-- Dependencies or version incompatibility.
-- Permissions, credentials, or missing configuration.
-- Network, external services, or infrastructure.
-- Tests, tooling, or CI workflow configuration.
+## Purpose
+Move from vague symptom to minimal verified fix quickly without shotgun guessing, wasted retries, or hiding errors.
 
-Do not change application code to hide an environment or infrastructure problem.
+## Decision Rules
+- **If** Error log contains multiple cascading failures -> **Then** Always diagnose the FIRST meaningful error in the stack/log—later errors are usually downstream noise.
+- **If** Bug is reproducible locally -> **Then** Capture a minimal deterministic reproduction (failing unit test or exact CLI command) BEFORE editing production code.
+- **If** Bug is intermittent or flaky -> **Then** Inspect statefulness, concurrency/race conditions, clocks/timezones, ordering, network timeouts, or dirty caches—never slap on arbitrary sleep().
+- **If** First 2 fix attempts fail to resolve the exact symptom -> **Then** STOP editing (circuit breaker); re-verify your core assumption and switch to root-cause-analysis.
 
-## Anti-Patterns & Common Mistakes
-- Shotgun-changing 4 files at once hoping it passes.
-- Swallowing exceptions or commenting out failing assertions.
+## Workflow
+1. 1. Capture Exact Evidence: Read full error message, stack trace, environment/versions, and exact expected vs actual behavior.
+2. 2. Reproduce Minimally: Isolate the smallest failing test or input.
+3. 3. Narrow by Bisection: Cut the search space in half (input -> boundary -> logic -> storage/external call; or git bisect on regressions).
+4. 4. Form & Test 1 Hypothesis: Change one variable or add targeted non-secret diagnostics to confirm the exact failing invariant.
+5. 5. Apply Minimal Fix + Regression Test: Fix the root defect, remove temporary debug logs, and keep the new failing-turned-passing test.
+6. 6. Verify & Check Siblings: Run focused test + regression suite and check nearby code for the same bug pattern.
 
-## 3. Investigate Before Editing
-- Inspect the failing code and its direct dependencies.
-- Check recent changes and the relevant diff.
-- Trace the failing execution path.
-- Form a specific, testable root-cause hypothesis.
-- Gather enough evidence before proposing a patch.
+## Output Contract
+- **debug_report_fields:**
+  - Observed Symptom & First Meaningful Error
+  - Exact Root Cause (file:line + broken invariant)
+  - Minimal Fix & Regression Test Added
+  - Verification Commands Run (PASS / FAIL / NOT RUN)
 
-Do not make speculative batches of unrelated changes.
+## Failure Recovery
+- **Failure:** Cannot reproduce locally because bug only occurs in CI or production -> **Recovery:** Compare env vars, dependency versions, OS/locale, data size, and permissions; add safe structured diagnostics (zero secrets) to narrow the divergence.
 
-## 4. Minimal Safe Repair
-- Modify only the faulty location and necessary related lines.
-- Preserve existing interfaces, behavior, formatting, and architecture.
-- Do not rewrite entire files or modules to fix a localized defect.
-- Do not delete working functionality or unrelated user changes.
-- Do not weaken, remove, skip, or bypass tests and security checks.
-- Avoid adding dependencies unless strictly necessary.
-- Ask for approval before broad, destructive, or irreversible changes.
+## Anti-Patterns
+- Shotgun debugging (editing 5 things at once hoping something sticks).
+- Catching and swallowing exceptions, adding arbitrary sleep(), or deleting failing tests.
+- Leaving console.log / println / temporary bypass flags in the final diff.
+- Debugging by guessing without reading the actual failing line and inputs.
 
-## 5. Verify the Repair
-- Run the narrowest test that proves the specific fix.
-- Run relevant regression tests.
-- Run applicable lint, type, build, or static-analysis checks.
-- Inspect the final diff for unrelated modifications.
-- Confirm that the original failure is resolved.
-- Never claim a test or build passed unless its result was actually observed.
+## Worked Example
+- **scenario:** build_bundles.py command never ran in `sync && jq empty ... && build_bundles.py` on Termux.
+- **diagnosis:**
+  - First error observed: 'The program jq is not installed' (exit 127).
+  - Root cause: `&&` short-circuited after missing `jq`, so `build_bundles.py` was never executed—sync itself already passed.
+  - Minimal fix: Validate JSON with Python stdlib (already in sync_json_skills.py) and run `python3 scripts/build_bundles.py` directly.
 
-## 6. CI and Remote Failures
-- Inspect the exact failed CI workflow, job, step, and first meaningful error.
-- Separate local validation results from remote CI results.
-- Do not claim GitHub Actions succeeded based only on local tests.
-- If remote status is unknown or unavailable, report it as unverified.
-- Fix the cause rather than repeatedly rerunning an unchanged failing workflow.
+## Auto-Switch Triggers (Load Next Skill When)
+- If 2 fix attempts failed or systemic multi-component failure suspected -> load `root-cause-analysis`
+- If Root cause confirmed in fragile code needing minimal-diff patch -> load `surgical-code-repair`
+- If Need to lock in fix with Red-Green-Refactor test cycle -> load `tdd`
 
-## 7. Security and Secrets
-- Never print, expose, commit, or copy secrets into logs or reports.
-- Redact tokens, passwords, private keys, signing credentials, and sensitive environment values.
-- Do not weaken security controls to make a build pass.
-- Stop and report immediately if a potentially exposed credential is discovered.
-
-## 8. Final Report
-Report:
-1. The observed failure.
-2. The evidence-based root cause.
-3. The exact files and locations changed.
-4. Why the patch is minimal and safe.
-5. Tests and commands actually executed.
-6. Verified results and anything still unverified.
-
-## Core Rule
-Diagnose first. Change the smallest possible surface. Verify the actual result. Preserve everything that already works.
-
-## 9. AI Agent Debugging Protocol
-
-- **Resist Shotgun Editing:** Never change multiple unrelated lines hoping the error disappears. Keep edits reversible and single-hypothesis.
-- **Hypothesis Log:** Maintain a brief list of candidate causes (`Hypothesis | Evidence For/Against | Next Check`) and eliminate the cheapest ones first.
-- **Binary-Search Isolation:** Narrow failing inputs, commit ranges (`git bisect`), or code paths in half until the smallest reproducible trigger is isolated.
-- **Two-Strike Escalation:** If two targeted fixes fail to resolve the same symptom, stop editing and execute a full causal trace (`02-engineering/root-cause-analysis`).
-- **Clean Up Instrumentation:** Remove temporary debug prints, mock overrides, and scratch files before finalizing the diff.
+## Verification Checklist
+- [ ] First meaningful error and reproduction were verified directly.
+- [ ] Root cause (not just symptom) was fixed with a minimal diff.
+- [ ] Regression test proves failure before fix and pass after fix (or marked NOT RUN honestly).
+- [ ] All temporary debug logs/hacks were removed before completion.
 
 ---
 
@@ -496,57 +277,65 @@ Diagnose first. Change the smallest possible surface. Verify the actual result. 
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Documentation and ADRs
+# Engineering Documentation & ADRs
 
-## Scope & Disambiguation
-- **Use this skill for:** Engineering Architecture Decision Records (ADRs), system design trade-offs, and technical debt/constraint records.
-- **Do not confuse with / See also:** `07-writing/documentation-writing` (reader-friendly user guides/API prose) or `14-templates/documentation-template` (blank fill-in skeleton).
+## When to Use
+- Recording an irreversible or high-impact technical decision as an Architecture Decision Record (ADR).
+- Writing or updating developer READMEs, architecture overviews, API contracts, or incident runbooks.
+
+## When Not to Use
+- End-user marketing guides, tutorials, or help-center prose (use documentation-writing or technical-writing).
+- Documenting trivial local refactors that carry zero lasting architectural tradeoff.
 
 ## Purpose
+Preserve critical engineering context ('why we chose X over Y') and exact operational truth without creating bloated docs that rot the moment code changes.
 
-Keep engineering decisions and technical docs accurate, searchable, and tied directly to code changes so future humans and AI agents understand **why** the system works the way it does. Pair prose craft with `07-writing/documentation-writing` and reuse `14-templates/decision-record-template` for formatting.
+## Decision Rules
+- **If** A decision affects DB schemas, auth, public APIs, dependencies, or cross-module boundaries -> **Then** Write a numbered ADR (docs/adr/000N-title.md) capturing Context, Options Considered, Decision, and Consequences.
+- **If** An earlier ADR is later reversed or replaced -> **Then** Never silently edit history—mark the old ADR 'Superseded by 000M' and create a new ADR explaining what changed.
+- **If** Documenting rapidly changing code internals -> **Then** Document stable invariants, module boundaries, and pointers to authoritative source/CI files instead of copying volatile implementation code.
+- **If** Writing a setup README or runbook command -> **Then** Verify every command and env var against live repo/CI files; mark unrun steps explicitly.
 
-## 1. What Deserves an ADR
+## Workflow
+1. Identify exact audience (new developer, on-call engineer, or AI coding agent) and the 1-2 questions the doc must answer fast.
+2. Inspect authoritative code, manifests, and CI configs before writing a single command or diagram.
+3. Structure ADRs strictly as: Status | Context | Options Compared | Decision | Consequences | Revisit Trigger.
+4. Keep docs concise, scannable, and free of hardcoded secrets or stale line-number references.
+5. Update README/index links in the same commit as the code change so docs never lag behind reality.
 
-Write a short ADR when a decision:
-- Is costly or hard to reverse (database engine, auth model, module boundaries, API versioning).
-- Introduces a major dependency, protocol, or cross-repo convention.
-- Resolves a serious trade-off where future readers might otherwise ask *"why didn't they just do X?"*
+## Output Contract
+- **adr_template_fields:**
+  - Title & Date & Status (Proposed | Accepted | Superseded by NNNN)
+  - Context & Constraints
+  - Options Considered (with concrete tradeoffs)
+  - Decision & Rationale
+  - Consequences, Risks & Revisit Trigger
 
-Skip ADRs for routine, easily reversible implementation details.
+## Failure Recovery
+- **Failure:** Existing docs contradict the actual codebase -> **Recovery:** Trust live code/CI as ground truth, update the doc in the same PR, and delete obsolete sections instead of piling disclaimers on top.
 
-## 2. ADR Lifecycle
-
-- Store numbered records in a consistent directory (e.g., `docs/adr/0001-short-title.md`).
-- Use clear statuses: `Proposed` -> `Accepted` -> `Deprecated` or `Superseded by ADR-XXXX`.
-- Never silently rewrite history in an accepted ADR to hide old rationale; write a new ADR and cross-link both.
-- Include: **Context**, **Decision**, **Options Considered**, **Consequences (positive & negative)**, and **Verification / Review Trigger**.
-
-## 3. Keeping Documentation Synchronized with Code
-
-- Update docs in the **same commit or PR** as behavior, config, API, CLI flag, or setup changes.
-- Reference exact source-of-truth files or commands instead of copying large code blocks that go stale.
-- Clearly distinguish **verified current behavior** from **planned/experimental features**.
-- Remove or clearly label deprecated guides and link to their replacements.
-
-## 4. Minimum Engineering Doc Set
-
-Keep documentation lean and navigable:
-- `README.md` — What it is, quick start, verified commands, links to deeper docs.
-- `AGENTS.md` — Concise AI agent rules & repo map (if using coding agents).
-- `docs/adr/` — Key architectural decisions.
-- Operational runbooks — Only for failure recovery, release, or rollback procedures that actually occur.
-
-## Anti-Patterns & Common Mistakes
-- Rewriting old accepted ADRs silently instead of superseding.
-- Recording only the winner without rejected alternatives.
+## Anti-Patterns
+- Writing ADRs after the fact that omit rejected alternatives and pretend the chosen path had no downsides.
+- Copying large code snippets into READMEs where they silently rot within weeks.
+- Silently overwriting an old Accepted ADR instead of superseding it.
+- Including real API keys, internal credentials, or unverified commands in runbooks.
 
 ## Worked Example
-ADR-004: `Accepted | Context: sync webhook timeouts -> Choice: queue + retry -> Rejected: long HTTP poll -> Cost: eventual consistency.`
+- **scenario:** ADR-0001 for Universal-AI-Skills dual-format JSON sync.
+- **adr:**
+  - Status: Accepted.
+  - Context: Web AIs need <=23KB strict JSON bundles with auto-switch triggers, while GitHub quality.yml requires SKILL.md with YAML frontmatter.
+  - Options: (A) Replace SKILL.md with JSON (breaks CI/Claude Code); (B) Single-source skill.json -> auto-generated SKILL.md + bundles-json/*.json.
+  - Decision: Option B via scripts/sync_json_skills.py.
+  - Consequences: Zero CI breakage and unified editing; contributors run sync_json_skills.py after editing skill.json.
 
-## 5. Review Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Designing the architecture choices before documenting them -> load `architecture`
+- If Writing user-facing product docs or onboarding guides -> load `documentation-writing`
+- If Setting up root AGENTS.md repo rules -> load `ai-coding-project-setup`
 
-- [ ] Every command/path in the doc was verified to exist
-- [ ] New significant trade-off has an ADR (using `14-templates/decision-record-template` if helpful)
-- [ ] Superseded docs/ADRs point cleanly to their replacement
-- [ ] No secrets, private URLs, or personal tokens in docs
+## Verification Checklist
+- [ ] ADR includes rejected alternatives, honest tradeoffs, and revisit triggers.
+- [ ] Every command, path, and env var was verified against live repo files.
+- [ ] Superseded decisions preserve history cleanly rather than silently rewriting it.
+- [ ] Zero secrets or volatile duplicated code blocks appear in docs.

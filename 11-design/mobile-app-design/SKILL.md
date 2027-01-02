@@ -1,166 +1,60 @@
 ---
-name: mobile-app-design
-description: "Design usable, accessible, platform-aware mobile application experiences for phones and tablets. Use for mobile information architecture, navigation, touch interaction, responsive layouts, onboarding, forms, and native app design reviews."
+name: "mobile-app-design"
+description: "Design comfortable, thumb-friendly Android and iOS experiences respecting system insets, 48dp/44pt touch ergonomics, native conventions, offline/interrupted lifecycles, and keyboard/localization safety."
+license: "MIT"
 ---
 
-# Mobile App Design
-
-## Purpose
-
-Design mobile experiences that help people complete tasks comfortably on small, touch-first devices while respecting platform conventions, accessibility, performance, and real-world usage conditions.
+# Mobile-First App UX & Ergonomic Design (Android / iOS)
 
 ## When to Use
+- Designing new Android/iOS screens, mobile navigation, onboarding, forms, bottom sheets, or auditing mobile usability.
 
-- Designing a new mobile application.
-- Redesigning mobile navigation or workflows.
-- Creating Android or iOS screens.
-- Planning onboarding, forms, settings, and task flows.
-- Reviewing mobile usability and interaction behavior.
+## When Not to Use
+- Desktop-first marketing sites (use web-design) or Kotlin/Compose code implementation alone (pair with jetpack-compose).
 
-## 1. Discovery and Constraints
+## Purpose
+Make mobile apps feel fast, effortless one-handed, resilient on flaky networks, and genuinely native rather than shrunken desktop web pages.
 
-Identify:
-- Primary users, goals, and top tasks.
-- Supported platforms and minimum OS versions.
-- Phone and tablet requirements.
-- Offline, poor-network, and interrupted-session behavior.
-- Authentication and privacy requirements.
-- Localization, text expansion, and RTL needs.
-- Technical constraints and available native components.
+## Decision Rules
+- **If** Placing primary actions and bottom navigation on phones -> **Then** Place frequent primary actions inside the lower thumb-reach zone, cap bottom nav to 3-5 top destinations, and respect system status bars, cutouts, and gesture-bar safe insets.
+- **If** Designing touch controls and gestures -> **Then** Enforce >=48x48dp (Android) / >=44x44pt (iOS) tap targets with >=8dp spacing, ZERO hover-dependent states, and provide visible button fallbacks for swipe/long-press gestures.
+- **If** Designing forms and input screens -> **Then** Match exact soft keyboard type (email/number/phone), ensure focused field + submit CTA stay unobstructed when keyboard opens, use persistent labels, and preserve valid input on error.
+- **If** Designing for real-world mobile conditions (especially developing/mobile-first networks) -> **Then** Design explicit Offline, Slow-Network Skeleton, Retry/Cancel, Duplicate-Tap Guard, and Process-Death recovery states upfront.
+- **If** Requesting sensitive permissions (Camera, Location, Notifications, Storage) -> **Then** Ask JUST-IN-TIME in context with a clear 1-line benefit rationale—NEVER ambush users with 4 permission popups on first app launch.
 
-Prioritize frequent and critical tasks over secondary features.
+## Workflow
+1. 1. Lock Top 3 User Tasks, Platform Targets (Android/iOS), Safe Areas & Offline Needs.
+2. 2. Design Shallow Native IA (<=5 bottom tabs, predictable Back behavior, bottom sheets for quick tasks).
+3. 3. Layout One-Handed Ergonomics (48dp targets, sticky bottom CTA, keyboard-safe forms).
+4. 4. Cover Full Lifecycle States (Loading, Empty, Offline, Error, Large Font 200%, Bangla/Long Strings).
+5. 5. Validate on Real Small Phone Width (360dp) + TalkBack/VoiceOver.
 
-## 2. Mobile Information Architecture
+## Output Contract
+- **mobile_spec:**
+  - Navigation & Back-Behavior Model
+  - Screen Specs with Safe Insets & 48dp Touch Ergonomics
+  - Keyboard, Offline, Empty, Loading & Error States
+  - Just-in-Time Permission & Accessibility Notes
 
-Organize features around user goals.
+## Failure Recovery
+- **Failure:** Desktop table or complex multi-column dashboard breaks on 360dp phone screen -> **Recovery:** Redesign natively as stacked scannable cards with 1 key KPI + tap-to-detail sheet instead of horizontal scroll tables.
 
-- Keep primary navigation limited and understandable.
-- Use platform-appropriate navigation patterns.
-- Make the current location and next action clear.
-- Avoid deep navigation for frequent tasks.
-- Preserve context when users move between screens.
-- Provide predictable back behavior.
-- Design meaningful empty, loading, and error states.
-
-Do not copy a web navigation model onto mobile without evaluating its suitability.
-
-## 3. Screen Layout
-
-Design for variable screen sizes and system insets.
-
-- Respect status bars, navigation areas, cutouts, and safe areas.
-- Use flexible layouts rather than fixed device-specific coordinates.
-- Keep important actions reachable.
-- Avoid placing essential controls in obstructed areas.
-- Support large text and long translated strings.
-- Prevent keyboard overlap with focused fields.
-- Test portrait and landscape when supported.
-
-## 4. Touch and Gesture Interaction
-
-- Make interactive targets comfortably tappable.
-- Provide visible pressed and selected feedback.
-- Do not rely on hover.
-- Avoid gesture-only actions without an obvious alternative.
-- Prevent accidental destructive actions.
-- Use familiar platform gestures consistently.
-- Consider one-handed reach for frequent actions.
-- Preserve adequate spacing between adjacent controls.
-
-## 5. Platform Conventions
-
-Use native platform behavior where it improves predictability.
-
-Consider:
-- Android system navigation and back behavior.
-- iOS navigation and modal conventions.
-- Native text selection and input behavior.
-- Permission prompts and rationale.
-- Share sheets and system pickers.
-- Status and notification behavior.
-- Platform accessibility APIs.
-
-Do not claim identical behavior across platforms when implementation differs.
-
-## 6. Forms and Onboarding
-
-- Ask only for information needed at that moment.
-- Use appropriate keyboards and input types.
-- Label fields persistently.
-- Explain validation errors near the relevant field.
-- Preserve valid input after errors.
-- Show progress for multi-step flows.
-- Allow users to understand and recover from failures.
-- Explain permission requests in context.
-- Avoid requesting permissions before their value is clear.
-
-## 7. Network, Offline, and Lifecycle States
-
-Design for:
-- Slow connections.
-- Offline operation.
-- Retry and cancellation.
-- Background and foreground transitions.
-- Interrupted downloads or uploads.
-- Session expiration.
-- App process recreation.
-- Duplicate submissions.
-
-Communicate whether work is pending, complete, failed, or safely resumable.
-
-## 8. Accessibility
-
-- Support screen readers and semantic labels.
-- Maintain logical focus order.
-- Respect system text scaling.
-- Provide sufficient contrast.
-- Avoid color-only meaning.
-- Support switch and keyboard access where applicable.
-- Respect reduced-motion preferences.
-- Announce important dynamic changes.
-- Test with platform accessibility tools.
-
-## 9. Performance-Aware Design
-
-- Avoid unnecessary animations.
-- Use progressive loading for large content.
-- Provide placeholders that preserve layout.
-- Communicate long-running work.
-- Avoid blocking the entire interface for background tasks.
-- Design graceful behavior for low-memory and low-bandwidth conditions.
-
-## 10. Validation
-
-Test on representative physical devices and screen sizes.
-
-Review:
-1. Primary user journeys.
-2. Navigation and back behavior.
-3. Touch target size and reach.
-4. Keyboard and text input.
-5. Screen reader behavior.
-6. Large text and localization.
-7. Offline and error states.
-8. Rotation and lifecycle changes.
-9. Performance and animation.
-10. Privacy and permission flows.
-
-## Common Failure Modes
-
-Avoid fixed layouts, tiny touch targets, hidden gestures, permission overload, keyboard-obscured forms, unexplained loading, destructive actions without safeguards, and designs tested only on one device.
-
-## Deliverables
-
-Provide user flows, navigation model, screen specifications, interaction states, responsive rules, accessibility notes, and a device test plan.
-
-## Anti-Patterns & Common Mistakes
-- Desktop tables shrunk onto 360px screens.
-- Tiny icon tap targets packed edge-to-edge.
-- Ignoring keyboard overlap, loading, and offline states.
+## Anti-Patterns
+- Shrinking desktop tables onto 360dp screens or relying on hover tooltips.
+- Tiny edge-to-edge icon buttons under 48dp.
+- Ambushing first-launch users with 4 permissions before showing value.
+- Letting the soft keyboard cover the active input or Submit button.
 
 ## Worked Example
-Checkout sheet: sticky primary CTA inside thumb zone + safe-area bottom inset + 48dp touch targets + inline errors.
+- **scenario:** Mobile Checkout Bottom Sheet.
+- **spec:** Sticky primary CTA ('Pay 450 BDT') inside thumb zone above gesture-bar inset, 48dp fields with numeric keyboard for phone/OTP, inline field errors, disabled loading state preventing double-charge, clear offline retry banner.
 
-## Quality Gate
+## Auto-Switch Triggers (Load Next Skill When)
+- If Implementing Android screens natively in Compose -> load `jetpack-compose`
+- If Writing concise mobile buttons, modals, and errors -> load `ux-writing`
 
-A mobile design is ready when core tasks work across supported devices, touch and assistive interactions are understandable, interruptions are handled, and platform conventions are respected.
+## Verification Checklist
+- [ ] Safe-area insets, cutouts, and soft-keyboard clearance handled cleanly.
+- [ ] All tap targets >=48dp/44pt; zero hover-only or hidden-gesture traps.
+- [ ] Offline, slow-network, empty, error, and 200% text-scale states designed.
+- [ ] Permissions requested just-in-time with clear rationale.

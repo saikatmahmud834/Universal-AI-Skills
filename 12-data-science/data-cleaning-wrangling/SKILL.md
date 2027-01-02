@@ -1,88 +1,59 @@
 ---
-name: data-cleaning-wrangling
-description: "Reproducible data cleaning, schema validation, missing-value handling, deduplication, outlier treatment, and raw-to-clean transformation pipelines."
+name: "data-cleaning-wrangling"
+description: "Transform messy raw CSV/JSON/SQL exports into clean, reproducible, schema-validated datasets while preserving immutable raw inputs, explicit missing/outlier rules, and row-count reconciliation logs."
+license: "MIT"
 ---
 
-# Data Cleaning and Wrangling
+# Reproducible Data Cleaning & Wrangling
 
 ## When to Use
-When fixing missing values, duplicates, schema mismatches, outliers, encoding, and timezone issues before analysis or modeling. **When not to use:** Selecting final chart types (`data-visualization`).
+- Cleaning messy real-world datasets (broken dates, duplicates, encoding/UTF-8 glitches, mixed units, inconsistent categories, nulls) before analysis or ML.
 
-Use this skill when preparing messy raw datasets for analysis, reporting, SQL modeling, or machine learning, or when building repeatable validation and transformation steps.
+## When Not to Use
+- Creating ML target encodings or model-specific features (use feature-engineering).
 
-## Core Principles
+## Purpose
+Eliminate garbage-in-garbage-out errors cleanly through scripted, auditable cleaning pipelines that never overwrite raw files or silently distort distributions.
 
-- **Never overwrite raw data:** Keep raw inputs immutable and write cleaned outputs separately.
-- **Document every mutation:** Track what rows/values were dropped, imputed, capped, or remapped and why.
-- **Validate before and after:** Every transformation step should preserve or intentionally adjust row counts and invariants.
-- **Treat missingness as information:** Understand *why* data is missing before filling it.
+## Decision Rules
+- **If** Starting ANY cleaning task -> **Then** Treat RAW data as 100% IMMUTABLE—write deterministic scripted transforms (Python/SQL) outputting to a separate cleaned target with a full row-count reconciliation log.
+- **If** Handling missing values (nulls, '', 'N/A', -999) -> **Then** Diagnose missingness type FIRST (MCAR/MAR/MNAR)—NEVER blindly drop all rows or fill nulls with 0/mean when missingness itself carries signal (add explicit `_is_missing` flag if informative).
+- **If** Deduplicating records -> **Then** Define an explicit deterministic survivorship rule (e.g., keep latest `updated_at` with tie-breaker `id`) and log exact duplicate counts removed—never drop arbitrary rows silently.
+- **If** Encountering extreme outliers -> **Then** Separate impossible entry/sensor errors (age = -5, year = 2099) from genuine extreme values (whale customers)—document every cap/exclusion rule and never delete valid extremes silently.
+- **If** Cleaning text, dates, currencies, or multilingual/Bangla data -> **Then** Enforce UTF-8 encoding, ISO-8601 UTC timestamps, explicit currency/unit columns, and trimmed normalized lookup categories.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Lock Target Schema & Invariants (grain, primary key, types, allowed bounds/enums).
+2. 2. Profile Raw Anomalies (nulls, hidden placeholders, duplicates, mixed date/unit formats, encoding).
+3. 3. Script Deterministic Cleaning Pipeline (idempotent, zero manual spreadsheet clicks).
+4. 4. Reconcile Row Counts & Totals (`raw_rows = clean_rows + deduped + quarantined_invalid`).
+5. 5. Run Automated Schema Assertions before handing off cleaned data.
 
-### 1. Audit Schema & Raw Quality
-Inspect every column for:
-- Name consistency, data type, units, and allowed domain/range.
-- Null counts, blank strings, whitespace, and disguised nulls (`"null"`, `"none"`, `"-"`, `0`, `1970-01-01`).
-- Encoding issues (UTF-8 vs Latin-1, broken characters, mixed line endings).
-- Exact duplicate rows and near-duplicate entity keys (e.g., same email with different casing).
-- Referential integrity across joined tables (orphan foreign keys).
+## Output Contract
+- **cleaning_log:**
+  - Target Schema & Grain Contract
+  - Deterministic Cleaning Script (Raw Immutable)
+  - Row-Count Reconciliation Table (Raw | Deduped | Quarantined | Final)
+  - Missingness & Outlier Rules Documented
 
-### 2. Standardize Structure & Types
-- Normalize column names consistently (typically `snake_case`).
-- Parse dates/timestamps explicitly with timezone handling (store canonical UTC when possible).
-- Normalize numeric strings (strip currency symbols, commas, percent signs) and record original unit conversions.
-- Trim whitespace and standardize categorical casing/synonyms using an explicit mapping dictionary.
-- Reject or quarantine unparseable values rather than silently coercing everything to `NaN` or `0`.
+## Failure Recovery
+- **Failure:** Cleaning script silently drops >10% of rows due to unexpected malformed format -> **Recovery:** Quarantine rejected rows into a `rejected_rows.csv` file with exact failure reason so zero data vanishes silently.
 
-### 3. Handle Duplicates Safely
-- Distinguish **true duplicates** (exact retry/ingestion duplicates) from **valid multi-row records** (multiple line items, status history).
-- Define a deterministic deduplication key and ordering rule (e.g., latest valid `updated_at`, then tie-breaker `id`).
-- Log exact counts removed and verify sample dropped rows.
-
-### 4. Handle Missing Values Deliberately
-Classify the mechanism where possible:
-- **Structural / Not Applicable:** Use an explicit category (`"not_applicable"`) or preserve null when appropriate.
-- **Random / Sparse:** Impute only if downstream consumers require non-null values (median/mode for simple cases, model-based or group-level where justified).
-- **Systematic / Informative:** Preserve a binary missingness indicator (`is_<col>_missing`) before imputing, or investigate upstream capture failure.
-- **Critical identifier/target missing:** Do not fabricate primary keys or labels; quarantine or drop and report impact.
-
-For machine learning pipelines, fit all imputation parameters strictly on the **training split** to prevent leakage.
-
-### 5. Address Outliers & Invalid Values
-Separate:
-- **Impossible values** (negative age, end date before start date, probability > 1): fix from source if unambiguous, else null/quarantine.
-- **Valid extreme values** (enterprise account revenue, viral spike): keep intact for totals/audits; consider capping (winsorizing), log transforms, or robust statistics (median/IQR) only for specific modeling or visualization steps.
-
-### 6. Add Automated Data Quality Assertions
-Enforce explicit checks in code or SQL:
-- Uniqueness of primary keys.
-- Non-null constraints on required columns.
-- Range and enum checks on key fields.
-- Row-count reconciliation (`raw_rows = kept_rows + quarantined_rows + deduplicated_rows`).
-- Monotonic/logical rules (e.g., `created_at <= updated_at`).
-
-### 7. Deliver a Cleaning Log
-Summarize:
-- Input and output shapes (rows, columns).
-- Exact rules applied per column.
-- Counts and percentages modified, imputed, deduplicated, or dropped.
-- Any unresolved anomalies requiring domain-owner confirmation.
-
-## Common Pitfalls
-
-- Silently dropping rows with `dropna()` without inspecting how much data or which segments disappeared.
-- Imputing before train/test splitting (data leakage).
-- Filling missing numeric measurements with `0` when `0` means a real measurement.
-- Mixing currencies, timezones, or decimal separators without explicit conversion.
-- Using non-reproducible manual spreadsheet edits with no audit trail.
+## Anti-Patterns
+- Overwriting the raw data file directly with manual Excel edits.
+- Replacing missing numeric values blindly with 0 (turning 'unknown income' into zero income).
+- Silently dropping rows on join mismatches without reconciling row totals.
 
 ## Worked Example
-**Illustrative Example — Clean Audit Log:** Raw rows: 50,000 -> drop exact dupes (49,210) -> flag 140 negative prices for review (never silently zero them) -> coerce UTC timestamps -> save cleaned table separately from raw source.
+- **scenario:** Cleaning 50,000 raw order rows before cohort analysis.
+- **log:** Raw: 50,000 -> Standardized ISO UTC dates & trimmed UTF-8 -> Deduped 412 exact order_id retries (kept latest status) -> Quarantined 18 negative-price corrupt test rows -> Clean: 49,570 rows (100% reconciled; revenue delta explained).
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running exploratory analysis on the clean dataset -> load `data-analysis-fundamentals`
+- If Building leak-free ML features from clean data -> load `feature-engineering`
 
-- [ ] Raw data remains untouched and transformations are reproducible.
-- [ ] Row counts reconcile before and after cleaning.
-- [ ] Types, units, timezones, and categorical labels are standardized.
-- [ ] Duplicates and outliers follow explicit, justified rules.
-- [ ] Automated quality assertions and a cleaning summary are included.
+## Verification Checklist
+- [ ] Raw input remains untouched; cleaning is 100% scripted and reproducible.
+- [ ] Row counts and key totals reconcile cleanly between raw, quarantined, and cleaned outputs.
+- [ ] Missing values, duplicates, and outliers follow explicit documented rules.
+- [ ] Post-clean schema checks pass (unique keys, valid types/ranges, UTF-8/ISO dates).

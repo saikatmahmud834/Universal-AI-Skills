@@ -1,0 +1,78 @@
+{
+  "id": "privacy-data-protection",
+  "name": "Privacy & Personal Data Protection",
+  "description": "Enforce data minimization, PII classification, explicit consent, bounded retention/deletion, log/telemetry scrubbing, and safe AI-prompt handling across apps and APIs.",
+  "category": "04-security",
+  "license": "MIT",
+  "when_to_use": [
+    "Designing or auditing registration, analytics, logging, crash reporting, backups, exports, or AI features touching personal data (PII).",
+    "Ensuring data minimization, retention TTLs, and complete user deletion/export flows."
+  ],
+  "when_not_to_use": [
+    "Cryptographic secret/API-key lifecycle unrelated to user PII (use secrets-protection)."
+  ],
+  "purpose": "Collect only strictly necessary personal data, prevent silent leaks into logs/analytics/AI prompts, and guarantee clean user deletion on request.",
+  "decision_rules": [
+    {
+      "if": "Collecting a personal field (phone, DOB, precise GPS, contacts, IP, device ID)",
+      "then": "Require explicit product justification—if not strictly needed for core function, DO NOT collect it."
+    },
+    {
+      "if": "Writing logs, crash reports, analytics, or external LLM prompts",
+      "then": "Use allowlist-based structured logging and scrub/tokenize PII (emails, phones, tokens, raw request bodies) before emission."
+    },
+    {
+      "if": "Storing personal data in DBs, backups, or object storage",
+      "then": "Define explicit retention TTL and automated purge/anonymization jobs upfront—never retain PII forever by default."
+    },
+    {
+      "if": "User requests account deletion or data export",
+      "then": "Cascade delete or irreversibly anonymize across primary DB, caches, search indexes, and export buckets."
+    }
+  ],
+  "workflow": [
+    "1. Inventory PII: Map Field -> Purpose -> Storage -> Third-Party SDKs -> Logs -> Deletion.",
+    "2. Minimize & Separate Consent: Drop unnecessary fields/permissions; separate optional analytics consent.",
+    "3. Protect Storage & Transit: Enforce TLS, encryption at rest, and least-privilege queries.",
+    "4. Scrub Telemetry & AI Flows: Allowlist log fields and redact PII before external APIs.",
+    "5. Verify TTL & Deletion: Test retention purges and end-to-end user deletion/export."
+  ],
+  "output_contract": {
+    "privacy_audit": [
+      "PII Flow Table (Field | Purpose | Storage | TTL)",
+      "Log/Telemetry/AI Redaction Check",
+      "Deletion & Export Gaps"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "PII leaked into centralized logs or crash tracker",
+      "action": "Deploy log-redaction filter immediately, purge affected telemetry window, and add automated PII-in-logs unit test."
+    }
+  ],
+  "anti_patterns": [
+    "Logging full HTTP request/response JSON bodies containing emails, phones, or addresses.",
+    "Requesting broad mobile permissions unrelated to the active feature.",
+    "Soft-deleting accounts forever (`is_deleted=true`) while retaining raw PII indefinitely."
+  ],
+  "worked_example": {
+    "scenario": "Fixing PII leakage in checkout error logs.",
+    "fix": "Replaced `logger.info('Checkout failed', req.body)` with allowlisted `{orderId, errorCode, latencyMs}` and set a 30-day log retention TTL."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Protecting app API keys and tokens",
+      "load_skill": "secrets-protection"
+    },
+    {
+      "condition": "Mapping controls to formal compliance baselines",
+      "load_skill": "security-audit-compliance"
+    }
+  ],
+  "verification_checklist": [
+    "Every personal field has justified purpose and explicit retention TTL.",
+    "Logs, crash reports, analytics, and AI calls are verified free of raw PII.",
+    "Optional tracking requires explicit opt-in consent.",
+    "Account deletion/anonymization covers DB, caches, and backups cleanly."
+  ]
+}

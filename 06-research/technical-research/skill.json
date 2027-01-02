@@ -1,0 +1,79 @@
+{
+  "id": "technical-research",
+  "name": "Technical Documentation & Engineering Research",
+  "description": "Research frameworks, APIs, SDKs, standards, and bugs from version-pinned official docs, source code, release notes, and issue trackers—zero hallucinated flags or deprecated APIs.",
+  "category": "06-research",
+  "license": "MIT",
+  "when_to_use": [
+    "Evaluating libraries, SDKs, CLI flags, cloud limits, API breaking changes, or unfamiliar technical errors.",
+    "Verifying exact syntax or behavior for a specific pinned runtime/library version."
+  ],
+  "when_not_to_use": [
+    "Exploring your own local repo files (use codebase-exploration-mapping) or non-technical market research (use market-research)."
+  ],
+  "purpose": "Eliminate stale training-memory hallucinations (invented CLI flags, deprecated APIs, wrong defaults) by anchoring answers to version-exact official sources.",
+  "decision_rules": [
+    {
+      "if": "Answering any API, CLI, SDK, or library question",
+      "then": "Pin the EXACT version in use (e.g., Python 3.12, Room 2.7, FFmpeg 7.x) and verify against official docs, changelogs, or source—never mix v1 and v3 syntax."
+    },
+    {
+      "if": "Evaluating a library for production adoption",
+      "then": "Audit 6 concrete signals: active maintenance, open critical issues, breaking-change cadence, license (MIT/Apache vs GPL), footprint/deps, and real failure modes—not just GitHub stars."
+    },
+    {
+      "if": "Blog or StackOverflow conflicts with official docs or source",
+      "then": "Trust version-matched official docs/source/repro FIRST."
+    },
+    {
+      "if": "Cannot access docs or `--help` to confirm an obscure flag",
+      "then": "State [Unverified Flag — Check `<tool> --help` or Official Docs] rather than guessing plausible options."
+    }
+  ],
+  "workflow": [
+    "1. Pin Environment & Exact Version (OS, ARM64/Termux, minSdk, runtime).",
+    "2. Inspect Primary Technical Sources (official docs, RFCs, changelogs, source code).",
+    "3. Check Breaking Changes, Deprecations, Rate/Memory Limits & Known Regressions.",
+    "4. Compare top 2-3 viable options fairly across complexity, maintenance, and lock-in.",
+    "5. Deliver Verified Spec: Exact commands/signatures, version tag, gotchas, and test command."
+  ],
+  "output_contract": {
+    "tech_research_brief": [
+      "Pinned Version & Env Constraints",
+      "Verified API/CLI Syntax (with Official Source)",
+      "Limits, Deprecations & Gotchas",
+      "Tradeoff Recommendation + Verify Cmd"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Official docs lag behind latest release",
+      "action": "Read upstream GitHub release notes, source code, and test files directly—source is ground truth."
+    }
+  ],
+  "anti_patterns": [
+    "Inventing plausible CLI flags or API params from fuzzy memory.",
+    "Copying deprecated 2021 tutorial APIs without checking current release notes.",
+    "Picking libraries by star count while ignoring license or ARM/Termux compatibility."
+  ],
+  "worked_example": {
+    "scenario": "Checking FFmpeg loudness normalization flags for YouTube -14 LUFS.",
+    "brief": "Official FFmpeg `loudnorm` docs: target `I=-14:TP=-1.0:LRA=11` (2-pass for accuracy). Gotcha: `loudnorm` upsamples to 192kHz internally—pass `-ar 48000` explicitly for YouTube compliance."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Turning technical research into system architecture or ADR",
+      "load_skill": "architecture"
+    },
+    {
+      "condition": "Auditing package license and CVE supply-chain risk",
+      "load_skill": "dependency-supply-chain"
+    }
+  ],
+  "verification_checklist": [
+    "Exact tool/library version and platform constraints pinned.",
+    "Commands, flags, and signatures verified against official primary docs/source (or tagged Unverified).",
+    "Deprecations, limits, licenses, and platform gotchas checked.",
+    "Concrete verification command included."
+  ]
+}

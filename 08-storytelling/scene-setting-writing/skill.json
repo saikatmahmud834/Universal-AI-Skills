@@ -1,0 +1,78 @@
+{
+  "id": "scene-setting-writing",
+  "name": "Active Scene Setting & Atmospheric Grounding",
+  "description": "Ground every scene instantly with 2-3 sharp multi-sensory details, clear spatial blocking, and active environment-as-mood-and-obstacle—eliminating white-room syndrome and static wallpaper dumps.",
+  "category": "08-storytelling",
+  "license": "MIT",
+  "when_to_use": [
+    "Opening new scenes, establishing vivid physical locations, or fixing 'white-room syndrome' (floating dialogue with no physical grounding).",
+    "Making weather, lighting, architecture, sound, and props interact actively with scene tension."
+  ],
+  "when_not_to_use": [
+    "Macro universe history/magic laws (use worldbuilding) or AI still-image optics/lighting prompts (use photorealism-optics-and-studio-lighting)."
+  ],
+  "purpose": "Make every location feel tangibly alive within 2 sentences while keeping room geography clear and tying setting directly to conflict.",
+  "decision_rules": [
+    {
+      "if": "Opening any new scene or location",
+      "then": "Anchor Who, Where, When, and Spatial Layout inside the first 2-3 sentences using 2-3 telling details (never a 3-paragraph catalog)."
+    },
+    {
+      "if": "Choosing sensory cues",
+      "then": "Include >=1 non-visual sense (sound, smell, humidity/heat, tactile texture) alongside sharp light/visual specifics."
+    },
+    {
+      "if": "Setting feels like passive decorative wallpaper",
+      "then": "Make environment ACTIVE: let props, noise, heat, rain, or crowds obstruct/aid character goals or create ironic mood contrast."
+    },
+    {
+      "if": "Writing inside a specific POV",
+      "then": "Filter setting through that character's mood and expertise—a doctor and a thief notice totally different details in the same room."
+    }
+  ],
+  "workflow": [
+    "1. Lock Spatial Geography (exits, light sources, distances between characters).",
+    "2. Pick 2-3 Culture/Era-Authentic Sensory Details (visual + non-visual).",
+    "3. Weave Environment Into Action (reveal place as characters move/touch props).",
+    "4. Align or Contrast Atmosphere with emotional tension.",
+    "5. Cut generic weather/scenery clichés."
+  ],
+  "output_contract": {
+    "scene_grounding": [
+      "Instant Spatial & Time-of-Day Anchor",
+      "2-3 Multi-Sensory Telling Details",
+      "Active Environmental / Prop Interaction"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Draft has 20 lines of floating dialogue in a 'white room'",
+      "action": "Weave 3 brief grounded physical beats (light shift, ambient sound, prop action) between dialogue turns."
+    }
+  ],
+  "anti_patterns": [
+    "White-room syndrome (disembodied talking heads).",
+    "Multi-paragraph static scenery dumps pausing the story.",
+    "Breaking spatial layout or teleporting props mid-scene."
+  ],
+  "worked_example": {
+    "scenario": "Midnight meeting at a Dhaka river ghat.",
+    "prose": "Diesel exhaust hung over the wet planks of Sadarghat as a launch horn vibrated through Kabir's shoes. Under one flickering sodium bulb, only two rusted benches sat between the ticket gate and the black Buriganga—and the stranger had taken the one with his back to the wall."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Designing macro world history and universe laws",
+      "load_skill": "worldbuilding"
+    },
+    {
+      "condition": "Translating atmosphere into AI video lighting/environment prompts",
+      "load_skill": "cinematic-lighting-color-and-atmosphere"
+    }
+  ],
+  "verification_checklist": [
+    "Location, time/light, and spatial positions clear within opening lines.",
+    "Uses 2-3 concrete multi-sensory details (no bloated wallpaper dumps).",
+    "Environment actively interacts with mood, POV, or conflict.",
+    "Spatial geography and props remain consistent."
+  ]
+}

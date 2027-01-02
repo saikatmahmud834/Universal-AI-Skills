@@ -1,700 +1,369 @@
-# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 6/8)
+# Universal-AI-Skills Bundle: Research, Writing, Storytelling & Scriptwriting (Part 6/10)
 
-> Auto-generated copyright-safe bundle. Contains 8 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
 
-## Skill: `08-storytelling/suspense-and-tension/SKILL.md`
+## Skill: `08-storytelling/dialogue-writing/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Suspense & Tension
+# Subtext-Rich Dialogue Writing
 
 ## When to Use
-- Tightening thrillers, mysteries, drama, horror, or high-stakes negotiation scenes.
-- Fixing sagging chapters where danger is mentioned verbally but feels harmless to the reader.
+- Writing or punching up spoken conversations in novels, stories, comics, games, or narrative scripts.
+- Fixing stiff, robotic, overly polite, or exposition-heavy exchanges.
 
-**When Not to Use:** Writing soft grief/tenderness arcs without active danger (pair with `emotional-storytelling`) or designing macro act outlines (use `plot-development`).
+## When Not to Use
+- Film screenplay layout/parentheticals (pair with screen-character-dialogue) or TTS pacing tags (use ai-voiceover-dialogue-and-lipsync).
 
-## 1. Plant a Specific Question + Real Cost
-Tension dies when readers don't know what hangs in the balance:
-- **Dramatic Question:** narrow and immediate (*Will she reach the gate before the lock resets?*).
-- **Visible Cost:** show what happens if the character fails—loss of life, trust, freedom, or identity.
-- **Urgency / Constraint:** ticking clock, limited ammo/air, approaching witness, shrinking exit.
+## Purpose
+Make every spoken turn crackle with hidden agenda, unique character voice, and dramatic momentum instead of flat verbal ping-pong.
 
-## 2. Choose Your Information Lever
-Pick deliberately between the two strongest engines:
-- **Mystery / Withholding:** reader and hero share limited clues, chasing a hidden answer.
-- **Dramatic Irony (Bomb Under the Table):** reader *sees* the danger the character doesn't—every calm line coils tighter.
+## Decision Rules
+- **If** A character states feelings or backstory directly ('I am angry because you betrayed him!') -> **Then** Rewrite with SUBTEXT—argue over a small surface proxy while the real wound leaks through evasions, deflections, and silence.
+- **If** Testing voice distinctiveness (Name-Cover Test) -> **Then** Hide speaker names—if cadence, diction, and attitude do not immediately reveal who is speaking, rewrite until voices diverge.
+- **If** Scene opens with polite small talk ('Hi, how are you?') -> **Then** Cut greetings—enter late where goals or secrets already collide and exit early on a sharp beat.
+- **If** Prose uses flashy tags ('hissed angrily', 'retorted sarcastically') -> **Then** Replace with invisible 'said', concrete action beats, or clean unmarked turns.
 
-## 3. Escalate via Micro-Turns & Release
-- Give a partial win paired with a **new complication** (*Door opens—but the alarm chimes*).
-- Shorten sentences and sharpen verbs as pressure peaks; avoid long reflective detours mid-crisis.
-- Alternate tension with brief **exhale beats** so panic doesn't flatten into monotonous noise.
+## Workflow
+1. 1. Lock Hidden Agendas: What A wants, what B hides, who holds status.
+2. 2. Enter Late / Leave Early: Strip filler greetings.
+3. 3. Layer Oblique Answers, Interruptions & Silences.
+4. 4. Pair with Physical Action Beats revealing lies or tension.
+5. 5. Read Aloud Check (English or Bangla spoken cadence).
 
-## Example: Before vs. After (Flat Action vs. Tight Tension)
-- **Before (tells danger, no clock or friction):**
-  "Rina felt terrified because the guard was coming and she needed to hack the computer quickly before she got caught."
-- **After (clock + dramatic irony + micro-turn):**
-  "The download stalled at 78%. Outside in the corridor, heavy boots clicked toward the glass—passing Room 12, then Room 11. Rina killed her desk lamp, holding her breath as the cursor blinked over *Retry*. Eighty-two percent. A key scraped the lock."
+## Output Contract
+- **dialogue_standards:**
+  - Passes Name-Cover Test
+  - Clear Subtext & Agenda Clash
+  - Natural Spoken Rhythm + Silences
+  - Zero Info-Dump Exposition
 
-## Anti-Patterns & Common Mistakes
-- **Empty threat:** Declaring "this is life or death" with zero visible setback, cost, or close call.
-- **Cheap fake-outs:** Constant false alarms (cat jumping out of closet) that train readers to stop trusting danger.
-- **Zero breather:** Keeping maximum adrenaline for ten straight chapters until readers go numb.
-- **Convenient rescue:** Snapping tension effortlessly with an unforeshadowed ally or miracle error by the villain.
+## Failure Recovery
+- **Failure:** Mandatory plot facts MUST be spoken in conversation -> **Recovery:** Turn exposition into ammunition inside conflict—characters reveal facts only to accuse, bargain, or defend.
+
+## Anti-Patterns
+- 'As you know, Bob' speeches explaining shared history for the audience.
+- On-the-nose therapy-speak explaining exact emotions neatly.
+- Cluttered adverb dialogue tags ('whispered menacingly').
+
+## Worked Example
+- **scenario:** Son confronting father who skipped his graduation.
+- **after:** 'Your suit's still wet.' / 'Traffic by the bridge.' / 'Ceremony ended at four, Baba. It didn't rain till six.' / Silence. His father reaches for the kettle.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Adapting spoken lines for film/TV screenplays -> load `screen-character-dialogue`
+- If Writing audio-only drama or voiceover cues -> load `podcast-audio-drama`
 
 ## Verification Checklist
-- [ ] The scene carries an unmistakable, immediate dramatic question with concrete stakes.
-- [ ] At least one active constraint (clock, dwindling resource, trap, or witness) squeezes choices.
-- [ ] Information flow intentionally uses either withholding or dramatic irony.
-- [ ] Obstacles escalate by narrowing options rather than repeating the same beat unchanged.
-- [ ] Sentence rhythm tightens during peaks and allows earned exhale beats afterward.
-
-## Core Rule
-Suspense is never loudness or explosions—it is making the reader dread the next second because they clearly see what could break.
+- [ ] Every speaker passes the Name-Cover Test with distinct voice.
+- [ ] Subtext and conflicting goals drive turns (not on-the-nose speeches).
+- [ ] Zero 'As you know, Bob' dumps or bloated adverb tags.
+- [ ] Reads naturally aloud in target language.
 
 ---
 
-## Skill: `08-storytelling/worldbuilding/SKILL.md`
+## Skill: `08-storytelling/emotional-storytelling/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Worldbuilding
+# Earned Emotional Storytelling & Resonance
 
 ## When to Use
-- Inventing original settings, magic/tech systems, factions, cultures, or alternate histories.
-- Auditing whether a setting's rules, economy, and daily life actually reinforce the story's conflict.
+- Crafting moving scenes, climactic payoffs, documentary human angles, brand/creator stories, or resonant endings.
+- Fixing emotionally flat or manipulatively melodramatic drafts.
 
-**When Not to Use:** Auditing cross-chapter timeline/character contradictions (use `continuity-canon-management`) or writing vivid single-scene sensory prose (use `scene-setting-writing`).
+## When Not to Use
+- Dry technical specifications or API references (use technical-writing).
 
-## 1. Build What the Story Touches (Iceberg Rule)
-Start with elements that create friction for the characters' goals:
-- What scarce resource, danger, or law shapes daily choices?
-- What social divide drives conflict in Act 1?
-- Leave distant continents undefined until a scene requires them.
+## Purpose
+Make audiences truly feel something lasting by earning every emotional turn through lived vulnerability, specific physical anchors, and disciplined restraint.
 
-## 2. Enforce Cause-and-Effect & Hard Costs
-Every technology, magic system, or institution ripples outward:
-- Define **limits, costs, and failure modes** before coolest abilities.
-- Trace secondary effects: if teleportation exists, how do borders, armies, trade, and smuggling change?
-- Track who benefits, who pays the price, and who enforces the rules.
+## Decision Rules
+- **If** An emotional climax lands flat or unearned -> **Then** Audit SETUP—did the audience first bond with what is threatened (a small ritual, promise, or kindness) BEFORE endangering it?
+- **If** A sad or dramatic beat feels melodramatic -> **Then** Apply RESTRAINT—dial down screaming/crying speeches and focus on one small concrete object or brave attempt NOT to break down.
+- **If** Pacing emotion across a whole piece -> **Then** Use CONTRAST—place brief warmth/humor right before loss, and real cost right before triumph, so emotion hits twice as hard.
+- **If** Aiming for universal resonance -> **Then** Go hyper-SPECIFIC (a chipped mug, an unsent draft) rather than abstract words like 'loss' or 'love'.
 
-## 3. Ground Culture, Economy & History
-- Avoid monoliths: split factions by region, class, profession, and generation.
-- Anchor believable survival basics: water, food, energy, currency, transit, communication.
-- Let history show up in scars, slang, architecture, and grudges—not encyclopedic lectures.
+## Workflow
+1. 1. Anchor Empathy Early via small relatable vulnerability or kindness.
+2. 2. Plant 1-2 Tangible Motifs whose meaning transforms by the finale.
+3. 3. Tie External Danger to Intimate Personal Cost.
+4. 4. Shape Emotional Contrast (avoid flat nonstop bleakness).
+5. 5. Land with Restraint and stop cleanly without lecturing.
 
-## 4. Reveal Through Friction, Never Lectures
-Introduce one unfamiliar detail alongside a familiar action or problem so readers infer the rule effortlessly.
+## Output Contract
+- **emotional_arc:**
+  - Empathy Hook
+  - Planted Motif (Setup -> Transformation -> Payoff)
+  - Contrast Beats
+  - Restrained Climax Payoff
 
-## Example: Before vs. After (Worldbuilding Rule)
-- **Before (isolated lore dump):**
-  "In the Kingdom of Vael, mages can create unlimited fresh water using blue crystals discovered 800 years ago."
-- **After (cost + economy + conflict engine):**
-  "Water-binding drains body salt and shatters the blue lens within ten refills. Guild appraisers ration every lens along the drought line—so stealing one cracked shard can feed a village for a week or trigger a border raid."
+## Failure Recovery
+- **Failure:** Audience remains detached from a tragic loss -> **Recovery:** Insert ONE brief earlier scene showing ordinary warmth or quiet effort tied to the threatened bond.
 
-## Anti-Patterns & Common Mistakes
-- **Worldbuilder's disease:** Spending months documenting calendars and royal lineages while zero story conflicts exist.
-- **Unexamined magic/tech:** Adding instant healing or FTL travel without updating war, medicine, or crime.
-- **Monoculture planets/factions:** Portraying an entire species or nation with one accent, temperament, and belief system.
-- **Opening-page info dump:** Dropping three paragraphs of world history before grounding a character's desire or danger.
+## Anti-Patterns
+- Melodramatic speeches telling the audience how sad this moment is.
+- Killing a newly introduced character and expecting instant tears.
+- Nonstop misery with zero warmth or contrast (causes numbness).
+
+## Worked Example
+- **scenario:** 3-minute short about a retiring watchmaker.
+- **arc:** Setup: winds his late wife's stopped watch daily -> Contrast: gentle humor teaching grandson -> Payoff (Restraint): leaves shop tools behind, silently slips the stopped watch into grandson's pocket.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Tuning emotional peaks for YouTube/Shorts watch-time -> load `hook-retention-and-emotional-pacing`
+- If Showing emotional beats purely through visuals -> load `visual-storytelling`
 
 ## Verification Checklist
-- [ ] Every core magic/tech/rule has explicit limits, costs, and social consequences.
-- [ ] Economy, transit, food/resources, and power structures logically coexist.
-- [ ] Cultures and factions show internal disagreement rather than flat stereotypes.
-- [ ] World details enter scenes through character friction instead of encyclopedic lectures.
-- [ ] Confirmed world rules are ready to lock in `continuity-canon-management`.
-
-## Core Rule
-Invent fewer lore facts and deeper consequences—a great world pushes back against every choice your characters make.
+- [ ] Payoff is earned via earlier setup and bonded personal stakes.
+- [ ] Specific tangible motifs carry feeling instead of abstract labels.
+- [ ] Contrast prevents monotonous tone.
+- [ ] Climax lands with restraint rather than melodrama.
 
 ---
 
-## Skill: `09-scriptwriting/action-thriller-writing/SKILL.md`
+## Skill: `08-storytelling/narrative-point-of-view/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Action and Thriller Writing
+# Narrative Point of View & Psychic Distance
 
 ## When to Use
-When scripting action set-pieces, chases, heists, or escalating thriller beats.
+- Choosing optimal narrative perspective before drafting fiction, game stories, or narrated videos.
+- Auditing drafts for accidental head-hopping, filter-word clutter, or POV information leaks.
 
-## 1. Purpose
+## When Not to Use
+- Visual camera placement in non-narrated scripts (use cinematic-camera-movement-and-blocking).
 
-Create engaging action and thriller stories built on tension, character decisions, clear stakes, and coherent cause and effect.
+## Purpose
+Keep readers immersed in one clear perspective lens so voice, perception bias, dramatic irony, and suspense stay airtight.
 
-## 2. Story Foundation
+## Decision Rules
+- **If** Selecting story POV -> **Then** 1st Person = intense subjective voice/unreliable secrets; 3rd Close = intimate empathy + scene-break POV shifts; 3rd Omniscient = deliberate thematic/ironic narrator; Multi-POV = epic competing stakes (switch ONLY at clean scene/chapter breaks).
+- **If** Another character's unspoken private thought appears mid-scene in 1st/3rd Close -> **Then** Fix [HEAD-HOPPING] immediately—show other people strictly through observable behavior, tone, and what the POV character infers or misreads.
+- **If** Draft is cluttered with filter words ('he saw the door open', 'she felt cold air') -> **Then** Cut filters in close distance ('The door swung open', 'Cold air stung her wrists') for immediate immersion.
+- **If** Using an Unreliable Narrator -> **Then** Plant subtle objective cracks in external details or others' reactions so alert readers can spot the bias fairly.
 
-Define:
-- Protagonist and objective.
-- Antagonistic force.
-- Central threat.
-- Stakes and consequences.
-- Time pressure, if relevant.
-- Information known by each character.
-- Emotional conflict.
+## Workflow
+1. 1. Lock POV Mode, Tense, Focal Character(s) & Reliability.
+2. 2. Filter All Observations through THAT character's expertise, mood, and sightlines.
+3. 3. Modulate Psychic Distance (zoom out for transitions, zoom deep in for high emotion).
+4. 4. Ground Multi-POV shifts by name + voice within lines 1-2 after every break.
+5. 5. Audit Draft for head-hopping, impossible sightlines, and filter clutter.
 
-## 3. Suspense Design
+## Output Contract
+- **pov_spec:**
+  - Locked POV Mode, Tense & Focal Rules
+  - Perception Lens Notes
+  - Fixed Head-Hopping / Filter Edits
 
-Build suspense through:
-- Uncertainty.
-- Limited information.
-- Conflicting objectives.
-- Delayed revelations.
-- Time pressure.
-- Unexpected consequences.
-- Meaningful character choices.
+## Failure Recovery
+- **Failure:** Scene needs info the POV character cannot witness -> **Recovery:** Never head-hop mid-scene—either dedicate the entire scene to the witness with highest stakes OR reveal it later via consequence for stronger suspense.
 
-Do not confuse constant activity with suspense.
-
-## 4. Action Scene Construction
-
-Every action scene should establish:
-- Location and spatial relationships.
-- Character objectives.
-- Immediate obstacles.
-- Understandable movement.
-- Changing circumstances.
-- Consequences.
-
-Keep descriptions concise and readable. Avoid confusing action geography.
-
-## 5. Pacing and Escalation
-
-- Alternate intensity with quieter moments.
-- Increase stakes meaningfully.
-- Vary the scale of confrontations.
-- Give consequences time to matter.
-- Use reversals that follow from established information.
-- Avoid repetitive action sequences.
-
-## 6. Thriller Information Control
-
-Track:
-- What the audience knows.
-- What each character knows.
-- What remains hidden.
-- Which assumptions are mistaken.
-- When revelations become available.
-
-Mystery should create curiosity without making the story incoherent.
-
-## 7. Character and Consequences
-
-Action should reveal character. Track physical, emotional, social, and narrative consequences across subsequent scenes.
-
-Avoid giving characters unexplained abilities or immunity to consequences.
-
-## Anti-Patterns & Common Mistakes
-- Endless punches with no geography or stakes.
-- Heroes dodging bullets effortlessly with zero cost.
+## Anti-Patterns
+- Head-hopping between two minds inside the same paragraph.
+- Repeating 'he saw / she heard / he realized' in every sentence.
+- 1st-person narrator describing their own face as if watching from outside.
 
 ## Worked Example
-`INT. STAIRWELL - NIGHT`: Smoke creeps under the door. Rina jams a fire wedge under the bar—locks hold—then glass shatters one floor up.
+- **scenario:** Fixing head-hopping in Tariq's 3rd-close POV.
+- **before:** Tariq watched Mina enter. Mina secretly wondered if he read her letter and felt terrified.
+- **after:** Mina stepped inside, dark shadows under her eyes. Her fingers tightened around her purse strap the instant she spotted the unopened envelope on Tariq's desk.
 
-## 8. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Exploiting POV information gaps for tension -> load `suspense-and-tension`
+- If Tracking who knows what across scenes -> load `continuity-canon-management`
 
-- Are stakes clear?
-- Is action spatially understandable?
-- Does suspense develop logically?
-- Are revelations properly prepared?
-- Does pacing vary?
-- Do consequences persist?
-- Does the protagonist make meaningful choices?
-
-## Core Rule
-
-Make action understandable and suspense earned. Every major sequence should change the situation or reveal something important.
+## Verification Checklist
+- [ ] POV and tense remain consistent with zero accidental head-hopping.
+- [ ] Descriptions match focal character's knowledge, bias, and sightlines.
+- [ ] Filter words trimmed in intimate moments.
+- [ ] Multi-POV switches happen strictly at clean scene/chapter breaks.
 
 ---
 
-## Skill: `09-scriptwriting/animation-scriptwriting/SKILL.md`
+## Skill: `08-storytelling/plot-development/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Animation Scriptwriting
+# Causal Plot Architecture & Pacing
 
 ## When to Use
-When writing visual-first scripts for 2D/3D/motion animation with readable poses and timing.
+- Outlining novels, films, short stories, web series, games, or narrative videos from premise to climax.
+- Fixing sagging Act 2 middles, episodic filler, weak stakes, or coincidence-driven endings.
 
-## 1. Purpose
+## When Not to Use
+- Individual scene blocking (use scene-construction) or pure dialogue polish (use dialogue-writing).
 
-Write stories designed for animated performance, visual expression, and coherent production.
+## Purpose
+Convert loose premises into airtight cause-and-effect narratives where every beat raises stakes and leads inevitably yet surprisingly to the climax.
 
-## 2. Animation Format
+## Decision Rules
+- **If** Auditing beats in an outline (Therefore / But Test) -> **Then** Every beat transition MUST be 'THEREFORE' (consequence) or 'BUT' (reversal/complication)—cut or re-link any aimless 'AND THEN' episodic filler.
+- **If** Act 2 middle feels flat or repetitive -> **Then** Insert a true MIDPOINT SHIFT (false victory or revelation turning hero from reactive to proactive) plus a ticking clock or narrowing exits.
+- **If** Resolving the climax -> **Then** Protagonist MUST decide the outcome through an active costly choice using earlier planted setups—FORBID deus-ex-machina rescues.
+- **If** Including a B-plot / subplot -> **Then** Force the subplot to collide with and complicate the main A-plot before the climax.
 
-Identify:
-- Intended audience.
-- Animation medium and style.
-- Episode or film format.
-- Runtime target.
-- Tone and genre.
-- Visual complexity.
-- Production constraints when known.
+## Workflow
+1. 1. Lock Premise, Central Dramatic Question, Opposition, Ticking Clock & Stakes.
+2. 2. Build Spine: Hook -> Inciting Incident -> Point of No Return -> Complications -> Midpoint Shift -> Rising Cost -> All-Is-Lost -> Active Climax -> Earned Resolution.
+3. 3. Run 'Therefore / But' Causal Audit across every turn.
+4. 4. Plant Setups naturally in Act 1/early Act 2 for every Act 3 payoff.
+5. 5. Verify Climax resolves both external plot and internal character arc.
 
-## 3. Character Design Through Writing
+## Output Contract
+- **plot_blueprint:**
+  - Premise, Dramatic Question & Stakes
+  - Causal Beat Sheet (THEREFORE / BUT tagged)
+  - Midpoint, All-Is-Lost & Active Climax
+  - Subplot Convergence & Setup/Payoff Map
 
-Consider:
-- Silhouette and physical identity.
-- Movement and expressive behavior.
-- Character-specific abilities and limitations.
-- Emotional range.
-- Relationships.
-- Visual continuity.
+## Failure Recovery
+- **Failure:** Outline stalls because opposition feels too weak -> **Recovery:** Give antagonist an active counter-move after each hero action, remove easy exits, and tighten the ticking clock.
 
-Do not assume animation requires exaggerated or childish storytelling.
-
-## 4. Visual Storytelling
-
-Use:
-- Strong visual actions.
-- Clear spatial relationships.
-- Expressive poses.
-- Visual contrasts.
-- Meaningful transformations.
-- Environment-based storytelling.
-
-Write observable actions that an animation team can interpret.
-
-## 5. Dialogue and Performance
-
-- Keep dialogue appropriate to character and audience.
-- Consider timing and performance.
-- Avoid describing emotions already communicated visually.
-- Identify important nonverbal reactions.
-- Preserve clarity in fast-paced sequences.
-
-## 6. Production Awareness
-
-When relevant, track:
-- Character appearances.
-- Props and costume continuity.
-- Locations and backgrounds.
-- Effects and transformations.
-- Repeated animation requirements.
-- Scene complexity.
-
-Do not invent production budgets or technical limits.
-
-## Anti-Patterns & Common Mistakes
-- Dialogue-heavy talking heads ignoring visual humor.
-- Unproducible crowd/camera chaos per 3-second shot.
+## Anti-Patterns
+- Episodic 'and then...' chains where scenes could be shuffled randomly.
+- Coincidence solving the climax (coincidence may START trouble, never END it).
+- Disconnected subplots that vanish without affecting the finale.
 
 ## Worked Example
-Action: `Milo slams the tea tin—lid pops, bounces off his forehead, lands upright on the cat.` (visual gag, zero narration).
+- **scenario:** Causal chain for a 5-min sci-fi short.
+- **beats:** Archivist finds deleted 10s memory -> THEREFORE restores it -> BUT triggers lockdown -> THEREFORE flees via vents -> BUT Midpoint reveals SHE erased it to protect her daughter -> THEREFORE must choose truth vs safety before breach.
 
-## 7. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Deepening character arc driving plot choices -> load `character-development`
+- If Breaking plot beats into dramatic scenes -> load `scene-construction`
 
-- Is the story visually compelling?
-- Are actions animatable and understandable?
-- Are characters distinctive?
-- Is continuity maintained?
-- Does dialogue support the visual action?
-- Is the script suitable for its intended audience?
-
-## Core Rule
-
-Write for the possibilities of animation while keeping every scene clear, purposeful, and emotionally meaningful.
+## Verification Checklist
+- [ ] Major beats connect via causal THEREFORE / BUT (zero aimless 'and then').
+- [ ] Midpoint shifts stakes and moves protagonist from reactive to proactive.
+- [ ] Climax resolved by protagonist's costly active choice using planted setups.
+- [ ] Subplots converge into the central conflict.
 
 ---
 
-## Skill: `09-scriptwriting/comedy-writing/SKILL.md`
+## Skill: `08-storytelling/scene-setting-writing/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Comedy Writing
+# Active Scene Setting & Atmospheric Grounding
 
 ## When to Use
-When scripting jokes, setups/payoffs, comic escalations, banter, or comedic scenes.
+- Opening new scenes, establishing vivid physical locations, or fixing 'white-room syndrome' (floating dialogue with no physical grounding).
+- Making weather, lighting, architecture, sound, and props interact actively with scene tension.
 
-## 1. Purpose
+## When Not to Use
+- Macro universe history/magic laws (use worldbuilding) or AI still-image optics/lighting prompts (use photorealism-optics-and-studio-lighting).
 
-Create original comedy that emerges naturally from characters, situations, conflict, and timing.
+## Purpose
+Make every location feel tangibly alive within 2 sentences while keeping room geography clear and tying setting directly to conflict.
 
-## 2. Comedy Foundations
+## Decision Rules
+- **If** Opening any new scene or location -> **Then** Anchor Who, Where, When, and Spatial Layout inside the first 2-3 sentences using 2-3 telling details (never a 3-paragraph catalog).
+- **If** Choosing sensory cues -> **Then** Include >=1 non-visual sense (sound, smell, humidity/heat, tactile texture) alongside sharp light/visual specifics.
+- **If** Setting feels like passive decorative wallpaper -> **Then** Make environment ACTIVE: let props, noise, heat, rain, or crowds obstruct/aid character goals or create ironic mood contrast.
+- **If** Writing inside a specific POV -> **Then** Filter setting through that character's mood and expertise—a doctor and a thief notice totally different details in the same room.
 
-Comedy can arise from:
-- Character contradictions.
-- Misunderstandings.
-- Reversals of expectation.
-- Social awkwardness.
-- Irony.
-- Exaggeration.
-- Repetition with variation.
-- Visual behavior.
-- Incongruity.
+## Workflow
+1. 1. Lock Spatial Geography (exits, light sources, distances between characters).
+2. 2. Pick 2-3 Culture/Era-Authentic Sensory Details (visual + non-visual).
+3. 3. Weave Environment Into Action (reveal place as characters move/touch props).
+4. 4. Align or Contrast Atmosphere with emotional tension.
+5. 5. Cut generic weather/scenery clichés.
 
-Use the method that fits the story and audience.
+## Output Contract
+- **scene_grounding:**
+  - Instant Spatial & Time-of-Day Anchor
+  - 2-3 Multi-Sensory Telling Details
+  - Active Environmental / Prop Interaction
 
-## 3. Character-Based Humor
+## Failure Recovery
+- **Failure:** Draft has 20 lines of floating dialogue in a 'white room' -> **Recovery:** Weave 3 brief grounded physical beats (light shift, ambient sound, prop action) between dialogue turns.
 
-Develop characters whose:
-- Goals create amusing conflicts.
-- Flaws produce consequences.
-- Beliefs clash with reality.
-- Reactions reveal personality.
-- Relationships generate comic tension.
-
-Avoid making every character behave like the same comedian.
-
-## 4. Joke Construction
-
-A useful joke often contains:
-1. A setup that establishes an expectation.
-2. A turn that changes the interpretation.
-3. A punchline or visual payoff.
-
-Not every joke needs this exact pattern.
-
-## 5. Timing and Rhythm
-
-- Control pauses deliberately.
-- Remove unnecessary words.
-- Place reactions carefully.
-- Vary joke density.
-- Allow important moments to breathe.
-- Avoid explaining a joke after it works.
-
-## 6. Visual Comedy
-
-Use:
-- Physical behavior.
-- Props.
-- Spatial relationships.
-- Unexpected visual contrasts.
-- Repeated actions with escalation.
-- Reactions and silence.
-
-Make visual gags understandable without excessive explanation.
-
-## 7. Tone and Audience
-
-Maintain consistency in:
-- Humor style.
-- Genre.
-- Character behavior.
-- Cultural context.
-- Audience expectations.
-
-Avoid stereotypes and humor that relies on demeaning protected groups.
-
-## Anti-Patterns & Common Mistakes
-- Explaining the joke after the punchline.
-- Forced random quips disconnected from character flaw.
+## Anti-Patterns
+- White-room syndrome (disembodied talking heads).
+- Multi-paragraph static scenery dumps pausing the story.
+- Breaking spatial layout or teleporting props mid-scene.
 
 ## Worked Example
-Rule of 3: He packs 'flashlight, spare boots, and his lawyer's divorce brochure—just in case we survive.'
+- **scenario:** Midnight meeting at a Dhaka river ghat.
+- **prose:** Diesel exhaust hung over the wet planks of Sadarghat as a launch horn vibrated through Kabir's shoes. Under one flickering sodium bulb, only two rusted benches sat between the ticket gate and the black Buriganga—and the stranger had taken the one with his back to the wall.
 
-## 8. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Designing macro world history and universe laws -> load `worldbuilding`
+- If Translating atmosphere into AI video lighting/environment prompts -> load `cinematic-lighting-color-and-atmosphere`
 
-- Is the humor understandable?
-- Does it fit the characters?
-- Is the timing effective?
-- Are jokes varied?
-- Does comedy support the story?
-- Are serious moments allowed to work when needed?
-
-## Core Rule
-
-Comedy works best when characters pursue believable goals and humor emerges from what happens to them.
+## Verification Checklist
+- [ ] Location, time/light, and spatial positions clear within opening lines.
+- [ ] Uses 2-3 concrete multi-sensory details (no bloated wallpaper dumps).
+- [ ] Environment actively interacts with mood, POV, or conflict.
+- [ ] Spatial geography and props remain consistent.
 
 ---
 
-## Skill: `09-scriptwriting/documentary-scriptwriting/SKILL.md`
+## Skill: `08-storytelling/storytelling-fundamentals/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Documentary Scriptwriting
+# Storytelling Fundamentals & Narrative Engine
 
 ## When to Use
-When scripting factual docs balancing interviews, archival footage, VO, and verified claims.
+- Starting any narrative project (story, video, presentation, case study, pitch) from a rough idea and verifying it has a real story engine.
+- Diagnosing why a piece feels boring, unfocused, or preachy before diving into specialized writing skills.
 
-## 1. Purpose
+## When Not to Use
+- Deep single-craft polish when structure is already solid (switch directly to plot-development, dialogue-writing, or hook-retention-and-emotional-pacing).
 
-Create engaging documentary scripts grounded in accurate research, transparent sourcing, and responsible representation.
+## Purpose
+Ensure every narrative—from a 60-second Short to a novel—locks the 6 universal pillars that hook attention, sustain tension, and deliver a memorable transformation.
 
-## 2. Research Foundation
+## Decision Rules
+- **If** Testing whether an idea is a real STORY vs just a topic or sequence of events -> **Then** Run the 1-Sentence Engine Check: '[Protagonist] wants [Specific Goal], BUT [Active Obstacle] threatens [Personal Stakes], forcing a [Costly Choice] that transforms [Outcome/Truth].' If any piece is missing, fix it BEFORE drafting.
+- **If** Story feels preachy or like a lecture -> **Then** Express THEME as a dramatic question tested through conflicting choices and consequences—NEVER state a moral sermon directly.
+- **If** Audience loses interest early -> **Then** Establish empathy, an open curiosity question, and an active disturbance immediately on page 1 / seconds 0-10.
+- **If** Choosing pacing and structure -> **Then** Match medium constraints: Shorts/Reels = micro-hook -> turn -> punchy payoff; Long-form/Film = multi-act escalation -> midpoint -> climax -> resonance.
 
-- Define the documentary subject and central question.
-- Identify primary and secondary sources.
-- Verify dates, names, events, and quotations.
-- Distinguish documented facts from interpretations.
-- Record source details and evidence.
-- Identify conflicting accounts and uncertainty.
+## Workflow
+1. 1. Lock the 6 Pillars: Protagonist, Urgent Goal, Active Opposition, Personal Stakes, Key Choice, Transformation.
+2. 2. Formulate Core Dramatic Question (what keeps the audience watching/reading until the end?).
+3. 3. Design Open-Loop Hook -> Escalating Beats -> Meaningful Turn -> Earned Payoff.
+4. 4. Embed Theme Through Consequence (show both sides of the value clash honestly).
+5. 5. Route to Specialized Craft Skills (plot, character, dialogue, visual/video pacing) for full execution.
 
-## 3. Documentary Structure
+## Output Contract
+- **story_engine_card:**
+  - 1-Sentence Logline / Story Engine
+  - Central Dramatic Question & Personal Stakes
+  - Thematic Value Clash (Question, Not Sermon)
+  - Beginning-Middle-End Transformation Spine
 
-Organize material into:
-- Opening hook and subject introduction.
-- Historical or situational context.
-- Main developments and evidence.
-- Human perspectives and interviews.
-- Complications and competing interpretations.
-- Resolution or open-ended conclusion.
+## Failure Recovery
+- **Failure:** User brings only a cool setting or historical topic ('Ancient Bengal ships') with no story engine -> **Recovery:** Anchor it around a specific human protagonist, urgent mission/mystery, real obstacle, and personal stakes so facts transform into a gripping narrative.
 
-Choose a structure appropriate to the subject.
-
-## 4. Script Elements
-
-Use appropriate combinations of:
-- Narration.
-- Interview excerpts.
-- Archival footage descriptions.
-- On-screen text.
-- Scene descriptions.
-- Ambient sound.
-- Graphics and explanatory sequences.
-
-Clearly distinguish proposed footage from footage already obtained.
-
-## 5. Ethics and Accuracy
-
-- Do not fabricate interviews or quotations.
-- Do not present speculation as established fact.
-- Respect privacy and informed consent.
-- Avoid misleading edits and deceptive context.
-- Represent uncertainty honestly.
-- Handle vulnerable subjects responsibly.
-- Avoid unsupported accusations.
-
-## Anti-Patterns & Common Mistakes
-- Fabricating composite quotes or unverified dates.
-- VO repeating literally what the image already shows.
+## Anti-Patterns
+- Confusing a topic ('AI is changing jobs') or lore dump with an actual story.
+- Zero active opposition or zero real cost if the protagonist fails.
+- Preaching the theme explicitly instead of proving it through action and consequence.
 
 ## Worked Example
-2-column cue: `[VISUAL] Archive 1998 flood map` | `[AUDIO] VO: By August, three river wards sat underwater. [Source: verified report]`
+- **scenario:** Turning a dry topic ('History of Muslin fabric') into a gripping 3-min cinematic video story.
+- **engine:** Protagonist/Lens: 18th-century Dhaka master weaver -> Goal: produce gossamer muslin finer than silk under extreme seasonal humidity -> Obstacle: colonial trade monopoly & shattered looms -> Stakes: erasure of a centuries-old craft -> Payoff: how modern botanists & weavers fought to revive the lost Phuti Karpas cotton.
 
-## 6. Revision Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Expanding the story engine into a full causal beat sheet -> load `plot-development`
+- If Packaging the story for AI-feasible YouTube/Shorts video -> load `video-concept-and-format-packaging`
 
-- Are factual claims supported?
-- Are sources traceable?
-- Is the chronology accurate?
-- Are interview excerpts faithful?
-- Is the narration necessary?
-- Does the structure remain understandable?
-- Are ethical concerns addressed?
-
-## Core Rule
-
-A compelling documentary must never sacrifice truth, evidence, or human dignity for dramatic effect.
-
----
-
-## Skill: `09-scriptwriting/game-narrative-writing/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Game Narrative Writing
-
-## When to Use
-When writing interactive quests, branching dialogue, barks, item lore, and player choices.
-
-## 1. Purpose
-
-Create coherent narratives that respond meaningfully to player actions and support gameplay.
-
-## 2. Narrative Foundation
-
-Define:
-- Game premise and genre.
-- Player role and identity.
-- World rules and history.
-- Central conflict.
-- Main characters and factions.
-- Narrative themes.
-- Gameplay and story relationship.
-
-## 3. Interactive Structure
-
-Plan:
-- Main story path.
-- Optional quests.
-- Branching decisions.
-- Consequences.
-- Character relationships.
-- Alternate outcomes.
-- Conditions for progression.
-
-Use branching only when it adds meaningful player agency.
-
-## 4. Player Choice
-
-For important choices, define:
-- Available options.
-- Player information.
-- Immediate consequences.
-- Delayed consequences.
-- World-state changes.
-- Character reactions.
-- Whether outcomes are reversible.
-
-Avoid presenting meaningless choices as major decisions.
-
-## 5. Dialogue Systems
-
-Design dialogue with:
-- Clear speaker identity.
-- Context and prerequisites.
-- Player response options.
-- Conditional lines.
-- State changes.
-- Fallback behavior.
-- Continuity rules.
-
-## 6. Environmental Storytelling
-
-Communicate narrative through:
-- Locations.
-- Objects.
-- Architecture.
-- Documents and recordings.
-- Visual changes.
-- Character behavior.
-- World reactions.
-
-Ensure optional information does not make essential story progression confusing.
-
-## 7. Narrative Documentation
-
-Maintain:
-- Character and faction references.
-- World bible.
-- Quest outlines.
-- Dialogue records.
-- Branch maps.
-- State and condition definitions.
-- Timeline and continuity notes.
-
-## Anti-Patterns & Common Mistakes
-- Fake choices merging into the exact same next line.
-- 15-line NPC monologues blocking gameplay flow.
-
-## Worked Example
-Branch: `[Warn guard] -> alert -2, trust +1` vs `[Bribe: 20c] -> gate opens, rival hears rumor in Act 2`.
-
-## 8. Quality Checklist
-
-- Do player choices matter?
-- Are branches understandable?
-- Can every state be reached correctly?
-- Are dialogue conditions consistent?
-- Does gameplay support the narrative?
-- Are consequences tracked?
-- Is essential information accessible?
-
-## Core Rule
-
-Game narrative must respect player agency while preserving coherent world logic and meaningful consequences.
-
----
-
-## Skill: `09-scriptwriting/podcast-audio-drama/SKILL.md`
-- **License:** `MIT`
-- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
-- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
-
-# Podcast and Audio Drama Writing
-
-## When to Use
-When scripting audio-only narratives using voice distinction, SFX, room tone, and silence.
-
-## 1. Purpose
-
-Create scripts that communicate clearly and emotionally through spoken words, sound, music, and silence.
-
-## 2. Format Definition
-
-Identify:
-- Podcast or audio drama format.
-- Intended audience.
-- Episode duration.
-- Host, narrator, and character roles.
-- Release structure.
-- Tone and subject.
-- Required sound elements.
-
-## 3. Audio Storytelling
-
-Use:
-- Dialogue.
-- Narration.
-- Sound effects.
-- Ambient sound.
-- Music cues.
-- Silence.
-- Vocal performance.
-
-Every sound cue should have a clear narrative or production purpose.
-
-## 4. Audio Drama Structure
-
-A useful progression:
-1. Establish the listening environment.
-2. Introduce characters and situation.
-3. Create a clear dramatic question.
-4. Develop conflict.
-5. Escalate through action and sound.
-6. Deliver a resolution or intentional hook.
-
-## 5. Podcast Episode Structure
-
-For conversational or informational formats:
-- Opening and introduction.
-- Topic and context.
-- Main discussion or story.
-- Supporting examples and evidence.
-- Key takeaway.
-- Closing and credits.
-
-Adapt the structure to the format.
-
-## 6. Dialogue and Listening Clarity
-
-- Make speakers distinguishable.
-- Avoid excessive exposition.
-- Repeat essential context naturally when needed.
-- Use concise sentences.
-- Write numbers and names for spoken clarity.
-- Avoid sound cues that obscure dialogue.
-
-## 7. Sound Direction
-
-Label cues consistently, such as:
-- SFX:
-- MUSIC:
-- AMBIENCE:
-- PAUSE:
-- VOICEOVER:
-
-Do not claim that proposed recordings or licensed music have already been obtained.
-
-## Anti-Patterns & Common Mistakes
-- Describing purely visual clues with no sound cue.
-- Giving 4 speakers identical pitch and cadence.
-
-## Worked Example
-`[SFX: Kettle whistle cuts off]` `NINA (close mic): You left the porch key under the mat again.` `[BEAT: Rain taps glass]`
-
-## 8. Quality Checklist
-
-- Can the listener follow the story without visuals?
-- Are speakers identifiable?
-- Are sound cues practical?
-- Is pacing appropriate for audio?
-- Are factual claims verified?
-- Are transitions clear?
-- Is the ending effective?
-
-## Core Rule
-
-Write for the listener's ear. Audio should carry the story without requiring the audience to see the screen.
+## Verification Checklist
+- [ ] Passes the 1-Sentence Story Engine check (Protagonist + Goal + Obstacle + Stakes + Choice + Change).
+- [ ] Clear Central Dramatic Question pulls audience forward from the opening.
+- [ ] Theme emerges through conflicting choices and consequences (zero preaching).
+- [ ] Structure fits exact target medium and runtime.

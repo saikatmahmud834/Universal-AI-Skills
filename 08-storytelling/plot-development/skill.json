@@ -1,0 +1,79 @@
+{
+  "id": "plot-development",
+  "name": "Causal Plot Architecture & Pacing",
+  "description": "Engineer propulsive story plots using causal 'Therefore / But' turns, active protagonist choices, midpoint paradigm shifts, converging subplots, and earned climaxes.",
+  "category": "08-storytelling",
+  "license": "MIT",
+  "when_to_use": [
+    "Outlining novels, films, short stories, web series, games, or narrative videos from premise to climax.",
+    "Fixing sagging Act 2 middles, episodic filler, weak stakes, or coincidence-driven endings."
+  ],
+  "when_not_to_use": [
+    "Individual scene blocking (use scene-construction) or pure dialogue polish (use dialogue-writing)."
+  ],
+  "purpose": "Convert loose premises into airtight cause-and-effect narratives where every beat raises stakes and leads inevitably yet surprisingly to the climax.",
+  "decision_rules": [
+    {
+      "if": "Auditing beats in an outline (Therefore / But Test)",
+      "then": "Every beat transition MUST be 'THEREFORE' (consequence) or 'BUT' (reversal/complication)—cut or re-link any aimless 'AND THEN' episodic filler."
+    },
+    {
+      "if": "Act 2 middle feels flat or repetitive",
+      "then": "Insert a true MIDPOINT SHIFT (false victory or revelation turning hero from reactive to proactive) plus a ticking clock or narrowing exits."
+    },
+    {
+      "if": "Resolving the climax",
+      "then": "Protagonist MUST decide the outcome through an active costly choice using earlier planted setups—FORBID deus-ex-machina rescues."
+    },
+    {
+      "if": "Including a B-plot / subplot",
+      "then": "Force the subplot to collide with and complicate the main A-plot before the climax."
+    }
+  ],
+  "workflow": [
+    "1. Lock Premise, Central Dramatic Question, Opposition, Ticking Clock & Stakes.",
+    "2. Build Spine: Hook -> Inciting Incident -> Point of No Return -> Complications -> Midpoint Shift -> Rising Cost -> All-Is-Lost -> Active Climax -> Earned Resolution.",
+    "3. Run 'Therefore / But' Causal Audit across every turn.",
+    "4. Plant Setups naturally in Act 1/early Act 2 for every Act 3 payoff.",
+    "5. Verify Climax resolves both external plot and internal character arc."
+  ],
+  "output_contract": {
+    "plot_blueprint": [
+      "Premise, Dramatic Question & Stakes",
+      "Causal Beat Sheet (THEREFORE / BUT tagged)",
+      "Midpoint, All-Is-Lost & Active Climax",
+      "Subplot Convergence & Setup/Payoff Map"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Outline stalls because opposition feels too weak",
+      "action": "Give antagonist an active counter-move after each hero action, remove easy exits, and tighten the ticking clock."
+    }
+  ],
+  "anti_patterns": [
+    "Episodic 'and then...' chains where scenes could be shuffled randomly.",
+    "Coincidence solving the climax (coincidence may START trouble, never END it).",
+    "Disconnected subplots that vanish without affecting the finale."
+  ],
+  "worked_example": {
+    "scenario": "Causal chain for a 5-min sci-fi short.",
+    "beats": "Archivist finds deleted 10s memory -> THEREFORE restores it -> BUT triggers lockdown -> THEREFORE flees via vents -> BUT Midpoint reveals SHE erased it to protect her daughter -> THEREFORE must choose truth vs safety before breach."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Deepening character arc driving plot choices",
+      "load_skill": "character-development"
+    },
+    {
+      "condition": "Breaking plot beats into dramatic scenes",
+      "load_skill": "scene-construction"
+    }
+  ],
+  "verification_checklist": [
+    "Major beats connect via causal THEREFORE / BUT (zero aimless 'and then').",
+    "Midpoint shifts stakes and moves protagonist from reactive to proactive.",
+    "Climax resolved by protagonist's costly active choice using planted setups.",
+    "Subplots converge into the central conflict."
+  ]
+}

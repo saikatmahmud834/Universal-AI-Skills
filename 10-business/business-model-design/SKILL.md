@@ -1,129 +1,59 @@
 ---
-name: business-model-design
-description: Design, evaluate, and improve business models, revenue streams, value propositions, and unit economics.
+name: "business-model-design"
+description: "Design and stress-test customer value creation, transparent pricing/revenue models, cost structure, and consistent unit economics (ARPU, contribution margin, CAC, LTV, payback) with validation tests."
+license: "MIT"
 ---
 
-# Business Model Design
+# Business Model & Unit Economics Design
 
 ## When to Use
-When designing or stress-testing revenue streams, pricing, cost structure, and unit economics. **When not to use:** Multi-year strategic moat trade-offs (`business-strategy`).
+- Designing a new business model, pricing structure, monetization mix, or stress-testing margin sustainability.
+- Mapping Business Model / Lean Canvas and unit-economics assumptions.
+
+## When Not to Use
+- Multi-year competitive moat positioning (use business-strategy) or detailed operational SOPs (use operations-management).
 
 ## Purpose
-Create practical business models that explain how an organization creates, delivers, and captures value. Ensure the model is customer-focused, financially plausible, operationally feasible, and adaptable.
+Turn a product idea into a financially plausible, customer-aligned value engine with transparent unit economics and clear tests for riskiest pricing assumptions.
 
-## Core Principles
-- Start with a clearly defined customer and problem.
-- Explain why customers would choose the offering.
-- Distinguish revenue from profit and cash flow.
-- Validate willingness to pay with evidence.
-- Make important assumptions explicit.
-- Consider scalability without ignoring operational constraints.
-- Design for long-term customer value and trust.
+## Decision Rules
+- **If** Choosing a pricing/revenue model (one-time, subscription, usage-based, freemium, licensing, services) -> **Then** Align pricing metric directly with how customers experience value AND match their cash-flow/purchasing habits (e.g., local mobile affordability vs B2B annual invoicing).
+- **If** Calculating unit economics (ARPU, gross/contribution margin, CAC, LTV, payback) -> **Then** Use strictly CONSISTENT time periods, include ALL variable costs (AI API/GPU tokens, payment fees, hosting, support), and tag every unmeasured number explicitly as [Assumed].
+- **If** A model relies on 'freemium + massive scale' with high variable AI/compute cost per user -> **Then** Cap free-tier variable cost strictly (rate limits, smaller models, BYOK, or local execution) so free users cannot bankrupt unit economics.
+- **If** Willingness-to-pay is unverified -> **Then** Design a real pricing/pre-order/pilot test before building complex billing tiers—never treat hypothetical estimates as facts.
 
 ## Workflow
+1. 1. Lock Specific Customer Segment, Urgent Problem & Current Paid Alternative.
+2. 2. Map 9-Block Value Engine (Segments, Value Prop, Channels, Revenue, Variable/Fixed Costs, Key Ops/Partners).
+3. 3. Build Transparent Unit-Economics Sheet (ARPU, Variable Cost, Contribution Margin, CAC, Payback, Sensitivity).
+4. 4. Audit Operational Feasibility & Platform/Supplier Dependencies.
+5. 5. Rank Top 3 Riskiest Assumptions + Concrete Validation Experiments.
 
-### Step 1: Define the Customer
-Identify target customer groups, their needs, current alternatives, purchasing behavior, and decision-makers.
+## Output Contract
+- **model_blueprint:**
+  - Customer & Value Proposition Summary
+  - Revenue & Pricing Architecture
+  - Unit Economics Table (Verified vs [Assumed] + Variable Costs)
+  - Top Risks & Pricing Validation Tests
 
-### Step 2: Define the Value Proposition
-Describe:
-- The customer problem.
-- The proposed solution.
-- The measurable benefit.
-- Why the offering is meaningfully different.
-- Evidence supporting the value proposition.
+## Failure Recovery
+- **Failure:** Contribution margin turns negative under realistic variable API/support costs -> **Recovery:** Raise price tier, shift to usage/credit packs, cut variable compute cost per task, or refocus on higher-WTP segment BEFORE launching.
 
-### Step 3: Map the Business Model
-Identify:
-- Customer segments.
-- Value propositions.
-- Channels.
-- Customer relationships.
-- Revenue streams.
-- Key resources.
-- Key activities.
-- Key partners.
-- Cost structure.
-
-### Step 4: Design Revenue Streams
-Evaluate suitable models such as:
-- One-time purchases.
-- Subscriptions.
-- Usage-based pricing.
-- Licensing.
-- Transaction fees.
-- Freemium upgrades.
-- Service contracts.
-
-Explain pricing assumptions, billing frequency, payment friction, and customer willingness to pay.
-
-### Step 5: Analyze Unit Economics
-Estimate relevant measures:
-- Average revenue per customer.
-- Variable cost per customer.
-- Contribution margin.
-- Customer acquisition cost (CAC).
-- Customer lifetime value (LTV).
-- CAC payback period.
-- Churn and retention.
-
-Show formulas, assumptions, time periods, and uncertainty. Do not present unsupported estimates as facts.
-
-### Step 6: Evaluate Operational Feasibility
-Assess technology, staffing, suppliers, fulfillment, customer support, infrastructure, compliance, and working-capital needs.
-
-### Step 7: Identify Risks
-Review customer adoption, pricing, competition, platform dependency, supplier concentration, cash flow, privacy, security, and regulatory risks.
-
-### Step 8: Validate the Model
-Test critical assumptions through interviews, prototypes, landing pages, pilot programs, pricing experiments, or real transactions where appropriate.
-
-### Step 9: Improve and Iterate
-Use test results and operating data to refine the value proposition, pricing, channels, costs, and customer experience.
-
-## Useful Frameworks
-- Business Model Canvas.
-- Lean Canvas.
-- Value Proposition Canvas.
-- Jobs-to-Be-Done.
-- Unit Economics.
-- Customer Journey Mapping.
-
-Use only frameworks that clarify decisions.
-
-## Deliverables
-1. Customer segment definitions.
-2. Customer problem and value proposition.
-3. Business Model Canvas or equivalent.
-4. Revenue and pricing model.
-5. Cost structure.
-6. Unit economics with assumptions.
-7. Operational requirements.
-8. Key risks and mitigations.
-9. Validation experiments.
-10. Business model improvement roadmap.
+## Anti-Patterns
+- Confusing a cool product feature with a viable business model.
+- Ignoring variable AI/hosting/payment/support costs in gross margin math.
+- Calculating fantasy LTV with zero cohort retention evidence or using hidden-fee dark patterns.
 
 ## Worked Example
-**Illustrative Example — Unit Economics Snapshot (Hypothetical):** B2B SaaS at $50/mo, 80% gross margin ($40/mo contribution), $200 CAC -> 5-month payback. Key lever: raising annual prepay lowers cash crunch without raising CAC.
+- **scenario:** Unit economics sanity check for a $10/mo AI Video Toolkit.
+- **math:** ARPU $10/mo - $0.60 payment fee - $4.50 avg API render cost [Assumed] = $4.90 contribution/mo (49%). If CAC is $25 -> 5.1-month payback. Lever: cap heavy cloud renders by credit pack + offer local/BYOK mode to lift margin >75%.
 
-## Quality Checklist
-- [ ] Target customers are specific.
-- [ ] Customer problems are supported by evidence.
-- [ ] Value proposition is clear.
-- [ ] Revenue model is understandable.
-- [ ] Costs and margins are estimated transparently.
-- [ ] Unit economics use consistent periods.
-- [ ] Operational requirements are realistic.
-- [ ] Critical assumptions have validation plans.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Testing willingness-to-pay before full build -> load `startup-validation`
+- If Turning the validated model into a 90-day financial & execution plan -> load `business-planning`
 
-## Common Mistakes
-- Confusing a product idea with a business model.
-- Assuming downloads or sign-ups guarantee revenue.
-- Ignoring customer acquisition costs.
-- Underestimating support and infrastructure costs.
-- Using lifetime value estimates without retention evidence.
-- Choosing pricing without customer research.
-- Scaling before the model is validated.
-
-## Ethical Requirements
-Do not recommend hidden fees, deceptive subscriptions, manipulative cancellation processes, misleading financial projections, or misuse of customer data.
+## Verification Checklist
+- [ ] Customer segment, problem, and differentiated value prop are specific.
+- [ ] All variable costs (including compute/API/fees/support) included in margin math.
+- [ ] Unit economics use consistent periods and tag assumptions transparently.
+- [ ] Zero hidden fees, manipulative cancellations, or fabricated revenue claims.

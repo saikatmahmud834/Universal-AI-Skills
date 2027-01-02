@@ -1,93 +1,57 @@
 ---
-name: brand-identity
-description: "Develop, evaluate, and document coherent brand identities, including positioning, personality, logos, visual language, brand guidelines, and consistent applications."
+name: "brand-identity"
+description: "Build a recognizable, accessible, multi-channel brand identity—positioning, voice traits, scalable logo specs, semantic color/type palettes, real-world channel tests, and trademark/license hygiene."
+license: "MIT"
 ---
 
-# Brand Identity
-
-## Purpose
-Build a recognizable and consistent identity that communicates an organization's values, positioning, personality, and promise. A brand identity is a strategic and visual system, not just a logo.
+# Brand Identity & Cohesive Visual System
 
 ## When to Use
-- Creating or refreshing a brand.
-- Developing logo directions.
-- Defining brand colors and typography.
-- Creating brand guidelines.
-- Auditing brand consistency.
-- Preparing identity assets for multiple platforms.
+- Creating or refreshing a brand identity, logo direction, brand palette/typography, voice guide, or multi-platform brand guidelines.
 
-## 1. Brand Discovery
-Understand the organization, product, mission, business goals, audience, market category, competitors, differentiators, history, existing assets, and cultural context. Separate verified facts from stakeholder assumptions.
+## When Not to Use
+- Interactive UI component states and CSS tokens alone (use design-systems) or single poster/thumbnail composition (use graphic-design).
 
-## 2. Brand Positioning
-Define target audience, category, customer problem, distinctive value, reason to believe, brand promise, and desired perception. Write a concise positioning statement. Do not claim uniqueness without market evidence.
+## Purpose
+Create a coherent, memorable strategic + visual brand system that stays unmistakably recognizable from a 16px favicon to a YouTube channel or mobile app.
 
-## 3. Personality and Voice
-Choose a small set of meaningful traits. For each, document what it means, how it affects communication, what it does not mean, and examples.
+## Decision Rules
+- **If** Designing a logo or mark -> **Then** Test legibility at tiny favicon/avatar size (24px) AND pure 1-color monochrome FIRST—reject intricate gradients or fragile hairlines that turn into mud when scaled down.
+- **If** Selecting a brand color palette -> **Then** Enforce strict role hierarchy (1 Primary, 1 optional Accent, calm Neutrals, semantic Status) AND verify >=4.5:1 WCAG contrast on real text/button pairs—never 5 competing neon accents.
+- **If** Choosing brand typography -> **Then** Cap at 1-2 font families, verify licensing (SIL OFL/commercial clearance), fallback fonts, and full target-language glyphs (e.g., clean Bangla + Latin pairing if bilingual).
+- **If** Exploring brand names or marks -> **Then** Check cultural/linguistic meaning and obvious collisions, and explicitly note that formal legal clearance requires a qualified trademark search—never declare 'trademark safe' from a quick web query.
 
-Define tone, vocabulary, writing style, formality, messaging principles, and prohibited claims. Keep the voice consistent without making every message identical.
+## Workflow
+1. 1. Lock Positioning, Audience, Promise & 3-4 Voice Traits (with 'Is / Is Not' boundaries).
+2. 2. Define Visual Core: Logo variants (full/mark/mono/reversed + clearspace), Accessible Color Roles, Licensed Typography Hierarchy.
+3. 3. Stress-Test Across Real Surfaces (16px favicon, mobile app icon, YouTube banner/thumbnail, dark/light card, email).
+4. 4. Document Concise Brand Guidelines + Do/Don't Usage Examples + Asset/Font License Log.
 
-## 4. Visual Identity
+## Output Contract
+- **brand_kit:**
+  - Positioning & Voice Traits (Is / Is Not)
+  - Logo Specs & Scaling Rules
+  - Accessible Color Palette (Hex + Roles + Contrast)
+  - Licensed Typography & Real-Channel Application Specs
 
-### Logo
-Explore wordmark, symbol, combination mark, or monogram where appropriate. Define primary, secondary, monochrome, and reversed versions; clear space; minimum size; background restrictions; and incorrect usage.
+## Failure Recovery
+- **Failure:** Existing brand refresh risks alienating loyal users -> **Recovery:** Preserve the most recognized anchor equity (signature hue or core silhouette) while cleaning up contrast, typography, and clutter gradually.
 
-Test recognition at small sizes and in monochrome.
-
-### Color
-Define primary, secondary, neutral, and functional palettes. Specify approved combinations and verify accessibility for text and interface use.
-
-### Typography
-Specify primary and supporting typefaces, heading and body hierarchy, numeric styles, fallback fonts, language coverage, and font licenses.
-
-### Supporting Graphics
-Define icon, illustration, photography, pattern, shape, layout, and motion principles.
-
-## 5. Brand Applications
-Test the identity across websites, mobile applications, social media, marketing materials, presentations, documents, packaging where relevant, and internal communication. An identity that works only in a large logo presentation is incomplete.
-
-## 6. Naming and Trademark Caution
-For naming exploration:
-1. Define naming criteria.
-2. Generate varied candidates.
-3. Check pronunciation and meaning.
-4. Review linguistic and cultural implications.
-5. Search existing uses and relevant domains.
-6. Obtain qualified trademark review before adoption.
-
-Do not claim legal availability based only on a basic web search.
-
-## 7. Brand Guidelines
-Document positioning, audience, personality, voice, logo rules, color values, typography, imagery, layout principles, accessibility, application examples, incorrect usage, and asset ownership or licenses. Use realistic examples.
-
-## 8. Identity Refresh
-Preserve recognized assets unless there is a reason to change them. Identify outdated elements, map old-to-new assets, plan channel transitions, check legal and operational constraints, test recognition where possible, and document migration dates.
-
-Do not redesign solely to follow a short-lived trend.
-
-## 9. Evaluation
-Assess distinctiveness, relevance, memorability, legibility, adaptability, consistency, cultural suitability, accessibility, and production feasibility. Separate subjective preference from evidence.
-
-## 10. Common Failure Modes
-Avoid designing a logo before understanding the brand, copying competitors, depending on trends, overcomplicated marks, inconsistent colors, unlicensed assets, unsupported claims, and guidelines without real applications.
-
-## Deliverables
-- Brand discovery summary and positioning statement.
-- Personality and voice principles.
-- Logo directions and variants.
-- Color and typography specifications.
-- Supporting visual language.
-- Brand application examples.
-- Brand guideline document.
-- Asset and licensing register.
-
-## Anti-Patterns & Common Mistakes
-- Five competing accent colors with no hierarchy.
-- Stretching logos or mixing clashing font moods.
-- Unusable color contrast on brand cards.
+## Anti-Patterns
+- Designing a decorative logo before clarifying brand positioning and audience.
+- Five loud competing brand colors with failing text contrast.
+- Using pirated/unlicensed fonts or claiming trademark clearance from a basic Google search.
 
 ## Worked Example
-Palette roles: primary `#1D4ED8` (CTAs), neutral `#0F172A` (text), surface `#F8FAFC`, accent only for alerts.
+- **scenario:** Accessible color & voice core for a developer tools brand.
+- **kit:** Voice: Direct, Calm, Evidence-First (Not sarcastic or hypey). Palette: Primary `#1D4ED8` (CTAs, white text >=6.7:1), Ink `#0F172A`, Surface `#F8FAFC`, Accent `#D97706` (alerts only). Font: Inter + JetBrains Mono (SIL OFL).
 
-## Quality Gate
-The strategy, visual language, assets, usage rules, and real-world applications must be coherent, reproducible, and appropriately documented.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Converting brand colors/type into UI design tokens -> load `design-systems`
+- If Generating consistent brand visuals/thumbnails with AI -> load `visual-style-and-art-direction`
+
+## Verification Checklist
+- [ ] Logo remains crisp at 24px and in 1-color monochrome.
+- [ ] Color roles have clear hierarchy and verified accessible contrast.
+- [ ] Fonts are licensed and support required scripts (Latin/Bangla).
+- [ ] Guidelines tested across real digital/social/mobile surfaces.

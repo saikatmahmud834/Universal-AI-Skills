@@ -1,0 +1,78 @@
+{
+  "id": "threat-modeling",
+  "name": "Practical Threat Modeling (DFD + STRIDE)",
+  "description": "Identify and mitigate architectural security and abuse risks BEFORE coding by mapping assets, trust boundaries, STRIDE threats, concrete controls, and abuse-case tests.",
+  "category": "04-security",
+  "license": "MIT",
+  "when_to_use": [
+    "Before building a new feature, auth flow, payment/export pipeline, AI agent/MCP integration, or external API.",
+    "Whenever a major architecture change introduces new trust boundaries, storage, or untrusted inputs."
+  ],
+  "when_not_to_use": [
+    "Patching a localized already-confirmed code bug (use surgical-code-repair or secure-coding)."
+  ],
+  "purpose": "Catch costly architectural security flaws on paper in 20 minutes instead of discovering them after launch as breaches or rewrites.",
+  "decision_rules": [
+    {
+      "if": "Starting a threat model",
+      "then": "Answer the 4 questions in order: (1) What are we building? (DFD + Assets + Boundaries), (2) What can go wrong? (STRIDE + Abuse), (3) What are we doing about it? (Mitigations + Tests), (4) Did we verify controls?"
+    },
+    {
+      "if": "Data crosses a trust boundary (Browser->API, DeepLink->Android, LLM->Tool, Fork PR->CI)",
+      "then": "Concentrate 80% of analysis on boundary crossings rather than trusted internal memory."
+    },
+    {
+      "if": "Prioritizing threats",
+      "then": "Rank by Impact x Exposure; every High/Critical threat MUST have a concrete technical control or explicit risk-acceptance owner."
+    },
+    {
+      "if": "System uses AI agents, MCP servers, or external web/user text",
+      "then": "Model Indirect Prompt Injection, tool-privilege escalation, and untrusted output execution as first-class threats."
+    }
+  ],
+  "workflow": [
+    "1. Map Assets & Actors: Crown jewels (PII, tokens, keys, funds, integrity) and realistic attackers.",
+    "2. Build Compact DFD & Trust Boundaries: Entry Points -> Processes -> Stores -> External Calls.",
+    "3. Apply STRIDE at Every Boundary: Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege (+ Business Logic / Prompt Injection).",
+    "4. Assign Concrete Mitigations + Abuse-Case Tests per High/Medium threat.",
+    "5. Store alongside design/ADR and revisit whenever a new boundary appears."
+  ],
+  "output_contract": {
+    "threat_model_brief": [
+      "Assets & Trust Boundaries (compact DFD)",
+      "STRIDE Threat Table (ID | Boundary | Threat | Severity | Mitigation | Verify Test)",
+      "Accepted Residual Risks"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Threat list balloons into 50 unrealistic theoretical scenarios",
+      "action": "Trim strictly to realistic attacker capabilities for the system's actual exposure so the top 5-8 real risks get mitigated."
+    }
+  ],
+  "anti_patterns": [
+    "Drawing architecture boxes with zero explicit trust boundaries.",
+    "Listing vague threats ('hacker attacks') and vague fixes ('use good security').",
+    "Ignoring authenticated horizontal escalation (IDOR) or malicious PR forks in CI."
+  ],
+  "worked_example": {
+    "scenario": "Threat model for an AI agent connected to GitHub + DB MCP servers.",
+    "threats": "[CRITICAL] Indirect Prompt Injection via issue comment triggering DB writes -> Mitigation: read-only DB token + human confirmation gate on writes. [HIGH] `.env` exfiltration -> Mitigation: PreToolUse secret guard hook + Gitleaks CI."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Designing underlying module boundaries",
+      "load_skill": "architecture"
+    },
+    {
+      "condition": "Translating threats into runtime detection alerts",
+      "load_skill": "purple-team-detection"
+    }
+  ],
+  "verification_checklist": [
+    "Assets, actors, data flows, and explicit trust boundaries mapped.",
+    "All 6 STRIDE categories (plus business logic / prompt injection where relevant) checked at boundaries.",
+    "Every High/Critical threat paired with a concrete control and test.",
+    "Residual accepted risks documented transparently."
+  ]
+}

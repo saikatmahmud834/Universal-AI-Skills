@@ -1,76 +1,71 @@
 ---
-name: claude-code-master-workflow
-description: End-to-end master workflow for AI coding agents covering session setup, explore-plan-execute-verify loops, context discipline, safety gates, and handoff. Claude Code features are isolated as an optional adapter so the core workflow stays universal.
+name: "claude-code-master-workflow"
+description: "End-to-end disciplined engineering loop (Explore -> Plan -> Execute -> Verify -> Review Diff -> Report) with safety gates and a 2-failure circuit breaker."
+license: "MIT"
 ---
 
-# Claude Code Master Workflow
+# AI Coding Master Workflow
 
 ## When to Use
-When running disciplined AI coding loops: inspect repo, plan, edit minimally, verify with real cmds, summarize diffs.
+- Executing any non-trivial coding task in Claude Code, Codex, Gemini CLI, Termux, or an IDE agent.
+- Coordinating codebase exploration, minimal patching, testing, and diff review.
+
+## When Not to Use
+- Pure conceptual Q&A with no repo inspection or file edits.
+- Non-coding writing, research, or media generation tasks.
 
 ## Purpose
+Guarantee surgical, verified code changes by enforcing read-before-edit, minimal diffs, truthful verification, and stopping blind retry loops.
 
-Provide a disciplined, repeatable end-to-end workflow for AI-assisted software development. The core rules apply to every coding agent (CLI, IDE, web, or mobile/Termux). Tool-specific commands, hooks, and sub-agents live exclusively inside the adapter section at the end.
+## Decision Rules
+- **If** Task touches 1 file with an obvious fix (<20 lines) -> **Then** Read file first, state a 2-line inline plan, patch minimally, and run targeted test.
+- **If** Task spans 3+ files, modifies public APIs/schemas, or has ambiguity -> **Then** Explore first, present a concise plan with file list + verify commands, and confirm before editing.
+- **If** Working tree already has unrelated dirty edits -> **Then** Record existing dirty files and never revert or overwrite unrelated user work.
+- **If** The same error or test fails twice after attempted fixes -> **Then** Trip the 2-failure circuit breaker: stop editing, inspect root cause cleanly, and propose options.
+- **If** No test runner or build tool exists in current environment -> **Then** Do static diff audit and report tests honestly as NOT RUN with exact commands for the user/CI.
 
-## 1. Session Start Protocol
+## Workflow
+1. 1. Explore: Read target files, callers, configs, and git status before assuming anything.
+2. 2. Plan: Define smallest viable diff, target files, risks, and exact verification commands.
+3. 3. Execute: Apply minimal, idiomatic edits matching surrounding code style; skip drive-by refactors.
+4. 4. Verify: Run targeted tests/linters first, then broader checks if needed; capture exact exit codes.
+5. 5. Review Diff: Inspect git diff line-by-line for unintended edits, debug logs, or missed edge cases.
+6. 6. Report: List modified files, honest verification status (PASS/FAIL/NOT RUN), and remaining risks.
 
-- Confirm the repository root, active branch, and clean/dirty `git status` before making changes.
-- Read the project's instruction file (`AGENTS.md`, or tool adapter such as `CLAUDE.md`) and any active task plan.
-- Identify available build, test, lint, and type-check commands before editing code.
-- Clarify the goal, constraints, out-of-scope items, and definition of done.
-- Do not start editing if requirements conflict or a destructive action is ambiguous.
+## Output Contract
+- **final_report_fields:**
+  - Modified/created file paths with 1-line rationale
+  - Exact commands run and truthful status (PASS / FAIL / NOT RUN / BLOCKED)
+  - Known risks, assumptions, or deferred follow-ups
 
-## 2. The Core Execution Loop
+## Failure Recovery
+- **Failure:** Patch breaks an unrelated test -> **Recovery:** Never weaken or delete the test; trace the regression to root cause or revert to clean state.
+- **Failure:** Scope expands mid-edit -> **Recovery:** Pause, isolate essential fix from extra cleanup, and get confirmation before touching extra modules.
 
-1. **Explore:** Read only the files relevant to the task. Trace entry points, callers, tests, and config before forming conclusions.
-2. **Plan:** For non-trivial changes (more than 1–2 files or architectural risk), write a short, verifiable plan with steps, affected files, and test strategy.
-3. **Execute Incrementally:** Apply minimal, scoped changes aligned with existing repository conventions. Avoid unrelated refactors.
-4. **Verify:** Run the narrowest relevant test/check first, then broader validation before concluding. Never claim a test passed unless it actually ran and succeeded.
-5. **Review Diff:** Inspect `git diff` for stray files, debug logs, accidental rewrites, or hardcoded secrets.
-6. **Summarize / Handoff:** Report exact changes, verification results, remaining risks, and the next concrete step.
-
-## 3. Context and Scope Discipline
-
-- Load files on demand instead of pasting entire directories into context.
-- Keep session notes, decisions, and pending steps in durable Markdown files for long tasks (pair with `01-core-ai/project-planning-handoff`).
-- Reset or summarize context after finishing a major milestone so stale assumptions do not leak into the next task.
-- Prefer one clear task per session; split large migrations into checkpointed commits.
-
-## Anti-Patterns & Common Mistakes
-- Editing files blindly from memory without reading them.
-- Claiming tests passed when no command was executed.
+## Anti-Patterns
+- Editing files before reading their current contents and callers.
+- Mocking away failing assertions or skipping checks to fake a green build.
+- Mixing formatting sweeps or unrelated refactors into a bugfix diff.
+- Running destructive git commands (reset --hard, push --force) without explicit user approval.
 
 ## Worked Example
-Loop: read target files -> confirm plan -> smallest patch -> run tests -> report `pass/fail/unverified` honestly.
+- **scenario:** Fix blank-date crash in InvoiceParser.kt.
+- **trace:**
+  - Explore: Read InvoiceParser.kt + InvoiceParserTest.kt; git status clean.
+  - Plan: Guard blank input returning Result.failure; add 2 unit tests; run targeted Gradle test.
+  - Execute: 4-line guard + 2 tests.
+  - Verify: ./gradlew :app:testDebugUnitTest --tests '*InvoiceParserTest*' -> PASS (5/5).
+  - Diff Review: Only 2 files touched, zero debug leftovers.
 
-## 4. Safety and Permission Gates
-
-Require explicit human confirmation before:
-- Deleting files, rewriting git history, force-pushing, or modifying production branches.
-- Installing new third-party dependencies or running uninspected scripts from external sources.
-- Accessing or transmitting secrets, tokens, keystores (`.jks`/`.keystore`), `.env`, or SSH keys.
-- Performing network mutations (deployments, API writes, PR merges, or external messages).
-
-## 5. Failure Recovery
-
-- When a fix fails twice for the same reason, stop patching blindly and switch to root-cause analysis (`02-engineering/root-cause-analysis`).
-- Roll back or isolate failed experiments rather than layering speculative fixes.
-- Record dead ends briefly so the next iteration does not repeat them.
-
-## 6. Agent-Specific Adapters (Optional)
-
-### Claude Code Adapter
-- Use a concise `CLAUDE.md` that points to `AGENTS.md` (single source of truth) plus Claude-only preferences.
-- Use Plan Mode before large refactors or ambiguous feature work.
-- Use sub-agents only for independent exploration, review, or parallel read-only checks.
-- Keep custom slash commands and hooks minimal and version-controlled; never depend on undocumented flags.
-
-### Other Agents Adapter (Codex, Gemini, Cursor, CLI/Termux)
-- Place universal repository rules in `AGENTS.md` so multiple agents share identical conventions.
-- When sub-agents or plan modes are unavailable, perform the same Explore -> Plan -> Execute -> Verify stages sequentially in a single session.
-- On mobile/Termux environments, prefer pure-CLI, low-memory verification checks and shallow git operations.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Bug root cause is unclear or intermittent -> load `root-cause-analysis`
+- If Need surgical fix in fragile legacy code -> load `surgical-code-repair`
+- If Stopping mid-session to resume later -> load `handoff`
+- If Before declaring task complete -> load `verification`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] All target files were read directly before editing.
+- [ ] Diff is minimal with zero unrelated edits or debug prints.
+- [ ] 2-failure circuit breaker respected.
+- [ ] Report honestly distinguishes PASS, FAIL, and NOT RUN.
+- [ ] Destructive or external actions received explicit human confirmation.

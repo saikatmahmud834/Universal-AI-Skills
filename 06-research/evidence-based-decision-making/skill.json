@@ -1,0 +1,79 @@
+{
+  "id": "evidence-based-decision-making",
+  "name": "Evidence-Based Decision Making",
+  "description": "Make transparent, high-quality choices under uncertainty by weighing evidence strength, quantifying tradeoffs, checking 1-way vs 2-way reversibility, and setting kill/revisit criteria.",
+  "category": "06-research",
+  "license": "MIT",
+  "when_to_use": [
+    "Selecting among competing strategies, tools, vendors, product bets, or policy paths when evidence is mixed or stakes are high.",
+    "Preventing gut-feel bias, sunk-cost fallacy, or hype-driven choices."
+  ],
+  "when_not_to_use": [
+    "Gathering raw background facts before options exist (use deep-research) or daily personal task sorting (use prioritization-planning)."
+  ],
+  "purpose": "Connect verified evidence directly to decision criteria, reversibility, pre-mortem risks, and measurable revisit triggers.",
+  "decision_rules": [
+    {
+      "if": "Comparing a 1-way irreversible choice vs a 2-way reversible choice",
+      "then": "Move fast on reversible 2-way bets; demand strong primary evidence, small pilots, and downside caps on irreversible 1-way bets."
+    },
+    {
+      "if": "Evidence is weak or conflicting",
+      "then": "Design the cheapest fast pilot/experiment that resolves the biggest uncertainty instead of guessing blind."
+    },
+    {
+      "if": "Using a weighted decision matrix",
+      "then": "Lock weights and dealbreakers BEFORE scoring options so math isn't rigged for a favorite."
+    },
+    {
+      "if": "Finalizing any major recommendation",
+      "then": "Attach explicit Success Metrics AND Kill/Revisit Triggers ('If X has not occurred by Day 30, switch to Option B')."
+    }
+  ],
+  "workflow": [
+    "1. Frame Decision: Choice, constraints, dealbreakers, and 1-way vs 2-way reversibility.",
+    "2. Grade Evidence: Separate Hard Primary Evidence, Proxy Signals, and Explicit Assumptions.",
+    "3. Compare >=2 Realistic Options (including Status Quo / Small Pilot) across upside, cost, risk, effort.",
+    "4. Pre-Mortem Check: Assume failure 6 months out -> list top cause -> add mitigation.",
+    "5. Recommend & Set Review Trigger: Clear pick, rationale, confidence, and revisit date/metric."
+  ],
+  "output_contract": {
+    "decision_memo": [
+      "Decision, Constraints & Reversibility",
+      "Evidence Quality (Verified vs Assumed)",
+      "Options Comparison Table",
+      "Recommendation, Pre-Mortem & Revisit Trigger"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Post-launch evidence contradicts the chosen path",
+      "action": "Honor the pre-set revisit trigger without sunk-cost ego—log the lesson and pivot cleanly."
+    }
+  ],
+  "anti_patterns": [
+    "Cherry-picking data after picking a favorite option.",
+    "Equating anecdotes or loud opinions with controlled evidence.",
+    "Omitting status-quo cost or revisit/kill triggers."
+  ],
+  "worked_example": {
+    "scenario": "Cloud Video API vs Local GPU pipeline for a new YouTube channel.",
+    "decision": "2-way door -> Start with Cloud API for first 5 videos to validate audience retention first; Revisit Trigger: if API spend exceeds $120/mo for 2 months, migrate core B-roll to local pipeline."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Applying structured reasoning modes and falsification checks",
+      "load_skill": "reasoning"
+    },
+    {
+      "condition": "Generating causal proof via controlled A/B tests",
+      "load_skill": "experimentation-ab-testing"
+    }
+  ],
+  "verification_checklist": [
+    "Constraints, dealbreakers, and 1-way vs 2-way reversibility locked upfront.",
+    "Verified evidence cleanly separated from weak proxies and assumptions.",
+    "At least 2 serious options plus status quo/pilot compared honestly.",
+    "Pre-mortem mitigations and concrete revisit/kill triggers attached."
+  ]
+}

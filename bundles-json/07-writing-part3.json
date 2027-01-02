@@ -1,0 +1,405 @@
+{
+  "bundle": "07-writing-part3.json",
+  "category": "07-writing",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "resume-cover-letter",
+      "name": "ATS-Clean Resume & Tailored Cover Letters",
+      "description": "Craft ATS-readable, impact-focused resumes and tailored 3-paragraph cover letters using truthful XYZ accomplishment bullets—zero fabricated metrics or buzzword soup.",
+      "category": "07-writing",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing, tailoring, or upgrading resumes/CVs, LinkedIn bios, or job-specific cover letters.",
+        "Converting flat duty lists ('responsible for...') into concrete accomplishment bullets."
+      ],
+      "when_not_to_use": [
+        "Long academic CV publication lists (pair with academic-writing) or client bids (use proposal-writing)."
+      ],
+      "purpose": "Pass both automated ATS parsers and 7-second human recruiter scans with truthful, role-aligned proof of impact.",
+      "decision_rules": [
+        {
+          "if": "Rewriting a flat duty bullet ('Worked on Android app')",
+          "then": "Use XYZ Formula: Accomplished [X] as measured by [Y] by doing [Z]—ONLY with real candidate numbers; insert `[INSERT METRIC]` slots when missing rather than EVER inventing numbers."
+        },
+        {
+          "if": "Formatting for ATS compatibility",
+          "then": "Use clean single-column layout, standard headings (Experience, Projects, Skills, Education), plain dates/bullets, and zero complex tables, text boxes, or star-rating bars."
+        },
+        {
+          "if": "Tailoring to a Job Description (JD)",
+          "then": "Mirror truthful JD keywords naturally in Skills and Experience—NEVER claim unpossessed tools or inflated years."
+        },
+        {
+          "if": "Writing a cover letter",
+          "then": "Cap at <=250-300 words (3 tight paragraphs): (1) Role + value hook, (2) 2 concrete relevant proofs matching JD pains, (3) Why this specific team + clean close."
+        }
+      ],
+      "workflow": [
+        "1. Parse Target JD: Extract top 5 required skills, core problems, and seniority.",
+        "2. Audit Real Facts: Separate verified achievements from missing metrics (`[INSERT METRIC]`).",
+        "3. Craft Impact Bullets: Lead with strong action verbs (Built, Reduced, Automated, Audited), front-load top 3-5 relevant bullets per role.",
+        "4. Optimize Length & ATS Cleanliness: 1 page for <7-10y exp (2 max senior), grouped Skills.",
+        "5. Draft Tailored Cover Letter connecting 2 specific wins to the employer's pain."
+      ],
+      "output_contract": {
+        "career_kit": [
+          "ATS-Clean Tailored Resume (Truthful XYZ + [INSERT METRIC] prompts)",
+          "JD Keyword Match & Honest Gap Check",
+          "3-Paragraph Tailored Cover Letter (<=300 words)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Candidate is a fresh grad or career switcher with minimal paid roles",
+          "action": "Elevate real shipped Projects, GitHub repos, open-source PRs, and measurable outcomes right above/beside Education using full XYZ rigor."
+        }
+      ],
+      "anti_patterns": [
+        "Fabricating percentages ('increased sales 47%') the candidate cannot defend in interviews.",
+        "Generic Objective clichés ('Seeking a dynamic role to leverage my passion').",
+        "2-column Canva templates, skill-progress bars, or copy-paste cover letters repeating the resume."
+      ],
+      "worked_example": {
+        "scenario": "Upgrading a weak Android resume bullet.",
+        "before": "Responsible for fixing bugs and working on Jetpack Compose screens.",
+        "after": "Migrated 4 core screens to stateless Jetpack Compose with stable LazyColumn keys and indexed Room migrations, cutting p95 scroll frame time from [INSERT BEFORE ms] to [INSERT AFTER ms] with zero migration crashes."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Removing AI clichés from cover letters and LinkedIn bios",
+          "load_skill": "humanizer"
+        },
+        {
+          "condition": "Final typo and date-consistency proofread",
+          "load_skill": "editing-proofreading"
+        }
+      ],
+      "verification_checklist": [
+        "Zero fabricated metrics, fake employers, or unpossessed skills.",
+        "Bullets use action-verb + concrete outcome (XYZ) with zero fluff.",
+        "Single-column ATS-clean layout with consistent dates.",
+        "Cover letter <=300 words tying 2 real wins directly to target role."
+      ]
+    },
+    {
+      "id": "seo-writing",
+      "name": "Search-Intent & People-First SEO Writing",
+      "description": "Write helpful, high-ranking articles and landing pages aligned with exact search intent, clean H1/H2/H3 structure, semantic depth, E-E-A-T proof, and crisp metadata—zero keyword stuffing.",
+      "category": "07-writing",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing blog posts, pillar guides, comparison pages, tutorials, or organic landing pages for search engines and AI answers.",
+        "Refreshing underperforming pages for stronger intent match, snippet clarity, and readability."
+      ],
+      "when_not_to_use": [
+        "Internal memos (use business-writing) or pure ad copy with no organic goal (use copywriting)."
+      ],
+      "purpose": "Win durable organic traffic by answering the searcher's real query faster, clearer, and with more firsthand value than competing pages.",
+      "decision_rules": [
+        {
+          "if": "Starting any SEO page",
+          "then": "Classify EXACT search intent FIRST: Informational, Commercial Investigation (X vs Y), Transactional, or Navigational—match page format strictly."
+        },
+        {
+          "if": "Opening the article",
+          "then": "Deliver a direct concise answer in sentences 1-4 (wins featured snippets, AI answers, and zero bounce)—never bury answers under 400 words of 'What is X?' fluff."
+        },
+        {
+          "if": "Placing keywords",
+          "then": "Put primary topic naturally in Title/H1, opening, 1-2 H2s, slug, and meta description; cover related entities semantically—zero awkward keyword stuffing."
+        },
+        {
+          "if": "Writing Title Tag & Meta Description",
+          "then": "Title <=60 chars (clear benefit + topic); Meta Description <=155 chars (accurate summary + curiosity)."
+        }
+      ],
+      "workflow": [
+        "1. Lock Query, Exact Search Intent & Unique Information Gain (real steps, tables, benchmarks, checklists).",
+        "2. Build Clean Heading Tree: 1 H1 + logical H2/H3 answering real follow-up questions.",
+        "3. Answer Fast & Deeply: Direct upfront answer -> structured steps/tables -> verified sources (E-E-A-T).",
+        "4. Package On-Page Metadata: Clean slug, Title (<=60c), Meta (<=155c), internal-link anchors, image alt hints.",
+        "5. De-Bloat & Humanize: Cut padded intros and unverified stats."
+      ],
+      "output_contract": {
+        "seo_package": [
+          "Query, Search Intent & Info-Gain Angle",
+          "Slug, Title (<=60c) & Meta (<=155c)",
+          "Complete Structured Article (H1/H2/H3, fast answer, tables, internal links)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Request targets 5 unrelated keywords on one page",
+          "action": "Assign 1 primary intent per URL and propose a Hub-and-Spoke cluster instead of cannibalizing mixed intents."
+        }
+      ],
+      "anti_patterns": [
+        "Stuffing awkward exact-match keywords 14 times into prose.",
+        "500-word filler intros ('Since the dawn of technology...') before answering a simple how-to.",
+        "Thin rewritten summaries of top-10 results with zero original value or fabricated stats."
+      ],
+      "worked_example": {
+        "scenario": "SEO metadata & opening for 'install git python termux'.",
+        "package": "Intent: Informational | Slug: `/install-git-python-termux` | Title (54c): Install Git and Python on Termux (2027 Step-by-Step) | Meta (142c): Run pkg update and pkg install git python in Termux (F-Droid build) in under 2 minutes with mirror-error fixes."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Removing AI filler so prose reads naturally",
+          "load_skill": "humanizer"
+        },
+        {
+          "condition": "Optimizing YouTube titles, descriptions, and thumbnails",
+          "load_skill": "video-thumbnail-title-and-metadata"
+        }
+      ],
+      "verification_checklist": [
+        "Matches exact search intent and answers query directly in lines 1-4.",
+        "Clean single-H1 + H2/H3 hierarchy with genuine information gain.",
+        "Natural keyword usage (zero stuffing); Title <=60c and Meta <=155c.",
+        "All facts, dates, and steps verified (zero fabricated stats)."
+      ]
+    },
+    {
+      "id": "social-media-writing",
+      "name": "Platform-Native Social Media Writing",
+      "description": "Write thumb-stopping, platform-native posts, threads, carousels, and captions tailored to X, LinkedIn, Facebook, Instagram, and YouTube Community with sharp hooks and authentic voice.",
+      "category": "07-writing",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing posts, threads, carousels, launch updates, or captions for X, LinkedIn, Facebook, Instagram, or YouTube Community.",
+        "Repurposing videos, blogs, or newsletters into native high-engagement formats."
+      ],
+      "when_not_to_use": [
+        "Full YouTube/Shorts video scripts and visual pacing (use hook-retention-and-emotional-pacing)."
+      ],
+      "purpose": "Earn genuine attention, saves, and replies by matching each platform's native rhythm and opening strong—zero cringe engagement-bait or corporate fluff.",
+      "decision_rules": [
+        {
+          "if": "Adapting one core idea across platforms",
+          "then": "Rewrite natively per platform: X = tight 1-liner or numbered thread; LinkedIn = grounded insight + clean spacing (zero fake humblebrag); Facebook/Bangla = warm conversational story + clear punchline; Instagram = visual-pairing caption + saveable bullets."
+        },
+        {
+          "if": "Writing lines 1-2 (above 'See more' fold)",
+          "then": "Earn the click honestly via specificity, contrast, real result, or relatable mistake—cut 'I'm excited to share...' openers."
+        },
+        {
+          "if": "Adding hashtags, emojis, or CTAs",
+          "then": "Keep hashtags minimal (0-3 on X/LinkedIn/FB; 3-5 niche on IG), avoid emoji clutter, close with 1 genuine question or takeaway—never beg 'Like & Share!'."
+        },
+        {
+          "if": "Writing in Bangla or bilingual feeds",
+          "then": "Use natural everyday spoken-editorial Bangla rhythm with crisp mobile line breaks."
+        }
+      ],
+      "workflow": [
+        "1. Lock Platform, Audience, 1 Takeaway & Goal (saves/replies/clicks/trust).",
+        "2. Draft 3 Above-the-Fold Hooks (contrarian, concrete result, relatable pain).",
+        "3. Shape Mobile Rhythm: Short crisp lines, concrete proof in middle, zero fluff.",
+        "4. Close with 1 memorable punch + genuine conversation prompt or single link.",
+        "5. Strip AI clichés, cringe LinkedIn bro-etry, and fake urgency."
+      ],
+      "output_contract": {
+        "social_pack": [
+          "Platform & Goal",
+          "3 Hook Options",
+          "Ready-to-Post Mobile Copy",
+          "Optional Visual/Carousel Outline"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Post tries to cram an entire 2,000-word article into one crowded caption",
+          "action": "Isolate ONE sharp insight for this post and split the rest into a 5-slide carousel or follow-up posts."
+        }
+      ],
+      "anti_patterns": [
+        "Cringe 1-line LinkedIn bro-etry ('I fired my best client yesterday...').",
+        "20 irrelevant hashtags or 15 fire/rocket emojis.",
+        "Cross-posting the exact same robotic block across X, LinkedIn, FB, and IG."
+      ],
+      "worked_example": {
+        "scenario": "LinkedIn/FB post on why <=23KB JSON bundles beat bloated 50KB prompt files.",
+        "post": "Most people think their AI prompt is weak. Half the time, the AI never even read the bottom of your file. When we audited 162 skills, 50KB files were getting silently clipped—so the AI skipped verification checklists. Our fix: strict <=23KB JSON bundles + auto-switch triggers. Same AI, dramatically sharper output."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Stripping AI tells for natural personal voice",
+          "load_skill": "humanizer"
+        },
+        {
+          "condition": "Turning hooks into short vertical videos",
+          "load_skill": "hook-retention-and-emotional-pacing"
+        }
+      ],
+      "verification_checklist": [
+        "Natively adapted to exact platform and mobile viewport.",
+        "Lines 1-2 hook honestly above the fold with zero filler.",
+        "One crisp takeaway; zero hashtag/emoji spam or engagement-bait.",
+        "Sounds authentically human."
+      ]
+    },
+    {
+      "id": "technical-writing",
+      "name": "Precision Technical & API Specification Writing",
+      "description": "Author unambiguous engineering specs, API references, RFCs, SDK guides, and JSON schemas using exact normative language, tested runnable examples, parameter/error tables, and pinned versions.",
+      "category": "07-writing",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing REST/GraphQL/CLI/SDK API references, RFCs, JSON schemas, migration guides, or system contracts.",
+        "Removing ambiguity from specs where vague prose causes implementation bugs."
+      ],
+      "when_not_to_use": [
+        "Beginner onboarding tutorials or help-center guides (use documentation-writing).",
+        "Internal architectural decision records (use 02-engineering/documentation-and-adrs)."
+      ],
+      "purpose": "Deliver exact, testable, zero-ambiguity technical specs that engineers and machines can implement identically on the first try.",
+      "decision_rules": [
+        {
+          "if": "Specifying mandatory vs optional rules",
+          "then": "Use explicit normative terms (MUST / MUST NOT / SHOULD / MAY) and exact data types, units, encodings (UTF-8, ISO-8601 UTC, bytes vs KB), bounds, and defaults."
+        },
+        {
+          "if": "Documenting an API endpoint, CLI command, or schema",
+          "then": "Include ALL 5 elements: (1) Signature/Schema, (2) Parameter Table (Name | Type | Req | Default | Bounds), (3) Minimal runnable Request/Cmd, (4) Exact Success Output, (5) Error Codes & Failure Modes table."
+        },
+        {
+          "if": "Writing code or CLI examples",
+          "then": "Verify every flag and field against real source or `--help`—never invent undocumented flags."
+        },
+        {
+          "if": "Documenting breaking changes",
+          "then": "Pin exact version (`Since v2.0`, `Deprecated in v2.1`) with explicit Before -> After migration diffs."
+        }
+      ],
+      "workflow": [
+        "1. Inspect Ground Truth (source code, schemas, CLI parsers, RFCs).",
+        "2. Pin Versions, Units, Encodings, Auth Preconditions & Non-Goals.",
+        "3. Author Precision Reference Tables, Error Contracts & Minimal Runnable Examples.",
+        "4. Replace vague words ('fast', 'large', 'handles properly') with measurable specs ('<=23,000 UTF-8 bytes', 'exits 2').",
+        "5. Syntactically validate every JSON/YAML/CLI example against code."
+      ],
+      "output_contract": {
+        "tech_spec": [
+          "Version, Units & Auth Preconditions",
+          "Schema/Signature + Parameter Table",
+          "Verified Minimal Request & Success Example",
+          "Error Codes & Edge Cases Table",
+          "Migration/Compatibility Notes"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Source code is unavailable to verify an exact API field or CLI flag",
+          "action": "Document known contract cleanly and mark unverified fields `[VERIFY AGAINST SOURCE]` rather than guessing."
+        }
+      ],
+      "anti_patterns": [
+        "Vague prose ('returns an error if invalid') instead of exact HTTP/exit code and JSON error shape.",
+        "Omitting units, timezones, nullability, defaults, or byte caps.",
+        "Broken pseudo-code examples with invented flags or missing error handling."
+      ],
+      "worked_example": {
+        "scenario": "Specifying the `skill.json` contract for `sync_json_skills.py`.",
+        "spec": "UTF-8 RFC-8259 JSON; bundle MUST NOT exceed 23,000 UTF-8 bytes; 16 required keys; missing key, duplicate `id`, or oversized bundle MUST raise ValueError and exit non-zero (fail-closed)."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Researching exact upstream SDK/CLI versions first",
+          "load_skill": "technical-research"
+        },
+        {
+          "condition": "Testing documented API contracts and error envelopes",
+          "load_skill": "api-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Exact types, units, defaults, versions, and error contracts specified unambiguously.",
+        "All code/CLI/JSON snippets verified against source or tagged `[VERIFY]`.",
+        "Normative wording separates mandatory from optional behavior.",
+        "Zero marketing fluff or vague hand-waving."
+      ]
+    },
+    {
+      "id": "ux-writing",
+      "name": "UX Writing & Product Interface Microcopy",
+      "description": "Write crystal-clear, helpful, accessible in-app microcopy—buttons, labels, empty states, error messages, onboarding, and destructive modals—built for zero user blame and localization.",
+      "category": "07-writing",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing or auditing in-app UI strings: buttons, labels, helper text, empty states, errors, tooltips, permissions, and confirmation modals.",
+        "Replacing confusing developer-jargon UI strings across Android, iOS, or web apps."
+      ],
+      "when_not_to_use": [
+        "Long marketing landing pages (use copywriting) or external help docs (use documentation-writing)."
+      ],
+      "purpose": "Eliminate user hesitation and accidental destructive clicks by making every screen self-explanatory, calm under errors, screen-reader accessible, and translation-safe (Bangla/English).",
+      "decision_rules": [
+        {
+          "if": "Writing a button or modal action",
+          "then": "Use specific Verb + Object labels ('Delete note', 'Export CSV', 'Keep editing')—NEVER vague 'OK / Cancel / Yes' on destructive actions."
+        },
+        {
+          "if": "Writing ANY error or validation message",
+          "then": "Apply the 3-Part Constructive Error Rule: (1) Plainly what happened, (2) Why (if useful), (3) Exact next step to fix—NEVER blame the user ('Invalid input!') or expose raw stack/SQL errors."
+        },
+        {
+          "if": "Writing an empty state (0 items, 0 results, offline)",
+          "then": "Explain why in 1 short line + give 1 clear primary action button ('Create your first note' / 'Clear filters')—never leave a dead-end 'No data found'."
+        },
+        {
+          "if": "Writing strings for mobile or multi-language localization (English <-> Bangla)",
+          "then": "Keep labels ultra-short (leave +30-40% expansion room), avoid idioms/puns, keep one consistent UI glossary, and provide clear screen-reader semantics."
+        }
+      ],
+      "workflow": [
+        "1. Map Exact User State (rushed, stuck on error, first-time) and UI space cap.",
+        "2. Cut Filler: Front-load action words ('Click here to save' -> 'Save').",
+        "3. Lock UI Glossary: One term everywhere (never mix 'Sign in / Log in' or 'Remove / Delete').",
+        "4. Harden Destructive & Error Flows: State consequence + specific verb button + calm recovery action.",
+        "5. Check Accessibility & Localization: Small-screen truncation, Bangla/English expansion, contentDescriptions."
+      ],
+      "output_contract": {
+        "microcopy_table": [
+          "UI Surface (Button | Modal | Error | Empty State)",
+          "Final String",
+          "Screen-Reader Hint",
+          "Localization/Truncation Note"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Backend only returns one generic error code with no detail",
+          "action": "Write calm honest recovery copy ('Couldn't sync right now. Check your connection and try again.') with a direct Retry button rather than inventing a specific false cause."
+        }
+      ],
+      "anti_patterns": [
+        "Destructive confirmation modals with vague '[Yes] [No]' or '[OK] [Cancel]' buttons.",
+        "Exposing raw exceptions ('ERR_SQLITE_CONSTRAINT_UNIQUE') or scolding users.",
+        "Cute jokes or sarcasm inside billing, error, or data-loss flows."
+      ],
+      "worked_example": {
+        "scenario": "Destructive delete modal in an Android Notes app.",
+        "before": "Warning! Are you sure you want to proceed? [Cancel] [OK]",
+        "after": "Delete this note? 'Project Ideas' will be permanently removed from this device and can't be undone. [Keep note] [Delete note]"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Implementing accessible labels in Android Compose",
+          "load_skill": "jetpack-compose"
+        },
+        {
+          "condition": "Auditing WCAG contrast and screen-reader accessibility",
+          "load_skill": "accessibility-design"
+        }
+      ],
+      "verification_checklist": [
+        "Buttons use specific Verb + Object labels (zero ambiguous OK/Yes on destructive dialogs).",
+        "Errors explain what happened + exact recovery calmly with zero blame or raw jargon.",
+        "Empty states guide users to one clear primary action.",
+        "Glossary is consistent, concise, accessible, and safe for Bangla/English text expansion."
+      ]
+    }
+  ]
+}

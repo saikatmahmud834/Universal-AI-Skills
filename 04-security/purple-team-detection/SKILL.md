@@ -1,36 +1,60 @@
 ---
-name: purple-team-detection
-description: Translate conceptual threat behaviors into focused, high-signal defensive detections, telemetry hygiene checks, and preventive hardening controls.
+name: "purple-team-detection"
+description: "Pair confirmed security flaws or abuse patterns with behavior-based telemetry, low-noise detection rules, safe positive/benign validation tests, and triage playbooks."
+license: "Apache-2.0"
 ---
 
-# Purple-Team Detection Engineering
+# Purple-Team Detection Engineering & Validation
 
 ## When to Use
-When designing alerts, audit logs, anomaly checks, or defensive validation tests alongside security hardening fixes.
+- Converting a confirmed vulnerability, audit finding, or past incident into durable runtime monitoring and alerts.
+- Validating that security logs and alerts fire accurately on attacks with minimal false-positive fatigue.
 
-## 1. Focus on High-Signal Behaviors
-- Derive detections from observable abuse behaviors rather than brittle static strings or noisy raw dumps.
-- Cap mappings to 2–3 high-level parent tactics or categories per behavior to stay actionable.
+## When Not to Use
+- Unauthorized offensive attacks or noisy testing against live production (verify scope via authorized-scope-evidence).
 
-## 2. Core Defensive Focus Areas
-- Identity & Access Abuse: monitor anomalous auth failures, unexpected session changes, or token reuse; pair with MFA and rate limiting.
-- Privilege & Configuration Drift: alert on unexpected changes to authz policies, exported interfaces, CI secrets, or scheduled tasks.
-- Data Access & Egress: watch for abnormal bulk reads, unexpected outbound hosts, or temp-storage spikes; enforce allowlists and encryption.
+## Purpose
+Close the loop between fixing flaws and detecting future abuse via behavior-based, validated, low-noise telemetry and responder playbooks.
 
-## 3. Keep Telemetry Safe and Actionable
-- Never log passwords, session tokens, private keys, or decrypted sensitive payloads.
-- Attach every detection rule to a clear triage step and a preventive code/config fix.
+## Decision Rules
+- **If** Authoring a detection rule -> **Then** Target invariant attacker BEHAVIOR (e.g., high 403 ratio across distinct object IDs by one actor) rather than brittle single IPs or PoC regex strings.
+- **If** Adding security telemetry logs -> **Then** Log actor ID, resource ID, action, allow/deny outcome, and correlation ID—NEVER log passwords, JWTs, API keys, or PII.
+- **If** Shipping any new alert -> **Then** Validate BOTH a safe synthetic positive test AND a realistic benign traffic test before enabling pages.
+- **If** Alert lacks a clear responder action -> **Then** Attach a 3-line triage/containment playbook first or downgrade to dashboard telemetry.
 
-## 4. Validate Safely
-- Test detections with synthetic unit tests, mocked events, or isolated staging scenarios.
+## Workflow
+1. 1. Define Threat Behavior: Capture exact observable invariant of the abuse class.
+2. 2. Verify Telemetry: Confirm redacted structured security logs carry actor, action, target, decision, request ID.
+3. 3. Write Rule: Clear query, correlation window, threshold, and severity.
+4. 4. Validate Safely: Run non-destructive synthetic positive trigger + benign check.
+5. 5. Attach Playbook: Document exact verification query and containment step.
 
-## Anti-Patterns & Common Mistakes
-- Building sprawling alert matrices with no clear triage ownership.
-- Logging sensitive user payloads in telemetry.
-- Using monitoring as a substitute for fixing the root vulnerability.
+## Output Contract
+- **detection_spec:**
+  - Behavior Invariant
+  - Redacted Telemetry Schema
+  - Rule/Threshold Query
+  - Positive + Benign Validation Proof
+  - Triage Playbook
+
+## Failure Recovery
+- **Failure:** Alert causes false-positive fatigue -> **Recovery:** Switch to shadow mode, inspect benign triggers, tighten behavioral correlation (distinct-resource + auth state), and re-verify.
+
+## Anti-Patterns
+- Brittle signature alerts tied to one User-Agent, IP, or sample PoC string.
+- Logging raw Authorization headers or passwords for monitoring.
+- Shipping untested alerts or paging without a triage playbook.
 
 ## Worked Example
-For temporary link sharing: emit non-sensitive metadata (`file_category`, `expiry_hours`, `vault_flag`), alert on repeated Vault-share confirmations or abnormal bulk exports, and enforce user confirmation plus short expiry defaults.
+- **scenario:** Detecting IDOR object enumeration on `/api/invoices/{id}`.
+- **rule:** Alert [MEDIUM] when 1 `actor_id` hits >=15 distinct `target_id` 403 denials in 5 min (telemetry excludes tokens/PII). Validated with synthetic 16-hit sweep (fires <60s) vs benign single 403 (0 alerts).
 
-## Core Rule
-Pair preventive hardening with focused, privacy-safe behavioral detections mapped to clear triage actions.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Confirming authorization scope and redaction rules -> load `authorized-scope-evidence`
+- If Executing live containment when an alert fires -> load `incident-response`
+
+## Verification Checklist
+- [ ] Rule targets invariant attacker behavior (not brittle single strings/IPs).
+- [ ] Logs contain correlation fields and zero secrets/PII.
+- [ ] Both positive trigger and benign false-positive checks validated safely.
+- [ ] Actionable triage & containment playbook attached.

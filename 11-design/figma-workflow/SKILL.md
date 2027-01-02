@@ -1,183 +1,58 @@
 ---
-name: figma-workflow
-description: "Organize and deliver collaborative interface design work in Figma. Use for files, pages, frames, components, variants, variables, auto layout, prototyping, design reviews, developer handoff, and design-system maintenance."
+name: "figma-workflow"
+description: "Structure maintainable, engineering-ready Figma files using Auto Layout, Variables, Component Properties, explicit edge/error states, and zero-ambiguity dev handoff frames."
+license: "MIT"
 ---
 
-# Figma Workflow
-
-## Purpose
-
-Use Figma as a structured collaboration environment for interface design, prototyping, documentation, and developer handoff.
-
-The goal is a maintainable source of design intent, not merely a collection of attractive frames.
+# Clean Figma Architecture & Dev Handoff Workflow
 
 ## When to Use
+- Setting up Figma pages, Auto Layout responsive components, Variables/modes, or preparing clean developer handoff specs.
 
-- Starting or organizing a Figma project.
-- Building reusable components.
-- Creating interactive prototypes.
-- Maintaining design systems.
-- Preparing implementation handoff.
-- Reviewing collaborative design changes.
+## When Not to Use
+- Writing production frontend/Android code directly without Figma files.
 
-## 1. File and Page Organization
+## Purpose
+Eliminate 'Frame 482' chaos and messy handoffs by keeping Figma components responsive, token-bound, cleanly named, and mapped 1-to-1 to engineering states.
 
-Use a predictable file structure.
+## Decision Rules
+- **If** Building any reusable UI container or screen in Figma -> **Then** Use AUTO LAYOUT (`Fill`, `Hug`, explicit gap/padding bound to Variables) everywhere—NEVER position UI children with fragile absolute pixel coordinates.
+- **If** Managing component variations (sizes, icons, states) -> **Then** Use Figma Component Properties (Boolean, Text, Instance Swap) + minimal Variant axes instead of creating 250 exploding copy-pasted variants.
+- **If** Structuring a Figma file for team/dev collaboration -> **Then** Separate pages clearly: `00 Cover & Status`, `01 Ready for Dev (Locked)`, `02 Prototypes & Flows`, `03 Local Components`, `99 Exploration / Archive`.
+- **If** Handing off a screen to Engineering -> **Then** Include ALL real states on the Ready-for-Dev canvas (Default, Empty, Loading, Error, Long-Text/Bangla expansion, Mobile + Desktop breakpoints, and Focus/A11y notes)—never hand off 1 happy-path desktop frame.
 
-Possible pages:
-- Cover and project overview.
-- Foundations and variables.
-- Components.
-- User flows.
-- Feature designs.
-- Prototypes.
-- Archive.
+## Workflow
+1. 1. Bind Colors, Spacing & Radii to Figma Variables (Light/Dark modes).
+2. 2. Build Auto-Layout Responsive Components with semantic layer names (zero `Rectangle 19`).
+3. 3. Test Resize & Long-String Stress inside Figma before marking Ready for Dev.
+4. 4. Annotate Edge States, Interactions, Touch Targets & Token Names cleanly.
+5. 5. Lock Dev-Ready Version & Archive old drafts.
 
-Name pages, frames, and layers descriptively. Keep obsolete explorations separate from approved designs.
+## Output Contract
+- **figma_handoff_pack:**
+  - Clean Page & Layer Structure
+  - Auto-Layout + Variables Spec
+  - Complete Edge-State Frames (Empty | Loading | Error | Long-Text | Responsive)
+  - Interaction & A11y Dev Annotations
 
-## 2. Frames and Layout
+## Failure Recovery
+- **Failure:** Inherited a messy legacy Figma file with 400 detached components -> **Recovery:** Create a clean `01 Ready for Dev` page using rebuilt tokenized components for the active sprint rather than spending 3 weeks reorganizing archived screens.
 
-- Use frames to represent meaningful screens or sections.
-- Apply Auto Layout for content-driven structures.
-- Use constraints and resizing rules intentionally.
-- Avoid unnecessary absolute positioning.
-- Test long text and variable content.
-- Organize layers in a logical hierarchy.
-- Keep reusable sections as components where appropriate.
-
-## 3. Variables and Tokens
-
-Use variables for reusable design values such as:
-- Colors.
-- Spacing.
-- Dimensions.
-- Typography-related values where supported.
-- Modes such as light and dark.
-
-Use semantic names that describe purpose.
-
-Document:
-- Token meaning.
-- Allowed values.
-- Modes.
-- Dependencies.
-- Usage restrictions.
-
-Do not create variables for every isolated value without a reuse or governance reason.
-
-## 4. Components and Variants
-
-Create components for repeated interface patterns.
-
-For each component:
-- Define its purpose.
-- Use clear property names.
-- Keep variants meaningful.
-- Represent relevant interaction states.
-- Document intended use.
-- Include accessibility notes.
-- Avoid excessive variant combinations.
-
-Use component properties to express real configuration differences, not arbitrary naming complexity.
-
-## 5. Prototyping
-
-Prototype important user journeys rather than every decorative interaction.
-
-Define:
-- Starting points.
-- Navigation links.
-- Overlays and dialogs.
-- Interaction triggers.
-- Transitions.
-- Error and success paths.
-- Back and cancellation behavior.
-
-Use prototypes to validate flow and comprehension. Do not present a prototype as proof that production code will behave identically.
-
-## 6. Responsive and Content Testing
-
-Create representative frames for narrow, medium, and wide layouts where relevant.
-
-Test:
-- Long and short labels.
-- Empty states.
-- Error messages.
-- Large text.
-- Localization.
-- RTL content.
-- Different image proportions.
-- Dynamic content.
-
-Avoid designing only with ideal placeholder text.
-
-## 7. Collaboration and Review
-
-Establish:
-- File ownership.
-- Naming conventions.
-- Review status.
-- Comment resolution.
-- Version history practices.
-- Approval responsibilities.
-
-Separate draft, review, and approved work clearly.
-
-Do not overwrite another contributor's work without coordination.
-
-## 8. Developer Handoff
-
-Provide:
-- Approved screen and component links.
-- Layout and spacing intent.
-- Token references.
-- Interaction behavior.
-- State definitions.
-- Responsive rules.
-- Asset exports.
-- Accessibility requirements.
-- Unresolved questions.
-
-Use inspect and export features as aids, but communicate behavior that cannot be inferred from visual properties.
-
-## 9. Asset Export
-
-Before exporting:
-- Confirm intended dimensions.
-- Choose an appropriate format.
-- Preserve transparency where required.
-- Use meaningful filenames.
-- Avoid unnecessary duplicate exports.
-- Check SVG and raster output.
-- Verify licensing and ownership.
-
-Reopen exported assets to confirm they render correctly.
-
-## 10. Maintenance
-
-- Remove or archive obsolete experiments.
-- Update components when approved patterns change.
-- Keep documentation aligned with current components.
-- Record breaking changes.
-- Avoid detached copies of shared components where reuse is intended.
-- Review library updates before adopting them.
-
-## 11. Common Failure Modes
-
-Avoid vague layer names, detached components, duplicated tokens, overcomplicated variants, prototypes without clear starting points, unreviewed changes, missing responsive examples, and handoff that omits interaction behavior.
-
-## Deliverables
-
-Provide an organized Figma file, reusable components, variables, representative prototypes, review notes, export assets, and implementation handoff documentation.
-
-## Anti-Patterns & Common Mistakes
-- Absolute-positioned cards that break on resize.
-- Unlabeled `Frame 482` layers blocking dev handoff.
-- Detaching shared components instead of adding a variant.
+## Anti-Patterns
+- Detaching component instances casually to tweak spacing.
+- Handing devs only a single happy-path 1440px frame with 'Lorem ipsum' short words.
+- Leaving unnamed layers (`Group 14`, `Frame 99`) and raw hardcoded hex values.
 
 ## Worked Example
-Page order: `00_Cover -> 01_Components -> 02_Flows -> 03_Archive`; frames use Auto Layout + named tokens.
+- **scenario:** Dev-ready Checkout Card in Figma.
+- **spec:** Auto Layout vertical (gap `space-3`, padding `space-4`), `Fill container` width, Variables bound for Light/Dark, tested at 360px + 1280px with 2-line Bangla title + inline error + loading spinner states.
 
-## Quality Gate
+## Auto-Switch Triggers (Load Next Skill When)
+- If Defining the underlying semantic token architecture -> load `design-systems`
+- If Designing responsive mobile touch ergonomics -> load `mobile-app-design`
 
-A Figma project is ready for handoff when its approved designs are organized, reusable patterns are clear, important flows are demonstrated, responsive cases are represented, and developers have the information needed beyond static appearance.
+## Verification Checklist
+- [ ] Auto Layout and Variables used consistently (zero hardcoded random spacing/hex).
+- [ ] Component Properties prevent variant explosion; zero detached overrides.
+- [ ] Dev handoff includes Empty, Loading, Error, Long-Text, and Responsive states.
+- [ ] Layers, pages, and Dev-Ready status are cleanly named.

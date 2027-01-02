@@ -1,0 +1,396 @@
+{
+  "bundle": "13-productivity-part2.json",
+  "category": "13-productivity",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "prioritization-planning",
+      "name": "Ruthless Prioritization & Trade-Off Planning",
+      "description": "Select the highest-leverage work under real capacity limits using Impact/Effort/Urgency triage, WIP caps (<=3 Must-Dos), explicit 'Not Now' parking, and honest deadline sequencing.",
+      "category": "13-productivity",
+      "license": "MIT",
+      "when_to_use": [
+        "Sorting an overloaded backlog, choosing daily/weekly top priorities, or pushing back cleanly when everything is labeled 'urgent'."
+      ],
+      "when_not_to_use": [
+        "Multi-quarter software architecture planning (use 01-core-ai/planning) or team product PRDs (use product-management)."
+      ],
+      "purpose": "Replace anxiety-driven busywork with focused execution on the 1-3 tasks that actually move outcomes—while explicitly parking lower-value work.",
+      "decision_rules": [
+        {
+          "if": "User has 15+ items all marked 'High Priority / Urgent'",
+          "then": "Force a HARD CAP: pick strictly <=3 Must-Dos (Now), move next 3-5 to Next, and explicitly park the rest under Deferred / Drop—if everything is #1, nothing is #1."
+        },
+        {
+          "if": "Choosing a triage lens",
+          "then": "Use Eisenhower (Urgent vs Important) for daily fire-fighting; use Impact vs Effort + Cost of Delay for weekly/project backlogs; do quick <2-min hygiene tasks in ONE batch rather than interrupting deep work."
+        },
+        {
+          "if": "A new urgent request arrives mid-week when capacity is already full",
+          "then": "Never silently pile it on top—state the explicit TRADE-OFF: 'To ship X by Thursday, we pause Y until next week; confirm which takes priority.'"
+        },
+        {
+          "if": "Ranking tasks with hidden prerequisites",
+          "then": "Sequence blocking prerequisites and highest-uncertainty risks FIRST so downstream work does not stall."
+        }
+      ],
+      "workflow": [
+        "1. Dump Every Active Commitment + Hard Deadlines + True Available Hours (budget <=70% for planned work, leave 30% buffer).",
+        "2. Score Transparently on Impact, Real Deadline, Dependencies & Effort.",
+        "3. Enforce 4-Bucket Sort: Now (<=3) | Next | Later/Parked | Drop/Delegate.",
+        "4. Sequence Today's #1 Most Important Task into Peak Energy Window.",
+        "5. Re-Triage Briefly at Weekly Review or When Major Priorities Shift."
+      ],
+      "output_contract": {
+        "priority_plan": [
+          "Capacity Reality Check (Available Hours vs Demand)",
+          "Now (<=3 Ranked Must-Dos + Why)",
+          "Next | Parked/Deferred | Dropped",
+          "Explicit Trade-Off Notes"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Constant reactive pings derail the top 3 priorities every day",
+          "action": "Protect one non-negotiable 90-minute morning block for Priority #1 BEFORE opening chat/email, and batch reactive checks into two scheduled windows."
+        }
+      ],
+      "anti_patterns": [
+        "Marking 12 items P0 simultaneously.",
+        "Clearing 15 easy low-value inbox tasks all day while avoiding the 1 hard high-impact task.",
+        "Accepting new urgent work without stating what gets displaced."
+      ],
+      "worked_example": {
+        "scenario": "Overloaded solo founder Monday triage (6 real focus hours available).",
+        "plan": "NOW (Top 2): (1) Fix checkout crash blocking paid pilot [3h], (2) Send 5 pilot follow-ups [1h]. NEXT: Update landing headline [1h]. PARKED: Redesign logo & dark mode (zero revenue impact this week). Buffer: 1h."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Turning prioritized items into clean next-action task lists",
+          "load_skill": "task-management"
+        },
+        {
+          "condition": "Blocking calendar focus time around top priorities",
+          "load_skill": "time-management-focus"
+        }
+      ],
+      "verification_checklist": [
+        "Now list strictly capped at <=3 Must-Dos with real capacity realism.",
+        "Explicit Next / Parked / Dropped trade-offs documented.",
+        "Blocking dependencies and real deadlines respected.",
+        "Zero fake 'everything is P0' illusion."
+      ]
+    },
+    {
+      "id": "task-management",
+      "name": "Zero-Friction Task & Next-Action Management",
+      "description": "Capture, clarify, and finish personal or team tasks cleanly using single-trusted-inbox capture, concrete verb-first next actions, strict WIP limits, Waiting-For tracking, and anti-backlog hygiene.",
+      "category": "13-productivity",
+      "license": "MIT",
+      "when_to_use": [
+        "Cleaning up scattered sticky notes/mental to-dos, breaking vague projects into concrete next actions, or keeping execution lists lean and trustworthy."
+      ],
+      "when_not_to_use": [
+        "Formal cross-team critical-path schedules (use project-management) or long-term reference notes (use personal-knowledge-management)."
+      ],
+      "purpose": "Eliminate dropped commitments and overwhelmed 200-item to-do lists by keeping every task concrete, right-sized, owned, and bounded by strict WIP limits.",
+      "decision_rules": [
+        {
+          "if": "A task reads like a vague mini-project ('Launch YouTube channel', 'Fix backend', 'Taxes')",
+          "then": "Rewrite IMMEDIATELY into the exact next physical verb action completable in 15-60 min ('Draft 10-line hook for Video 1 in docs/ep1.md')."
+        },
+        {
+          "if": "More than 3-5 tasks sit 'In Progress' simultaneously",
+          "then": "Enforce WIP LIMIT (max 2-3 active items)—finish or park existing tasks before starting new ones to stop half-done thrashing."
+        },
+        {
+          "if": "A task is blocked waiting on another person, client, or approval",
+          "then": "Move it out of Active into a dedicated `Waiting-For` list tagged with Owner + Follow-Up Date so it neither clutters active work nor gets forgotten."
+        },
+        {
+          "if": "Tasks are scattered across WhatsApp saved messages, email flags, sticky notes, and 3 apps",
+          "then": "Consolidate to ONE Single Trusted Task System and process inbox to zero at least every 24-48h."
+        }
+      ],
+      "workflow": [
+        "1. Capture Everything Out of Your Head into ONE Trusted Inbox.",
+        "2. Clarify Every Item: Concrete Verb Next Action (<60m), Real Due Date (only if true deadline), Project Tag.",
+        "3. Organize Into 4 Lean Views: Today (<=3) | Active Next Actions | Waiting-For (Owner + Follow-up) | Someday/Maybe.",
+        "4. Execute Under Strict WIP Cap (1-3 active items).",
+        "5. Prune Stale Zombie Tasks (>30 days untouched -> Do, Shrink, Defer, or Delete)."
+      ],
+      "output_contract": {
+        "task_board": [
+          "Today (<=3 Concrete Verb Actions)",
+          "Active Next Actions (Time-Bounded)",
+          "Waiting-For (Item | Who | Follow-Up Date)",
+          "Pruned / Parked Backlog"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Task list has bloated to 150 overdue red items causing avoidance",
+          "action": "Reset cleanly: strip fake due dates from non-deadlines, archive everything >30 days old into Someday/Maybe, and pick ONLY 3 concrete actions for today."
+        }
+      ],
+      "anti_patterns": [
+        "Putting multi-week vague goals onto a daily to-do list.",
+        "Assigning fake 'Today' due dates to 25 tasks so every day ends in guilt.",
+        "Starting 8 tasks in parallel and finishing 0."
+      ],
+      "worked_example": {
+        "scenario": "Clarifying a vague task 'Upgrade skill repo'.",
+        "clean": "Next Action 1: Run Termux blocks 1-8 for 13-productivity & 14-templates [15m] -> Next Action 2: Verify `SYNC PASSED: 195 skill.json` [2m] -> Waiting-For: Final CI green check after push."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Deciding which 3 tasks matter most before listing actions",
+          "load_skill": "prioritization-planning"
+        },
+        {
+          "condition": "Sweeping inbox and Waiting-For lists every week",
+          "load_skill": "weekly-review-reflection"
+        }
+      ],
+      "verification_checklist": [
+        "Every active item is a concrete verb-first action (<=60 min).",
+        "Strict WIP limit enforced (<=3 Today Must-Dos).",
+        "Blocked items tracked in Waiting-For with owner and follow-up date.",
+        "Fake due dates and stale zombie tasks pruned cleanly."
+      ]
+    },
+    {
+      "id": "time-management-focus",
+      "name": "Time Blocking & Deep-Work Focus Protection",
+      "description": "Design realistic distraction-free schedules using protected 60-90m deep-work blocks, batched shallow admin windows, honest 25-30% overflow buffers, and zero context-switching fragmentation.",
+      "category": "13-productivity",
+      "license": "MIT",
+      "when_to_use": [
+        "Structuring a daily or weekly calendar, protecting uninterrupted coding/writing/study blocks, or eliminating chronic distraction and time fragmentation."
+      ],
+      "when_not_to_use": [
+        "Deciding strategic goals first (use goal-setting-execution) or fixing recurring team meeting culture (use meeting-communication-efficiency)."
+      ],
+      "purpose": "Turn fragmented, notification-driven days into calm, high-output deep-work sessions with realistic slack for real-world interruptions.",
+      "decision_rules": [
+        {
+          "if": "Scheduling complex cognitive work (coding, architecture, scriptwriting, studying)",
+          "then": "Assign dedicated 60-90 minute UNINTERRUPTED Deep-Work Blocks during peak energy with notifications silenced—NEVER scatter hard work into 15-minute gaps between pings."
+        },
+        {
+          "if": "Planning a daily or weekly calendar",
+          "then": "Book at most 65-75% of waking work hours and leave 25-35% explicit Overflow / Transition Buffer—zero-buffer back-to-back schedules shatter on the very first unexpected interruption."
+        },
+        {
+          "if": "Handling routine email, Slack/WhatsApp, and admin chores",
+          "then": "Batch ALL shallow comms into 2-3 fixed 20-minute windows per day instead of keeping tabs/notifications open continuously."
+        },
+        {
+          "if": "Feeling blocked or procrastinating at the start of a deep block",
+          "then": "Run a 15-minute Friction-Free Starter Sprint (single visible micro-step, phone out of reach, close unrelated tabs) to cross the activation threshold cleanly."
+        }
+      ],
+      "workflow": [
+        "1. Audit Real Fixed Commitments & Peak Energy Window.",
+        "2. Place 1-2 Protected Deep-Work Blocks (60-90m) FIRST for Today's Top Priorities.",
+        "3. Cluster Shallow Admin, Messages & Calls into Dedicated Low-Energy Batch Windows.",
+        "4. Leave 25-30% Explicit Buffer + Short Breaks (5-10m away from screens).",
+        "5. Run 3-Minute Shutdown Ritual (note tomorrow's #1 block, close open loops)."
+      ],
+      "output_contract": {
+        "daily_time_plan": [
+          "Protected Deep-Work Blocks (Single Clear Deliverable each)",
+          "Batched Shallow/Comms Windows",
+          "Explicit Buffer & Recovery Breaks",
+          "Distraction Guardrails (Phone/Notification Policy)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "An urgent midday emergency blows up the morning schedule",
+          "action": "Absorb into the planned overflow buffer first; if larger, calmly shift ONE lower-priority block to tomorrow rather than panicking or working exhausted into midnight."
+        }
+      ],
+      "anti_patterns": [
+        "Back-to-back 100%-packed minute-by-minute calendars with zero slack.",
+        "Leaving messaging apps, email badges, and phone pings active during deep work.",
+        "Multitasking across 4 open projects inside a single hour."
+      ],
+      "worked_example": {
+        "scenario": "Realistic 6-hour maker day schedule.",
+        "blocks": "08:30-10:00 Deep Block 1 (Write core module, phone in other room) | 10:00-10:15 Walk/water break | 10:15-10:45 Comms Batch 1 | 10:45-12:15 Deep Block 2 (Tests + diff review) | 12:15-13:15 Lunch | 13:15-14:15 Overflow Buffer | 14:15-14:45 Comms Batch 2 + Shutdown."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Matching daily focus blocks to energy and habits",
+          "load_skill": "habit-energy-systems"
+        },
+        {
+          "condition": "Choosing which 1-3 tasks earn deep blocks",
+          "load_skill": "prioritization-planning"
+        }
+      ],
+      "verification_checklist": [
+        "Top priorities hold protected 60-90m distraction-free blocks.",
+        "Shallow comms/admin batched into separate low-energy windows.",
+        "25-35% realistic buffer and short breaks built in.",
+        "Single-tasking and notification boundaries explicitly set."
+      ]
+    },
+    {
+      "id": "weekly-review-reflection",
+      "name": "30-Minute Weekly Review & Course-Correction",
+      "description": "Run a fast, repeatable 30-45 minute weekly reset—clearing inboxes, reviewing shipped wins vs slips without self-blame, auditing Waiting-For items, and locking next week's top 3 priorities.",
+      "category": "13-productivity",
+      "license": "MIT",
+      "when_to_use": [
+        "At the end of every work/study week (or after a chaotic sprint) to regain total clarity, catch slipping commitments, and tune next week's plan."
+      ],
+      "when_not_to_use": [
+        "Deep incident software postmortems (use incident-response) or quarterly strategy redesigns (use goal-setting-execution)."
+      ],
+      "purpose": "Keep your entire task, calendar, and goal system 100% trustworthy through a lightweight weekly loop that converts messy weeks into crisp adjustments.",
+      "decision_rules": [
+        {
+          "if": "A weekly review feels heavy and keeps getting skipped",
+          "then": "Shrink strictly to a 20-30 minute 4-Step Reset (Clear Inboxes -> Look Back 5m -> Look Ahead 10m -> Lock Top 3)—consistency beats elaborate 2-hour journaling."
+        },
+        {
+          "if": "Evaluating missed goals or bad days during reflection",
+          "then": "Diagnose SYSTEMS and FRICTION objectively ('Why did Block 2 keep slipping? Unbatched pings!')—ZERO guilt or emotional self-punishment."
+        },
+        {
+          "if": "Looking ahead at next week's calendar",
+          "then": "Check deadlines, meetings, travel, and energy FIRST, then pre-block deep time for ONLY <=3 Big Wins + prune/follow up on every Waiting-For item."
+        },
+        {
+          "if": "Closing the review",
+          "then": "Extract exactly ONE concrete small experiment to improve next week (not 8 simultaneous life overhauls)."
+        }
+      ],
+      "workflow": [
+        "1. Sweep & Clear (10m): Empty notes/downloads/chat inboxes into task system or archive; audit Waiting-For list.",
+        "2. Look Back (5m): Record 3 concrete Wins + 1-2 Friction Points / Bottlenecks objectively.",
+        "3. Goal & Calendar Check (10m): Grade weekly lead indicators (Green/Yellow/Red) and scan next 14 days of calendar.",
+        "4. Lock Next Week (5m): Commit to Top <=3 Weekly Outcomes + 1 System Experiment + Monday's First Deep Block."
+      ],
+      "output_contract": {
+        "weekly_review_card": [
+          "3 Shipped Wins",
+          "Top 1-2 Friction/System Lessons (No Self-Blame)",
+          "Inbox & Waiting-For Sweep Status",
+          "Next Week's Top <=3 Outcomes + 1 Small Improvement Experiment"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Missed 3 weekly reviews in a row and backlog feels overwhelming",
+          "action": "Run a 15-minute 'Fresh-Start Reset': archive stale clutter, write down ONLY active deadlines for the next 7 days, pick Top 3, and restart clean."
+        }
+      ],
+      "anti_patterns": [
+        "Skipping reviews whenever a week went poorly (when you need a reset most).",
+        "Writing 3 pages of vague venting with zero concrete adjustment for Monday.",
+        "Carrying over 15 untouched tasks week after week without pruning or shrinking them."
+      ],
+      "worked_example": {
+        "scenario": "Friday 25-min Weekly Reset.",
+        "card": "Wins: Upgraded 60 skills to JSON v2; zero CI breaks; walked 4/5 days. Friction: Phone copy-paste slowed large scripts -> Experiment: keep all Termux blocks strictly <=2 skills each. Next Week Top 3: (1) Finish 195/195 skills, (2) Pass quality.yml & merge main, (3) Test Pillar 01 Image Engine on 3 real prompts."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Clearing captured inbox notes into PARA vault",
+          "load_skill": "personal-knowledge-management"
+        },
+        {
+          "condition": "Adjusting quarterly goals if off-track for 3+ weeks",
+          "load_skill": "goal-setting-execution"
+        }
+      ],
+      "verification_checklist": [
+        "Inboxes, calendar (+14 days), and Waiting-For items swept cleanly.",
+        "Includes honest wins plus objective system-friction diagnosis.",
+        "Next week locked to <=3 clear outcomes and exactly 1 improvement experiment.",
+        "Fits comfortably inside a repeatable 20-45 minute cadence."
+      ]
+    },
+    {
+      "id": "workflow-automation",
+      "name": "Practical, Safe Workflow Automation",
+      "description": "Design reliable, idempotent, human-safe automations (Python/shell scripts, webhooks, cron, no-code triggers) only after simplifying the workflow—complete with dry-run, deduplication, failure alerts, and secret hygiene.",
+      "category": "13-productivity",
+      "license": "MIT",
+      "when_to_use": [
+        "Automating repeatable file, data, repo, notification, content, or business workflows across CLI/Termux, Python, GitHub Actions, or Zapier/Make/n8n."
+      ],
+      "when_not_to_use": [
+        "One-off tasks taking 3 minutes manually, or chaotic undefined processes (simplify first via operations-management)."
+      ],
+      "purpose": "Save recurring hours safely without building brittle silent-failure bots that send duplicate emails, corrupt files, or leak API tokens.",
+      "decision_rules": [
+        {
+          "if": "Deciding whether a task is worth automating (ROI Gate)",
+          "then": "Simplify the manual process FIRST; automate ONLY repeatable, rule-based tasks with clear ROI (recurring time saved OR fatal human-error risk eliminated like `sync_json_skills.py`)."
+        },
+        {
+          "if": "Building ANY automation that writes files, sends messages, bills users, or calls external APIs",
+          "then": "Require 4 safety primitives: (1) `--dry-run` preview mode, (2) IDEMPOTENCY / deduplication key (re-running never doubles output), (3) Hard rate/retry cap, (4) Human approval gate on irreversible/public side effects."
+        },
+        {
+          "if": "An automated job fails silently at 3 AM",
+          "then": "Fail LOUDLY with concise structured alert (Step failed | Input ID | Exact error) and never swallow exceptions silently."
+        },
+        {
+          "if": "Storing credentials/webhooks for scripts or n8n/Actions",
+          "then": "Use environment variables or secret stores with least-privilege scopes—ZERO hardcoded tokens in scripts or git."
+        }
+      ],
+      "workflow": [
+        "1. Simplify & Document Manual Steps First (Trigger -> Inputs -> Rules -> Outputs -> Exceptions).",
+        "2. Confirm ROI & Pick Simplest Reliable Tool (small stdlib script > bloated fragile chain).",
+        "3. Build with Idempotency, Input Validation, `--dry-run`, Timeouts & Least-Privilege Env Secrets.",
+        "4. Test Edge Cases (empty input, duplicate run, partial failure, rate limit) in Dry-Run/Staging first.",
+        "5. Wire Failure Alerts, Simple Log & One-Command Kill Switch / Rollback."
+      ],
+      "output_contract": {
+        "automation_spec": [
+          "Trigger, Inputs, Rules & ROI Justification",
+          "Idempotency, Dry-Run & Human-Approval Guardrails",
+          "Failure Alerting, Secret Hygiene & Rollback/Disable Switch"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Automation loops or misfires on malformed upstream payload",
+          "action": "Trip circuit-breaker/kill switch immediately, quarantine malformed input, fix schema validator, and verify idempotent replay on dry-run before re-enabling."
+        }
+      ],
+      "anti_patterns": [
+        "Automating a messy unstandardized workflow before simplifying it.",
+        "Non-idempotent bots that send 50 duplicate customer emails on retry.",
+        "Hardcoding API keys/webhooks in scripts or letting cron jobs fail silently for weeks."
+      ],
+      "worked_example": {
+        "scenario": "Skill-repo dual-sync automation (`scripts/sync_json_skills.py`).",
+        "design": "Idempotent deterministic rebuild from `skill.json` -> validates all 16 keys + unique IDs + <=23KB cap fail-closed -> zero external network calls or secrets -> reversible via git."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Adding local git or AI agent lifecycle guard hooks",
+          "load_skill": "hooks-and-automation"
+        },
+        {
+          "condition": "Standardizing broken manual team processes first",
+          "load_skill": "operations-management"
+        }
+      ],
+      "verification_checklist": [
+        "Manual process simplified and ROI/error-reduction justified first.",
+        "Idempotent on re-run with `--dry-run` / staging test passed.",
+        "Irreversible side effects guarded; failures alert visibly (never silent).",
+        "Secrets stored outside code with least-privilege scopes and easy kill switch."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "time-management-focus",
+  "name": "Time Blocking & Deep-Work Focus Protection",
+  "description": "Design realistic distraction-free schedules using protected 60-90m deep-work blocks, batched shallow admin windows, honest 25-30% overflow buffers, and zero context-switching fragmentation.",
+  "category": "13-productivity",
+  "license": "MIT",
+  "when_to_use": [
+    "Structuring a daily or weekly calendar, protecting uninterrupted coding/writing/study blocks, or eliminating chronic distraction and time fragmentation."
+  ],
+  "when_not_to_use": [
+    "Deciding strategic goals first (use goal-setting-execution) or fixing recurring team meeting culture (use meeting-communication-efficiency)."
+  ],
+  "purpose": "Turn fragmented, notification-driven days into calm, high-output deep-work sessions with realistic slack for real-world interruptions.",
+  "decision_rules": [
+    {
+      "if": "Scheduling complex cognitive work (coding, architecture, scriptwriting, studying)",
+      "then": "Assign dedicated 60-90 minute UNINTERRUPTED Deep-Work Blocks during peak energy with notifications silenced—NEVER scatter hard work into 15-minute gaps between pings."
+    },
+    {
+      "if": "Planning a daily or weekly calendar",
+      "then": "Book at most 65-75% of waking work hours and leave 25-35% explicit Overflow / Transition Buffer—zero-buffer back-to-back schedules shatter on the very first unexpected interruption."
+    },
+    {
+      "if": "Handling routine email, Slack/WhatsApp, and admin chores",
+      "then": "Batch ALL shallow comms into 2-3 fixed 20-minute windows per day instead of keeping tabs/notifications open continuously."
+    },
+    {
+      "if": "Feeling blocked or procrastinating at the start of a deep block",
+      "then": "Run a 15-minute Friction-Free Starter Sprint (single visible micro-step, phone out of reach, close unrelated tabs) to cross the activation threshold cleanly."
+    }
+  ],
+  "workflow": [
+    "1. Audit Real Fixed Commitments & Peak Energy Window.",
+    "2. Place 1-2 Protected Deep-Work Blocks (60-90m) FIRST for Today's Top Priorities.",
+    "3. Cluster Shallow Admin, Messages & Calls into Dedicated Low-Energy Batch Windows.",
+    "4. Leave 25-30% Explicit Buffer + Short Breaks (5-10m away from screens).",
+    "5. Run 3-Minute Shutdown Ritual (note tomorrow's #1 block, close open loops)."
+  ],
+  "output_contract": {
+    "daily_time_plan": [
+      "Protected Deep-Work Blocks (Single Clear Deliverable each)",
+      "Batched Shallow/Comms Windows",
+      "Explicit Buffer & Recovery Breaks",
+      "Distraction Guardrails (Phone/Notification Policy)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "An urgent midday emergency blows up the morning schedule",
+      "action": "Absorb into the planned overflow buffer first; if larger, calmly shift ONE lower-priority block to tomorrow rather than panicking or working exhausted into midnight."
+    }
+  ],
+  "anti_patterns": [
+    "Back-to-back 100%-packed minute-by-minute calendars with zero slack.",
+    "Leaving messaging apps, email badges, and phone pings active during deep work.",
+    "Multitasking across 4 open projects inside a single hour."
+  ],
+  "worked_example": {
+    "scenario": "Realistic 6-hour maker day schedule.",
+    "blocks": "08:30-10:00 Deep Block 1 (Write core module, phone in other room) | 10:00-10:15 Walk/water break | 10:15-10:45 Comms Batch 1 | 10:45-12:15 Deep Block 2 (Tests + diff review) | 12:15-13:15 Lunch | 13:15-14:15 Overflow Buffer | 14:15-14:45 Comms Batch 2 + Shutdown."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Matching daily focus blocks to energy and habits",
+      "load_skill": "habit-energy-systems"
+    },
+    {
+      "condition": "Choosing which 1-3 tasks earn deep blocks",
+      "load_skill": "prioritization-planning"
+    }
+  ],
+  "verification_checklist": [
+    "Top priorities hold protected 60-90m distraction-free blocks.",
+    "Shallow comms/admin batched into separate low-energy windows.",
+    "25-35% realistic buffer and short breaks built in.",
+    "Single-tasking and notification boundaries explicitly set."
+  ]
+}

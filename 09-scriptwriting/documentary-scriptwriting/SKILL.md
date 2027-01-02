@@ -1,78 +1,61 @@
 ---
-name: documentary-scriptwriting
-description: Write research-driven documentary scripts using verified evidence, interviews, narration, archival material, and ethical storytelling.
+name: "documentary-scriptwriting"
+description: "Write gripping, non-fiction documentary scripts (YouTube essays, investigative docs, history/science films) combining airtight fact verification, mystery-driven narrative hooks, visual/archival evidence pairing, and ethical framing."
+license: "MIT"
 ---
 
-# Documentary Scriptwriting
+# Documentary Scriptwriting & Fact-Driven Narrative
 
 ## When to Use
-When scripting factual docs balancing interviews, archival footage, VO, and verified claims.
+- Scripting investigative, historical, scientific, biographical, or explainer documentaries for YouTube, film, or streaming.
+- Turning verified research dossiers into compelling narration + visual/archival storytelling.
 
-## 1. Purpose
+## When Not to Use
+- Pure fictional screenplays (use screenwriting-fundamentals) or unverified speculative rumors.
 
-Create engaging documentary scripts grounded in accurate research, transparent sourcing, and responsible representation.
+## Purpose
+Make true stories feel as gripping as cinema while upholding 100% factual integrity, transparent attribution, and visual-first non-fiction pacing.
 
-## 2. Research Foundation
+## Decision Rules
+- **If** Writing ANY factual claim, date, quote, or statistic in a documentary script -> **Then** Anchor it to a verified primary source tag (`[SRC-01]`)—NEVER invent composite quotes, fake numbers, or unverified dramatic twists; label reconstructions/hypotheses explicitly.
+- **If** Opening a documentary -> **Then** Open on a concrete human moment, paradoxical mystery, or high-stakes turning point (0-15s)—NEVER open with a Wikipedia textbook biography ('X was born in 1912 in...').
+- **If** Balancing narration with visuals -> **Then** Follow 'See-Say Synergy' (not 'See-Say Redundancy'): let visuals/maps/archival stills/reconstructions carry concrete details while narration provides tension, context, and 'why it matters'.
+- **If** Topic has active scholarly debate or missing historical records -> **Then** State the uncertainty transparently ('Historians remain divided on...')—honest mystery actually boosts credibility and intrigue.
 
-- Define the documentary subject and central question.
-- Identify primary and secondary sources.
-- Verify dates, names, events, and quotations.
-- Distinguish documented facts from interpretations.
-- Record source details and evidence.
-- Identify conflicting accounts and uncertainty.
+## Workflow
+1. 1. Lock Verified Research Dossier (via deep-research + fact-checking) and Central Inquiry Question.
+2. 2. Build Narrative Spine: Mystery Hook -> Context & Stakes -> Investigation/Escalating Turns -> Core Revelation -> Modern Resonance.
+3. 3. Draft 2-Column Script: Spoken Narration (conversational WPM ~130-150 wpm, short breathable sentences) paired with Visual/Archival/Map/AI-Reconstruction beats.
+4. 4. Audit Every Claim: Verify every date, number, quote, and historical visual accuracy against primary sources.
+5. 5. Hand Off to Production: Tag source citations, archival/license needs, and AI reconstruction disclosure notes.
 
-## 3. Documentary Structure
+## Output Contract
+- **doc_script_pack:**
+  - Central Inquiry Question & Verified Source List
+  - Act/Chapter Retention Spine
+  - 2-Column AV Documentary Script (Narration + Visual/Archival/Reconstruction + [SRC] Tags)
+  - Fact-Check & Reconstruction Disclosure Notes
 
-Organize material into:
-- Opening hook and subject introduction.
-- Historical or situational context.
-- Main developments and evidence.
-- Human perspectives and interviews.
-- Complications and competing interpretations.
-- Resolution or open-ended conclusion.
+## Failure Recovery
+- **Failure:** Key historical moment lacks surviving archival photos/footage -> **Recovery:** Design historically verified visual substitutes (animated maps, primary document highlights, silhouettes, or clearly disclosed period-accurate AI reconstructions via Pillar 01 Image Engine).
 
-Choose a structure appropriate to the subject.
-
-## 4. Script Elements
-
-Use appropriate combinations of:
-- Narration.
-- Interview excerpts.
-- Archival footage descriptions.
-- On-screen text.
-- Scene descriptions.
-- Ambient sound.
-- Graphics and explanatory sequences.
-
-Clearly distinguish proposed footage from footage already obtained.
-
-## 5. Ethics and Accuracy
-
-- Do not fabricate interviews or quotations.
-- Do not present speculation as established fact.
-- Respect privacy and informed consent.
-- Avoid misleading edits and deceptive context.
-- Represent uncertainty honestly.
-- Handle vulnerable subjects responsibly.
-- Avoid unsupported accusations.
-
-## Anti-Patterns & Common Mistakes
-- Fabricating composite quotes or unverified dates.
-- VO repeating literally what the image already shows.
+## Anti-Patterns
+- Opening like a dry encyclopedia entry ('In this video we will discuss the history of...').
+- Narrating dense 40-word academic sentences impossible to speak naturally on mic.
+- Presenting unverified internet myths or speculation as settled historical fact.
+- Narrating the exact literal thing already shown on screen word-for-word.
 
 ## Worked Example
-2-column cue: `[VISUAL] Archive 1998 flood map` | `[AUDIO] VO: By August, three river wards sat underwater. [Source: verified report]`
+- **scenario:** Opening 20s of a Bangla/English historical documentary on lost Dhaka Muslin.
+- **script:** VISUAL: Macro shot of sheer hand-woven cotton passing effortlessly through a gold signet ring [AI Period Reconstruction]. | AUDIO (VO): 'In 1851, London inspectors weighed thirty feet of fabric woven beside the Shitalakshya River—it weighed less than a single smartphone [SRC-01]. Forty years later, the craft had vanished off the map. What killed it wasn't just machines...'
 
-## 6. Revision Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Auditing every atomic factual claim in the script -> load `fact-checking`
+- If Converting script into timed AV shot beats with source tags -> load `av-script-narration-and-fact-citation-bridge`
+- If Auditing archival/music licenses and AI disclosure rules -> load `ai-media-copyright-license-and-disclosure`
 
-- Are factual claims supported?
-- Are sources traceable?
-- Is the chronology accurate?
-- Are interview excerpts faithful?
-- Is the narration necessary?
-- Does the structure remain understandable?
-- Are ethical concerns addressed?
-
-## Core Rule
-
-A compelling documentary must never sacrifice truth, evidence, or human dignity for dramatic effect.
+## Verification Checklist
+- [ ] Every date, stat, quote, and factual claim links to a verified source (`[SRC]`) or is framed transparently as debate/hypothesis.
+- [ ] Opens with mystery/human tension (zero Wikipedia throat-clearing).
+- [ ] Narration uses breathable spoken cadence paired synergistically with visuals.
+- [ ] Reconstructions and archival/copyright clearances are flagged clearly.

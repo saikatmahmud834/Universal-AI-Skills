@@ -1,60 +1,63 @@
 ---
-name: codebase-exploration-mapping
-description: Systematically explore and map unfamiliar or large repositories to locate entry points, architecture boundaries, data flows, test suites, and change-risk hotspots before editing code.
+name: "codebase-exploration-mapping"
+description: "Map an unfamiliar repository rapidly and accurately using top-down progressive search (manifests -> entry points -> data flows -> tests) without blowing context."
+license: "MIT"
 ---
 
-# Codebase Exploration and Mapping
+# Codebase Exploration & Architecture Mapping
 
 ## When to Use
-When onboarding to an unfamiliar repo to map entrypoints, dependencies, build/test cmds, and risky files.
+- Entering an unfamiliar repository or module before planning, debugging, or refactoring.
+- Tracing where a feature, API endpoint, UI screen, or background job lives end-to-end.
+
+## When Not to Use
+- When you already know the exact 1-2 target files to edit (read them directly).
 
 ## Purpose
+Build a verified, low-token mental map of repo structure, entry points, contracts, and test commands so subsequent edits never miss callers or break conventions.
 
-Build an accurate mental and written map of an unfamiliar codebase quickly using minimal context, so changes target the right modules without breaking hidden dependencies.
+## Decision Rules
+- **If** Entering a brand-new repo -> **Then** Read root directory, manifests (package.json/build.gradle/pyproject.toml), README/AGENTS.md, and .github/workflows/ first—never dump whole source trees.
+- **If** Tracing a specific feature or bug -> **Then** Anchor on one concrete symbol, route, UI string, or error message via targeted grep/ripgrep, then follow callers and callees 1-2 hops.
+- **If** Naming looks misleading or legacy folders exist -> **Then** Verify which paths are actually wired into entry points/build scripts instead of guessing from folder names.
 
-## 1. Top-Down Reconnaissance
+## Workflow
+1. 1. Macro Scan: List top-level directories, build/dependency manifests, and CI workflows to identify stack, modules, and real commands.
+2. 2. Entry-Point Trace: Locate main entry points (routes, Activities, CLI commands, workers, DB schemas).
+3. 3. Targeted Symbol Search: Use exact search to trace the requested feature across layers (UI -> service/domain -> storage/API -> tests).
+4. 4. Convention Check: Note naming, error handling, state patterns, and test frameworks already used.
+5. 5. Output Compact Map: Produce a verified file map marking read files vs unread areas.
 
-1. **Root inventory:** Check directory structure (`ls`, `find -maxdepth 2`), `README`, `AGENTS.md`, package manifests, build files, and CI configs.
-2. **Entry points:** Locate executables, CLI handlers, HTTP routes, app launchers, background workers, or library exports.
-3. **Runtime & tooling:** Note language versions, package managers, test commands, linters, and environment requirements.
-4. **Git history signal:** Scan recent commits (`git log -n 20 --oneline`) to see active areas, conventions, and churn hotspots.
+## Output Contract
+- **repo_map_fields:**
+  - Stack, Build & Verified CI/Test Commands
+  - Key Directories & Entry Points
+  - End-to-End Trace for Target Feature (exact file:symbol hops)
+  - Observed Conventions, Constraints & Uninspected Areas
 
-## 2. Targeted Tracing (Not Full Reads)
+## Failure Recovery
+- **Failure:** Repository is massive with thousands of files -> **Recovery:** Scope search strictly to the relevant package/module and ignore generated/vendor/build directories.
 
-- Search symbols and call sites with fast text/code search (`rg`/`grep`) before opening full files.
-- Trace **one concrete flow end-to-end** (e.g., request -> validation -> service -> persistence -> response) rather than reading files alphabetically.
-- Read existing tests alongside implementation files—tests often reveal intended contracts and edge cases faster than docs.
-- Skip generated directories, lockfiles, vendored dependencies, and build artifacts unless investigating them specifically.
-
-## 3. Producing a Repo Map
-
-Capture a concise map (under ~100 lines) containing:
-- **Core directories** and single-sentence responsibilities.
-- **Key entry points & critical flows.**
-- **Shared utilities / boundary contracts** (APIs, schemas, events).
-- **Test & verification commands** (fast unit vs slow integration).
-- **High-risk zones** (auth, billing, migrations, concurrency, public APIs, legacy code without tests).
-- **Open unknowns** requiring human confirmation or deeper tracing.
-
-## 4. Safety and Accuracy Rules
-
-- Mark inferred behavior clearly vs behavior confirmed directly in code or tests.
-- Never assume docs or comments match current code—verify against executable paths.
-- Avoid making code edits during exploration unless explicitly requested.
-
-## 5. Mobile / Termux Tips
-
-- Use `find . -maxdepth 3 -not -path './.git/*'` and `rg -n` to keep output small and memory usage low.
-- For very large repos, map only the relevant subsystem instead of the entire monorepo.
-
-## Anti-Patterns & Common Mistakes
-- Editing files before locating callers and existing tests.
-- Guessing architecture from folder names without opening code.
+## Anti-Patterns
+- Reading dozens of unrelated files randomly and flooding the context window.
+- Guessing architecture or file paths from folder names without opening entry points.
+- Ignoring .github/workflows/ and missing mandatory CI checks or linters.
 
 ## Worked Example
-Map: `src/index.ts -> router -> orderService -> db/orders.sql`; tests: `npm test`; risk: raw SQL in `legacy/report.js`.
+- **scenario:** Mapping Universal-AI-Skills before adding JSON skills.
+- **map:**
+  - Stack: Python 3.11+ stdlib scripts + Markdown skills across domain dirs.
+  - CI Gates (.github/workflows/quality.yml): Requires valid YAML frontmatter (name+description) in every SKILL.md, SKILL-INDEX.md parity, and gitleaks pass.
+  - Bundle Builder (scripts/build_bundles.py): Packs <=23KB bundles using scripts/license-allowlist.json.
+  - Next Action: Preserve SKILL.md + frontmatter via sync script so CI stays 100% green.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Map is clear and ready to break work into steps -> load `planning`
+- If Found a bug location and need live triage -> load `debugging`
+- If Need to change symbols safely across many mapped files -> load `multi-file-code-editing`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] Manifests, CI workflows, and entry points were inspected directly.
+- [ ] Every cited file path and symbol was verified (zero guessed paths).
+- [ ] Observed repo conventions and test commands are documented.
+- [ ] Unexplored modules are explicitly marked rather than assumed.

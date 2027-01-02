@@ -1,71 +1,58 @@
 ---
-name: seo-writing
-description: Create useful, search-focused content that satisfies user intent, demonstrates expertise, and follows ethical search optimization practices.
+name: "seo-writing"
+description: "Write helpful, high-ranking articles and landing pages aligned with exact search intent, clean H1/H2/H3 structure, semantic depth, E-E-A-T proof, and crisp metadata—zero keyword stuffing."
+license: "MIT"
 ---
 
-# SEO Writing
+# Search-Intent & People-First SEO Writing
 
 ## When to Use
-When writing search-intent-matched articles with clean headings, helpful answers, and natural keywords.
+- Writing blog posts, pillar guides, comparison pages, tutorials, or organic landing pages for search engines and AI answers.
+- Refreshing underperforming pages for stronger intent match, snippet clarity, and readability.
 
-## 1. Understand Search Intent
-- Identify the target audience and search query.
-- Determine whether intent is informational, navigational, commercial, or transactional.
-- Understand what problem the reader wants to solve.
-- Match the content format to the actual intent.
+## When Not to Use
+- Internal memos (use business-writing) or pure ad copy with no organic goal (use copywriting).
 
-## 2. Research
-- Review authoritative and current sources.
-- Identify relevant subtopics and unanswered questions.
-- Verify facts and technical claims.
-- Avoid copying competitor content.
-- Do not invent keyword metrics or search-volume data.
+## Purpose
+Win durable organic traffic by answering the searcher's real query faster, clearer, and with more firsthand value than competing pages.
 
-## 3. Content Planning
-- Define one primary topic.
-- Organize related subtopics logically.
-- Create a descriptive title and useful headings.
-- Identify internal and external references where appropriate.
-- Avoid unnecessary keyword repetition.
+## Decision Rules
+- **If** Starting any SEO page -> **Then** Classify EXACT search intent FIRST: Informational, Commercial Investigation (X vs Y), Transactional, or Navigational—match page format strictly.
+- **If** Opening the article -> **Then** Deliver a direct concise answer in sentences 1-4 (wins featured snippets, AI answers, and zero bounce)—never bury answers under 400 words of 'What is X?' fluff.
+- **If** Placing keywords -> **Then** Put primary topic naturally in Title/H1, opening, 1-2 H2s, slug, and meta description; cover related entities semantically—zero awkward keyword stuffing.
+- **If** Writing Title Tag & Meta Description -> **Then** Title <=60 chars (clear benefit + topic); Meta Description <=155 chars (accurate summary + curiosity).
 
-## 4. Writing
-- Answer the main question clearly.
-- Put important information early.
-- Use natural language.
-- Include relevant examples and actionable explanations.
-- Write for people rather than search-engine manipulation.
+## Workflow
+1. 1. Lock Query, Exact Search Intent & Unique Information Gain (real steps, tables, benchmarks, checklists).
+2. 2. Build Clean Heading Tree: 1 H1 + logical H2/H3 answering real follow-up questions.
+3. 3. Answer Fast & Deeply: Direct upfront answer -> structured steps/tables -> verified sources (E-E-A-T).
+4. 4. Package On-Page Metadata: Clean slug, Title (<=60c), Meta (<=155c), internal-link anchors, image alt hints.
+5. 5. De-Bloat & Humanize: Cut padded intros and unverified stats.
 
-## 5. On-Page Optimization
-- Write accurate title tags and descriptions when requested.
-- Use descriptive headings.
-- Create meaningful URLs.
-- Add useful internal links.
-- Write descriptive image alternative text.
-- Use structured data only when accurate and supported.
+## Output Contract
+- **seo_package:**
+  - Query, Search Intent & Info-Gain Angle
+  - Slug, Title (<=60c) & Meta (<=155c)
+  - Complete Structured Article (H1/H2/H3, fast answer, tables, internal links)
 
-## Anti-Patterns & Common Mistakes
-- Robotic keyword stuffing hurting human readability.
-- Thin AI fluff rewording SERPs with zero original depth.
+## Failure Recovery
+- **Failure:** Request targets 5 unrelated keywords on one page -> **Recovery:** Assign 1 primary intent per URL and propose a Hub-and-Spoke cluster instead of cannibalizing mixed intents.
+
+## Anti-Patterns
+- Stuffing awkward exact-match keywords 14 times into prose.
+- 500-word filler intros ('Since the dawn of technology...') before answering a simple how-to.
+- Thin rewritten summaries of top-10 results with zero original value or fabricated stats.
 
 ## Worked Example
-Direct answer in first 2 lines -> H2s matching real user sub-questions -> internal links -> concise FAQ.
+- **scenario:** SEO metadata & opening for 'install git python termux'.
+- **package:** Intent: Informational | Slug: `/install-git-python-termux` | Title (54c): Install Git and Python on Termux (2027 Step-by-Step) | Meta (142c): Run pkg update and pkg install git python in Termux (F-Droid build) in under 2 minutes with mirror-error fixes.
 
-## 6. Content Quality
-- Provide original value.
-- Keep information current.
-- Cite reliable sources.
-- Distinguish facts from opinions.
-- Avoid thin, repetitive, or misleading content.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Removing AI filler so prose reads naturally -> load `humanizer`
+- If Optimizing YouTube titles, descriptions, and thumbnails -> load `video-thumbnail-title-and-metadata`
 
-## 7. Ethical SEO
-- Do not keyword-stuff.
-- Do not create doorway pages.
-- Do not fabricate backlinks, reviews, or authority.
-- Do not promise search rankings.
-- Avoid deceptive search snippets.
-
-## 8. Review
-Check search intent, accuracy, usefulness, readability, originality, links, and technical requirements.
-
-## Core Rule
-Create the most useful answer for the reader; optimization should support usefulness, not replace it.
+## Verification Checklist
+- [ ] Matches exact search intent and answers query directly in lines 1-4.
+- [ ] Clean single-H1 + H2/H3 hierarchy with genuine information gain.
+- [ ] Natural keyword usage (zero stuffing); Title <=60c and Meta <=155c.
+- [ ] All facts, dates, and steps verified (zero fabricated stats).

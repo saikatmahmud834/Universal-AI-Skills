@@ -1,0 +1,80 @@
+{
+  "id": "performance-optimization",
+  "name": "Evidence-Driven Performance Optimization",
+  "description": "Eliminate latency, throughput, memory, and query bottlenecks using measure-first profiling, targeted root fixes, and before/after benchmarks without breaking correctness.",
+  "category": "02-engineering",
+  "license": "MIT",
+  "when_to_use": [
+    "Fixing measured slow latency, high CPU/RAM usage, N+1 DB queries, UI jank, or throughput ceilings.",
+    "Meeting a concrete p95 latency, memory, or query-count SLA."
+  ],
+  "when_not_to_use": [
+    "Speculative micro-optimizations on cold paths with zero profiling evidence.",
+    "Android startup/Compose/battery profiling (pair with android-performance)."
+  ],
+  "purpose": "Achieve real 2x-100x speedups by profiling first, fixing algorithmic/I/O/query bottlenecks before syntax tweaks, and proving gains numerically.",
+  "decision_rules": [
+    {
+      "if": "No baseline measurement or profiler trace exists",
+      "then": "STOP—measure baseline (p50/p95, RAM, query count) on a realistic workload before editing."
+    },
+    {
+      "if": "Bottleneck is algorithmic (O(n^2)) or I/O-bound (N+1 queries, unindexed scans, sequential calls)",
+      "then": "Fix algorithm/index/batching FIRST before micro-tuning code syntax."
+    },
+    {
+      "if": "Adding a cache",
+      "then": "Define cache key, TTL/invalidation rule, max size/eviction policy, and stampede handling upfront."
+    },
+    {
+      "if": "Optimization adds heavy complexity for <5% measured gain",
+      "then": "Revert it unless that 5% protects a hard SLA or major cost."
+    }
+  ],
+  "workflow": [
+    "1. Lock Target: Exact metric + goal (e.g., p95 < 150ms, <=2 SQL queries).",
+    "2. Profile Baseline: Measure realistic data volume and concurrency.",
+    "3. Fix #1 Hotspot: Optimize algorithm, DB index/join, streaming, or bounded caching.",
+    "4. Prove Gain & Correctness: Re-run identical benchmark + full tests; record BEFORE vs AFTER.",
+    "5. Add Regression Guard: Add query-count check or benchmark threshold for hot paths."
+  ],
+  "output_contract": {
+    "optimization_report": [
+      "Workload & Metric Target",
+      "BEFORE vs AFTER Numbers",
+      "Root Hotspot Fixed",
+      "Correctness & Cache-Bound Verification"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Change yields no measurable speedup",
+      "action": "Revert immediately and re-profile—the true bottleneck lies elsewhere."
+    }
+  ],
+  "anti_patterns": [
+    "Guessing hotspots and micro-optimizing readable code with zero profiling data.",
+    "Unbounded in-memory caches with no TTL or eviction cap (causes OOM).",
+    "Benchmarking on tiny 10-row toy datasets that hide O(n^2) or full table scans."
+  ],
+  "worked_example": {
+    "scenario": "GET /orders p95 takes 1.8s for 50 orders.",
+    "fix": "Baseline showed 1+50 N+1 queries and missing index on line_items(order_id). Added index + batch WHERE order_id IN (...) -> p95 dropped 1.8s to 42ms (42x faster), 2 queries total, 28 tests PASS."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Profiling Android startup, Compose jank, or leaks",
+      "load_skill": "android-performance"
+    },
+    {
+      "condition": "Testing throughput under concurrent traffic",
+      "load_skill": "performance-load-testing"
+    }
+  ],
+  "verification_checklist": [
+    "BEFORE and AFTER measured on identical realistic workload.",
+    "Top algorithmic/I/O/query bottleneck fixed before micro-tuning.",
+    "Any added cache has explicit max size, eviction, and invalidation rules.",
+    "All correctness and regression tests pass."
+  ]
+}

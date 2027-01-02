@@ -1,0 +1,84 @@
+{
+  "id": "root-cause-analysis",
+  "name": "Deep Root Cause Analysis (RCA)",
+  "description": "Investigate recurring bugs, multi-component failures, or outages using evidence timelines, competing hypotheses, 5-Whys, blast-radius analysis, and systemic preventions.",
+  "category": "02-engineering",
+  "license": "MIT",
+  "when_to_use": [
+    "When live debugging hits the 2-failure circuit breaker or a bug recurs after quick fixes.",
+    "Post-incident investigations, outages, data corruption, or cross-service failures."
+  ],
+  "when_not_to_use": [
+    "Simple localized crash with an obvious immediate fix (use debugging or surgical-code-repair)."
+  ],
+  "purpose": "Uncover the true systemic technical and process causes so fixes eliminate the entire failure class permanently rather than patching symptoms.",
+  "decision_rules": [
+    {
+      "if": "Only one hypothesis is being considered",
+      "then": "Force 2-3 competing hypotheses and list evidence that would falsify each before concluding."
+    },
+    {
+      "if": "Analysis stops at 'human error' or 'bad config'",
+      "then": "Apply 5-Whys—ask why the system lacked validation, hooks, or rollback to stop that error causing harm."
+    },
+    {
+      "if": "Incident is still active and harming users",
+      "then": "Stabilize blast radius FIRST (rollback/kill-switch), preserve logs/evidence, THEN run full RCA."
+    },
+    {
+      "if": "Root cause is confirmed in one spot",
+      "then": "Sweep sibling modules/endpoints/scripts for the exact same failure pattern."
+    }
+  ],
+  "workflow": [
+    "1. Preserve Evidence & Timeline: Exact timestamps, logs, deploys, metrics, and blast radius.",
+    "2. Separate Symptom -> Proximate Trigger -> Underlying Root Cause (5-Whys).",
+    "3. Test Competing Hypotheses: Prove causal chain with primary evidence and rule out alternatives.",
+    "4. Plan 3-Layer Fixes: Containment + permanent root fix + automated guardrail (test/hook/monitor).",
+    "5. Blameless Report: Output factual timeline, proven cause, sibling audit, and owned preventions."
+  ],
+  "output_contract": {
+    "rca_report": [
+      "Impact & Blast Radius",
+      "UTC Timeline",
+      "Proximate vs Root Cause (Evidence)",
+      "Ruled-Out Hypotheses",
+      "Fix + Automated Guardrail + Sibling Audit"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Logs lack proof for definitive root cause",
+      "action": "Separate Proven vs Inferred clearly, add safe targeted logging, and mark cause provisional until confirmed."
+    }
+  ],
+  "anti_patterns": [
+    "Stopping at surface symptom ('OOM crash') without asking why memory grew unbounded.",
+    "Blaming a person instead of fixing missing guardrails.",
+    "Writing vague follow-ups ('be careful') instead of concrete automated checks."
+  ],
+  "worked_example": {
+    "scenario": "Recurring silent JSON truncation when Web AI fetched large skill bundles.",
+    "rca": "Symptom: missed QA checklists -> Proximate: 40KB bundle clipped mid-fetch -> Root: no hard byte cap in builder -> Guardrail: fail-closed MAX_BUNDLE_BYTES=23000 in sync_json_skills.py."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Active security breach or live outage containment",
+      "load_skill": "incident-response"
+    },
+    {
+      "condition": "Applying minimal verified code patch once cause is proven",
+      "load_skill": "surgical-code-repair"
+    },
+    {
+      "condition": "Adding automated hook/CI prevention",
+      "load_skill": "hooks-and-automation"
+    }
+  ],
+  "verification_checklist": [
+    "Timeline and root cause backed by primary evidence (zero speculation).",
+    "At least 2 competing hypotheses evaluated honestly.",
+    "Proximate trigger separated from systemic root cause.",
+    "Automated preventive guardrail and sibling audit included."
+  ]
+}

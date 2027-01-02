@@ -1,100 +1,58 @@
 ---
-name: podcast-audio-drama
-description: Write podcast scripts, audio dramas, narrated stories, interview formats, and sound-led productions with clear audio storytelling.
+name: "podcast-audio-drama"
+description: "Write immersive audio-only fiction dramas and narrative podcasts using 3D acoustic geography (SFX, AMBIENCE, MUSIC, PAUSE cues), distinct voice differentiation, and ear-first storytelling."
+license: "MIT"
 ---
 
-# Podcast and Audio Drama Writing
+# Podcast & Fiction Audio Drama Scriptwriting
 
 ## When to Use
-When scripting audio-only narratives using voice distinction, SFX, room tone, and silence.
+- Writing audio dramas, narrative podcasts, radio plays, or voice-driven story scripts where listeners have zero visuals.
+- Structuring SFX, ambience, perspective distance (ON/OFF-MIC), and spoken pacing cleanly.
 
-## 1. Purpose
+## When Not to Use
+- Visual-first film/video screenplays (use visual-storytelling or screenwriting-fundamentals).
 
-Create scripts that communicate clearly and emotionally through spoken words, sound, music, and silence.
+## Purpose
+Paint vivid worlds entirely in the listener's ear using clear acoustic cues, lean cast differentiation, and natural spoken rhythm without clunky 'I see you holding a knife' narration.
 
-## 2. Format Definition
+## Decision Rules
+- **If** Establishing a new scene location in audio-only -> **Then** Lead with 2-3 seconds of unmistakable AMBIENCE + signature SFX BEFORE dialogue starts so the listener immediately 'sees' the room.
+- **If** Multiple characters speak in one scene -> **Then** Cap simultaneous speakers to 2-4 max with sharply distinct pitch/rhythm/cadence—drop natural name anchors early without awkward 'Hello brother John!' repetition.
+- **If** A physical action matters to the plot -> **Then** Convey it through crisp concrete SFX (`[SFX: HEAVY IRON BOLT SLAMS SHUT]`) + vocal reaction rather than unnatural verbal narration ('Oh no, you locked the door!').
+- **If** Directing vocal distance or emotional beats -> **Then** Use explicit `[ON-MIC]`, `[OFF-MIC]`, `[WHISPER]`, `[BEAT / 2s SILENCE]`, and `[MUSIC: SWELL / CUT]` tags so actors and sound designers align 100%.
 
-Identify:
-- Podcast or audio drama format.
-- Intended audience.
-- Episode duration.
-- Host, narrator, and character roles.
-- Release structure.
-- Tone and subject.
-- Required sound elements.
+## Workflow
+1. 1. Lock Format (narrative podcast vs full-cast audio drama), Episode Runtime & Sonic Palette.
+2. 2. Build Acoustic Geography: Define room tone, ambient bed, and perspective cues per scene.
+3. 3. Write Ear-First Scenes: Short breathable spoken lines, clear sound transitions (sound bridges between scenes), purposeful silence.
+4. 4. Cap Simultaneous Voices and verify speaker identity on ear-only read-through.
+5. 5. Deliver Clean Production Script ready for voice actors, TTS, and SFX mixing.
 
-## 3. Audio Storytelling
+## Output Contract
+- **audio_script_elements:**
+  - Episode Sonic Palette & Cast Voice Notes
+  - Formatted Cue Tags ([AMBIENCE], [SFX], [MUSIC], [ON/OFF-MIC], [BEAT])
+  - Clean Spoken-Word Dialogue / Narration
 
-Use:
-- Dialogue.
-- Narration.
-- Sound effects.
-- Ambient sound.
-- Music cues.
-- Silence.
-- Vocal performance.
+## Failure Recovery
+- **Failure:** Listener gets confused about who is speaking or what just happened physically -> **Recovery:** Trim cast in scene to <=3 speakers, swap vague SFX for unmistakable concrete sound, and add one natural reactive line.
 
-Every sound cue should have a clear narrative or production purpose.
-
-## 4. Audio Drama Structure
-
-A useful progression:
-1. Establish the listening environment.
-2. Introduce characters and situation.
-3. Create a clear dramatic question.
-4. Develop conflict.
-5. Escalate through action and sound.
-6. Deliver a resolution or intentional hook.
-
-## 5. Podcast Episode Structure
-
-For conversational or informational formats:
-- Opening and introduction.
-- Topic and context.
-- Main discussion or story.
-- Supporting examples and evidence.
-- Key takeaway.
-- Closing and credits.
-
-Adapt the structure to the format.
-
-## 6. Dialogue and Listening Clarity
-
-- Make speakers distinguishable.
-- Avoid excessive exposition.
-- Repeat essential context naturally when needed.
-- Use concise sentences.
-- Write numbers and names for spoken clarity.
-- Avoid sound cues that obscure dialogue.
-
-## 7. Sound Direction
-
-Label cues consistently, such as:
-- SFX:
-- MUSIC:
-- AMBIENCE:
-- PAUSE:
-- VOICEOVER:
-
-Do not claim that proposed recordings or licensed music have already been obtained.
-
-## Anti-Patterns & Common Mistakes
-- Describing purely visual clues with no sound cue.
-- Giving 4 speakers identical pitch and cadence.
+## Anti-Patterns
+- Clunky blind-narration dialogue ('Look, you are pulling a red envelope from your jacket!').
+- 6 similar-sounding characters arguing simultaneously in audio-only.
+- Wall-of-noise overlapping SFX + loud music drowning spoken lines.
 
 ## Worked Example
-`[SFX: Kettle whistle cuts off]` `NINA (close mic): You left the porch key under the mat again.` `[BEAT: Rain taps glass]`
+- **scenario:** Opening 15s of a monsoon thriller audio drama.
+- **script:** [AMBIENCE: HEAVY MONSOON RAIN ON TIN ROOF, DISTANT LAUNCH HORN] / [SFX: WET FOOTSTEPS STOP ABRUPTLY] / KABIR (ON-MIC, breathless): 'You said alone.' / [SFX: MATCH STRIKES, FLAME HISS] / STRANGER (OFF-MIC, calm): 'I lied about the rain too.'
 
-## 8. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Producing AI voiceover/dialogue timing and lip-sync -> load `ai-voiceover-dialogue-and-lipsync`
+- If Designing cinematic foley, ambience, and SFX layers -> load `cinematic-sound-design-and-foley`
 
-- Can the listener follow the story without visuals?
-- Are speakers identifiable?
-- Are sound cues practical?
-- Is pacing appropriate for audio?
-- Are factual claims verified?
-- Are transitions clear?
-- Is the ending effective?
-
-## Core Rule
-
-Write for the listener's ear. Audio should carry the story without requiring the audience to see the screen.
+## Verification Checklist
+- [ ] Every scene establishes location through clear [AMBIENCE]/[SFX] cues.
+- [ ] Speakers stay <=4 per scene with distinct voice/cadence.
+- [ ] Zero clunky 'seeing-eye' narration dialogue; silence and sound bridges used intentionally.
+- [ ] Formatted cues are ready for voice direction and mixing.

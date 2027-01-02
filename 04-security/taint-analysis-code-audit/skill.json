@@ -1,0 +1,80 @@
+{
+  "id": "taint-analysis-code-audit",
+  "name": "Taint Analysis & Source-to-Sink Code Audit",
+  "description": "Trace untrusted inputs systematically from Sources through Transformations and Sanitizers to dangerous Sinks (SQL, shell, path, SSRF, HTML, deserialization) with exact file:line proof.",
+  "category": "04-security",
+  "license": "Apache-2.0",
+  "when_to_use": [
+    "Auditing source code for SQLi, Command Injection, SSTI, XSS, Path Traversal, SSRF, Open Redirect, or Unsafe Deserialization.",
+    "Verifying whether a SAST scanner alert is genuinely reachable from untrusted input."
+  ],
+  "when_not_to_use": [
+    "Pre-code architecture threat modeling (use threat-modeling) or pure authz logic audits (use authentication-authorization)."
+  ],
+  "purpose": "Prove or disprove real exploitability surgically by tracing exact Source -> Hop -> Sanitizer -> Sink data flows directly in code.",
+  "decision_rules": [
+    {
+      "if": "Starting a taint audit",
+      "then": "Work BOTH directions: enumerate dangerous Sinks first (`execute`, `subprocess`, `open/Path`, `requests/fetch`, `innerHTML`, `yaml.load`, `pickle`), then trace backward to untrusted Sources."
+    },
+    {
+      "if": "A sanitizer or validator exists on the path",
+      "then": "Verify exact sink context match (HTML escaping does NOT stop SQLi; naive `replace('../','')` is bypassed by `....//`; unanchored regexes fail)."
+    },
+    {
+      "if": "Data enters via DB columns, webhooks, uploaded archive entries, deep links, or external API/MCP outputs",
+      "then": "Treat it as SECOND-ORDER untrusted taint unless strictly validated or confined at the sink."
+    },
+    {
+      "if": "Sink is reached only by hardcoded constants with zero external input",
+      "then": "Classify as Not Reachable / Defense-in-Depth—do not inflate into a Critical finding."
+    }
+  ],
+  "workflow": [
+    "1. Enumerate Sinks: SQL, OS exec, file/archive paths, outbound HTTP/SSRF, HTML/templates, deserializers.",
+    "2. Enumerate Sources: HTTP params/headers/body, deep links, uploads, webhooks, external tool outputs.",
+    "3. Trace Exact Hops: Record file:line across variable assignments and helper functions.",
+    "4. Inspect Controls: Verify parameterized queries, argv arrays, canonical confinement, or strict allowlists break taint.",
+    "5. Report & Fix: Output Source->Sink chain, confirmed vs static tag, safe-sink fix, and negative unit test."
+  ],
+  "output_contract": {
+    "taint_trace": [
+      "Sink Class & file:line",
+      "Source Entry file:line",
+      "Propagation Hops",
+      "Sanitizer Gap Analysis",
+      "Safe-Sink Fix + Negative Test"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Dynamic dispatch or DI hides an intermediate hop",
+      "action": "Inspect framework routing/DI config directly, confirm via unit test, and tag any unresolved branch [Inferred]."
+    }
+  ],
+  "anti_patterns": [
+    "Marking a sink Critical without proving any untrusted Source reaches it.",
+    "Trusting one sanitizer across mismatched contexts or proposing brittle regex blocklists.",
+    "Ignoring second-order taint from ZIP filenames, webhooks, or DB records."
+  ],
+  "worked_example": {
+    "scenario": "Command injection in an FFmpeg render helper.",
+    "trace": "Source: query param `title` (render.py:24) -> Sink: `os.system(f'ffmpeg ... title={title}')` (ffmpeg.py:19). Fix: `subprocess.run(['ffmpeg', ..., f'title={safe_title}'], shell=False)` + strict allowlist."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Applying safe-sink coding patterns to fix confirmed flows",
+      "load_skill": "secure-coding"
+    },
+    {
+      "condition": "Checking remaining parent vulnerability classes",
+      "load_skill": "vuln-class-checklist"
+    }
+  ],
+  "verification_checklist": [
+    "Both untrusted Sources (including second-order) and high-risk Sinks were mapped.",
+    "Every finding shows an exact file:line Source -> Sink trace.",
+    "Sanitizers checked for sink-context match and bypass resistance.",
+    "Fixes use structural safe sinks rather than brittle blocklists."
+  ]
+}

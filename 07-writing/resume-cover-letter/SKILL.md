@@ -1,85 +1,59 @@
 ---
-name: resume-cover-letter
-description: Create truthful, role-targeted resumes and cover letters that communicate a candidate's actual experience, skills, achievements, and qualifications.
+name: "resume-cover-letter"
+description: "Craft ATS-readable, impact-focused resumes and tailored 3-paragraph cover letters using truthful XYZ accomplishment bullets—zero fabricated metrics or buzzword soup."
+license: "MIT"
 ---
 
-# Resume and Cover Letter Writing
+# ATS-Clean Resume & Tailored Cover Letters
 
 ## When to Use
-When tailoring resumes/CVs and cover letters to a real role using ONLY verified user experience.
+- Writing, tailoring, or upgrading resumes/CVs, LinkedIn bios, or job-specific cover letters.
+- Converting flat duty lists ('responsible for...') into concrete accomplishment bullets.
 
-## 1. Understand the Candidate
-Use information supplied by the candidate:
-- Education.
-- Work history.
-- Projects.
-- Skills.
-- Certifications.
-- Achievements.
-- Career objectives.
+## When Not to Use
+- Long academic CV publication lists (pair with academic-writing) or client bids (use proposal-writing).
 
-Never invent qualifications, employment, dates, or accomplishments.
+## Purpose
+Pass both automated ATS parsers and 7-second human recruiter scans with truthful, role-aligned proof of impact.
 
-## 2. Understand the Role
-- Review the job description.
-- Identify required and preferred qualifications.
-- Extract relevant responsibilities and keywords.
-- Distinguish essential requirements from optional ones.
+## Decision Rules
+- **If** Rewriting a flat duty bullet ('Worked on Android app') -> **Then** Use XYZ Formula: Accomplished [X] as measured by [Y] by doing [Z]—ONLY with real candidate numbers; insert `[INSERT METRIC]` slots when missing rather than EVER inventing numbers.
+- **If** Formatting for ATS compatibility -> **Then** Use clean single-column layout, standard headings (Experience, Projects, Skills, Education), plain dates/bullets, and zero complex tables, text boxes, or star-rating bars.
+- **If** Tailoring to a Job Description (JD) -> **Then** Mirror truthful JD keywords naturally in Skills and Experience—NEVER claim unpossessed tools or inflated years.
+- **If** Writing a cover letter -> **Then** Cap at <=250-300 words (3 tight paragraphs): (1) Role + value hook, (2) 2 concrete relevant proofs matching JD pains, (3) Why this specific team + clean close.
 
-## 3. Resume Structure
-Choose sections appropriate to the candidate:
-- Contact information.
-- Professional summary.
-- Skills.
-- Work experience.
-- Projects.
-- Education.
-- Certifications.
-- Relevant achievements.
+## Workflow
+1. 1. Parse Target JD: Extract top 5 required skills, core problems, and seniority.
+2. 2. Audit Real Facts: Separate verified achievements from missing metrics (`[INSERT METRIC]`).
+3. 3. Craft Impact Bullets: Lead with strong action verbs (Built, Reduced, Automated, Audited), front-load top 3-5 relevant bullets per role.
+4. 4. Optimize Length & ATS Cleanliness: 1 page for <7-10y exp (2 max senior), grouped Skills.
+5. 5. Draft Tailored Cover Letter connecting 2 specific wins to the employer's pain.
 
-Do not force irrelevant sections into the resume.
+## Output Contract
+- **career_kit:**
+  - ATS-Clean Tailored Resume (Truthful XYZ + [INSERT METRIC] prompts)
+  - JD Keyword Match & Honest Gap Check
+  - 3-Paragraph Tailored Cover Letter (<=300 words)
 
-## 4. Describe Achievements
-- Prefer specific actions and outcomes.
-- Quantify results only when supported by real evidence.
-- Explain technical or business contributions clearly.
-- Avoid exaggerated claims.
+## Failure Recovery
+- **Failure:** Candidate is a fresh grad or career switcher with minimal paid roles -> **Recovery:** Elevate real shipped Projects, GitHub repos, open-source PRs, and measurable outcomes right above/beside Education using full XYZ rigor.
 
-## 5. Tailoring
-- Prioritize relevant experience.
-- Use terminology from the role naturally.
-- Preserve factual accuracy.
-- Avoid keyword stuffing.
-- Do not claim expertise based only on brief exposure.
-
-## 6. Cover Letter
-A strong cover letter should:
-- Address the employer appropriately.
-- Identify the role.
-- Explain relevant qualifications.
-- Connect experience to employer needs.
-- Provide a genuine reason for interest.
-- End with a professional closing.
-
-## 7. Formatting
-- Use readable headings and consistent dates.
-- Avoid unnecessarily complex layouts.
-- Keep formatting compatible with common applicant tracking systems when relevant.
-- Follow employer-specific submission requirements.
-
-## 8. Privacy
-Do not expose unnecessary sensitive personal information.
-Use placeholders for missing contact details.
-
-## 9. Final Review
-Verify dates, names, qualifications, links, spelling, consistency, and relevance to the role.
-
-## Core Rule
-Present the candidate's strongest relevant evidence without fabricating or exaggerating their background.
-
-## Anti-Patterns & Common Mistakes
-- Inventing degrees, job titles, employers, or fake percentages.
-- Keyword-stuffing unreadable paragraphs.
+## Anti-Patterns
+- Fabricating percentages ('increased sales 47%') the candidate cannot defend in interviews.
+- Generic Objective clichés ('Seeking a dynamic role to leverage my passion').
+- 2-column Canva templates, skill-progress bars, or copy-paste cover letters repeating the resume.
 
 ## Worked Example
-Before: 'Worked on backend APIs.' After: 'Built [verified endpoint/feature] reducing [verified metric or scope].'
+- **scenario:** Upgrading a weak Android resume bullet.
+- **before:** Responsible for fixing bugs and working on Jetpack Compose screens.
+- **after:** Migrated 4 core screens to stateless Jetpack Compose with stable LazyColumn keys and indexed Room migrations, cutting p95 scroll frame time from [INSERT BEFORE ms] to [INSERT AFTER ms] with zero migration crashes.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Removing AI clichés from cover letters and LinkedIn bios -> load `humanizer`
+- If Final typo and date-consistency proofread -> load `editing-proofreading`
+
+## Verification Checklist
+- [ ] Zero fabricated metrics, fake employers, or unpossessed skills.
+- [ ] Bullets use action-verb + concrete outcome (XYZ) with zero fluff.
+- [ ] Single-column ATS-clean layout with consistent dates.
+- [ ] Cover letter <=300 words tying 2 real wins directly to target role.

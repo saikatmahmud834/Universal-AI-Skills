@@ -1,0 +1,662 @@
+{
+  "schema_version": "2.0",
+  "max_bundle_bytes": 23000,
+  "total_bundles": 51,
+  "total_skills": 195,
+  "bundles": [
+    {
+      "bundle": "01-core-ai-part1.json",
+      "category": "01-core-ai",
+      "bytes": 19003,
+      "kb": 18.6,
+      "skills": [
+        "ai-coding-project-setup",
+        "caveman",
+        "claude-code-master-workflow",
+        "context-management"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part1.json"
+    },
+    {
+      "bundle": "01-core-ai-part2.json",
+      "category": "01-core-ai",
+      "bytes": 19102,
+      "kb": 18.7,
+      "skills": [
+        "handoff",
+        "hooks-and-automation",
+        "humanizer",
+        "karpathy-guidelines"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part2.json"
+    },
+    {
+      "bundle": "01-core-ai-part3.json",
+      "category": "01-core-ai",
+      "bytes": 20391,
+      "kb": 19.9,
+      "skills": [
+        "mcp-server-integration",
+        "multi-agent-orchestration",
+        "planning",
+        "project-planning-handoff"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part3.json"
+    },
+    {
+      "bundle": "01-core-ai-part4.json",
+      "category": "01-core-ai",
+      "bytes": 9715,
+      "kb": 9.5,
+      "skills": [
+        "reasoning",
+        "verification"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part4.json"
+    },
+    {
+      "bundle": "02-engineering-part1.json",
+      "category": "02-engineering",
+      "bytes": 19595,
+      "kb": 19.1,
+      "skills": [
+        "architecture",
+        "code-review",
+        "codebase-exploration-mapping",
+        "debugging"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part1.json"
+    },
+    {
+      "bundle": "02-engineering-part2.json",
+      "category": "02-engineering",
+      "bytes": 19367,
+      "kb": 18.9,
+      "skills": [
+        "documentation-and-adrs",
+        "domain-modeling",
+        "multi-file-code-editing",
+        "performance-optimization"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part2.json"
+    },
+    {
+      "bundle": "02-engineering-part3.json",
+      "category": "02-engineering",
+      "bytes": 19409,
+      "kb": 19.0,
+      "skills": [
+        "refactoring",
+        "root-cause-analysis",
+        "superpowers",
+        "surgical-code-repair",
+        "tdd"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/02-engineering-part3.json"
+    },
+    {
+      "bundle": "03-android-part1.json",
+      "category": "03-android",
+      "bytes": 21336,
+      "kb": 20.8,
+      "skills": [
+        "android-performance",
+        "android-security",
+        "android-testing",
+        "jetpack-compose",
+        "kotlin"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part1.json"
+    },
+    {
+      "bundle": "03-android-part2.json",
+      "category": "03-android",
+      "bytes": 8906,
+      "kb": 8.7,
+      "skills": [
+        "room-database",
+        "workmanager"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part2.json"
+    },
+    {
+      "bundle": "04-security-part1.json",
+      "category": "04-security",
+      "bytes": 21326,
+      "kb": 20.8,
+      "skills": [
+        "application-security-testing",
+        "authentication-authorization",
+        "authorized-scope-evidence",
+        "cicd-pipeline-security",
+        "cicd-security"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part1.json"
+    },
+    {
+      "bundle": "04-security-part2.json",
+      "category": "04-security",
+      "bytes": 21078,
+      "kb": 20.6,
+      "skills": [
+        "dependency-supply-chain",
+        "git-repository-security",
+        "incident-response",
+        "privacy-data-protection",
+        "purple-team-detection"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part2.json"
+    },
+    {
+      "bundle": "04-security-part3.json",
+      "category": "04-security",
+      "bytes": 21824,
+      "kb": 21.3,
+      "skills": [
+        "secrets-protection",
+        "secure-coding",
+        "security-audit-compliance",
+        "taint-analysis-code-audit",
+        "threat-modeling"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part3.json"
+    },
+    {
+      "bundle": "04-security-part4.json",
+      "category": "04-security",
+      "bytes": 9107,
+      "kb": 8.9,
+      "skills": [
+        "vuln-class-checklist",
+        "vulnerability-assessment"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part4.json"
+    },
+    {
+      "bundle": "05-testing-part1.json",
+      "category": "05-testing",
+      "bytes": 19515,
+      "kb": 19.1,
+      "skills": [
+        "api-testing",
+        "end-to-end-testing",
+        "integration-testing",
+        "performance-load-testing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part1.json"
+    },
+    {
+      "bundle": "05-testing-part2.json",
+      "category": "05-testing",
+      "bytes": 18746,
+      "kb": 18.3,
+      "skills": [
+        "regression-testing",
+        "test-automation",
+        "test-coverage-quality-gates",
+        "unit-testing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part2.json"
+    },
+    {
+      "bundle": "06-research-part1.json",
+      "category": "06-research",
+      "bytes": 21181,
+      "kb": 20.7,
+      "skills": [
+        "academic-research",
+        "competitive-analysis",
+        "data-research",
+        "deep-research",
+        "evidence-based-decision-making"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part1.json"
+    },
+    {
+      "bundle": "06-research-part2.json",
+      "category": "06-research",
+      "bytes": 21668,
+      "kb": 21.2,
+      "skills": [
+        "fact-checking",
+        "market-research",
+        "multi-source-research-agent",
+        "osint-research",
+        "scientific-literature-review"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part2.json"
+    },
+    {
+      "bundle": "06-research-part3.json",
+      "category": "06-research",
+      "bytes": 12764,
+      "kb": 12.5,
+      "skills": [
+        "source-verification",
+        "technical-research",
+        "web-research"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part3.json"
+    },
+    {
+      "bundle": "07-writing-part1.json",
+      "category": "07-writing",
+      "bytes": 20693,
+      "kb": 20.2,
+      "skills": [
+        "academic-writing",
+        "business-writing",
+        "copywriting",
+        "creative-writing",
+        "documentation-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part1.json"
+    },
+    {
+      "bundle": "07-writing-part2.json",
+      "category": "07-writing",
+      "bytes": 20748,
+      "kb": 20.3,
+      "skills": [
+        "editing-proofreading",
+        "newsletter-writing",
+        "professional-email-writing",
+        "proposal-writing",
+        "report-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part2.json"
+    },
+    {
+      "bundle": "07-writing-part3.json",
+      "category": "07-writing",
+      "bytes": 22105,
+      "kb": 21.6,
+      "skills": [
+        "resume-cover-letter",
+        "seo-writing",
+        "social-media-writing",
+        "technical-writing",
+        "ux-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part3.json"
+    },
+    {
+      "bundle": "08-storytelling-part1.json",
+      "category": "08-storytelling",
+      "bytes": 20160,
+      "kb": 19.7,
+      "skills": [
+        "character-development",
+        "continuity-canon-management",
+        "dialogue-writing",
+        "emotional-storytelling",
+        "narrative-point-of-view"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/08-storytelling-part1.json"
+    },
+    {
+      "bundle": "08-storytelling-part2.json",
+      "category": "08-storytelling",
+      "bytes": 22768,
+      "kb": 22.2,
+      "skills": [
+        "plot-development",
+        "scene-setting-writing",
+        "storytelling-fundamentals",
+        "suspense-and-tension",
+        "worldbuilding"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/08-storytelling-part2.json"
+    },
+    {
+      "bundle": "09-scriptwriting-part1.json",
+      "category": "09-scriptwriting",
+      "bytes": 19266,
+      "kb": 18.8,
+      "skills": [
+        "action-thriller-writing",
+        "animation-scriptwriting",
+        "comedy-writing",
+        "documentary-scriptwriting"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part1.json"
+    },
+    {
+      "bundle": "09-scriptwriting-part2.json",
+      "category": "09-scriptwriting",
+      "bytes": 21559,
+      "kb": 21.1,
+      "skills": [
+        "game-narrative-writing",
+        "podcast-audio-drama",
+        "scene-construction",
+        "screen-character-dialogue",
+        "screenplay-adaptation"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part2.json"
+    },
+    {
+      "bundle": "09-scriptwriting-part3.json",
+      "category": "09-scriptwriting",
+      "bytes": 18904,
+      "kb": 18.5,
+      "skills": [
+        "screenplay-formatting",
+        "screenwriting-fundamentals",
+        "script-treatment-pitch",
+        "short-film-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part3.json"
+    },
+    {
+      "bundle": "09-scriptwriting-part4.json",
+      "category": "09-scriptwriting",
+      "bytes": 9613,
+      "kb": 9.4,
+      "skills": [
+        "tv-web-series-writing",
+        "visual-storytelling"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part4.json"
+    },
+    {
+      "bundle": "10-business-part1.json",
+      "category": "10-business",
+      "bytes": 18455,
+      "kb": 18.0,
+      "skills": [
+        "business-growth-scaling",
+        "business-model-design",
+        "business-planning",
+        "business-strategy"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/10-business-part1.json"
+    },
+    {
+      "bundle": "10-business-part2.json",
+      "category": "10-business",
+      "bytes": 22114,
+      "kb": 21.6,
+      "skills": [
+        "competitive-strategy",
+        "market-research-analysis",
+        "operations-management",
+        "product-management",
+        "project-management"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/10-business-part2.json"
+    },
+    {
+      "bundle": "10-business-part3.json",
+      "category": "10-business",
+      "bytes": 4712,
+      "kb": 4.6,
+      "skills": [
+        "startup-validation"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/10-business-part3.json"
+    },
+    {
+      "bundle": "11-design-part1.json",
+      "category": "11-design",
+      "bytes": 22459,
+      "kb": 21.9,
+      "skills": [
+        "accessibility-design",
+        "brand-identity",
+        "design-fundamentals",
+        "design-systems",
+        "figma-workflow"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part1.json"
+    },
+    {
+      "bundle": "11-design-part2.json",
+      "category": "11-design",
+      "bytes": 19460,
+      "kb": 19.0,
+      "skills": [
+        "graphic-design",
+        "mobile-app-design",
+        "presentation-design",
+        "ui-ux-pro-max"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part2.json"
+    },
+    {
+      "bundle": "11-design-part3.json",
+      "category": "11-design",
+      "bytes": 4901,
+      "kb": 4.8,
+      "skills": [
+        "web-design"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/11-design-part3.json"
+    },
+    {
+      "bundle": "12-data-science-part1.json",
+      "category": "12-data-science",
+      "bytes": 22951,
+      "kb": 22.4,
+      "skills": [
+        "data-analysis-fundamentals",
+        "data-cleaning-wrangling",
+        "data-visualization",
+        "experimentation-ab-testing",
+        "feature-engineering"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part1.json"
+    },
+    {
+      "bundle": "12-data-science-part2.json",
+      "category": "12-data-science",
+      "bytes": 19249,
+      "kb": 18.8,
+      "skills": [
+        "machine-learning-workflows",
+        "model-evaluation-monitoring",
+        "sql-data-workflows",
+        "statistics-inference"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part2.json"
+    },
+    {
+      "bundle": "12-data-science-part3.json",
+      "category": "12-data-science",
+      "bytes": 5325,
+      "kb": 5.2,
+      "skills": [
+        "time-series-forecasting"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/12-data-science-part3.json"
+    },
+    {
+      "bundle": "13-productivity-part1.json",
+      "category": "13-productivity",
+      "bytes": 22321,
+      "kb": 21.8,
+      "skills": [
+        "decision-making-frameworks",
+        "goal-setting-execution",
+        "habit-energy-systems",
+        "meeting-communication-efficiency",
+        "personal-knowledge-management"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part1.json"
+    },
+    {
+      "bundle": "13-productivity-part2.json",
+      "category": "13-productivity",
+      "bytes": 22061,
+      "kb": 21.5,
+      "skills": [
+        "prioritization-planning",
+        "task-management",
+        "time-management-focus",
+        "weekly-review-reflection",
+        "workflow-automation"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/13-productivity-part2.json"
+    },
+    {
+      "bundle": "14-templates-part1.json",
+      "category": "14-templates",
+      "bytes": 19989,
+      "kb": 19.5,
+      "skills": [
+        "ai-handoff-template",
+        "decision-record-template",
+        "documentation-template",
+        "meeting-notes-template",
+        "project-planning-template"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/14-templates-part1.json"
+    },
+    {
+      "bundle": "14-templates-part2.json",
+      "category": "14-templates",
+      "bytes": 21172,
+      "kb": 20.7,
+      "skills": [
+        "prompt-workflow-template",
+        "report-template",
+        "research-template",
+        "review-checklist-template",
+        "technical-spec-template"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/14-templates-part2.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part1.json",
+      "category": "15-ai-image-video",
+      "bytes": 19962,
+      "kb": 19.5,
+      "skills": [
+        "ai-image-and-video-model-adapter",
+        "ai-image-prompt-engineering",
+        "ai-media-copyright-license-and-disclosure"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part2.json",
+      "category": "15-ai-image-video",
+      "bytes": 18588,
+      "kb": 18.2,
+      "skills": [
+        "ai-video-director-orchestrator",
+        "ai-video-editing-and-pacing",
+        "ai-voiceover-dialogue-and-lipsync"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part2.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part3.json",
+      "category": "15-ai-image-video",
+      "bytes": 17976,
+      "kb": 17.6,
+      "skills": [
+        "av-script-narration-and-fact-citation-bridge",
+        "character-sheet-and-visual-identity-lock",
+        "cinematic-camera-movement-and-blocking"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part3.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part4.json",
+      "category": "15-ai-image-video",
+      "bytes": 18364,
+      "kb": 17.9,
+      "skills": [
+        "cinematic-color-grading-and-shot-matching",
+        "cinematic-lighting-color-and-atmosphere",
+        "cinematic-sound-design-and-foley"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part4.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part5.json",
+      "category": "15-ai-image-video",
+      "bytes": 21843,
+      "kb": 21.3,
+      "skills": [
+        "cinematic-storyboarding-and-shot-list",
+        "cinematic-video-prompt-compiler",
+        "hook-retention-and-emotional-pacing",
+        "image-composition-framing-and-style-direction"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part5.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part6.json",
+      "category": "15-ai-image-video",
+      "bytes": 22148,
+      "kb": 21.6,
+      "skills": [
+        "image-editing-inpainting-upscaling-and-restoration",
+        "image-quality-audit-and-regeneration-recovery",
+        "image-to-video-and-keyframe-animation",
+        "motion-action-and-physics-control"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part6.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part7.json",
+      "category": "15-ai-image-video",
+      "bytes": 18721,
+      "kb": 18.3,
+      "skills": [
+        "motion-graphics-vfx-and-upscaling",
+        "multi-format-mastering-and-reframing",
+        "music-scoring-and-audio-mixing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part7.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part8.json",
+      "category": "15-ai-image-video",
+      "bytes": 17848,
+      "kb": 17.4,
+      "skills": [
+        "photorealism-optics-and-studio-lighting",
+        "subtitles-captions-and-localization",
+        "text-to-video-and-multi-shot-continuity"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part8.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part9.json",
+      "category": "15-ai-image-video",
+      "bytes": 18778,
+      "kb": 18.3,
+      "skills": [
+        "video-assembly-and-ffmpeg-rendering",
+        "video-concept-and-format-packaging",
+        "video-generation-failure-recovery"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part9.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part10.json",
+      "category": "15-ai-image-video",
+      "bytes": 18300,
+      "kb": 17.9,
+      "skills": [
+        "video-project-and-shot-budgeting",
+        "video-qa-defect-detection-and-delivery-gate",
+        "video-thumbnail-title-and-metadata"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part10.json"
+    },
+    {
+      "bundle": "15-ai-image-video-part11.json",
+      "category": "15-ai-image-video",
+      "bytes": 6040,
+      "kb": 5.9,
+      "skills": [
+        "visual-bible-and-continuity-lock"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part11.json"
+    }
+  ]
+}

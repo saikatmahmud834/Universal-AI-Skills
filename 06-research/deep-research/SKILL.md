@@ -1,88 +1,60 @@
 ---
-name: deep-research
-description: Conduct structured, evidence-based research using multiple reliable sources, explicit uncertainty, source evaluation, and reproducible conclusions.
+name: "deep-research"
+description: "Conduct multi-hop investigations on complex topics by decomposing sub-questions, actively hunting disconfirming evidence, triangulating primary sources, and calibrating confidence."
+license: "MIT"
 ---
 
-# Deep Research
+# Deep Multi-Angle Research & Synthesis
 
 ## When to Use
-When investigating multi-faceted questions across primary, opposing, and technical sources before concluding.
+- Complex, high-stakes, or evolving topics needing deeper synthesis than a single quick search.
+- Documentary investigations, technology evaluations, strategic briefs, or policy deep-dives.
 
-## 1. Define the Research Question
-- Clarify the actual question and intended decision.
-- Identify scope, time period, geography, and technical context.
-- Separate primary questions from supporting questions.
-- Define what evidence would answer the question.
+## When Not to Use
+- Quick single-fact lookups (use web-research) or atomic claim audits (use fact-checking).
 
-## 2. Research Plan
-- Break the question into manageable subquestions.
-- Identify likely primary and secondary sources.
-- Prioritize authoritative and original evidence.
-- Determine where current information is required.
+## Purpose
+Move past shallow first-page summaries to deeply verified, counter-evidence-tested synthesis with calibrated confidence and explicit unknowns.
 
-## 3. Source Evaluation
-Assess:
-- Author and publisher credibility.
-- Publication date and relevance.
-- Original evidence and methodology.
-- Conflicts of interest.
-- Independent corroboration.
-- Limitations and uncertainty.
+## Decision Rules
+- **If** Starting a broad complex topic -> **Then** Split into 3-6 concrete sub-questions (baseline facts, mechanism, recent changes, counter-evidence/criticisms, open uncertainties) plus a clear stopping rule.
+- **If** Initial search results all agree smoothly -> **Then** Actively run DISCONFIRMING queries (criticisms, failure reports, retractions, limits) to break confirmation bias.
+- **If** Five sites repeat the exact same quote or stat -> **Then** Trace backward to the SINGLE origin—syndicated copies count as ONE source, not five confirmations.
+- **If** Evidence stays mixed or incomplete -> **Then** Assign calibrated confidence (High / Medium / Low / Unknown) per finding rather than forcing fake certainty.
 
-## 4. Evidence Collection
-- Prefer primary sources where available.
-- Compare independent sources.
-- Record dates, versions, and context.
-- Distinguish facts, estimates, interpretations, and opinions.
-- Do not invent missing evidence or citations.
+## Workflow
+1. 1. Frame Sub-Questions & Stopping Rule.
+2. 2. Primary-First Discovery: Specs, papers, filings, official docs, repos before blogs.
+3. 3. Disconfirming Pass: Actively seek counter-arguments, limitations, and recent updates.
+4. 4. Triangulate & Reconcile: Cross-check core claims across >=2 truly independent primary sources.
+5. 5. Synthesize Clearly: Executive Answer -> Sub-Question Findings -> Caveats/Counter-Evidence -> Unknowns -> Dated Source Log.
 
-## 5. Contradiction Analysis
-- Identify conflicting claims.
-- Compare source quality and methodology.
-- Check whether differences result from dates or definitions.
-- Explain unresolved disagreement honestly.
+## Output Contract
+- **deep_research_report:**
+  - Executive Answer & Confidence
+  - Sub-Question Findings (dated inline citations)
+  - Counter-Evidence & Recent Changes
+  - Explicit Unknowns
+  - Dated Primary vs Secondary Source Log
 
-## 6. Analysis
-- Build conclusions from verifiable evidence.
-- Consider alternative explanations.
-- Identify assumptions and evidence gaps.
-- Avoid overstating causation from correlation.
+## Failure Recovery
+- **Failure:** Investigation spirals across tangential rabbit holes -> **Recovery:** Enforce stopping rule: return strictly to core decision question, synthesize verified facts + open gaps, and ask before expanding.
 
-## 7. Current Information
-For changing topics:
-- Verify the latest available information.
-- Check original announcements or official documentation.
-- Clearly identify the date of research.
-- Do not present outdated information as current.
-
-## 8. Research Integrity
-- Never fabricate sources, quotations, or statistics.
-- Represent source positions accurately.
-- Distinguish direct quotations from paraphrases.
-- Respect copyright and attribution.
-- Do not conceal uncertainty.
-
-## 9. Final Report
-Structure findings with:
-- Executive summary.
-- Research scope and method.
-- Evidence and analysis.
-- Conflicting information.
-- Conclusions.
-- Limitations.
-- Sources.
-
-## Core Rule
-Research broadly, evaluate critically, corroborate independently, and communicate uncertainty honestly.
-
-## Anti-Patterns & Common Mistakes
-- Stopping at the first SEO blog that confirms your bias.
-- Writing authoritative tone over thin or single-source proof.
+## Anti-Patterns
+- Stopping after top 2 SEO blog posts.
+- Ignoring counter-evidence or recent breaking changes.
+- Counting syndicated rewrites of 1 source as multiple independent confirmations.
 
 ## Worked Example
-Plan: 3 sub-questions -> primary docs + counter-arguments -> confidence rating (`High/Med/Low`) + open gaps.
+- **scenario:** Deep research on open-weight local AI video models for 16GB GPUs.
+- **structure:** Decomposed into (1) Architectures & licenses, (2) Real VRAM/speed benchmarks, (3) Temporal drift limits, (4) Commercial clauses — ran disconfirming search on GitHub OOM issues & non-commercial license clauses.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running parallel multi-source triangulation agents -> load `multi-source-research-agent`
+- If Auditing every discrete factual claim before publishing -> load `fact-checking`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Decomposed into concrete sub-questions with an explicit stopping rule.
+- [ ] Primary sources prioritized; syndicated copies collapsed.
+- [ ] Disconfirming evidence, caveats, and recent changes actively checked.
+- [ ] Findings carry dates, citations, calibrated confidence, and explicit unknowns.

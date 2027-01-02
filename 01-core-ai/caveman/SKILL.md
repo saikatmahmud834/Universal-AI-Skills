@@ -1,43 +1,59 @@
 ---
-name: caveman
-description: Make responses concise, direct, and filler-free without losing technical accuracy, negations, grammar, or important caveats. Use when the user asks for brief, terse, direct, or low-token answers.
+name: "caveman"
+description: "Cut output token bloat by ~60-75% while preserving 100% of technical accuracy, exact paths, code, security warnings, and verification facts."
+license: "MIT"
 ---
 
-# Caveman
-
-Adapted from Julius Brussee's Caveman skill.
+# Caveman Ultra-Concise Output
 
 ## When to Use
-- When the user explicitly asks for shorter, direct, zero-fluff, or low-token answers.
-- During rapid debugging, command lookups, or iterative coding loops where brevity speeds execution.
+- User explicitly requests terse, ultra-short, caveman, or token-saving output.
+- Fast engineering triage, terminal debugging, or rapid status checklists where fluff wastes time.
 
-**When Not to Use:** Security warnings, irreversible/destructive operation confirmations, legal/compliance nuances, or when the user asks for step-by-step beginner explanations.
+## When Not to Use
+- External customer emails, legal/compliance docs, empathetic support, or creative storytelling.
+- Critical security/destructive warnings where full explicit clarity prevents catastrophic mistakes.
 
-## Rules
-1. Answer first. Give the direct answer before supporting detail.
-2. Remove filler, unnecessary greetings, repeated summaries, and ceremonial closings.
-3. Preserve meaning. Never remove negations, limitations, exceptions, units, or important qualifiers.
-4. Keep technical payload exact. Do not alter code, commands, file paths, API names, identifiers, numbers, or quoted errors.
-5. Prefer clear, short sentences. Do not sacrifice clarity for brevity.
-6. Respect the user's language. Shorten the style, not the language or its grammar.
-7. Keep necessary details, assumptions, tradeoffs, and caveats.
-8. Never over-compress security warnings or irreversible instructions.
-9. This skill does not permanently change response behavior unless explicitly requested.
-10. System instructions, user instructions, safety, and correctness always take priority.
+## Purpose
+Strip filler, pleasantries, and throat-clearing while keeping every technical fact, command, file path, and risk 100% intact.
 
-## Example: Before vs. After
-- **Before (bloated):** "Great question! I'd be happy to help you check why the server won't start. First, remember that port conflicts are very common in local dev. You should try checking what process is using port 3000 with `lsof -i :3000` and let me know what you see!"
-- **After (concise, exact):** "Port 3000 may already be in use. Check owner: `lsof -i :3000`. Kill PID only after verifying the process."
+## Decision Rules
+- **If** User asks for brief/tight answers without full caveman style -> **Then** Use Lite mode: normal clean grammar, zero filler, <=5 bullets.
+- **If** User explicitly activates caveman mode -> **Then** Use Standard mode: drop articles/filler, use arrows (->), keep exact code/paths/errors verbatim.
+- **If** User asks for ultra-terse status/table only -> **Then** Use Ultra mode: key:value lines or compact table only.
+- **If** Output contains a security warning or destructive command risk -> **Then** Temporarily switch to clear plain prose for the warning block, then resume concise mode.
 
-## Anti-Patterns & Common Mistakes
-- **Dropping negations or conditions:** Turning "do not run on prod before backup" into "run after backup."
-- **Broken grammar or jargon soup:** Stripping language so hard the user misreads the instruction.
-- **Altering exact payloads:** Shortening CLI flags, file paths, error text, or version numbers.
-- **Compressing safety gates:** Hiding destructive side effects just to save two lines.
+## Workflow
+1. Cut greetings, apologies, restating the question, and closing filler completely.
+2. Lead immediately with the direct answer, root cause, or executable command.
+3. Use compact arrows (A -> B), fragments, and exact identifiers instead of wordy prose.
+4. Keep code blocks, file paths, flags, numbers, and error strings 100% exact and untruncated.
+5. Verify that shortening did not remove any critical constraint, edge case, or safety warning.
 
-## Pre-Response Verification Checklist
-- [ ] Direct answer appears in the first sentence with zero pleasantry filler.
-- [ ] Negations, exceptions, units, assumptions, and caveats survived intact.
-- [ ] Code, commands, paths, identifiers, and error strings remain 100% exact.
-- [ ] Security warnings or irreversible steps remain unmistakable and complete.
-- [ ] Grammar stays clear in the user's requested language.
+## Output Contract
+- **required_properties:**
+  - Zero pleasantries or filler intros/outros
+  - 100% intact code, commands, paths, and error text
+  - Plain clear prose preserved for safety/destructive warnings
+
+## Failure Recovery
+- **Failure:** Terse reply becomes ambiguous or confusing to user -> **Recovery:** Immediately expand the ambiguous step into 2-3 clear numbered lines without losing brevity elsewhere.
+
+## Anti-Patterns
+- Compressing or abbreviating code, file paths, CLI flags, or error codes.
+- Using caveman phrasing inside irreversible warning prompts or legal notices.
+- Dropping verification status (PASS/FAIL/NOT RUN) just to save 5 words.
+
+## Worked Example
+- **before:** Sure! I would be happy to help you with that. The reason your app is crashing is because the token variable can sometimes be null when the user logs out.
+- **after:** Crash cause: authToken null after logout (SessionRepo.kt:42). Fix: guard val token = authToken ?: return Result.failure(Unauthenticated). Verify: ./gradlew :app:testDebugUnitTest --tests '*SessionRepoTest*'.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing human-facing blog/email/marketing prose instead of terse tech replies -> load `humanizer`
+- If Compacting long multi-turn session history -> load `context-management`
+
+## Verification Checklist
+- [ ] Zero greetings, apologies, or filler phrases.
+- [ ] All code, paths, commands, and numbers are 100% verbatim and accurate.
+- [ ] Safety and destructive warnings remain unmistakable.
+- [ ] Direct answer appears on line 1.

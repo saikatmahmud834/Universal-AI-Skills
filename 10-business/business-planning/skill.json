@@ -1,0 +1,79 @@
+{
+  "id": "business-planning",
+  "name": "Practical Business Planning & 90-Day Roadmaps",
+  "description": "Build realistic, evidence-based business plans connecting objectives, market realities, operational capacity, cash-flow/break-even projections (3 scenarios), risk registers, and accountable 90-day milestones.",
+  "category": "10-business",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing a structured business plan, annual operating plan, funding/budget brief, or 90-day execution roadmap.",
+    "Connecting revenue/cost assumptions directly to cash runway, break-even math, and owners."
+  ],
+  "when_not_to_use": [
+    "Single software/feature sprint scheduling (use project-management) or high-level moat strategy alone (use business-strategy)."
+  ],
+  "purpose": "Create grounded, living execution plans where every objective ties to realistic cash flow, verified assumptions, risk owners, and concrete 30/60/90-day deliverables.",
+  "decision_rules": [
+    {
+      "if": "Building financial projections",
+      "then": "Separate Revenue, Gross Profit, Operating Profit, and Cash Flow explicitly; model Downside / Base / Upside scenarios, calculate break-even, and label ALL forecasts `[Estimate]`—never guaranteed returns."
+    },
+    {
+      "if": "Linking goals to execution",
+      "then": "Every major milestone MUST have 4 fields: Measurable Outcome, Single Accountable Owner, Budget/Resource Cap, and Exact Review Date."
+    },
+    {
+      "if": "Legal structure, registrations, market stats, or customer commitments are unknown",
+      "then": "Leave explicit `[INSERT VERIFIED DATA]` slots—NEVER fabricate licenses, partnerships, or market numbers."
+    },
+    {
+      "if": "Cash-flow timing lags revenue (B2B invoicing, inventory, upfront build costs)",
+      "then": "Model working capital and runway trough explicitly so a 'profitable on paper' plan does not run out of cash."
+    }
+  ],
+  "workflow": [
+    "1. Lock Stage, Planning Horizon, Core Objectives & Audience (founder, bank, investor, team).",
+    "2. Ground Market, Customer & Offering in dated evidence (verified vs assumed).",
+    "3. Map Go-to-Market, Operations, Staffing & Key Dependencies.",
+    "4. Build 3-Scenario Financial Plan (startup costs, COGS, OpEx, cash flow, break-even, runway).",
+    "5. Attach Risk Register + Accountable 30/60/90-Day Milestone Table."
+  ],
+  "output_contract": {
+    "business_plan_pack": [
+      "Executive Summary & Measurable Objectives",
+      "Market, Offering & GTM/Ops Overview",
+      "3-Scenario Financial & Cash-Flow Summary (Assumptions Explicit)",
+      "Risk Register (Owner + Mitigation) & 30/60/90-Day Roadmap"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Downside scenario hits cash exhaustion before break-even",
+      "action": "Trim fixed overhead, narrow launch scope to faster-payback wedge, or quantify exact minimum funding gap before committing."
+    }
+  ],
+  "anti_patterns": [
+    "Hockey-stick 'optimistic only' revenue charts with zero downside cash-flow check.",
+    "Confusing gross revenue with profit or ignoring working-capital timing.",
+    "Goals with zero owners, zero budgets, or fabricated customer traction."
+  ],
+  "worked_example": {
+    "scenario": "90-Day Launch Plan for a solo SaaS tool.",
+    "roadmap": "Days 1-30: Ship MVP + onboard 10 pilot teams (Metric: >=6 weekly active; Risk: slow setup) | Days 31-60: Launch paid tier (Metric: 3 paying teams, verify margin; Risk: price objection) | Days 61-90: Cut churn & optimize 1 organic channel (Break-even check at $X MRR)."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Stress-testing revenue model and unit economics first",
+      "load_skill": "business-model-design"
+    },
+    {
+      "condition": "Breaking quarterly plans into tracked project schedules",
+      "load_skill": "project-management"
+    }
+  ],
+  "verification_checklist": [
+    "Facts, verified sources, and `[Estimate]` assumptions cleanly separated.",
+    "Revenue, profit, cash flow, and break-even modeled across scenarios.",
+    "Zero fabricated traction, partnerships, or market numbers.",
+    "Every milestone and top risk has an accountable owner and metric."
+  ]
+}

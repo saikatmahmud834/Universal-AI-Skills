@@ -1,0 +1,85 @@
+{
+  "id": "cicd-pipeline-security",
+  "name": "CI/CD Pipeline & Workflow YAML Hardening",
+  "description": "Harden GitHub Actions and CI YAMLs against pull_request_target hijacking, script injection, unpinned third-party Actions, overbroad GITHUB_TOKEN scopes, and secret leaks.",
+  "category": "04-security",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing, reviewing, or hardening .github/workflows/*.yml or CI pipeline configs.",
+    "Securing PR triggers, third-party Actions, GITHUB_TOKEN scopes, and CI secrets."
+  ],
+  "when_not_to_use": [
+    "Release promotion gates, artifact signing, and SHA-256 provenance (use cicd-security).",
+    "Local developer pre-commit or agent hooks (use hooks-and-automation)."
+  ],
+  "purpose": "Prevent untrusted PR code or compromised third-party CI Actions from stealing secrets, poisoning builds, or hijacking repository write permissions.",
+  "decision_rules": [
+    {
+      "if": "Workflow uses pull_request_target",
+      "then": "NEVER check out or execute untrusted PR head code inside a privileged job with secrets/write token."
+    },
+    {
+      "if": "Using any third-party GitHub Action",
+      "then": "Pin to full 40-char commit SHA with version comment (`@<sha> # v4.2.0`)—never float on `@main` or mutable tags."
+    },
+    {
+      "if": "Setting GITHUB_TOKEN permissions",
+      "then": "Declare top-level `permissions: { contents: read }` and elevate individual job scopes strictly to minimum needed."
+    },
+    {
+      "if": "Using PR title, branch name, commit msg, or issue body in `run:` shell steps",
+      "then": "NEVER interpolate `${{ github.event.* }}` directly in shell—pass via `env:` and quote safely to block injection."
+    },
+    {
+      "if": "Security or quality job fails",
+      "then": "Fail closed—never use `continue-on-error: true` to mask failures."
+    }
+  ],
+  "workflow": [
+    "1. Trigger Audit: Check `pull_request_target`, `workflow_run`, `issue_comment` for untrusted fork code.",
+    "2. Least-Privilege Token: Top-level `contents: read`, minimal per-job scopes.",
+    "3. SHA Pinning: Pin third-party Actions to audited 40-char SHAs.",
+    "4. Injection & Secret Isolation: Move `${{ github.event.* }}` to `env:`, isolate secrets from untrusted PRs.",
+    "5. Guardrails: Add `timeout-minutes` and clean `concurrency` groups on every job."
+  ],
+  "output_contract": {
+    "workflow_hardening_report": [
+      "Trigger Trust Findings",
+      "Token & SHA-Pinning Fixes",
+      "Injection & Secret Fixes",
+      "Verified YAML Diff"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Pinned third-party Action has a CVE",
+      "action": "Audit upstream release commit diff, bump to verified new 40-char SHA, and confirm workflow passes."
+    }
+  ],
+  "anti_patterns": [
+    "Checking out untrusted PR head SHA inside `pull_request_target` with secrets.",
+    "Using `permissions: write-all` or floating `@master` Action refs.",
+    "Interpolating `${{ github.head_ref }}` directly in bash `run:` strings.",
+    "Setting `continue-on-error: true` on Gitleaks or test gates."
+  ],
+  "worked_example": {
+    "scenario": "Hardening an unsafe PR workflow.",
+    "fix": "Switched `pull_request_target` -> `pull_request`, set `permissions: { contents: read }`, pinned checkout to 40-char SHA, moved PR title to `env: PR_TITLE` with quoted `printf`."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Hardening release promotion gates, signing, and checksums",
+      "load_skill": "cicd-security"
+    },
+    {
+      "condition": "Auditing dependencies and Action provenance",
+      "load_skill": "dependency-supply-chain"
+    }
+  ],
+  "verification_checklist": [
+    "No untrusted PR code executes with privileged secrets or write tokens.",
+    "Top-level GITHUB_TOKEN defaults to read-only; job scopes minimized.",
+    "Third-party Actions pinned to 40-char SHAs.",
+    "Zero raw `${{ github.event.* }}` shell interpolations; timeouts set."
+  ]
+}

@@ -1,77 +1,58 @@
 ---
-name: feature-engineering
-description: "Leakage-free feature creation, encoding, scaling, imputation, temporal/aggregation features, and feature selection for tabular and predictive machine learning."
+name: "feature-engineering"
+description: "Engineer high-signal, point-in-time-safe ML features (numeric, categorical, temporal, interaction, text) inside reproducible scikit-learn/SQL pipelines with zero train-test leakage or training-serving skew."
+license: "MIT"
 ---
 
-# Feature Engineering
+# Leak-Free Feature Engineering & Pipelines
 
 ## When to Use
-When creating, encoding, scaling, and validating tabular/time/text features without data leakage. **When not to use:** Ad-hoc BI reporting (`sql-data-workflows`).
+- Designing, selecting, and validating features for tabular, time-series, or ranking ML models.
+- Auditing existing ML pipelines for target leakage or training-serving skew.
 
-Use this skill when designing, transforming, debugging, or selecting input features for predictive models while preventing target leakage and ensuring training/serving parity.
+## When Not to Use
+- Basic raw CSV schema cleanup before modeling (use data-cleaning-wrangling).
 
-## Core Principles
+## Purpose
+Lift real out-of-sample model accuracy sustainably through domain-grounded features while strictly preventing subtle data leakage that creates fake offline scores.
 
-- **Zero target leakage:** Every feature must be strictly computable at *prediction time* using only information available then.
-- **Fit transforms on train only:** Compute scalers, encoders, imputers, target encodings, and thresholds inside cross-validation folds—never on the full dataset.
-- **Domain signal beats brute force:** Meaningful ratios, rates, recency, and interaction terms often outperform blind polynomial expansion.
-- **Serving parity:** Design features that can be reproduced identically in batch training and live inference.
+## Decision Rules
+- **If** Fitting ANY stateful preprocessor (scaler, imputer, target encoder, PCA, TF-IDF) -> **Then** Fit STRICTLY inside the training fold ONLY (`Pipeline`/`ColumnTransformer`), NEVER on the combined train+val/test set—global fitting causes silent data leakage.
+- **If** Creating temporal, rolling, lag, or user-history features -> **Then** Enforce strict POINT-IN-TIME correctness (`timestamp < prediction_time`, e.g., `.shift(1)` before rolling)—NEVER let future rows or post-outcome columns leak into features.
+- **If** Evaluating a newly engineered feature -> **Then** Prove measurable CV improvement over a clean baseline BEFORE keeping it—prune noisy, redundant, or high-latency features that add complexity without gain.
+- **If** Feature will serve live production predictions -> **Then** Verify exact online availability, null/unseen-category fallback handling, and parity between offline training SQL/Python and online inference logic.
 
-## Step-by-Step Workflow
+## Workflow
+1. 1. Lock Prediction Timestamp & Target Definition (what is legally known at inference time?).
+2. 2. Audit Leakage Traps (post-outcome IDs, updated_at timestamps, global aggregates).
+3. 3. Build Domain Features Incrementally (ratios, cyclical time, leak-free lags, out-of-fold target/frequency encoding, missingness indicators).
+4. 4. Encapsulate Inside Reproducible Pipeline handling unseen categories and nulls gracefully.
+5. 5. Ablation Test vs Baseline on proper CV/time split + Prune weak features.
 
-### 1. Define the Prediction Point
-Lock down:
-- **Entity & prediction timestamp (`t`):** Exactly when the model makes a prediction.
-- **Feature window:** Historical window available strictly *before* `t` (`<= t`, respecting data pipeline ingestion lag).
-- **Label window:** Future period after `t` that defines the target.
-- Any column updated *after* `t` (e.g., final order status, refund timestamp, account close date) is a leakage risk and must be excluded or rebuilt via point-in-time joins.
+## Output Contract
+- **feature_spec:**
+  - Prediction-Time & Leakage Audit
+  - Feature Dictionary (Name | Formula | Inference Availability | Missing/Unseen Policy)
+  - CV Ablation Table (Baseline vs +Features)
 
-### 2. Build Domain-Grounded Features
-Common high-signal patterns:
-- **Numeric transforms:** `log1p(x)` for non-negative heavy skew, ratios (`a / (b + eps)`), differences, share-of-total, quantile bins (when non-monotonicity helps linear models).
-- **Temporal & cyclical:** Day of week, hour, holiday flags, `sin`/`cos` encoding for periodic cycles when using smooth/distance models.
-- **Recency, frequency, monetary (RFM):** Time since last event, rolling counts/sums/means/max/min over multiple horizons (`7d`, `30d`, `90d`), trend ratios (`last_7d / last_30d`).
-- **Missingness indicators:** Binary flags (`was_missing_x`) when absence itself carries predictive signal.
-- **Text / semi-structured:** Lengths, counts, regex flags, TF-IDF, or embeddings fit strictly within training folds.
+## Failure Recovery
+- **Failure:** Offline validation score jumps suspiciously to 0.99 AUC overnight -> **Recovery:** STOP and suspect TARGET LEAKAGE immediately—inspect top feature importances for post-event timestamps, status codes, or future aggregates.
 
-### 3. Handle Categoricals Properly
-- **Low cardinality:** One-hot encoding (`handle_unknown='ignore'`), dropping one column only if required by unregularized linear models.
-- **High cardinality:** Frequency encoding, grouping rare categories into `"__rare__"`, or **out-of-fold smoothed target encoding** (never naive in-sample target means).
-- **Ordinal:** Explicit domain-ordered integer mapping (do not rely on alphabetical sorting).
-- **Tree models with native categorical support:** Use carefully and still evaluate overfitting on high-cardinality IDs.
-
-### 4. Scale & Transform According to Model Family
-- **Distance/gradient/linear models** (KNN, SVM, Logistic/Ridge/Lasso, Neural Nets): Standardize (`StandardScaler`) or robust-scale (`RobustScaler`) continuous features; handle skew.
-- **Tree ensembles** (Random Forest, XGBoost, LightGBM, CatBoost): Monotonic scaling is generally unnecessary; focus on informative ratios, aggregations, and clean categorical handling.
-
-### 5. Select & Prune Features Rigorously
-- Remove constants, near-zero-variance noise, exact duplicates, and unstable raw IDs (unless intentionally modeled as embeddings/groups).
-- Check feature importance using **validation-set permutation importance** or SHAP—not solely split-count importance (which biases toward high-cardinality features).
-- Verify ablation: keep feature groups that improve **out-of-fold validation score** meaningfully and remain stable across time splits.
-- Inspect high-correlation clusters when interpretability or linear stability matters.
-
-### 6. Audit for Leakage Red Flags
-Investigate immediately if:
-- Validation score is suspiciously high or near-perfect.
-- A single unexpected feature dominates importance.
-- Feature availability differs between train and production (e.g., always populated historically, missing live).
-- Performance collapses between random CV and time-based holdout.
-
-## Common Pitfalls
-
-- Fitting scalers, imputers, PCA, or target encoders on the entire dataset before splitting.
-- Aggregating rolling features with future rows included (`center=True`, or forgetting `shift(1)`).
-- Using raw autoincrement IDs that inadvertently encode timestamp or source system.
-- Failing to handle unseen categories at inference time.
-- Building hundreds of fragile features when pipeline parity cannot be maintained.
+## Anti-Patterns
+- Fitting scalers, imputers, or target encoders on the full dataset before train/test split.
+- Using columns updated AFTER the event occurred (e.g., `refund_reason` to predict fraud at checkout).
+- Shipping 300 unpruned collinear features with zero ablation proof.
 
 ## Worked Example
-**Illustrative Example — Leak-Free Rollup:** Compute `user_7d_spend` using *strictly prior* transactions (`t < prediction_time`), and fit scalers/encoders **only** inside each training fold—never on the full dataset.
+- **scenario:** Preventing leakage in 7-day rolling user spend.
+- **fix:** Leaky: `df.groupby('user')['spend'].rolling(7).mean()` (includes current row's outcome). Safe: sort by timestamp -> `.shift(1).rolling(7, min_periods=1).mean()` -> computed strictly inside time-split pipeline.
 
-## Completion Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Running full baseline-to-deployment ML pipeline -> load `machine-learning-workflows`
+- If Designing temporal splits for forecasting models -> load `time-series-forecasting`
 
-- [ ] Every feature is strictly available at prediction time (ingestion lag accounted for).
-- [ ] All stateful encoders, imputers, and scalers are wrapped inside fold-safe pipelines.
-- [ ] Unseen categories and missing values at inference time are handled cleanly.
-- [ ] Features are validated by ablation on realistic splits (including temporal checks).
-- [ ] Leakage red flags were explicitly reviewed.
+## Verification Checklist
+- [ ] All scalers/encoders/imputers fit strictly on training folds inside a Pipeline.
+- [ ] Every feature is verified available at exact prediction timestamp (zero leakage).
+- [ ] Unseen categories and missing values handled deterministically.
+- [ ] Kept features proved real out-of-sample CV lift over baseline.

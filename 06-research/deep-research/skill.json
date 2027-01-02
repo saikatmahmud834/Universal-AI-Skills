@@ -1,0 +1,80 @@
+{
+  "id": "deep-research",
+  "name": "Deep Multi-Angle Research & Synthesis",
+  "description": "Conduct multi-hop investigations on complex topics by decomposing sub-questions, actively hunting disconfirming evidence, triangulating primary sources, and calibrating confidence.",
+  "category": "06-research",
+  "license": "MIT",
+  "when_to_use": [
+    "Complex, high-stakes, or evolving topics needing deeper synthesis than a single quick search.",
+    "Documentary investigations, technology evaluations, strategic briefs, or policy deep-dives."
+  ],
+  "when_not_to_use": [
+    "Quick single-fact lookups (use web-research) or atomic claim audits (use fact-checking)."
+  ],
+  "purpose": "Move past shallow first-page summaries to deeply verified, counter-evidence-tested synthesis with calibrated confidence and explicit unknowns.",
+  "decision_rules": [
+    {
+      "if": "Starting a broad complex topic",
+      "then": "Split into 3-6 concrete sub-questions (baseline facts, mechanism, recent changes, counter-evidence/criticisms, open uncertainties) plus a clear stopping rule."
+    },
+    {
+      "if": "Initial search results all agree smoothly",
+      "then": "Actively run DISCONFIRMING queries (criticisms, failure reports, retractions, limits) to break confirmation bias."
+    },
+    {
+      "if": "Five sites repeat the exact same quote or stat",
+      "then": "Trace backward to the SINGLE origin—syndicated copies count as ONE source, not five confirmations."
+    },
+    {
+      "if": "Evidence stays mixed or incomplete",
+      "then": "Assign calibrated confidence (High / Medium / Low / Unknown) per finding rather than forcing fake certainty."
+    }
+  ],
+  "workflow": [
+    "1. Frame Sub-Questions & Stopping Rule.",
+    "2. Primary-First Discovery: Specs, papers, filings, official docs, repos before blogs.",
+    "3. Disconfirming Pass: Actively seek counter-arguments, limitations, and recent updates.",
+    "4. Triangulate & Reconcile: Cross-check core claims across >=2 truly independent primary sources.",
+    "5. Synthesize Clearly: Executive Answer -> Sub-Question Findings -> Caveats/Counter-Evidence -> Unknowns -> Dated Source Log."
+  ],
+  "output_contract": {
+    "deep_research_report": [
+      "Executive Answer & Confidence",
+      "Sub-Question Findings (dated inline citations)",
+      "Counter-Evidence & Recent Changes",
+      "Explicit Unknowns",
+      "Dated Primary vs Secondary Source Log"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Investigation spirals across tangential rabbit holes",
+      "action": "Enforce stopping rule: return strictly to core decision question, synthesize verified facts + open gaps, and ask before expanding."
+    }
+  ],
+  "anti_patterns": [
+    "Stopping after top 2 SEO blog posts.",
+    "Ignoring counter-evidence or recent breaking changes.",
+    "Counting syndicated rewrites of 1 source as multiple independent confirmations."
+  ],
+  "worked_example": {
+    "scenario": "Deep research on open-weight local AI video models for 16GB GPUs.",
+    "structure": "Decomposed into (1) Architectures & licenses, (2) Real VRAM/speed benchmarks, (3) Temporal drift limits, (4) Commercial clauses — ran disconfirming search on GitHub OOM issues & non-commercial license clauses."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Running parallel multi-source triangulation agents",
+      "load_skill": "multi-source-research-agent"
+    },
+    {
+      "condition": "Auditing every discrete factual claim before publishing",
+      "load_skill": "fact-checking"
+    }
+  ],
+  "verification_checklist": [
+    "Decomposed into concrete sub-questions with an explicit stopping rule.",
+    "Primary sources prioritized; syndicated copies collapsed.",
+    "Disconfirming evidence, caveats, and recent changes actively checked.",
+    "Findings carry dates, citations, calibrated confidence, and explicit unknowns."
+  ]
+}

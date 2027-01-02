@@ -1,0 +1,79 @@
+{
+  "id": "scene-construction",
+  "name": "Dramatic Scene Construction & Polarity Turns",
+  "description": "Architect gripping individual scenes driven by competing character objectives, escalating tactical shifts, an irreversible polarity turn (+ to - or - to +), and late-entry/early-exit discipline.",
+  "category": "09-scriptwriting",
+  "license": "MIT",
+  "when_to_use": [
+    "Designing or diagnosing individual scenes in screenplays, novels, web series, or narrative short videos.",
+    "Fixing flat, talky, aimless scenes where nothing actually changes from start to finish."
+  ],
+  "when_not_to_use": [
+    "Macro multi-act story outlining (use plot-development) or screenplay margin formatting rules (use screenplay-formatting)."
+  ],
+  "purpose": "Ensure every single scene earns its screen time by forcing a measurable change in power, knowledge, relationship, or stakes before cutting out.",
+  "decision_rules": [
+    {
+      "if": "Auditing whether a scene deserves to exist (Value-Polarity Test)",
+      "then": "Check start state vs end state (Trust -> Betrayal, Hope -> Trap, Ignorance -> Dread). If NOTHING irreversibly changes, cut or merge the scene immediately."
+    },
+    {
+      "if": "Drafting scene opening and ending",
+      "then": "ENTER LATE (after greetings/walking in, right where tension ignites) and EXIT EARLY (on the sharpest emotional/plot turn—never linger for polite goodbyes)."
+    },
+    {
+      "if": "Middle of a scene feels static or repetitive",
+      "then": "Give characters 2-3 shifting TACTICS to pursue their scene objective (charm -> bargain -> threaten -> reveal leverage) until the turning point breaks the deadlock."
+    },
+    {
+      "if": "Scene exists only to deliver exposition",
+      "then": "Hide the exposition inside an active conflict, deadline, or power struggle so information lands as a weapon."
+    }
+  ],
+  "workflow": [
+    "1. Lock Scene Engine: Character A Objective vs Character B Obstacle + Start Polarity -> End Polarity.",
+    "2. Anchor Physical Setting & Activity (characters doing something concrete while clashing).",
+    "3. Build 3-Beat Escalation: Opening Hook -> Tactical Shift -> Irreversible Turning Point (Value Flip).",
+    "4. Trim Entrance & Exit: Cut first 20% throat-clearing and last 15% wind-down.",
+    "5. Verify Bridge: Confirm end-state causally launches the next scene."
+  ],
+  "output_contract": {
+    "scene_blueprint": [
+      "Scene Objective vs Obstacle",
+      "Start Value -> End Value Flip",
+      "3-Beat Tactical Escalation",
+      "Late-Entry / Early-Exit Script Draft"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Two characters agree too quickly and the scene dies flat",
+      "action": "Raise the personal cost of saying 'yes' for Character B or inject a sudden external interruption/secret."
+    }
+  ],
+  "anti_patterns": [
+    "Hanging-out scenes where characters chat pleasantly and end in the exact same state they started.",
+    "Starting every scene with characters walking through doors, ordering coffee, and saying hello.",
+    "Static talking heads with zero physical activity or tactical shifts."
+  ],
+  "worked_example": {
+    "scenario": "Value-flip scene: Student asks professor for a deadline extension.",
+    "turn": "Start: Hope (+) -> Tactic 1 (apology fails) -> Tactic 2 (shows hospital slip) -> Turn: Professor notices the date on the slip is from last year -> End: Caught in lie / expulsion risk (-). Cuts immediately on the professor closing the folder."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Polishing spoken subtext inside the scene",
+      "load_skill": "screen-character-dialogue"
+    },
+    {
+      "condition": "Breaking the finished scene into camera shots",
+      "load_skill": "cinematic-storyboarding-and-shot-list"
+    }
+  ],
+  "verification_checklist": [
+    "Clear Start -> End polarity flip occurs (status, trust, danger, or truth changes).",
+    "Competing objectives and shifting tactics drive momentum.",
+    "Scene enters late and exits early with zero greeting/goodbye filler.",
+    "Physical activity/blocking grounds the conflict."
+  ]
+}

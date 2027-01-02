@@ -1,61 +1,64 @@
 ---
-name: multi-file-code-editing
-description: Plan and execute safe multi-file edits, cross-file refactors, symbol renames, and API contract migrations with dependency tracing, atomic batches, diff audits, and rollback readiness.
+name: "multi-file-code-editing"
+description: "Execute cross-file symbol renames, API contract updates, and feature wiring safely in strict dependency order with caller audits and atomic checkpoints."
+license: "MIT"
 ---
 
-# Multi-File Code Editing
+# Coordinated Multi-File Code Editing
 
 ## When to Use
-When applying coordinated changes across types, callers, migrations, configs, and tests without drift.
+- Updating an interface, function signature, schema, or shared type that ripples across 3+ files.
+- Wiring a new feature across data, domain, UI, config, and test layers cleanly.
+
+## When Not to Use
+- Isolated single-file bugfixes (use surgical-code-repair).
+- Unplanned exploratory rewrites without knowing all callers first (use codebase-exploration-mapping).
 
 ## Purpose
+Eliminate half-migrated states, missed callers, broken imports, and tangled diffs by editing in strict dependency order with verified checkpoints.
 
-Perform coordinated changes across multiple files safely without leaving broken imports, partial migrations, or mixed conventions. For isolated single-bug fixes, prefer `02-engineering/surgical-code-repair`.
+## Decision Rules
+- **If** Renaming or changing the signature of a shared symbol/API -> **Then** Run an exhaustive repo-wide search (including tests, configs, DI modules, scripts, and docs) BEFORE editing a single line.
+- **If** Editing across architectural layers -> **Then** Follow strict dependency order: (1) Contract/Types/Schema -> (2) Core Implementation -> (3) Callers/Adapters -> (4) Tests -> (5) Docs.
+- **If** Change touches >10 files or spans multiple modules -> **Then** Prefer backward-compatible expand-and-contract steps (add new -> migrate callers -> delete old) so the build stays green at every checkpoint.
+- **If** Build or compile check fails halfway through a multi-file change -> **Then** Fix the current layer cleanly before touching more files; never pile edits on top of a broken compile state.
 
-## 1. Pre-Edit Impact Analysis
+## Workflow
+1. 1. Exhaustive Impact Map: Find every definition, caller, test, DI binding, and config reference for all target symbols.
+2. 2. Order the Edits: Sequence files strictly bottom-up by dependency (contracts -> implementation -> callers -> tests).
+3. 3. Apply Minimal Consistent Edits: Keep edits uniform and avoid unrelated style reformatting in touched files.
+4. 4. Checkpoint Verify: Run compile/typecheck + targeted tests covering every modified module.
+5. 5. Full Diff Audit: Run git diff --stat and inspect every file for orphaned imports, dead references, or missed callers.
 
-- Confirm a clean working tree (`git status`) or create a safe checkpoint branch/commit before large edits.
-- Search **all** references to the changed symbol, contract, config key, or file path:
-  - Implementation files and re-exports
-  - Unit, integration, and fixture tests
-  - Docs, schemas, migrations, CI configs, and templates
-- Classify consumers as **internal** (can update atomically) vs **external/public** (may need compatibility shims or deprecation).
+## Output Contract
+- **change_manifest_fields:**
+  - Ordered File Touch List (Contract -> Impl -> Callers -> Tests)
+  - Search Query proving zero leftover stale references
+  - Compile/Test Verification Status per affected module
 
-## 2. Choose the Safest Change Strategy
+## Failure Recovery
+- **Failure:** Unexpected dynamic/reflection/string-based reference breaks at runtime -> **Recovery:** Search raw string literals, XML/JSON configs, and serialization names—not just typed symbol references—then add an integration test.
 
-- **Small atomic change (≤ 5 tightly coupled files):** Update definition and all callers together, then verify immediately.
-- **Large cross-cutting change:** Use **expand -> migrate -> contract**:
-  1. **Expand:** Add the new interface/field while keeping the old one working.
-  2. **Migrate:** Update callers in small, verifiable batches.
-  3. **Contract:** Remove the old interface only after zero remaining references are confirmed.
-- Avoid mixing behavioral changes with pure formatting/rename commits—keep diffs reviewable.
-
-## 3. Execution Discipline
-
-- Edit definitions and schemas first, then callers, then tests/docs—keeping types/contracts coherent.
-- Respect existing formatting, naming, and import conventions in each file.
-- Do not perform blind global regex find-and-replace without inspecting matched lines and word boundaries.
-- Leave unrelated files untouched even if minor improvements look tempting.
-
-## Anti-Patterns & Common Mistakes
-- Updating a function signature and forgetting indirect callers/mocks.
-- Mixing unrelated style reformats into functional diffs.
+## Anti-Patterns
+- Editing callers before finalizing the core interface/contract, causing repeated rework.
+- Forgetting tests, DI wiring, serialization keys, or CI scripts during a rename.
+- Leaving half the codebase on old API and half on new API without an intentional expand-contract plan.
+- Mixing formatting cleanup across 15 files into a behavioral multi-file change.
 
 ## Worked Example
-Plan: rename `userId -> accountId` -> update schema, repo, API DTO, callers, tests -> grep leftover refs -> run suite.
+- **scenario:** Changing UserRepo.getUser(id: Int) to getUser(id: UserId) across 6 files.
+- **sequence:**
+  - Impact Search: rg 'getUser\(' -> found 1 interface, 1 impl, 2 ViewModels, 2 tests.
+  - Edit Order: (1) UserId value class + UserRepo.kt -> (2) UserRepoImpl.kt -> (3) ProfileViewModel.kt & SettingsViewModel.kt -> (4) UserRepoTest.kt & ProfileVmTest.kt.
+  - Verify: rg 'getUser\([0-9]' returns 0 matches; ./gradlew :app:testDebugUnitTest -> PASS.
 
-## 4. Verification and Diff Audit
+## Auto-Switch Triggers (Load Next Skill When)
+- If Need to locate all callers and module dependencies first -> load `codebase-exploration-mapping`
+- If Restructuring code purely for clarity without changing behavior -> load `refactoring`
+- If Auditing the complete multi-file diff before commit -> load `code-review`
 
-1. Re-run the exact symbol search to confirm no stale references remain.
-2. Run type-check/compile, linter, and targeted tests covering every affected boundary.
-3. Inspect `git diff --stat` and review the full diff line by line for accidental edits, stray files, or logic drift.
-4. Confirm rollback path (`git checkout -- <path>` or revert commit) if verification fails unexpectedly.
-
-## 5. Checklist
-
-- [ ] Clean baseline or checkpoint recorded
-- [ ] All callers, tests, configs, and docs searched
-- [ ] Strategy chosen (atomic vs expand-migrate-contract)
-- [ ] No stale references left
-- [ ] Relevant checks passed after final edit
-- [ ] Diff reviewed for scope discipline
+## Verification Checklist
+- [ ] Repo-wide search (including tests, configs, strings) completed before editing.
+- [ ] Edits applied in dependency order with zero half-migrated leftovers.
+- [ ] No orphaned imports, dead symbols, or unrelated formatting noise in git diff.
+- [ ] Compile/typecheck and tests pass across all affected modules (or honestly marked NOT RUN).

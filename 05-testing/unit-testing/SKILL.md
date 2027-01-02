@@ -1,72 +1,64 @@
 ---
-name: unit-testing
-description: Design reliable unit tests for isolated functions, classes, and business logic with meaningful assertions and deterministic execution.
+name: "unit-testing"
+description: "Write crystal-clear, millisecond, isolated unit tests using Arrange-Act-Assert, boundary/equivalence partitioning, clean fakes over brittle mocks, and deterministic injected time/IO."
+license: "MIT"
 ---
 
-# Unit Testing
+# Fast, Deterministic Unit Testing
 
 ## When to Use
-When writing fast, isolated tests for pure logic, edge cases, errors, and state transitions.
+- Testing pure functions, domain models, validators, parsers, state machines, view models, and business rules in isolation.
+- Building the fast foundational base of any test pyramid.
 
-## 1. Objective
-Verify individual units of behavior independently and detect defects early.
+## When Not to Use
+- Testing real SQL/DB constraints or HTTP wiring (use integration-testing or api-testing).
+- Full browser/device user journeys (use end-to-end-testing).
 
-## 2. Understand the Target
-- Inspect the function, class, or module being tested.
-- Identify expected inputs, outputs, side effects, and error conditions.
-- Review existing test frameworks and project conventions.
-- Understand dependencies and isolation requirements.
+## Purpose
+Deliver instant (<10ms per test), rock-solid, self-documenting unit tests that catch logic and boundary bugs immediately without breaking on harmless internal refactors.
 
-## 3. Test Design
-- Cover normal, boundary, and invalid inputs.
-- Test empty, null, and unexpected values where applicable.
-- Verify error handling and state transitions.
-- Use descriptive test names.
-- Make assertions specific to observable behavior.
+## Decision Rules
+- **If** Structuring any unit test -> **Then** Follow clean Arrange-Act-Assert (Given-When-Then) testing ONE clear behavior per test with a descriptive name (`rejectsNegativeQuantityWithValidationError`, never `test1`).
+- **If** Choosing test inputs -> **Then** Always cover: (1) Happy path, (2) Boundaries (0, 1, empty, null, max, off-by-one), (3) Invalid/malformed inputs & Unicode/Bangla/special chars, (4) Error/exception paths.
+- **If** Isolating collaborators -> **Then** Prefer pure functions and lightweight in-memory Fakes over heavy mock frameworks—NEVER assert private method calls or exact internal call order unless a side-effect contract strictly requires it.
+- **If** Code depends on current time, UUID/random, env vars, or filesystem -> **Then** Inject Clock, ID generator, or temp path so tests run 100% deterministically in any timezone, OS, or order.
 
-## 4. Test Isolation
-- Keep tests independent and repeatable.
-- Avoid shared mutable state.
-- Reset temporary resources after execution.
-- Mock only external dependencies that genuinely require isolation.
-- Avoid mocking the behavior being tested.
+## Workflow
+1. 1. Identify Pure Behavior & Boundaries: Map input partitions, edge cases, and expected observable outputs/errors.
+2. 2. Isolate Cleanly: Inject external dependencies (Clock, RNG, Repo interface) with zero real network/DB/sleep.
+3. 3. Write Crisp AAA Tests: One logical behavior per test, exact meaningful assertions (avoid loose `assertNotNull` only).
+4. 4. Keep Tests Readable: Inline minimal test data near each test; use small factory helpers only to eliminate noisy setup.
+5. 5. Run & Verify Determinism: Execute suite and confirm zero order-dependence or flakiness.
 
-## 5. Determinism
-- Avoid arbitrary sleeps and timing assumptions.
-- Control clocks, random values, and external responses when needed.
-- Avoid dependence on network services or production data.
-- Ensure test order does not affect results.
+## Output Contract
+- **unit_test_suite:**
+  - Descriptive AAA Tests covering Happy + Boundaries + Invalid + Error paths
+  - Deterministic Injected Clock/IO/Fakes
+  - Exact Runner Command & PASS/FAIL Output
 
-## Anti-Patterns & Common Mistakes
-- Testing private implementation details instead of behavior.
-- Over-mocking pure helpers so tests pass even when broken.
+## Failure Recovery
+- **Failure:** A unit test breaks every time internal code is refactored even though behavior is unchanged -> **Recovery:** Delete brittle internal-mock assertions and rewrite the test strictly against the public input->output contract.
+
+## Anti-Patterns
+- Testing private methods or asserting mock call counts that couple tests to implementation details.
+- Calling real network, real wall-clock `Date.now()`, or `Thread.sleep()` inside unit tests.
+- Giant 100-line test functions asserting 15 unrelated behaviors at once.
+- Weak assertions like `assertTrue(result != null)` that pass even when computed values are completely wrong.
 
 ## Worked Example
-`test('discount caps at 100%')`: Arrange price=50, pct=120 -> Act `applyDiscount(50,120)` -> Assert `0` (not `-10`).
+- **scenario:** Unit tests for `split_bundle_chunks(skills, max_bytes=23000)`.
+- **cases:**
+  - 1. Packs 4 normal skills under 23,000B into 1 bundle.
+  - 2. Splits cleanly at exact 23,000B vs 23,001B boundary into 2 bundles.
+  - 3. Fails closed with ValueError when a single skill exceeds 23,000B.
+  - 4. Handles Bangla UTF-8 multi-byte characters accurately using byte length (not char length).
 
-## 6. Test Quality
-- Prefer meaningful assertions over superficial coverage.
-- Avoid testing private implementation details unnecessarily.
-- Do not write tests that merely repeat the implementation.
-- Do not delete failing tests to obtain a passing result.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Driving design via strict Red-Green-Refactor before coding -> load `tdd`
+- If Testing real DB/filesystem/HTTP boundaries -> load `integration-testing`
 
-## 7. Failure Diagnosis
-- Identify the first failing assertion or exception.
-- Distinguish product defects from test defects.
-- Reproduce failures with focused execution.
-- Fix only the actual cause.
-
-## 8. Verification
-- Run the focused test.
-- Run related tests after implementation changes.
-- Run the project's broader test suite where practical.
-- Record commands and actual results.
-
-## 9. Safe Maintenance
-- Preserve unrelated tests and production code.
-- Avoid weakening assertions without evidence.
-- Keep fixtures and helpers simple.
-- Update tests when requirements genuinely change.
-
-## Core Rule
-Test one meaningful unit of behavior at a time with deterministic, independent, and verifiable assertions.
+## Verification Checklist
+- [ ] Tests run in milliseconds with zero real network, DB, or sleep calls.
+- [ ] Happy path, boundaries (0/empty/max/UTF-8), invalid inputs, and error paths covered.
+- [ ] Assertions verify observable outcomes (not brittle private internals).
+- [ ] Tests are 100% deterministic across timezones, order, and repeated runs.

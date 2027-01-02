@@ -1,100 +1,59 @@
 ---
-name: comedy-writing
-description: Write comedic screenplays, scenes, characters, dialogue, visual gags, and humorous situations with consistent tone and effective timing.
+name: "comedy-writing"
+description: "Write genuinely funny scripts, sketches, sitcom beats, and humorous dialogue using clear Setup->Turn punchlines, Rule of Three escalation, Game of the Scene, character flaw comedy, and ruthless word-economy timing."
+license: "MIT"
 ---
 
-# Comedy Writing
+# Comedy Writing & Timing Architecture
 
 ## When to Use
-When scripting jokes, setups/payoffs, comic escalations, banter, or comedic scenes.
+- Writing comedy sketches, sitcoms, humorous YouTube/Shorts scripts, satirical essays, or punching up dry dialogue with earned humor.
+- Diagnosing why a joke falls flat and tightening setup-to-punchline timing.
 
-## 1. Purpose
+## When Not to Use
+- High-stress error messages, tragedy/crisis notices, or dry technical/legal specs.
 
-Create original comedy that emerges naturally from characters, situations, conflict, and timing.
+## Purpose
+Generate authentic laughs rooted in character flaws, sharp subversion, and escalating absurdity rather than cringe puns or over-explained jokes.
 
-## 2. Comedy Foundations
+## Decision Rules
+- **If** Writing ANY joke or comedic line -> **Then** Place the FUNNY/SURPRISE WORD strictly at the VERY END of the sentence (back-load the punchline)—never bury the twist in the middle and trail off with extra words.
+- **If** Building a sketch or comedic scene (Game of the Scene) -> **Then** Establish a grounded normal baseline -> introduce ONE clear unusual premise ('the game') -> heighten/escalate it 3 times (Rule of Three: establish, confirm, subvert/explode) -> cut out on the biggest laugh.
+- **If** Comedy feels random, cringe, or mean-spirited -> **Then** Anchor humor in CHARACTER FLAWS, status reversal, and relatable truth ('punch up' or self-deprecating honesty) rather than random silliness or punching down.
+- **If** A character explains why a joke was funny afterward -> **Then** DELETE the explanation immediately—trim every extra syllable around the laugh beat.
 
-Comedy can arise from:
-- Character contradictions.
-- Misunderstandings.
-- Reversals of expectation.
-- Social awkwardness.
-- Irony.
-- Exaggeration.
-- Repetition with variation.
-- Visual behavior.
-- Incongruity.
+## Workflow
+1. 1. Lock Comedic Premise & Tone (observational, deadpan, farce, satire, character cringe).
+2. 2. Pair Straight Man (grounded logic) vs Unusual Voice/Flaw (escalating blindness).
+3. 3. Build Rule-of-Three Escalation + Callbacks (bring an early detail back with sharper meaning).
+4. 4. Punch-Up Pass: Cut setup fat by 30%, back-load every punchline word, add crisp visual/deadpan silence beats.
+5. 5. Read Aloud Timing Check (English or Bangla natural delivery rhythm).
 
-Use the method that fits the story and audience.
+## Output Contract
+- **comedy_pack:**
+  - Comedic Premise ('Game of the Scene')
+  - 3-Beat Escalation & Callback Map
+  - Tightened Script with Back-Loaded Punchlines & Beat Timing
 
-## 3. Character-Based Humor
+## Failure Recovery
+- **Failure:** Sketch keeps adding 4 different unrelated jokes and loses momentum -> **Recovery:** Cut 3 distractions and heighten the SINGLE strongest premise three notches higher.
 
-Develop characters whose:
-- Goals create amusing conflicts.
-- Flaws produce consequences.
-- Beliefs clash with reality.
-- Reactions reveal personality.
-- Relationships generate comic tension.
-
-Avoid making every character behave like the same comedian.
-
-## 4. Joke Construction
-
-A useful joke often contains:
-1. A setup that establishes an expectation.
-2. A turn that changes the interpretation.
-3. A punchline or visual payoff.
-
-Not every joke needs this exact pattern.
-
-## 5. Timing and Rhythm
-
-- Control pauses deliberately.
-- Remove unnecessary words.
-- Place reactions carefully.
-- Vary joke density.
-- Allow important moments to breathe.
-- Avoid explaining a joke after it works.
-
-## 6. Visual Comedy
-
-Use:
-- Physical behavior.
-- Props.
-- Spatial relationships.
-- Unexpected visual contrasts.
-- Repeated actions with escalation.
-- Reactions and silence.
-
-Make visual gags understandable without excessive explanation.
-
-## 7. Tone and Audience
-
-Maintain consistency in:
-- Humor style.
-- Genre.
-- Character behavior.
-- Cultural context.
-- Audience expectations.
-
-Avoid stereotypes and humor that relies on demeaning protected groups.
-
-## Anti-Patterns & Common Mistakes
-- Explaining the joke after the punchline.
-- Forced random quips disconnected from character flaw.
+## Anti-Patterns
+- Step-on-the-laugh trailing words after the punchline word.
+- Explaining the joke or having characters laugh at their own lines.
+- Random wacky nonsense detached from relatable human behavior or stakes.
 
 ## Worked Example
-Rule of 3: He packs 'flashlight, spare boots, and his lawyer's divorce brochure—just in case we survive.'
+- **scenario:** Back-loading a punchline for sharper timing.
+- **before:** He said he was a minimalist who only owns a laptop and three shirts, which was funny because he actually has six storage units full of sneakers.
+- **after:** He calls himself a strict minimalist—just one laptop, three shirts, and six climate-controlled storage units for his sneakers.
 
-## 8. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Sharpening snappy film/TV character exchanges -> load `screen-character-dialogue`
+- If Pacing fast comedic Shorts/Reels hooks -> load `hook-retention-and-emotional-pacing`
 
-- Is the humor understandable?
-- Does it fit the characters?
-- Is the timing effective?
-- Are jokes varied?
-- Does comedy support the story?
-- Are serious moments allowed to work when needed?
-
-## Core Rule
-
-Comedy works best when characters pursue believable goals and humor emerges from what happens to them.
+## Verification Checklist
+- [ ] Punchlines are back-loaded to the exact final word/beat.
+- [ ] Scene commits to one clear comedic game with escalating Rule-of-Three turns.
+- [ ] Humor flows from character flaws, truth, or status reversal (zero over-explanation).
+- [ ] Reads aloud with crisp natural comedic timing.

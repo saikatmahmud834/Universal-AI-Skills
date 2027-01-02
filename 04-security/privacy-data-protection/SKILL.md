@@ -1,90 +1,58 @@
 ---
-name: privacy-data-protection
-description: Protect personal and sensitive information through data minimization, secure processing, retention controls, privacy reviews, and responsible disclosure.
+name: "privacy-data-protection"
+description: "Enforce data minimization, PII classification, explicit consent, bounded retention/deletion, log/telemetry scrubbing, and safe AI-prompt handling across apps and APIs."
+license: "MIT"
 ---
 
-# Privacy and Data Protection
+# Privacy & Personal Data Protection
 
 ## When to Use
-When minimizing PII collection, enforcing consent/retention/deletion rules, and protecting user data flows.
+- Designing or auditing registration, analytics, logging, crash reporting, backups, exports, or AI features touching personal data (PII).
+- Ensuring data minimization, retention TTLs, and complete user deletion/export flows.
 
-## 1. Privacy by Design
-- Consider privacy requirements from the beginning of development.
-- Identify personal, sensitive, and confidential data.
-- Collect only information necessary for a defined purpose.
-- Avoid collecting data merely because it may be useful later.
-- Make privacy-preserving defaults the standard.
+## When Not to Use
+- Cryptographic secret/API-key lifecycle unrelated to user PII (use secrets-protection).
 
-## 2. Data Classification
-Classify information according to sensitivity:
-- Public information.
-- Internal information.
-- Confidential business information.
-- Personal information.
-- Highly sensitive credentials or regulated data.
+## Purpose
+Collect only strictly necessary personal data, prevent silent leaks into logs/analytics/AI prompts, and guarantee clean user deletion on request.
 
-Apply appropriate access, storage, and retention controls.
+## Decision Rules
+- **If** Collecting a personal field (phone, DOB, precise GPS, contacts, IP, device ID) -> **Then** Require explicit product justification—if not strictly needed for core function, DO NOT collect it.
+- **If** Writing logs, crash reports, analytics, or external LLM prompts -> **Then** Use allowlist-based structured logging and scrub/tokenize PII (emails, phones, tokens, raw request bodies) before emission.
+- **If** Storing personal data in DBs, backups, or object storage -> **Then** Define explicit retention TTL and automated purge/anonymization jobs upfront—never retain PII forever by default.
+- **If** User requests account deletion or data export -> **Then** Cascade delete or irreversibly anonymize across primary DB, caches, search indexes, and export buckets.
 
-## 3. Data Collection and Consent
-- Explain what information is collected and why.
-- Obtain legally appropriate consent where required.
-- Avoid misleading permission requests.
-- Do not collect information unrelated to the feature.
-- Provide meaningful user choices where applicable.
+## Workflow
+1. 1. Inventory PII: Map Field -> Purpose -> Storage -> Third-Party SDKs -> Logs -> Deletion.
+2. 2. Minimize & Separate Consent: Drop unnecessary fields/permissions; separate optional analytics consent.
+3. 3. Protect Storage & Transit: Enforce TLS, encryption at rest, and least-privilege queries.
+4. 4. Scrub Telemetry & AI Flows: Allowlist log fields and redact PII before external APIs.
+5. 5. Verify TTL & Deletion: Test retention purges and end-to-end user deletion/export.
 
-## 4. Storage and Transmission
-- Use secure storage appropriate to data sensitivity.
-- Encrypt sensitive information in transit and at rest where appropriate.
-- Protect backups, exports, and temporary files.
-- Restrict access through least privilege.
-- Avoid exposing private data in logs, analytics, or crash reports.
+## Output Contract
+- **privacy_audit:**
+  - PII Flow Table (Field | Purpose | Storage | TTL)
+  - Log/Telemetry/AI Redaction Check
+  - Deletion & Export Gaps
 
-## 5. Data Retention and Deletion
-- Define retention periods based on legitimate requirements.
-- Delete information when it is no longer needed.
-- Handle deletion requests through authorized processes.
-- Consider backups, caches, replicas, and derived data.
-- Do not claim complete deletion without verifying all relevant storage locations.
+## Failure Recovery
+- **Failure:** PII leaked into centralized logs or crash tracker -> **Recovery:** Deploy log-redaction filter immediately, purge affected telemetry window, and add automated PII-in-logs unit test.
 
-## 6. Third-Party Data Sharing
-- Identify external services receiving user data.
-- Share only the minimum necessary information.
-- Review provider security and privacy practices.
-- Avoid sending sensitive information to untrusted services.
-- Document important data transfers.
-
-## 7. Privacy-Safe Development
-- Use synthetic data in tests and examples.
-- Redact identifiers and secrets in diagnostic output.
-- Do not copy private user data into public issues or repositories.
-- Restrict access to production datasets.
-- Avoid embedding personal information in source code.
-
-## 8. Privacy Review
-Review:
-- Data collection and purpose.
-- Permissions and access.
-- Storage and transmission.
-- Third-party sharing.
-- Retention and deletion.
-- User transparency and control.
-
-## 9. Incident Handling
-- Escalate suspected personal-data exposure.
-- Preserve evidence securely.
-- Limit further exposure.
-- Follow applicable notification and legal requirements.
-- Never reproduce exposed personal information in reports.
-
-## 10. Final Report
-Describe data categories, processing purposes, risks, safeguards, retention, unresolved gaps, and verification evidence.
-
-## Core Rule
-Collect less, protect what is necessary, restrict access, and never expose personal data unnecessarily.
-
-## Anti-Patterns & Common Mistakes
-- Logging raw passwords, tokens, or national IDs in crash reports.
-- Keeping user data forever with no delete path.
+## Anti-Patterns
+- Logging full HTTP request/response JSON bodies containing emails, phones, or addresses.
+- Requesting broad mobile permissions unrelated to the active feature.
+- Soft-deleting accounts forever (`is_deleted=true`) while retaining raw PII indefinitely.
 
 ## Worked Example
-Log scrub: replace email/phone/IP with masked or hashed ID before logging; set explicit retention TTL per table.
+- **scenario:** Fixing PII leakage in checkout error logs.
+- **fix:** Replaced `logger.info('Checkout failed', req.body)` with allowlisted `{orderId, errorCode, latencyMs}` and set a 30-day log retention TTL.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Protecting app API keys and tokens -> load `secrets-protection`
+- If Mapping controls to formal compliance baselines -> load `security-audit-compliance`
+
+## Verification Checklist
+- [ ] Every personal field has justified purpose and explicit retention TTL.
+- [ ] Logs, crash reports, analytics, and AI calls are verified free of raw PII.
+- [ ] Optional tracking requires explicit opt-in consent.
+- [ ] Account deletion/anonymization covers DB, caches, and backups cleanly.

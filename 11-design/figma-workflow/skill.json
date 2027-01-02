@@ -1,0 +1,78 @@
+{
+  "id": "figma-workflow",
+  "name": "Clean Figma Architecture & Dev Handoff Workflow",
+  "description": "Structure maintainable, engineering-ready Figma files using Auto Layout, Variables, Component Properties, explicit edge/error states, and zero-ambiguity dev handoff frames.",
+  "category": "11-design",
+  "license": "MIT",
+  "when_to_use": [
+    "Setting up Figma pages, Auto Layout responsive components, Variables/modes, or preparing clean developer handoff specs."
+  ],
+  "when_not_to_use": [
+    "Writing production frontend/Android code directly without Figma files."
+  ],
+  "purpose": "Eliminate 'Frame 482' chaos and messy handoffs by keeping Figma components responsive, token-bound, cleanly named, and mapped 1-to-1 to engineering states.",
+  "decision_rules": [
+    {
+      "if": "Building any reusable UI container or screen in Figma",
+      "then": "Use AUTO LAYOUT (`Fill`, `Hug`, explicit gap/padding bound to Variables) everywhere—NEVER position UI children with fragile absolute pixel coordinates."
+    },
+    {
+      "if": "Managing component variations (sizes, icons, states)",
+      "then": "Use Figma Component Properties (Boolean, Text, Instance Swap) + minimal Variant axes instead of creating 250 exploding copy-pasted variants."
+    },
+    {
+      "if": "Structuring a Figma file for team/dev collaboration",
+      "then": "Separate pages clearly: `00 Cover & Status`, `01 Ready for Dev (Locked)`, `02 Prototypes & Flows`, `03 Local Components`, `99 Exploration / Archive`."
+    },
+    {
+      "if": "Handing off a screen to Engineering",
+      "then": "Include ALL real states on the Ready-for-Dev canvas (Default, Empty, Loading, Error, Long-Text/Bangla expansion, Mobile + Desktop breakpoints, and Focus/A11y notes)—never hand off 1 happy-path desktop frame."
+    }
+  ],
+  "workflow": [
+    "1. Bind Colors, Spacing & Radii to Figma Variables (Light/Dark modes).",
+    "2. Build Auto-Layout Responsive Components with semantic layer names (zero `Rectangle 19`).",
+    "3. Test Resize & Long-String Stress inside Figma before marking Ready for Dev.",
+    "4. Annotate Edge States, Interactions, Touch Targets & Token Names cleanly.",
+    "5. Lock Dev-Ready Version & Archive old drafts."
+  ],
+  "output_contract": {
+    "figma_handoff_pack": [
+      "Clean Page & Layer Structure",
+      "Auto-Layout + Variables Spec",
+      "Complete Edge-State Frames (Empty | Loading | Error | Long-Text | Responsive)",
+      "Interaction & A11y Dev Annotations"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Inherited a messy legacy Figma file with 400 detached components",
+      "action": "Create a clean `01 Ready for Dev` page using rebuilt tokenized components for the active sprint rather than spending 3 weeks reorganizing archived screens."
+    }
+  ],
+  "anti_patterns": [
+    "Detaching component instances casually to tweak spacing.",
+    "Handing devs only a single happy-path 1440px frame with 'Lorem ipsum' short words.",
+    "Leaving unnamed layers (`Group 14`, `Frame 99`) and raw hardcoded hex values."
+  ],
+  "worked_example": {
+    "scenario": "Dev-ready Checkout Card in Figma.",
+    "spec": "Auto Layout vertical (gap `space-3`, padding `space-4`), `Fill container` width, Variables bound for Light/Dark, tested at 360px + 1280px with 2-line Bangla title + inline error + loading spinner states."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Defining the underlying semantic token architecture",
+      "load_skill": "design-systems"
+    },
+    {
+      "condition": "Designing responsive mobile touch ergonomics",
+      "load_skill": "mobile-app-design"
+    }
+  ],
+  "verification_checklist": [
+    "Auto Layout and Variables used consistently (zero hardcoded random spacing/hex).",
+    "Component Properties prevent variant explosion; zero detached overrides.",
+    "Dev handoff includes Empty, Loading, Error, Long-Text, and Responsive states.",
+    "Layers, pages, and Dev-Ready status are cleanly named."
+  ]
+}

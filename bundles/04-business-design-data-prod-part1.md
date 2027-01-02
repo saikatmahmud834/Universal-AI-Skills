@@ -1,6 +1,6 @@
-# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 1/11)
+# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 1/8)
 
-> Auto-generated copyright-safe bundle. Contains 4 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
@@ -10,191 +10,59 @@
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Business Growth and Scaling
+# Sustainable Business Growth & Scaling
 
 ## When to Use
-When scaling acquisition, retention, pricing, or operations past initial product-market fit. **When not to use:** Pre-PMF idea checks (`startup-validation`).
+- Scaling marketing channels, team capacity, geography, or pricing AFTER initial repeatable product-market fit exists.
+- Diagnosing leaky retention, rising CAC, or operational bottlenecks before pouring budget into growth.
+
+## When Not to Use
+- Pre-PMF early idea testing (use startup-validation) or designing initial revenue structure (use business-model-design).
 
 ## Purpose
-Help businesses grow sustainably by improving customer acquisition, retention, revenue quality, operational capacity, and unit economics. Determine when and how to scale without sacrificing customer experience, financial stability, or organizational resilience.
+Scale revenue profitably and durably by gating spend on retention, unit economics, and operational capacity rather than burning cash on leaky funnels.
 
-## Core Principles
-- Validate repeatable demand before scaling.
-- Prioritize sustainable growth over vanity metrics.
-- Understand customer acquisition and retention economics.
-- Scale operational capacity alongside demand.
-- Protect product quality and customer trust.
-- Make expansion decisions using evidence and scenarios.
-- Preserve sufficient cash and risk-management capacity.
+## Decision Rules
+- **If** Considering scaling paid acquisition spend or hiring rapidly -> **Then** Enforce the PRE-SCALE GATE first: verify stable/flat cohort retention, positive contribution margin, acceptable CAC payback (<6-12m), and onboarding/support capacity—NEVER scale a leaky bucket.
+- **If** Evaluating acquisition channels -> **Then** Compare channels by LTV:CAC, payback period, cohort retention quality, and saturation ceiling—NOT raw cheap clicks or vanity signups.
+- **If** Forecasting expansion -> **Then** Build Downside / Base / Upside scenarios with explicit cash-runway impact and hard STOP-LOSS triggers ('pause spend if Day-30 churn exceeds X% or payback exceeds Y months').
+- **If** Single channel drives >80% of growth (e.g., one algorithm or ad network) -> **Then** Flag platform concentration risk and build a second repeatable channel before over-committing fixed overhead.
 
 ## Workflow
+1. 1. Run Scaling-Readiness Gate: Cohort retention, unit economics, support/ops capacity, cash runway.
+2. 2. Map Growth Engine & Biggest Leak (Acquisition -> Activation -> Retention -> Referral -> Revenue).
+3. 3. Fix Retention/Onboarding Leaks BEFORE increasing top-of-funnel spend.
+4. 4. Stage Controlled Pilots with explicit Downside/Base/Upside scenarios and stop-loss gates.
+5. 5. Monitor Growth Quality (cohort churn, support load, net margin, cash conversion).
 
-### Step 1: Define Growth Objectives
-Clarify:
-- Desired revenue and profitability outcomes.
-- Target customer segments.
-- Geographic or product expansion goals.
-- Planning horizon.
-- Available funding and resources.
-- Acceptable risk level.
+## Output Contract
+- **growth_plan:**
+  - Scaling-Readiness Gate (PASS/HOLD + Leaks)
+  - Channel Unit-Economics Table (CAC | Payback | Cohort Retention)
+  - 3-Scenario Forecast & Cash Runway
+  - Staged Rollout Milestones + Stop-Loss Triggers
 
-Define measurable objectives and distinguish growth from profitability.
+## Failure Recovery
+- **Failure:** CAC spikes or churn rises right after scaling spend -> **Recovery:** Trip stop-loss gate immediately, roll spend back to profitable baseline, and diagnose channel-segment mismatch or onboarding breakdown.
 
-### Step 2: Assess Scaling Readiness
-Evaluate:
-- Consistency of customer demand.
-- Customer retention and repeat purchases.
-- Contribution margin and unit economics.
-- Acquisition channel performance.
-- Onboarding and delivery capacity.
-- Customer support readiness.
-- Technology and infrastructure capacity.
-- Cash runway and working capital.
-- Leadership and management capacity.
-- Security, compliance, and operational controls.
-
-Identify gaps before committing to expansion.
-
-### Step 3: Understand the Growth Engine
-Map how customers discover, evaluate, purchase, activate, use, renew, and recommend the product or service.
-
-Identify the strongest growth drivers and the main points of friction.
-
-### Step 4: Analyze Acquisition Channels
-Evaluate relevant channels such as:
-- Organic search and content.
-- Referrals.
-- Partnerships.
-- Direct sales.
-- Paid advertising.
-- Communities.
-- Marketplaces.
-- Resellers and distribution partners.
-
-Compare channels using acquisition cost, conversion quality, payback period, retention, and operational requirements.
-
-### Step 5: Improve Customer Retention
-Investigate onboarding, product value, customer support, reliability, pricing, customer education, and reasons for churn.
-
-Prioritize improvements that create lasting customer value.
-
-### Step 6: Validate Repeatability
-Test whether growth can be repeated across customer cohorts, time periods, channels, and segments.
-
-Do not assume success in one small segment guarantees success in another market.
-
-### Step 7: Forecast Scaling Requirements
-Estimate future needs for:
-- Staffing and management.
-- Inventory and suppliers.
-- Production and service capacity.
-- Infrastructure and technology.
-- Customer support.
-- Marketing and sales.
-- Working capital.
-- Security and compliance.
-
-Make assumptions explicit and use realistic ranges.
-
-### Step 8: Build Growth Scenarios
-Prepare base, downside, and upside scenarios.
-
-Evaluate revenue, costs, cash flow, capacity, hiring, customer retention, and funding requirements under each scenario.
-
-Identify conditions that would require slowing or stopping expansion.
-
-### Step 9: Scale Systems and Processes
-Improve documentation, automation, quality assurance, reporting, access controls, training, and operational ownership.
-
-Automate stable processes rather than scaling broken workflows.
-
-### Step 10: Expand in Controlled Stages
-Use milestones and decision gates. Begin with limited pilots or carefully scoped expansion where appropriate.
-
-Define stop-loss conditions, quality thresholds, and rollback options before committing significant resources.
-
-### Step 11: Monitor Growth Quality
-Track customer outcomes, revenue quality, profitability, cash flow, service performance, employee capacity, and operational risks.
-
-Review results regularly and adjust expansion plans when evidence changes.
-
-## Growth Metrics
-Choose metrics relevant to the business model:
-- Customer acquisition cost (CAC).
-- Customer lifetime value (LTV).
-- CAC payback period.
-- Activation and conversion rates.
-- Cohort retention.
-- Churn rate.
-- Repeat purchase rate.
-- Expansion revenue.
-- Referral rate.
-- Contribution margin.
-- Revenue growth.
-- Operating cash flow.
-- Cash conversion cycle.
-- Service-level performance.
-- Defect and complaint rates.
-- Cash runway.
-
-Define formulas, cohorts, time periods, and data sources consistently.
-
-## Scaling Risks
-Evaluate:
-- Premature hiring.
-- Rising acquisition costs.
-- Customer concentration.
-- Weak retention.
-- Cash-flow shortages.
-- Supplier dependency.
-- Quality deterioration.
-- Customer support overload.
-- Security and privacy failures.
-- Regulatory and market-entry barriers.
-- Management bottlenecks.
-
-Assign owners and mitigation plans to material risks.
-
-## Deliverables
-1. Growth objectives.
-2. Scaling-readiness assessment.
-3. Customer acquisition analysis.
-4. Retention and churn assessment.
-5. Growth channel comparison.
-6. Unit economics review.
-7. Capacity and resource forecast.
-8. Growth scenarios.
-9. Expansion roadmap with decision gates.
-10. Growth KPI and risk dashboard specification.
+## Anti-Patterns
+- Pouring paid ad budget into a product with high Day-30 churn.
+- Celebrating vanity signups/downloads while contribution margin is negative.
+- Hiring ahead of repeatable demand or using deceptive dark-pattern growth hacks.
 
 ## Worked Example
-**Illustrative Example — Channel Scaling Gate:** Before raising paid ads from $2k to $15k/mo, verify payback < 6 months and Day-30 retention flat/rising. If churn spikes, pause spend and fix onboarding before scaling traffic.
+- **scenario:** Channel scaling gate for a B2B SaaS moving ad spend $2k -> $15k/mo.
+- **gate:** Verify CAC payback <6m AND Day-30 retention flat/rising on current cohorts. Stage 1: test $5k/mo for 30 days; Stop-Loss: pause immediately if payback >8m or support backlog >24h.
 
-## Quality Checklist
-- [ ] Demand is supported by evidence.
-- [ ] Retention is understood.
-- [ ] Unit economics are transparent.
-- [ ] Acquisition channels are measurable.
-- [ ] Operational capacity is assessed.
-- [ ] Cash requirements are forecast.
-- [ ] Expansion assumptions are tested.
-- [ ] Risks have owners and mitigations.
-- [ ] Quality thresholds are defined.
-- [ ] Stop or rollback conditions exist.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Testing pre-PMF demand before scaling -> load `startup-validation`
+- If Designing A/B tests to improve activation and retention -> load `experimentation-ab-testing`
 
-## Common Mistakes
-- Scaling before product-market fit.
-- Confusing revenue growth with profitability.
-- Ignoring customer churn.
-- Expanding into too many markets simultaneously.
-- Hiring faster than operational maturity allows.
-- Underestimating working capital.
-- Depending on one acquisition channel.
-- Neglecting security and customer support.
-- Treating optimistic forecasts as guaranteed outcomes.
-
-## Ethical Requirements
-Never recommend deceptive growth tactics, fake engagement, misleading financial claims, dark patterns, exploitative customer practices, or misuse of personal information. Growth must preserve customer choice, transparency, privacy, and service quality.
+## Verification Checklist
+- [ ] Scaling readiness verified (retention, margins, ops capacity, cash runway).
+- [ ] Channels evaluated on LTV/CAC, payback, and cohort quality (zero vanity metrics).
+- [ ] Downside/Base/Upside scenarios and explicit stop-loss gates defined.
+- [ ] Zero deceptive dark patterns or unverified financial promises.
 
 ---
 
@@ -203,130 +71,59 @@ Never recommend deceptive growth tactics, fake engagement, misleading financial 
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Business Model Design
+# Business Model & Unit Economics Design
 
 ## When to Use
-When designing or stress-testing revenue streams, pricing, cost structure, and unit economics. **When not to use:** Multi-year strategic moat trade-offs (`business-strategy`).
+- Designing a new business model, pricing structure, monetization mix, or stress-testing margin sustainability.
+- Mapping Business Model / Lean Canvas and unit-economics assumptions.
+
+## When Not to Use
+- Multi-year competitive moat positioning (use business-strategy) or detailed operational SOPs (use operations-management).
 
 ## Purpose
-Create practical business models that explain how an organization creates, delivers, and captures value. Ensure the model is customer-focused, financially plausible, operationally feasible, and adaptable.
+Turn a product idea into a financially plausible, customer-aligned value engine with transparent unit economics and clear tests for riskiest pricing assumptions.
 
-## Core Principles
-- Start with a clearly defined customer and problem.
-- Explain why customers would choose the offering.
-- Distinguish revenue from profit and cash flow.
-- Validate willingness to pay with evidence.
-- Make important assumptions explicit.
-- Consider scalability without ignoring operational constraints.
-- Design for long-term customer value and trust.
+## Decision Rules
+- **If** Choosing a pricing/revenue model (one-time, subscription, usage-based, freemium, licensing, services) -> **Then** Align pricing metric directly with how customers experience value AND match their cash-flow/purchasing habits (e.g., local mobile affordability vs B2B annual invoicing).
+- **If** Calculating unit economics (ARPU, gross/contribution margin, CAC, LTV, payback) -> **Then** Use strictly CONSISTENT time periods, include ALL variable costs (AI API/GPU tokens, payment fees, hosting, support), and tag every unmeasured number explicitly as [Assumed].
+- **If** A model relies on 'freemium + massive scale' with high variable AI/compute cost per user -> **Then** Cap free-tier variable cost strictly (rate limits, smaller models, BYOK, or local execution) so free users cannot bankrupt unit economics.
+- **If** Willingness-to-pay is unverified -> **Then** Design a real pricing/pre-order/pilot test before building complex billing tiers—never treat hypothetical estimates as facts.
 
 ## Workflow
+1. 1. Lock Specific Customer Segment, Urgent Problem & Current Paid Alternative.
+2. 2. Map 9-Block Value Engine (Segments, Value Prop, Channels, Revenue, Variable/Fixed Costs, Key Ops/Partners).
+3. 3. Build Transparent Unit-Economics Sheet (ARPU, Variable Cost, Contribution Margin, CAC, Payback, Sensitivity).
+4. 4. Audit Operational Feasibility & Platform/Supplier Dependencies.
+5. 5. Rank Top 3 Riskiest Assumptions + Concrete Validation Experiments.
 
-### Step 1: Define the Customer
-Identify target customer groups, their needs, current alternatives, purchasing behavior, and decision-makers.
+## Output Contract
+- **model_blueprint:**
+  - Customer & Value Proposition Summary
+  - Revenue & Pricing Architecture
+  - Unit Economics Table (Verified vs [Assumed] + Variable Costs)
+  - Top Risks & Pricing Validation Tests
 
-### Step 2: Define the Value Proposition
-Describe:
-- The customer problem.
-- The proposed solution.
-- The measurable benefit.
-- Why the offering is meaningfully different.
-- Evidence supporting the value proposition.
+## Failure Recovery
+- **Failure:** Contribution margin turns negative under realistic variable API/support costs -> **Recovery:** Raise price tier, shift to usage/credit packs, cut variable compute cost per task, or refocus on higher-WTP segment BEFORE launching.
 
-### Step 3: Map the Business Model
-Identify:
-- Customer segments.
-- Value propositions.
-- Channels.
-- Customer relationships.
-- Revenue streams.
-- Key resources.
-- Key activities.
-- Key partners.
-- Cost structure.
-
-### Step 4: Design Revenue Streams
-Evaluate suitable models such as:
-- One-time purchases.
-- Subscriptions.
-- Usage-based pricing.
-- Licensing.
-- Transaction fees.
-- Freemium upgrades.
-- Service contracts.
-
-Explain pricing assumptions, billing frequency, payment friction, and customer willingness to pay.
-
-### Step 5: Analyze Unit Economics
-Estimate relevant measures:
-- Average revenue per customer.
-- Variable cost per customer.
-- Contribution margin.
-- Customer acquisition cost (CAC).
-- Customer lifetime value (LTV).
-- CAC payback period.
-- Churn and retention.
-
-Show formulas, assumptions, time periods, and uncertainty. Do not present unsupported estimates as facts.
-
-### Step 6: Evaluate Operational Feasibility
-Assess technology, staffing, suppliers, fulfillment, customer support, infrastructure, compliance, and working-capital needs.
-
-### Step 7: Identify Risks
-Review customer adoption, pricing, competition, platform dependency, supplier concentration, cash flow, privacy, security, and regulatory risks.
-
-### Step 8: Validate the Model
-Test critical assumptions through interviews, prototypes, landing pages, pilot programs, pricing experiments, or real transactions where appropriate.
-
-### Step 9: Improve and Iterate
-Use test results and operating data to refine the value proposition, pricing, channels, costs, and customer experience.
-
-## Useful Frameworks
-- Business Model Canvas.
-- Lean Canvas.
-- Value Proposition Canvas.
-- Jobs-to-Be-Done.
-- Unit Economics.
-- Customer Journey Mapping.
-
-Use only frameworks that clarify decisions.
-
-## Deliverables
-1. Customer segment definitions.
-2. Customer problem and value proposition.
-3. Business Model Canvas or equivalent.
-4. Revenue and pricing model.
-5. Cost structure.
-6. Unit economics with assumptions.
-7. Operational requirements.
-8. Key risks and mitigations.
-9. Validation experiments.
-10. Business model improvement roadmap.
+## Anti-Patterns
+- Confusing a cool product feature with a viable business model.
+- Ignoring variable AI/hosting/payment/support costs in gross margin math.
+- Calculating fantasy LTV with zero cohort retention evidence or using hidden-fee dark patterns.
 
 ## Worked Example
-**Illustrative Example — Unit Economics Snapshot (Hypothetical):** B2B SaaS at $50/mo, 80% gross margin ($40/mo contribution), $200 CAC -> 5-month payback. Key lever: raising annual prepay lowers cash crunch without raising CAC.
+- **scenario:** Unit economics sanity check for a $10/mo AI Video Toolkit.
+- **math:** ARPU $10/mo - $0.60 payment fee - $4.50 avg API render cost [Assumed] = $4.90 contribution/mo (49%). If CAC is $25 -> 5.1-month payback. Lever: cap heavy cloud renders by credit pack + offer local/BYOK mode to lift margin >75%.
 
-## Quality Checklist
-- [ ] Target customers are specific.
-- [ ] Customer problems are supported by evidence.
-- [ ] Value proposition is clear.
-- [ ] Revenue model is understandable.
-- [ ] Costs and margins are estimated transparently.
-- [ ] Unit economics use consistent periods.
-- [ ] Operational requirements are realistic.
-- [ ] Critical assumptions have validation plans.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Testing willingness-to-pay before full build -> load `startup-validation`
+- If Turning the validated model into a 90-day financial & execution plan -> load `business-planning`
 
-## Common Mistakes
-- Confusing a product idea with a business model.
-- Assuming downloads or sign-ups guarantee revenue.
-- Ignoring customer acquisition costs.
-- Underestimating support and infrastructure costs.
-- Using lifetime value estimates without retention evidence.
-- Choosing pricing without customer research.
-- Scaling before the model is validated.
-
-## Ethical Requirements
-Do not recommend hidden fees, deceptive subscriptions, manipulative cancellation processes, misleading financial projections, or misuse of customer data.
+## Verification Checklist
+- [ ] Customer segment, problem, and differentiated value prop are specific.
+- [ ] All variable costs (including compute/API/fees/support) included in margin math.
+- [ ] Unit economics use consistent periods and tag assumptions transparently.
+- [ ] Zero hidden fees, manipulative cancellations, or fabricated revenue claims.
 
 ---
 
@@ -335,142 +132,59 @@ Do not recommend hidden fees, deceptive subscriptions, manipulative cancellation
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Business Planning
+# Practical Business Planning & 90-Day Roadmaps
 
 ## When to Use
-When structuring an execution plan, milestones, budget assumptions, risks, and 90-day roadmap. **When not to use:** Single feature/project delivery schedules (`project-management`).
+- Writing a structured business plan, annual operating plan, funding/budget brief, or 90-day execution roadmap.
+- Connecting revenue/cost assumptions directly to cash runway, break-even math, and owners.
+
+## When Not to Use
+- Single software/feature sprint scheduling (use project-management) or high-level moat strategy alone (use business-strategy).
 
 ## Purpose
-Develop clear, realistic, evidence-based business plans that help founders and organizations evaluate opportunities, allocate resources, communicate decisions, and execute measurable objectives.
+Create grounded, living execution plans where every objective ties to realistic cash flow, verified assumptions, risk owners, and concrete 30/60/90-day deliverables.
 
-## Core Principles
-- Build the plan around a specific business objective.
-- Distinguish verified facts from estimates and assumptions.
-- Use realistic financial and operational projections.
-- Explain the reasoning behind major decisions.
-- Connect every major objective to an owner, budget, and timeline.
-- Adapt the plan to the business stage and intended audience.
-- Review and update the plan when evidence changes.
+## Decision Rules
+- **If** Building financial projections -> **Then** Separate Revenue, Gross Profit, Operating Profit, and Cash Flow explicitly; model Downside / Base / Upside scenarios, calculate break-even, and label ALL forecasts `[Estimate]`—never guaranteed returns.
+- **If** Linking goals to execution -> **Then** Every major milestone MUST have 4 fields: Measurable Outcome, Single Accountable Owner, Budget/Resource Cap, and Exact Review Date.
+- **If** Legal structure, registrations, market stats, or customer commitments are unknown -> **Then** Leave explicit `[INSERT VERIFIED DATA]` slots—NEVER fabricate licenses, partnerships, or market numbers.
+- **If** Cash-flow timing lags revenue (B2B invoicing, inventory, upfront build costs) -> **Then** Model working capital and runway trough explicitly so a 'profitable on paper' plan does not run out of cash.
 
 ## Workflow
+1. 1. Lock Stage, Planning Horizon, Core Objectives & Audience (founder, bank, investor, team).
+2. 2. Ground Market, Customer & Offering in dated evidence (verified vs assumed).
+3. 3. Map Go-to-Market, Operations, Staffing & Key Dependencies.
+4. 4. Build 3-Scenario Financial Plan (startup costs, COGS, OpEx, cash flow, break-even, runway).
+5. 5. Attach Risk Register + Accountable 30/60/90-Day Milestone Table.
 
-### Step 1: Define the Business
-Document:
-- Business name and description.
-- Mission and vision.
-- Products or services.
-- Business stage and legal structure, where known.
-- Geographic market and operating scope.
-- Planning horizon.
-- Main business objectives.
+## Output Contract
+- **business_plan_pack:**
+  - Executive Summary & Measurable Objectives
+  - Market, Offering & GTM/Ops Overview
+  - 3-Scenario Financial & Cash-Flow Summary (Assumptions Explicit)
+  - Risk Register (Owner + Mitigation) & 30/60/90-Day Roadmap
 
-Do not invent legal registrations, licenses, partnerships, or achievements.
+## Failure Recovery
+- **Failure:** Downside scenario hits cash exhaustion before break-even -> **Recovery:** Trim fixed overhead, narrow launch scope to faster-payback wedge, or quantify exact minimum funding gap before committing.
 
-### Step 2: Define the Customer and Problem
-Describe target customer segments, needs, purchasing behavior, current alternatives, and the problem the business intends to solve.
-
-### Step 3: Research the Market
-Assess:
-- Market boundaries and relevant segments.
-- Customer demand and purchasing patterns.
-- Competitors and substitutes.
-- Industry trends and market changes.
-- Relevant regulation and barriers to entry.
-
-Record source dates, methodology, uncertainty, and limitations. Avoid unsupported market-size claims.
-
-### Step 4: Define the Value Proposition
-Explain the customer benefit, product or service offering, differentiation, pricing logic, and evidence supporting customer demand.
-
-### Step 5: Build the Marketing and Sales Plan
-Specify:
-- Positioning and messaging.
-- Acquisition channels.
-- Sales process and conversion stages.
-- Customer onboarding.
-- Retention and referral activities.
-- Marketing budget and performance measures.
-
-Use truthful claims and transparent pricing.
-
-### Step 6: Design Operations
-Describe production or service delivery, technology, facilities, suppliers, staffing, quality assurance, customer support, and operational dependencies.
-
-### Step 7: Define the Organization
-Clarify roles, responsibilities, decision rights, capability gaps, hiring priorities, and external professional support.
-
-### Step 8: Build the Financial Plan
-Prepare:
-- Startup and setup costs.
-- Revenue assumptions.
-- Cost of goods or service delivery.
-- Operating expenses.
-- Cash-flow projections.
-- Profit and loss projections.
-- Break-even analysis.
-- Funding requirements and uses.
-
-Include base, downside, and upside scenarios where appropriate. State assumptions, time periods, and uncertainty. Do not guarantee returns.
-
-### Step 9: Assess Risks
-Create a risk register covering market, financial, operational, legal, regulatory, security, supplier, and reputational risks.
-
-For each risk identify likelihood, impact, owner, mitigation, and monitoring indicators.
-
-### Step 10: Create the Execution Roadmap
-Convert objectives into initiatives, milestones, owners, budgets, dependencies, deadlines, and measurable outcomes.
-
-## Financial Planning Guidelines
-- Separate revenue, gross profit, operating profit, and cash flow.
-- Use consistent monthly, quarterly, or annual periods.
-- Explain pricing, sales volume, and cost assumptions.
-- Avoid double-counting expenses.
-- Show how working capital affects cash availability.
-- Identify funding gaps and financial dependencies.
-- Label projections as estimates, not historical results.
-
-## Deliverables
-1. Executive summary.
-2. Business description and objectives.
-3. Customer and market analysis.
-4. Competitive assessment.
-5. Products and value proposition.
-6. Marketing and sales strategy.
-7. Operations plan.
-8. Organization and staffing plan.
-9. Financial projections and assumptions.
-10. Risk register and execution roadmap.
+## Anti-Patterns
+- Hockey-stick 'optimistic only' revenue charts with zero downside cash-flow check.
+- Confusing gross revenue with profit or ignoring working-capital timing.
+- Goals with zero owners, zero budgets, or fabricated customer traction.
 
 ## Worked Example
-**Illustrative Example — 90-Day Milestone Table:**
-| Phase | Goal | Owner | Metric | Risk |
-|---|---|---|---|---|
-| Days 1–30 | Pilot launch | Founder | 10 active teams | Slow onboarding |
-| Days 31–60 | Paid conversion | Sales/Product | 3 paying teams | Price objection |
+- **scenario:** 90-Day Launch Plan for a solo SaaS tool.
+- **roadmap:** Days 1-30: Ship MVP + onboard 10 pilot teams (Metric: >=6 weekly active; Risk: slow setup) | Days 31-60: Launch paid tier (Metric: 3 paying teams, verify margin; Risk: price objection) | Days 61-90: Cut churn & optimize 1 organic channel (Break-even check at $X MRR).
 
-## Quality Checklist
-- [ ] Business objectives are measurable.
-- [ ] Customer segments are clearly defined.
-- [ ] Market claims have credible sources.
-- [ ] Marketing channels have budgets and KPIs.
-- [ ] Operations are feasible.
-- [ ] Financial assumptions are transparent.
-- [ ] Cash flow and break-even are considered.
-- [ ] Risks have owners and mitigation plans.
-- [ ] The execution roadmap has realistic milestones.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Stress-testing revenue model and unit economics first -> load `business-model-design`
+- If Breaking quarterly plans into tracked project schedules -> load `project-management`
 
-## Common Mistakes
-- Writing an overly optimistic executive summary.
-- Using unsupported market-size estimates.
-- Confusing sales revenue with profit.
-- Ignoring working capital and cash-flow timing.
-- Underestimating staffing and operating costs.
-- Treating projections as guaranteed outcomes.
-- Creating a plan without accountable owners.
-- Failing to update the plan as evidence changes.
-
-## Ethical Requirements
-Never fabricate financial results, customer commitments, market research, credentials, or partnerships. Respect applicable laws, privacy, consumer rights, and truthful disclosure.
+## Verification Checklist
+- [ ] Facts, verified sources, and `[Estimate]` assumptions cleanly separated.
+- [ ] Revenue, profit, cash flow, and break-even modeled across scenarios.
+- [ ] Zero fabricated traction, partnerships, or market numbers.
+- [ ] Every milestone and top risk has an accountable owner and metric.
 
 ---
 
@@ -479,98 +193,177 @@ Never fabricate financial results, customer commitments, market research, creden
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Business Strategy
+# Business Strategy & Trade-Off Architecture
 
 ## When to Use
-When choosing where to play, how to win, resource trade-offs, and explicit non-goals. **When not to use:** Tactical sprint execution (`project-management`) or competitor data scraping (`06-research/competitive-analysis`).
+- Choosing target markets, core differentiation, multi-quarter bets, resource trade-offs, and explicit 'what we will NOT pursue' boundaries.
+- Evaluating strategic pivots, expansion bets, or focus conflicts.
+
+## When Not to Use
+- Raw competitor web scraping (use 06-research/competitive-analysis) or sprint task tracking (use project-management).
 
 ## Purpose
-Help organizations define where to compete, how to create value, and how to achieve sustainable advantages. Strategies must be evidence-based, practical, measurable, and aligned with available resources.
+Replace vague aspirational slogans ('be the #1 leader!') with sharp, falsifiable strategic choices that concentrate limited resources where you can genuinely win.
 
-## Core Principles
-- Start with customer needs and measurable business outcomes.
-- Separate facts, assumptions, estimates, and opinions.
-- Evaluate internal capabilities and external market conditions.
-- Make explicit choices about what to pursue and what not to pursue.
-- Connect strategic goals to budgets, owners, timelines, and KPIs.
-- Prefer sustainable value creation over short-term manipulation.
+## Decision Rules
+- **If** Testing whether a document is a real STRATEGY vs a wishlist -> **Then** Run the Opposite-Choice Test: if the opposite of your choice sounds ridiculous ('deliver bad quality'), it is NOT strategy. Real strategy makes painful explicit TRADE-OFFS ('Serve B2B clinics with 10-min setup; explicitly DECLINE enterprise custom ERP').
+- **If** Evaluating strategic options -> **Then** Compare 2-3 genuinely distinct strategic paths across Customer Value, Defensibility, Required Capabilities, Resource Cost, and Downside Risk before choosing.
+- **If** Applying SWOT / PESTLE / Five Forces / Ansoff -> **Then** Use ONLY the 1 framework that sharpens the actual decision—never dump generic textbook matrices that change nothing.
+- **If** Finalizing a strategy -> **Then** Pair every strategic pillar with concrete resource reallocation, accountable owners, outcome KPIs, and an explicit 'what would invalidate this strategy' check.
 
 ## Workflow
+1. 1. Frame Strategic Diagnosis (the single hardest obstacle or highest-leverage opportunity right now).
+2. 2. Assess Internal Capabilities & External Dynamics honestly (Facts vs Assumptions).
+3. 3. Generate 2-3 Mutually Exclusive Strategic Options (Where to Play + How to Win + Explicit Non-Goals).
+4. 4. Stress-Test Downside: Competitor response, execution bottlenecks, assumption breaks.
+5. 5. Lock Chosen Strategy + Resource Shifts + Outcome KPIs + Quarterly Review Trigger.
 
-### Step 1: Define the Strategic Question
-Clarify the decision, organization, business stage, planning horizon, constraints, and desired outcomes.
+## Output Contract
+- **strategy_memo:**
+  - Core Diagnosis (The Crux)
+  - Where to Play / How to Win / Explicit Non-Goals
+  - Alternatives Considered & Trade-Offs
+  - Resource Allocation, Outcome KPIs & Invalidation Triggers
 
-### Step 2: Assess the Current State
-Review:
-- Products and services.
-- Customer segments and unmet needs.
-- Revenue, costs, margins, and cash position.
-- Capabilities, technology, people, and operations.
-- Distribution, partnerships, and customer relationships.
-- Existing risks and competitive position.
+## Failure Recovery
+- **Failure:** Team refuses to pick non-goals and tries to chase 5 segments at once -> **Recovery:** Force resource-capacity math explicitly (hours/budget available vs required per bet) to prove focus is mandatory.
 
-Identify missing information and assumptions.
-
-### Step 3: Analyze the External Environment
-Assess relevant market trends, customer behavior, technology, regulation, economic conditions, and competitive forces. Use credible and current sources.
-
-### Step 4: Define Strategic Objectives
-Set specific objectives with measurable outcomes, target dates, owners, and resource requirements.
-
-### Step 5: Develop Strategic Options
-Generate a small number of realistic alternatives. Explain each option's benefits, costs, risks, resource needs, and trade-offs.
-
-### Step 6: Select a Strategy
-Compare options using customer value, differentiation, feasibility, financial impact, risk, and organizational fit. Explain why the selected option is preferable.
-
-### Step 7: Build the Execution Roadmap
-Break the strategy into initiatives, milestones, owners, budgets, dependencies, and measurable acceptance criteria.
-
-### Step 8: Stress-Test
-Evaluate downside scenarios, competitor reactions, execution bottlenecks, and assumptions that could invalidate the strategy.
-
-## Useful Frameworks
-- SWOT Analysis.
-- PESTLE Analysis.
-- Porter's Five Forces.
-- Value Chain Analysis.
-- Scenario Planning.
-- Jobs-to-Be-Done.
-- Ansoff Matrix.
-
-Use frameworks only when they improve decision quality.
-
-## Deliverables
-1. Executive strategy summary.
-2. Current-state assessment.
-3. Target customer definition.
-4. Competitive positioning.
-5. Strategic alternatives.
-6. Selected strategy.
-7. Resource requirements.
-8. Financial assumptions.
-9. Execution roadmap.
-10. Risk register and KPIs.
+## Anti-Patterns
+- Confusing a vision statement or wishful revenue goal with an actual strategy.
+- Zero explicit non-goals (trying to serve everyone equally poorly).
+- Copying a market leader's playbook without their budget or distribution moat.
 
 ## Worked Example
-**Illustrative Example — Strategic Trade-Off:** A regional courier chooses *same-day B2B pharmacy drops* (high reliability SLA, scheduled routes) and explicitly declines *consumer food delivery* (low margin, peak volatility).
+- **scenario:** Strategic trade-off for a regional delivery startup.
+- **choice:** Where to Play: Scheduled same-day B2B pharmacy/clinic drops (high reliability SLA, predictable routes). Explicit Non-Goal: Decline on-demand consumer food delivery (thin margin, peak volatility). How to Win: 99.2% on-time chain-of-custody tracking.
 
-## Quality Checklist
-- [ ] Strategic choices are explicit.
-- [ ] Customer segments are clearly defined.
-- [ ] Claims are supported by evidence.
-- [ ] Financial assumptions are visible.
-- [ ] Risks have mitigation plans.
-- [ ] Every initiative has an owner.
-- [ ] Metrics measure actual outcomes.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Crafting specific positioning and moat counter-moves against rivals -> load `competitive-strategy`
+- If Translating chosen strategy into 90-day budgets and milestones -> load `business-planning`
 
-## Common Mistakes
-- Confusing vision with strategy.
-- Pursuing too many markets simultaneously.
-- Copying competitors without differentiation.
-- Making unsupported market-size claims.
-- Setting goals without budgets.
-- Ignoring execution capacity.
+## Verification Checklist
+- [ ] Includes clear diagnosis, Where to Play, How to Win, and explicit Non-Goals.
+- [ ] Passes Opposite-Choice Test (real trade-offs, not vague slogans).
+- [ ] Supported by evidence with realistic capability/resource checks.
+- [ ] Downside stress-test, outcome KPIs, and invalidation triggers defined.
 
-## Ethical Requirements
-Never recommend illegal collusion, deceptive marketing, misuse of confidential competitor information, or exploitative business practices.
+---
+
+## Skill: `10-business/competitive-strategy/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Competitive Positioning & Defensible Moat Strategy
+
+## When to Use
+- Choosing how to position, differentiate, price, and defend against direct rivals, substitutes, and status-quo workarounds.
+- Designing a winning wedge strategy against entrenched incumbents.
+
+## When Not to Use
+- Collecting raw dated competitor facts, pricing pages, and feature teardowns (use 06-research/competitive-analysis first).
+
+## Purpose
+Win customers by creating genuine, hard-to-copy differentiation around underserved customer needs rather than engaging in race-to-the-bottom feature cloning or price wars.
+
+## Decision Rules
+- **If** Competing against a much larger entrenched incumbent -> **Then** NEVER fight head-to-head on their enterprise checklist—pick an ASYMMETRIC WEDGE where their business model prevents fast copying (e.g., 10-min self-serve setup, transparent flat pricing, local-language/offline mastery, or focused niche workflow).
+- **If** Evaluating a proposed 'competitive advantage' -> **Then** Test DURABILITY honestly: temporary feature lead (easily copied in 3 months) vs durable moat (switching-value workflow integration, distribution, brand trust, cost structure, proprietary data/network effects).
+- **If** A rival cuts price or ships a noisy feature -> **Then** Check actual customer switching evidence BEFORE reacting—avoid knee-jerk price wars or bloated feature parity that ruins your core simplicity.
+- **If** Gathering or acting on rival intel -> **Then** Use strictly lawful public sources and truthful customer comparisons—NEVER unethical scraping, fake reviews, collusion, or disparagement.
+
+## Workflow
+1. 1. Import Verified Arena from competitive-analysis (Direct rivals + Indirect substitutes + Doing Nothing).
+2. 2. Isolate Real Customer Buying Criteria (what actually drives switching vs ignored feature bloat).
+3. 3. Select Asymmetric Wedge & Positioning Statement (For [Segment], unlike [Alternative], we deliver [Differentiated Outcome]).
+4. 4. Audit Moat Durability & Likely Rival Counter-Moves.
+5. 5. Set Lightweight Competitive Monitoring Triggers (pricing/positioning shifts, not daily obsession).
+
+## Output Contract
+- **competitive_strategy_pack:**
+  - Customer Switching Criteria & Arena Summary
+  - Wedge Positioning Statement & Differentiation Proof
+  - Moat Durability & Counter-Move Assessment
+  - Monitoring Triggers & Guardrails
+
+## Failure Recovery
+- **Failure:** Incumbent copies your initial wedge feature quickly -> **Recovery:** Deepen differentiation into harder-to-copy workflow integration, community/brand trust, speed, and specialized domain depth rather than competing on price alone.
+
+## Anti-Patterns
+- Blind feature-parity chasing that turns a crisp product into a worse clone of the incumbent.
+- Calling a 2-week UI feature a 'defensible moat'.
+- Ignoring manual workarounds/spreadsheets ('doing nothing') as the biggest real competitor.
+- Making unverified or hostile claims about competitors.
+
+## Worked Example
+- **scenario:** Wedge positioning against bloated enterprise PM tools.
+- **strategy:** Incumbent requires 6-week onboarding + per-seat enterprise contracts -> Wedge: 10-minute self-serve setup + transparent flat team pricing + offline mobile support for 5-20 person field teams. Moat: zero-friction mobile UX + local workflow templates.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Gathering fresh dated rival pricing and feature proof first -> load `competitive-analysis`
+- If Translating sharp positioning into landing-page headlines -> load `copywriting`
+
+## Verification Checklist
+- [ ] Accounts for direct rivals, indirect substitutes, and status quo.
+- [ ] Positioning targets a genuine customer switching driver (not vanity feature parity).
+- [ ] Distinguishes temporary leads from durable moats honestly.
+- [ ] 100% lawful, truthful, and paired with realistic counter-move monitoring.
+
+---
+
+## Skill: `10-business/market-research-analysis/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Market Attractiveness & Commercial Decision Analysis
+
+## When to Use
+- Evaluating which customer segment to enter, sizing commercial attractiveness, and translating validated market data into go/no-go business bets.
+
+## When Not to Use
+- Collecting raw primary/secondary web citations (use 06-research/market-research first).
+
+## Purpose
+Bridge raw market data and commercial bets cleanly—ranking segments by willingness-to-pay, reachability, switching friction, and honest uncertainty bounds.
+
+## Decision Rules
+- **If** Comparing 2+ candidate customer segments -> **Then** Score each objectively across Pain Urgency, Budget/WTP, Reachable Distribution, Competition Intensity, and Time-to-Revenue—pick ONE beachhead segment first.
+- **If** Estimating commercial market size (TAM/SAM/SOM) -> **Then** Show reproducible bottom-up formulas with units, geography, time period, and Low/Base/High sensitivity—NEVER confuse global TAM with reachable 12-month SOM.
+- **If** Primary customer interviews show polite interest ('cool idea!') -> **Then** Discount compliments heavily—base go/no-go strictly on observed pain spend, workarounds, or paid-pilot commitments.
+- **If** Evidence is incomplete for a key variable -> **Then** Separate Verified Data vs `[Assumed]` inputs and define the cheapest next experiment that could flip the go/no-go verdict.
+
+## Workflow
+1. 1. Lock Commercial Decision & Market Boundaries.
+2. 2. Profile Candidate Segments (pain, current spend, buyer vs user, switching barrier).
+3. 3. Model Reproducible Bottom-Up TAM/SAM/SOM (Low/Base/High).
+4. 4. Weigh Trends, Regulation & Competitive Intensity.
+5. 5. Issue Go / Pilot / No-Go Verdict + Revisit Triggers.
+
+## Output Contract
+- **market_decision_brief:**
+  - Beachhead Segment Scorecard
+  - Reproducible Bottom-Up Sizing Table (Verified vs Assumed)
+  - Go / Pilot / No-Go Verdict & Key Uncertainties
+
+## Failure Recovery
+- **Failure:** All segments look huge on paper but lack a clear acquisition channel -> **Recovery:** Pick the smallest segment you can reach directly this week (communities, directories, partnerships) for a fast paid validation pilot.
+
+## Anti-Patterns
+- Double-counting overlapping segments to inflate TAM.
+- Treating survey 'yes' clicks as proven commercial revenue.
+- Ignoring regional pricing power or regulatory barriers.
+
+## Worked Example
+- **scenario:** Beachhead sizing for clinic appointment SaaS.
+- **math:** 12,000 target clinics x 8% reachable yr1 [Assumed] x $1,200/yr ACV = $1.15M addressable slice -> Verdict: Run 30-day pilot with 15 clinics to verify conversion before scaling sales.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Gathering raw dated market citations first -> load `market-research`
+- If Validating demand with lean pre-build experiments -> load `startup-validation`
+
+## Verification Checklist
+- [ ] Beachhead segment chosen via transparent criteria.
+- [ ] Bottom-up TAM/SAM/SOM math is reproducible with Low/Base/High bounds.
+- [ ] Verified data separated cleanly from assumptions.
+- [ ] Go/Pilot/No-Go verdict includes what evidence would flip it.

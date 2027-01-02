@@ -1,77 +1,59 @@
 ---
-name: experimentation-ab-testing
-description: "A/B test design, hypothesis specs, sample-size and MDE planning, randomization, SRM checks, peeking prevention, guardrail metrics, and causal readout interpretation."
+name: "experimentation-ab-testing"
+description: "Design, power, monitor, and analyze randomized A/B experiments cleanly with pre-registered primary + guardrail metrics, SRM checks, zero peeking bias, and practical-vs-statistical decision rigor."
+license: "MIT"
 ---
 
-# Experimentation and A/B Testing
+# Controlled Experimentation & A/B Testing
 
-Use this skill when designing online or offline randomized experiments, calculating required sample size/duration, debugging invalid tests, or writing rigorous experiment readouts and ship/no-ship recommendations.
+## When to Use
+- Designing product/UI/pricing/algorithm A/B tests, sizing sample durations, or auditing whether an experiment lift is real.
 
-## Core Principles
+## When Not to Use
+- Observational analysis where randomization is impossible (use statistics-inference / data-analysis-fundamentals).
 
-- **Randomization is the foundation of causality:** Protect assignment integrity before trusting any metric delta.
-- **Pre-register decisions before launch:** Define primary metric, guardrails, minimum detectable effect (MDE), duration, and decision rule up front.
-- **One primary decision metric:** Secondary metrics explain *why*; guardrail metrics protect against hidden harm.
-- **Respect fixed horizons:** Do not stop early just because `p < 0.05` unless using a valid sequential testing method.
+## Purpose
+Generate trustworthy causal proof of what actually moves user behavior by preventing peeking bias, sample ratio mismatch (SRM), metric cherry-picking, and underpowered noise.
 
-## Step-by-Step Workflow
+## Decision Rules
+- **If** Launching ANY A/B test -> **Then** Pre-register BEFORE launch: (1) Falsifiable Hypothesis, (2) Randomization Unit (user/account/cluster), (3) ONE Primary Decision Metric, (4) Guardrail Metrics (crash, latency, churn, complaints), (5) Minimum Detectable Effect (MDE) + Fixed Sample/Duration (>=1-2 full weekly cycles).
+- **If** Checking early Day-2 results and seeing 'p = 0.03! Ship now!' -> **Then** STOP—FORBID fixed-horizon peeking (inflates false positives >25%); wait until pre-registered sample size completes OR use a valid pre-planned sequential testing boundary.
+- **If** Traffic split deviates meaningfully from expected 50/50 (e.g., 52.1% vs 47.9% with chi-square p < 0.001) -> **Then** HALT TRUST immediately—Sample Ratio Mismatch (SRM) proves broken randomization/logging; debug instrumentation BEFORE interpreting lift.
+- **If** Result is statistically significant (p < 0.05) with tiny +0.08% lift below MDE or breaks a guardrail -> **Then** DO NOT ship blindly—weigh practical business value, confidence interval width, novelty decay, and guardrail harm.
 
-### 1. Write an Experiment Spec
-Before starting:
-- **Hypothesis:** "If we change X for audience Y, primary metric Z will move by at least MDE because of mechanism M."
-- **Randomization unit:** User, account/workspace, session, or geo/cluster. Match the unit to the treatment experience and interference risk (avoid splitting users across accounts or social networks).
-- **Eligibility & trigger:** Point where a unit truly becomes exposed to the treatment (log exposure only when the treatment can actually take effect to avoid dilution).
-- **Metrics:**
-  - *Primary (OEC):* 1 metric tied directly to business/user value.
-  - *Secondary/diagnostic:* Funnel/engagement steps explaining the mechanism.
-  - *Guardrails:* Latency, crash rate, error rate, refund/churn rate, support tickets.
-- **Decision rule:** Clear ship, iterate, hold, or kill criteria.
+## Workflow
+1. 1. Pre-Register Design Doc (Hypothesis, Unit, Primary + Guardrails, MDE, Power=80%, Alpha=0.05, Full-Week Horizon).
+2. 2. Verify Instrumentation & Run A/A or SRM Sanity Check.
+3. 3. Hold Disciplined Horizon (zero unauthorized peeking or mid-test traffic tweaks).
+4. 4. Analyze Effect Size + 95% CI + Guardrails + Novelty/Multiple-Testing Adjustment.
+5. 5. Issue Honest Ship / Iterate / Rollback Verdict + Archive Learnings.
 
-### 2. Plan Sample Size & Runtime
-Estimate using:
-- Baseline conversion rate or metric mean & variance.
-- **MDE:** Smallest *practically worthwhile* lift (not wishful thinking).
-- Significance level `alpha` (typically `0.05`, two-sided) and power `1 - beta` (typically `0.80`).
-- Expected eligible traffic per variant and ramp percentage.
+## Output Contract
+- **experiment_doc:**
+  - Hypothesis, Randomization Unit & Horizon
+  - Primary Metric + Guardrail Metrics (exact formulas)
+  - Power/MDE Sample Size Plan
+  - SRM Check + Effect Size, 95% CI & Decision Verdict
 
-Duration rule:
-- Run for **full weekly cycles** (usually at least 1–2 complete weeks) to capture weekday/weekend behavior.
-- Add maturity buffer for delayed metrics (e.g., 7-day retention or return rate).
+## Failure Recovery
+- **Failure:** Traffic is too low to detect realistic MDE within 4-6 weeks -> **Recovery:** Do NOT run a severely underpowered noisy A/B test—test a bolder change, use a higher-frequency upstream proxy metric, or validate qualitatively first.
 
-### 3. Monitor Health & Guardrails (Without Peeking Decisions)
-During the run, check **data quality only**:
-- **Sample Ratio Mismatch (SRM):** Run a chi-square goodness-of-fit test on observed vs expected assignment counts (e.g., 50/50). Treat `p < 0.001` as a blocker—do not analyze metric lift until the assignment/logging bug is fixed.
-- **Triggering symmetry:** Treatment and control enter exposure at matching rates.
-- **Pre-exposure balance (AA check):** Prior-period metrics should look balanced across variants.
-- **Logging completeness & crashes:** Watch severe guardrail regressions or instrumentation drops.
+## Anti-Patterns
+- Peeking daily and stopping the instant p drops under 0.05.
+- Scanning 20 metrics after launch and celebrating the 1 lucky metric that turned green (p-hacking).
+- Ignoring Sample Ratio Mismatch (SRM) or network spillover interference.
+- Declaring 'no difference' from an underpowered test that only had 20% power.
 
-### 4. Analyze Valid Results
-Once runtime completes:
-- Compute **intent-to-treat (ITT)** estimate across all randomized/exposed units (do not restrict to post-treatment converters or active users).
-- Report absolute lift, relative lift, baseline, **95% CI**, and p-value.
-- Check primary metric and all guardrails (apply variance reduction such as CUPED carefully if pre-experiment covariates are truly pre-assignment).
-- Review pre-specified key segments (e.g., new vs returning, platform) for heterogeneity; treat post-hoc segment wins as hypotheses for a *follow-up* test, not proof.
+## Worked Example
+- **scenario:** A/B test for 1-click onboarding template.
+- **design:** Unit: new user_id (50/50) | Primary: 7d task-completion rate (baseline 30%, MDE +3pp, 80% power -> ~3,760/arm, min 14 days) | Guardrails: crash rate, Day-7 retention | Checks: SRM chi-square p=0.42 (clean) -> Result: +3.8pp (95% CI [+1.6, +6.0]), guardrails flat -> SHIP.
 
-### 5. Document the Readout
-Include:
-1. Decision recommendation (`Ship`, `Do Not Ship`, `Iterate`, or `Extend / Inconclusive`).
-2. Health check summary (SRM result, exposure counts, runtime, missing data).
-3. Table of primary, secondary, and guardrail metrics (Control, Treatment, Abs Diff, Rel Diff, 95% CI, p-value).
-4. Caveats (novelty/primacy effect, seasonality, spillover/network interference, power limits).
-5. Next steps and monitoring plan if shipped.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Checking exact statistical tests, multiple-testing corrections, and CIs -> load `statistics-inference`
+- If Monitoring shipped feature impact post-launch -> load `product-management`
 
-## Common Pitfalls
-
-- **Peeking and early stopping** inflating false positive rates well above 5%.
-- **Ignoring SRM** when a logging bug biases variant counts.
-- **Analyzing per-order or per-session metrics** as independent when randomized by user (underestimates variance).
-- **Dilution** from counting ineligible users who never reached the changed surface.
-- **Mistaking novelty effects** (short-term curiosity bump) for durable gain.
-
-## Completion Checklist
-
-- [ ] Hypothesis, unit of randomization, primary metric, guardrails, and MDE are pre-defined.
-- [ ] Duration covers full weekly cycles plus outcome maturity lag.
-- [ ] SRM and instrumentation health checks passed before reading lifts.
-- [ ] ITT analysis reports baseline, absolute/relative lift, and CI.
-- [ ] Novelty, interference, and post-hoc slicing limits are disclosed.
+## Verification Checklist
+- [ ] Hypothesis, randomization unit, 1 primary metric, guardrails, and MDE/horizon locked pre-launch.
+- [ ] SRM sanity check verified before reading lift.
+- [ ] Zero unauthorized fixed-horizon peeking or post-hoc metric shopping.
+- [ ] Decision weighs effect size, 95% CI, practical impact, and guardrails.

@@ -5,138 +5,67 @@
 
 ---
 
-## Skill: `04-security/authorized-scope-evidence/SKILL.md`
-- **License:** `Apache-2.0`
-- **Attribution:** Conceptual adaptation for authorized defensive audits (inspired by BitterSecurity/Decepticon, Apache-2.0)
-- **Source:** https://github.com/BitterSecurity/Decepticon
-
-# Authorized Scope and Evidence Reporting
-
-## When to Use
-Before starting any security review, code audit, configuration assessment, or vulnerability remediation report.
-
-## 1. Confirm Authorization and Scope
-- Verify repository ownership or explicit written permission before reviewing or testing.
-- Document in-scope repositories, environments, and explicit out-of-scope boundaries.
-
-## 2. Operate Non-Destructively
-- Prioritize static code inspection, configuration review, and isolated unit tests.
-- Never alter production data, disrupt availability, or probe external systems outside authorized scope.
-
-## 3. Protect Sensitive Evidence
-- Redact tokens, passwords, signing material, private keys, and personal data from notes and reports.
-- Reference only minimal code lines, configuration keys, and safe mock test data.
-
-## 4. Structure Findings with Evidence
-- Include Severity, `path/to/File.ext:line`, Category, Observation (1–2 sentences), Impact, Remediation, and Verification.
-- Separate confirmed flaws from assumptions requiring runtime verification.
-
-## Anti-Patterns & Common Mistakes
-- Probing third-party hosts without explicit written approval.
-- Writing vague findings with no file reference or verification step.
-- Pasting real credentials or user payloads into reports.
-
-## Worked Example
-[HIGH] `app/.../ViewModel.kt:412` — Access Control / Error Handling. Default SAF URI is persisted without verifying `takePersistableUriPermission` succeeded, causing restart failures. Fix: save default only when grant succeeds; verify with a non-persistable URI test.
-
-## Core Rule
-Stay strictly within authorized scope, redact sensitive material, and ground every finding in concise, verifiable evidence.
-
----
-
 ## Skill: `04-security/cicd-pipeline-security/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# CI/CD Pipeline Security
+# CI/CD Pipeline & Workflow YAML Hardening
 
-## Scope & Disambiguation
-- **Use this skill for:** CI/CD workflow YAML hardening, GitHub Actions safety (`pull_request_target`, untrusted input injection), third-party Action SHA pinning, least-privilege `GITHUB_TOKEN`, and secret-exposure prevention.
-- **Do not confuse with / See also:** `04-security/cicd-security` (use that for release-gate promotion policy, commit provenance, APK/package signature verification, and SHA-256 artifact checksums).
+## When to Use
+- Writing, reviewing, or hardening .github/workflows/*.yml or CI pipeline configs.
+- Securing PR triggers, third-party Actions, GITHUB_TOKEN scopes, and CI secrets.
 
-## 1. Workflow Inspection
-- Identify triggers, jobs, dependencies, and permissions.
-- Review every action and external script.
-- Understand which branches and events can execute workflows.
-- Identify which jobs can access secrets or publish artifacts.
+## When Not to Use
+- Release promotion gates, artifact signing, and SHA-256 provenance (use cicd-security).
+- Local developer pre-commit or agent hooks (use hooks-and-automation).
 
-## 2. Least-Privilege Permissions
-- Set explicit workflow and job permissions.
-- Grant only required repository scopes.
-- Avoid unnecessary write access.
-- Separate validation permissions from release permissions.
-- Restrict privileged jobs to trusted events and branches.
+## Purpose
+Prevent untrusted PR code or compromised third-party CI Actions from stealing secrets, poisoning builds, or hijacking repository write permissions.
 
-## 3. Third-Party Actions
-- Prefer trusted and maintained actions.
-- Pin actions to verified full commit SHAs where practical.
-- Review source code and release history.
-- Avoid executing untrusted pull-request code with privileged secrets.
-- Monitor action updates and vulnerabilities.
+## Decision Rules
+- **If** Workflow uses pull_request_target -> **Then** NEVER check out or execute untrusted PR head code inside a privileged job with secrets/write token.
+- **If** Using any third-party GitHub Action -> **Then** Pin to full 40-char commit SHA with version comment (`@<sha> # v4.2.0`)—never float on `@main` or mutable tags.
+- **If** Setting GITHUB_TOKEN permissions -> **Then** Declare top-level `permissions: { contents: read }` and elevate individual job scopes strictly to minimum needed.
+- **If** Using PR title, branch name, commit msg, or issue body in `run:` shell steps -> **Then** NEVER interpolate `${{ github.event.* }}` directly in shell—pass via `env:` and quote safely to block injection.
+- **If** Security or quality job fails -> **Then** Fail closed—never use `continue-on-error: true` to mask failures.
 
-## 4. Secret Protection
-- Use GitHub Actions secrets or approved secret managers.
-- Never hardcode credentials in workflow files.
-- Never print secret values.
-- Prevent secrets from reaching untrusted jobs and artifacts.
-- Rotate credentials after confirmed exposure.
+## Workflow
+1. 1. Trigger Audit: Check `pull_request_target`, `workflow_run`, `issue_comment` for untrusted fork code.
+2. 2. Least-Privilege Token: Top-level `contents: read`, minimal per-job scopes.
+3. 3. SHA Pinning: Pin third-party Actions to audited 40-char SHAs.
+4. 4. Injection & Secret Isolation: Move `${{ github.event.* }}` to `env:`, isolate secrets from untrusted PRs.
+5. 5. Guardrails: Add `timeout-minutes` and clean `concurrency` groups on every job.
 
-## 5. Pull Request Safety
-- Treat external pull-request content as untrusted.
-- Avoid privileged pull_request_target patterns that execute untrusted code.
-- Separate untrusted validation from trusted deployment.
-- Require review for sensitive workflow modifications.
+## Output Contract
+- **workflow_hardening_report:**
+  - Trigger Trust Findings
+  - Token & SHA-Pinning Fixes
+  - Injection & Secret Fixes
+  - Verified YAML Diff
 
-## Anti-Patterns & Common Mistakes
-- Using `pull_request_target` with untrusted PR checkout.
-- Floating `@main` Action tags or printing secrets in logs.
+## Failure Recovery
+- **Failure:** Pinned third-party Action has a CVE -> **Recovery:** Audit upstream release commit diff, bump to verified new 40-char SHA, and confirm workflow passes.
+
+## Anti-Patterns
+- Checking out untrusted PR head SHA inside `pull_request_target` with secrets.
+- Using `permissions: write-all` or floating `@master` Action refs.
+- Interpolating `${{ github.head_ref }}` directly in bash `run:` strings.
+- Setting `continue-on-error: true` on Gitleaks or test gates.
 
 ## Worked Example
-Pin `uses: actions/checkout@<full-40-char-sha>` + top-level `permissions: { contents: read }` + never pass PR title raw to `run:`.
+- **scenario:** Hardening an unsafe PR workflow.
+- **fix:** Switched `pull_request_target` -> `pull_request`, set `permissions: { contents: read }`, pinned checkout to 40-char SHA, moved PR title to `env: PR_TITLE` with quoted `printf`.
 
-## 6. Development Validation Gate
-Required development checks should include applicable:
-- Secret scanning.
-- Unit tests.
-- Static analysis and lint.
-- Debug build.
-- Dependency security checks.
-
-A failed, skipped, or missing required check must not be treated as success.
-
-## 7. Release Gate
-- Release must depend on successful development validation.
-- Validate the exact source commit being released.
-- Keep signing credentials restricted to trusted release jobs.
-- Prevent unvalidated commits from producing publishable releases.
-- Record source commit identity and build provenance.
-- Verify release artifacts before publication.
-
-## 8. Artifact Security
-- Avoid uploading credentials, keystores, or sensitive temporary files.
-- Restrict artifact access and retention.
-- Verify artifact integrity.
-- Generate checksums when appropriate.
-- Avoid publishing debug or intermediate artifacts unintentionally.
-
-## 9. Failure Handling
-- Inspect the exact failed job and first meaningful error.
-- Fix the actual cause with a minimal patch.
-- Do not disable required checks to make workflows green.
-- Rerun and verify the relevant workflow.
-- Distinguish local success from remote CI success.
-
-## 10. Final Report
-Report workflow permissions, checks, secret handling, release dependencies, artifact controls, and verified enforcement status.
-
-## Core Rule
-Untrusted code must not gain privileged access. Development validation must succeed before release is permitted.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening release promotion gates, signing, and checksums -> load `cicd-security`
+- If Auditing dependencies and Action provenance -> load `dependency-supply-chain`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] No untrusted PR code executes with privileged secrets or write tokens.
+- [ ] Top-level GITHUB_TOKEN defaults to read-only; job scopes minimized.
+- [ ] Third-party Actions pinned to 40-char SHAs.
+- [ ] Zero raw `${{ github.event.* }}` shell interpolations; timeouts set.
 
 ---
 
@@ -145,77 +74,60 @@ Untrusted code must not gain privileged access. Development validation must succ
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# CI/CD Release-Gate & Artifact Integrity
+# CI/CD Release Integrity & Artifact Provenance
 
-## Scope & Disambiguation
-- **Use this skill for:** Release-gate & artifact integrity policy—dev-to-release promotion gates, commit provenance, APK/package signing verification, SHA-256 checksums, and fail-closed branch protection.
-- **Do not confuse with / See also:** `04-security/cicd-pipeline-security` (use that for workflow YAML hardening, GitHub Actions permissions, PR triggers, and Action SHA pinning).
-## 1. Pipeline Design
-- Separate validation, testing, building, and publishing stages.
-- Use explicit dependencies between stages.
-- Apply least privilege to every workflow.
-- Minimize external actions and executable scripts.
-- Protect workflow configuration from unauthorized modification.
+## When to Use
+- Designing or auditing release pipelines, production promotion gates, APK/package signing, artifact checksums, and provenance.
+- Ensuring shipped artifacts trace cleanly to audited commits on protected tags/main.
 
-## Anti-Patterns & Common Mistakes
-- Allowing manual prod deploys bypassing failed QA gates.
-- Distributing unsigned artifacts or unverified commit builds.
+## When Not to Use
+- Hardening PR trigger YAMLs and Action SHA pinning (use cicd-pipeline-security).
+- Local pre-commit or agent hooks (use hooks-and-automation).
+
+## Purpose
+Guarantee only verified, reproducible, signed artifacts built from approved commits reach production with a tested rollback path.
+
+## Decision Rules
+- **If** Publishing a release (Play Store, npm, PyPI, GitHub Release) -> **Then** Build ONLY from protected main or signed tags inside a protected Deployment Environment with required human approval.
+- **If** Shipping downloadable binaries, APKs, or bundles -> **Then** Emit verified SHA-256 checksums and cryptographic signatures directly from clean CI—never upload hand-built laptop binaries.
+- **If** Handling release signing keys or publish tokens -> **Then** Prefer short-lived OIDC Trusted Publishing; isolate keystores strictly to the release environment and shred temp files in `if: always()`.
+- **If** Any release quality, test, license, or secret gate fails -> **Then** Fail closed and block promotion.
+
+## Workflow
+1. 1. Lock Release Source: Restrict release builds to protected tags/main with passing checks.
+2. 2. Isolate Release Secrets: Bind signing keys/OIDC strictly to protected Environment with reviewers.
+3. 3. Build & Sign Cleanly: Deterministic build from lockfiles, sign artifact, emit SHA256SUMS.txt.
+4. 4. Verify Before Upload: Confirm signature (`apksigner verify` / cosign) and checksums match.
+5. 5. Confirm Rollback: Document exact staged-rollout halt, version revert, or package yank command.
+
+## Output Contract
+- **release_gate:**
+  - Protected Source & Approval Check
+  - Signing/OIDC Isolation
+  - SHA-256 & Signature Proof
+  - Rollback Procedure
+
+## Failure Recovery
+- **Failure:** Shipped release has critical bug or bad artifact -> **Recovery:** Halt staged rollout immediately, ship patched higher version or yank broken artifact, preserve logs, run root-cause-analysis.
+
+## Anti-Patterns
+- Uploading manually built laptop release APKs/packages.
+- Using debug keys in production or sharing release secrets with PR jobs.
+- Static forever-lived publish tokens when OIDC Trusted Publishing exists.
 
 ## Worked Example
-Release gate: build from protected tag -> verify `sha256sum -c` + APK/package signature -> block promote if any check fails.
+- **scenario:** Android Release AAB/APK GitHub Release pipeline.
+- **controls:** Triggers strictly on tag `v*` inside `production` env (human reviewer), decodes keystore to temp runner path, signs, verifies `apksigner verify`, shreds temp keystore in `if: always()`, publishes `SHA256SUMS.txt`.
 
-## 2. Development Validation Gate
-- Run secret scanning before sensitive build operations.
-- Validate dependencies and build configuration.
-- Run unit tests, lint, and required static checks.
-- Build the development or debug target.
-- Fail the workflow when any required check fails.
-- Never treat skipped required checks as successful.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening CI workflow YAMLs and PR triggers -> load `cicd-pipeline-security`
+- If Auditing lockfiles and third-party package supply chain -> load `dependency-supply-chain`
 
-## 3. Release Gate
-- Release generation must depend on successful development validation.
-- Validate the exact source commit being released.
-- Do not release from an unverified or failed commit.
-- Require appropriate authorization for production publishing.
-- Record source commit SHA and build provenance.
-
-## 4. Secret Management
-- Store signing passwords and private keys in secure secret storage.
-- Never embed credentials in workflow YAML or repository files.
-- Restrict secret access to trusted release jobs.
-- Do not expose signing secrets to untrusted pull requests.
-- Never print secrets or upload them as artifacts.
-
-## 5. Workflow Permissions
-- Set minimum required GITHUB_TOKEN permissions.
-- Avoid broad write access.
-- Pin sensitive third-party actions to verified immutable SHAs.
-- Review external scripts and downloaded tools.
-- Protect privileged workflow triggers.
-
-## 6. Artifact Security
-- Publish only artifacts from validated builds.
-- Verify APK or package signatures.
-- Generate SHA-256 checksums where appropriate.
-- Avoid including debug symbols or sensitive configuration unintentionally.
-- Preserve build metadata and provenance.
-
-## 7. Failure Handling
-- Stop release publication when validation fails.
-- Inspect the first meaningful workflow error.
-- Fix the actual cause with a minimal patch.
-- Never disable mandatory checks to force a successful release.
-- Distinguish local test success from remote CI success.
-
-## 8. Verification
-- Test workflow conditions and job dependencies.
-- Confirm release jobs cannot bypass required validation.
-- Review logs for secret exposure.
-- Verify branch protection and required status checks.
-- Report any enforcement that could not be confirmed.
-
-## Core Rule
-No unverified source reaches release. Protect credentials, restrict workflow permissions, and fail closed.
+## Verification Checklist
+- [ ] Releases build strictly from protected branches/tags with human environment approval.
+- [ ] Signing secrets/OIDC isolated from PR and non-release jobs.
+- [ ] Every shipped artifact carries verified SHA-256 checksums and signatures.
+- [ ] Release gates fail closed with a clear rollback procedure.
 
 ---
 
@@ -224,73 +136,59 @@ No unverified source reaches release. Protect credentials, restrict workflow per
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Dependency and Supply Chain Security
+# Dependency & Software Supply-Chain Security
 
 ## When to Use
-When auditing lockfiles, CVEs, typosquatting, transitive packages, licenses, and upgrade safety.
+- Adding, upgrading, or auditing third-party libraries, Gradle/npm/PyPI packages, container base images, or CI Actions.
+- Triaging CVE alerts (Dependabot/SCA) or checking open-source license compatibility.
 
-## 1. Dependency Inventory
-- Identify direct and transitive dependencies.
-- Inspect package manifests, lockfiles, repositories, and versions.
-- Identify abandoned, unmaintained, or suspicious packages.
-- Prefer trusted and official package sources.
+## When Not to Use
+- Auditing custom first-party code logic (use taint-analysis-code-audit or secure-coding).
 
-## 2. Vulnerability Monitoring
-- Use maintained dependency scanning tools.
-- Check known vulnerabilities and security advisories.
-- Evaluate severity, exploitability, and actual project exposure.
-- Do not assume every scanner finding is exploitable.
+## Purpose
+Keep the dependency surface minimal, reproducible, copyright-safe, and resilient against malicious packages or reachable CVEs.
 
-## 3. Version Management
-- Pin or lock dependencies where appropriate.
-- Review automated update pull requests.
-- Test compatibility before upgrading.
-- Avoid unnecessary major-version upgrades.
-- Do not downgrade security-sensitive dependencies without justification.
+## Decision Rules
+- **If** Adding a library for a trivial <30-line helper -> **Then** Write the clean small helper yourself instead of pulling a deep transitive tree.
+- **If** Installing packages in CI or builds -> **Then** Enforce frozen lockfiles (`npm ci`, `pip --require-hashes`, Gradle lockfiles) and pin Docker base images by `@sha256:...` digest.
+- **If** SCA flags multiple CVEs -> **Then** Triage by production REACHABILITY first—patch reachable Critical/High immediately; group dev-only updates cleanly without blind breakage.
+- **If** Evaluating a new package -> **Then** Verify exact spelling (typosquatting check), maintainer health, install scripts, and license compatibility (MIT/Apache vs GPL/unknown) before adding.
 
-## 4. Supply Chain Integrity
-- Verify package provenance and publisher identity.
-- Prefer signed releases and verified checksums when available.
-- Avoid downloading executable dependencies from unknown sources.
-- Investigate unexpected dependency changes.
-- Generate software bills of materials (SBOMs) when appropriate.
+## Workflow
+1. 1. Minimize & Vet: Confirm necessity, exact spelling, maintenance, and compatible license.
+2. 2. Lock & Pin: Commit lockfiles, enforce frozen CI installs, pin Actions/containers by SHA/digest.
+3. 3. Scan Transitives & Licenses: Run SCA/audit tools and license allowlists.
+4. 4. Triage by Reachability: Prioritize reachable production Critical/High CVEs and test upgrades.
+5. 5. Automate Safely: Enable Dependabot/Renovate PRs gated by CI tests.
 
-## 5. Build System Protection
-- Protect build scripts and dependency configuration.
-- Review Gradle plugins, GitHub Actions, and external build tools.
-- Pin high-risk CI actions to verified immutable commit SHAs where practical.
-- Restrict unnecessary network and filesystem permissions.
+## Output Contract
+- **supply_chain_audit:**
+  - Lockfile & Digest Pin Status
+  - Reachable vs Dev-Only CVE Triage
+  - License Compatibility Check
+  - Upgrade Plan + Verify Cmds
 
-## 6. Automated Controls
-- Enable Dependabot or an equivalent update service.
-- Run dependency scanning in CI.
-- Fail required security checks for confirmed policy violations.
-- Review exceptions and document their expiration.
+## Failure Recovery
+- **Failure:** Critical CVE sits in transitive dep with no upstream fix -> **Recovery:** Apply safe version override if compatible; otherwise disable/isolate affected path, add compensating control, and replace abandoned parent library.
 
-## 7. Safe Remediation
-- Identify the vulnerable dependency and affected usage.
-- Upgrade to a supported secure version when compatible.
-- Apply the smallest necessary dependency change.
-- Run tests and builds after updates.
-- Do not blindly update the entire dependency tree.
-
-## 8. Reporting
-Report affected packages, versions, advisory references, severity, remediation, and verification results.
-
-## Core Rule
-Trust dependencies only after reviewing their source, integrity, maintenance, and security impact.
-
-## Anti-Patterns & Common Mistakes
-- Blindly installing unmaintained or typo-named packages.
-- Deleting lockfiles or skipping hash verification in CI.
+## Anti-Patterns
+- Running unpinned `pip install pkg` or `npm install` without lockfiles in CI.
+- Pulling massive frameworks for a 10-line helper.
+- Ignoring typosquatting or `postinstall` scripts on unfamiliar packages.
 
 ## Worked Example
-Upgrade check: pin exact lockfile -> inspect changelog/diff -> run `npm audit`/OSV check -> verify CI & smoke tests.
+- **scenario:** Triaging 2 Dependabot alerts in Python + CI repo.
+- **triage:** Alert 1: PyYAML unsafe load CVE -> repo uses `yaml.safe_load` only, still bump pinned version + hash. Alert 2: Dev linter ReDoS -> zero prod exposure, batch in weekly test-gated bump.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Pinning GitHub Actions SHAs in workflows -> load `cicd-pipeline-security`
+- If Auditing AI/media asset copyright licenses -> load `ai-media-copyright-license-and-disclosure`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Lockfiles committed and enforced in CI; Actions/base images digest-pinned.
+- [ ] New deps vetted for necessity, exact spelling, maintenance, and license.
+- [ ] CVEs triaged by production reachability.
+- [ ] Full tests pass after dependency upgrades.
 
 ---
 
@@ -299,79 +197,60 @@ Upgrade check: pin exact lockfile -> inspect changelog/diff -> run `npm audit`/O
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Git and Repository Security
+# Git Repository Security & Branch Hygiene
 
 ## When to Use
-When protecting branches, commits, history, `.gitignore`, pre-commit secret scans, and repo permissions.
+- Configuring or auditing Git/GitHub repo security, branch protection, .gitignore, auth hygiene, or untrusted fork workflows.
+- Responding safely when a secret or keystore was accidentally staged or pushed.
 
-## 1. Repository Inspection
-- Inspect repository visibility and access settings.
-- Review branches, remotes, collaborators, and repository rules.
-- Check .gitignore and sensitive file handling.
-- Inspect staged, unstaged, and untracked changes before commits.
+## When Not to Use
+- App-level secret vaults and dual-key rotation architecture (use secrets-protection).
+- GitHub Actions YAML hardening (use cicd-pipeline-security).
 
-## 2. Secret Prevention
-- Scan staged changes and commit diffs for credentials.
-- Block private keys, keystores, passwords, tokens, and sensitive configuration.
-- Use secret scanning tools such as Gitleaks.
-- Redact detected values from all reports.
-- Never rely on .gitignore alone to protect secrets.
+## Purpose
+Keep git history clean and free of credentials while preventing accidental direct pushes or destructive rewrites to main.
 
-## 3. Git History
-- Understand that deleting a secret from the latest commit does not remove historical exposure.
-- Investigate affected branches, tags, and history.
-- Revoke or rotate exposed credentials immediately.
-- Do not rewrite shared history without explicit authorization.
-- Coordinate history cleanup with repository owners.
+## Decision Rules
+- **If** A real secret or keystore was pushed to ANY remote Git repo (even briefly) -> **Then** Assume COMPROMISED—revoke and rotate the credential FIRST, then scrub history via git filter-repo if also required.
+- **If** Working on a shared or production repo -> **Then** Protect main against direct push, force-push, and deletion; require PR reviews + CI checks; work on feature branches.
+- **If** Authenticating Git locally (Termux/PC) -> **Then** Use `gh auth login` or SSH keys—NEVER embed PAT tokens inside `.git/config` remote URLs.
+- **If** Staging files before commit -> **Then** Inspect `git status` and `git diff --cached` first—never blind-stage untracked `.env`, keystores, or local exports.
 
-## 4. Branch Protection
-- Protect main and release branches with repository rulesets.
-- Require pull requests where appropriate.
-- Require mandatory CI and security checks.
-- Restrict force pushes and branch deletion.
-- Limit administrative bypass permissions.
-- Verify that protection is actually enabled.
+## Workflow
+1. 1. Harden .gitignore: Ignore .env*, *.pem, *.key, *.jks, *.keystore, local.properties, google-services.json, dumps, local AI scratch.
+2. 2. Protect Branches: Require PR/CI gates on main; block force-push/deletion.
+3. 3. Scan Staged Diffs: Run gitleaks in pre-commit + CI before every push.
+4. 4. Clean Auth: Use `gh auth login`/SSH and optional privacy-safe GitHub noreply email.
+5. 5. Safe Remediation: On leak -> rotate immediately -> confirm old key fails -> scrub history if needed.
 
-## 5. Access Control
-- Apply least privilege to collaborators and automation.
-- Review GitHub tokens and permissions.
-- Prefer short-lived credentials and narrowly scoped access.
-- Remove obsolete access when authorized.
-- Never share authentication tokens in chat or logs.
+## Output Contract
+- **git_security_checklist:**
+  - .gitignore Secret Coverage
+  - Branch Protection Status
+  - Clean Remote Auth (zero PATs)
+  - Secret Scan Result
 
-## 6. Safe Git Operations
-- Inspect git status and diffs before committing.
-- Never use destructive reset, clean, or force-push commands without understanding their impact and receiving approval.
-- Preserve uncommitted user changes.
-- Never commit or push without user authorization.
+## Failure Recovery
+- **Failure:** Committed a secret locally BEFORE pushing -> **Recovery:** Run `git reset --soft HEAD~1`, scrub secret, update .gitignore, verify `git log -p -n 2` clean before pushing; if unsure whether leaked, rotate anyway.
 
-## 7. Repository Automation
-- Protect workflow files and release configuration.
-- Review third-party actions.
-- Restrict secrets to trusted workflows.
-- Prevent untrusted pull-request code from accessing privileged credentials.
-
-## 8. Incident Response
-- Treat exposed credentials as compromised.
-- Rotate affected credentials.
-- Review repository history and access logs.
-- Remove exposed material where appropriate.
-- Document the incident without reproducing secrets.
-
-## Core Rule
-Protect credentials, history, branch integrity, and user changes. Never assume repository security without verifying enforcement.
-
-## Anti-Patterns & Common Mistakes
-- Fixing leaked secrets only by deleting in a new commit (still in history!).
-- Force-pushing shared protected branches.
+## Anti-Patterns
+- Deleting a secret in a follow-up commit and thinking history is safe.
+- Embedding GitHub PATs inside `https://<token>@github.com/...` remote URLs.
+- Force-pushing `main` or bypassing secret hooks with `--no-verify`.
 
 ## Worked Example
-Guard: `.gitignore` blocks `.env`, `*.jks`, `*.pem` + secret scan pre-push + branch protection requiring passing checks.
+- **scenario:** `.env` with live API key pushed accidentally to GitHub.
+- **fix:** 1. Revoke & rotate API key immediately -> 2. Add `.env*` to `.gitignore`, keep `.env.example` -> 3. Scrub via `git filter-repo --invert-paths --path .env` + confirm Gitleaks passes.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Rotating credentials and configuring secret managers -> load `secrets-protection`
+- If Adding local pre-commit secret guard hooks -> load `hooks-and-automation`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] .gitignore covers all secret, keystore, and private config patterns.
+- [ ] `git remote -v` has zero embedded tokens.
+- [ ] Staged diffs and CI Gitleaks pass cleanly.
+- [ ] Work happens on feature branches with main protected.
 
 ---
 
@@ -380,89 +259,118 @@ Guard: `.gitignore` blocks `.env`, `*.jks`, `*.pem` + secret scan pre-push + bra
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Security Incident Response
+# Security & Production Incident Response
 
 ## When to Use
-When containing active breaches, leaked keys, outages, or suspicious access with calm evidence preservation.
+- Active security breach, leaked production secret/signing key, unauthorized access, or severe live outage.
+- Coordinating containment, forensic preservation, recovery, and incident comms under pressure.
 
-## 1. Recognize and Classify
-- Identify the suspected incident and affected systems.
-- Distinguish confirmed facts from unverified reports.
-- Assess confidentiality, integrity, and availability impact.
-- Determine whether credentials, personal data, source code, or release artifacts are affected.
-- Escalate high-impact incidents promptly.
+## When Not to Use
+- Routine local bugs (use debugging) or routine pre-release reviews (use application-security-testing).
 
-## 2. Preserve Evidence
-- Record relevant timestamps, system identifiers, and observed events.
-- Preserve logs and forensic evidence securely.
-- Maintain chain of custody where necessary.
-- Avoid modifying evidence unnecessarily.
-- Never copy exposed secrets into reports or chat.
+## Purpose
+Stop active harm fast without destroying forensic evidence, making panicky irreversible errors, or leaving attacker persistence behind.
 
-## 3. Containment
-- Stop ongoing unauthorized access where possible.
-- Restrict affected accounts, tokens, services, or workflows.
-- Isolate compromised systems when appropriate.
-- Prevent further publication or distribution of affected artifacts.
-- Consider service availability before disruptive actions.
+## Decision Rules
+- **If** A credential, API token, session secret, or signing key is leaked -> **Then** Revoke and rotate IMMEDIATELY as Priority 1—verify old credential fails before cosmetic cleanup.
+- **If** About to restart, wipe, or redeploy a compromised host/container -> **Then** Preserve access logs, audit trails, process/network state, and UTC timestamps FIRST so forensic proof is not destroyed.
+- **If** Communicating during an active incident -> **Then** Share ONLY verified facts, known impact, active containment, and next update time—never speculate or leak raw exploits/secrets.
+- **If** Service stabilizes after containment -> **Then** Audit persistence vectors (rogue SSH keys, OAuth apps, webhooks, admin roles, cron jobs) before closing.
 
-## 4. Credential Exposure
-If a credential may have been exposed:
-- Treat it as compromised.
-- Revoke or rotate it immediately through an authorized process.
-- Replace dependent credentials where necessary.
-- Review access logs for suspicious use.
-- Check repository history, build logs, artifacts, and backups.
-- Do not assume deleting the latest copy makes the credential safe.
+## Workflow
+1. 1. Triage: Assign SEV1-SEV3, confirm blast radius, appoint single Incident Commander.
+2. 2. Contain Safely: Revoke keys, isolate host/account, roll back bad deploy without destroying logs.
+3. 3. Preserve Evidence: Export immutable UTC timeline, logs, commit SHAs, indicators.
+4. 4. Eradicate & Rotate: Fix root flaw, purge persistence vectors, rotate all exposed secrets.
+5. 5. Recover & Monitor: Restore from verified clean state and watch anomalies.
+6. 6. Blameless Postmortem: Factual timeline, root cause, and automated preventive actions.
 
-## 5. Investigation
-- Establish the likely entry point and timeline.
-- Identify affected assets and accounts.
-- Determine the scope of unauthorized activity.
-- Inspect relevant logs, commits, workflows, and configuration.
-- Avoid unsupported attribution or speculation.
+## Output Contract
+- **incident_log:**
+  - Severity, Status & Blast Radius
+  - UTC Verified Timeline
+  - Containment & Rotation Actions
+  - Preserved Evidence & Persistence Audit
+  - Preventive Follow-Ups
 
-## 6. Eradication
-- Remove unauthorized access and malicious changes.
-- Patch the verified underlying weakness.
-- Rebuild compromised artifacts from trusted source.
-- Verify dependencies and build inputs.
-- Preserve unrelated working code.
+## Failure Recovery
+- **Failure:** Initial containment fails to stop unauthorized activity -> **Recovery:** Broaden token/session revocation immediately, disable affected integration/endpoint, and audit secondary paths (OAuth/CI/deploy keys).
 
-## 7. Recovery
-- Restore from trusted backups or known-good source.
-- Validate integrity before returning services to operation.
-- Monitor for recurrence.
-- Verify credentials and access controls.
-- Confirm release artifacts are built from trusted commits.
-
-## 8. Communication
-- Communicate verified facts and known impact.
-- Avoid sharing secrets or personal information.
-- Follow organizational and applicable legal notification requirements.
-- Do not make unsupported claims about attacker identity or damage.
-
-## 9. Lessons Learned
-- Identify root causes and contributing factors.
-- Add proportionate preventive controls.
-- Create regression tests and monitoring.
-- Update incident procedures.
-- Track corrective actions to completion.
-
-## 10. Final Incident Report
-Include incident summary, timeline, scope, containment, impact, remediation, recovery evidence, outstanding risks, and follow-up actions.
-
-## Core Rule
-Contain safely, preserve evidence, rotate exposed credentials, recover from trusted sources, and verify every remediation.
-
-## Anti-Patterns & Common Mistakes
-- Deleting compromised logs before capturing evidence.
-- Rotating keys without checking if attackers minted persistence tokens.
+## Anti-Patterns
+- Wiping compromised servers before capturing logs and forensic snapshots.
+- Patching the entry bug while forgetting stolen tokens or rogue webhooks.
+- Speculating wildly in public status updates or skipping the postmortem.
 
 ## Worked Example
-Leak triage: 1) Revoke/rotate key first 2) Preserve audit logs 3) Scope blast radius 4) Patch root cause 5) Post-mortem.
+- **scenario:** Production API key detected in public GitHub commit.
+- **steps:** T+2m revoke & issue fresh key in secret manager -> T+5m verify old key returns 401 + export provider usage/IP logs -> T+15m scrub history + add Gitleaks CI -> T+24h postmortem confirming 0 unauthorized calls.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Deep systemic investigation after stabilization -> load `root-cause-analysis`
+- If Writing runtime alerts for the observed attack behavior -> load `purple-team-detection`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Active harm contained and all compromised credentials revoked + verified dead.
+- [ ] Forensic logs and UTC timeline preserved before destructive cleanup.
+- [ ] Persistence vectors (rogue tokens, webhooks, SSH/deploy keys, admin accounts) audited.
+- [ ] Blameless postmortem with automated preventive checks scheduled.
+
+---
+
+## Skill: `04-security/privacy-data-protection/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Privacy & Personal Data Protection
+
+## When to Use
+- Designing or auditing registration, analytics, logging, crash reporting, backups, exports, or AI features touching personal data (PII).
+- Ensuring data minimization, retention TTLs, and complete user deletion/export flows.
+
+## When Not to Use
+- Cryptographic secret/API-key lifecycle unrelated to user PII (use secrets-protection).
+
+## Purpose
+Collect only strictly necessary personal data, prevent silent leaks into logs/analytics/AI prompts, and guarantee clean user deletion on request.
+
+## Decision Rules
+- **If** Collecting a personal field (phone, DOB, precise GPS, contacts, IP, device ID) -> **Then** Require explicit product justification—if not strictly needed for core function, DO NOT collect it.
+- **If** Writing logs, crash reports, analytics, or external LLM prompts -> **Then** Use allowlist-based structured logging and scrub/tokenize PII (emails, phones, tokens, raw request bodies) before emission.
+- **If** Storing personal data in DBs, backups, or object storage -> **Then** Define explicit retention TTL and automated purge/anonymization jobs upfront—never retain PII forever by default.
+- **If** User requests account deletion or data export -> **Then** Cascade delete or irreversibly anonymize across primary DB, caches, search indexes, and export buckets.
+
+## Workflow
+1. 1. Inventory PII: Map Field -> Purpose -> Storage -> Third-Party SDKs -> Logs -> Deletion.
+2. 2. Minimize & Separate Consent: Drop unnecessary fields/permissions; separate optional analytics consent.
+3. 3. Protect Storage & Transit: Enforce TLS, encryption at rest, and least-privilege queries.
+4. 4. Scrub Telemetry & AI Flows: Allowlist log fields and redact PII before external APIs.
+5. 5. Verify TTL & Deletion: Test retention purges and end-to-end user deletion/export.
+
+## Output Contract
+- **privacy_audit:**
+  - PII Flow Table (Field | Purpose | Storage | TTL)
+  - Log/Telemetry/AI Redaction Check
+  - Deletion & Export Gaps
+
+## Failure Recovery
+- **Failure:** PII leaked into centralized logs or crash tracker -> **Recovery:** Deploy log-redaction filter immediately, purge affected telemetry window, and add automated PII-in-logs unit test.
+
+## Anti-Patterns
+- Logging full HTTP request/response JSON bodies containing emails, phones, or addresses.
+- Requesting broad mobile permissions unrelated to the active feature.
+- Soft-deleting accounts forever (`is_deleted=true`) while retaining raw PII indefinitely.
+
+## Worked Example
+- **scenario:** Fixing PII leakage in checkout error logs.
+- **fix:** Replaced `logger.info('Checkout failed', req.body)` with allowlisted `{orderId, errorCode, latencyMs}` and set a 30-day log retention TTL.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Protecting app API keys and tokens -> load `secrets-protection`
+- If Mapping controls to formal compliance baselines -> load `security-audit-compliance`
+
+## Verification Checklist
+- [ ] Every personal field has justified purpose and explicit retention TTL.
+- [ ] Logs, crash reports, analytics, and AI calls are verified free of raw PII.
+- [ ] Optional tracking requires explicit opt-in consent.
+- [ ] Account deletion/anonymization covers DB, caches, and backups cleanly.

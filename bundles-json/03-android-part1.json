@@ -1,0 +1,431 @@
+{
+  "bundle": "03-android-part1.json",
+  "category": "03-android",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "android-performance",
+      "name": "Android Performance & Smoothness Optimization",
+      "description": "Eliminate Android cold-start lag, UI jank, Compose recomposition storms, main-thread I/O, memory leaks, and battery drain using release profiling and Baseline Profiles.",
+      "category": "03-android",
+      "license": "MIT",
+      "when_to_use": [
+        "Fixing slow cold/warm app startup, dropped frames/jank, ANRs, high RAM/OOM crashes, or excess battery drain.",
+        "Optimizing Compose lists, image loading, Room queries, or release build performance."
+      ],
+      "when_not_to_use": [
+        "Pure backend/server SQL tuning (use performance-optimization)."
+      ],
+      "purpose": "Keep Android apps smooth within frame budgets (16.6ms @ 60Hz / 8.3ms @ 120Hz), fast to start, lean in RAM, and battery-friendly.",
+      "decision_rules": [
+        {
+          "if": "Measuring startup or scroll jank",
+          "then": "ALWAYS profile a minified Release/Profileable build (R8 enabled)—never trust Debug build timings."
+        },
+        {
+          "if": "Disk, Room, SharedPrefs, JSON parse, or bitmap decode runs on main thread",
+          "then": "Move immediately to Dispatchers.IO/Default and verify with StrictMode in debug."
+        },
+        {
+          "if": "Compose LazyColumn/LazyRow drops frames",
+          "then": "Add stable keys (key={it.id}), contentType, @Immutable models, derivedStateOf, and viewport-sized Coil/Glide requests."
+        },
+        {
+          "if": "Cold startup exceeds ~500ms-1s",
+          "then": "Defer non-critical Application.onCreate() init, ship Baseline Profiles, enable R8 + resource shrinking."
+        }
+      ],
+      "workflow": [
+        "1. Measure First: Perfetto/Profiler/Macrobenchmark baseline in profileable release build.",
+        "2. Kill Main-Thread I/O: Move DB, disk, crypto, and heavy parse off Main.",
+        "3. Fix UI & Leaks: Stabilize Compose recompositions, size bitmaps, check Activity/Context leaks with LeakCanary.",
+        "4. Tune Startup & Battery: Trim Application.onCreate(), ship Baseline Profiles, batch sync with WorkManager constraints.",
+        "5. Re-Measure: Compare BEFORE vs AFTER startup ms, frame p95, and heap MB."
+      ],
+      "output_contract": {
+        "android_perf_report": [
+          "Profileable Build & Device",
+          "BEFORE vs AFTER (startup ms, frame p95, heap MB)",
+          "Hotspots Fixed",
+          "Regression Guard"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "No physical device/emulator locally (e.g., Termux)",
+          "action": "Run static audit for main-thread I/O, missing Lazy keys, unstable params, and large bitmaps; mark runtime profiling NOT RUN."
+        }
+      ],
+      "anti_patterns": [
+        "Benchmarking on Debug builds.",
+        "Running Room, SharedPrefs commit(), or heavy JSON parsing on Dispatchers.Main.",
+        "Omitting stable keys or passing unstable mutable collections to Compose Lazy lists.",
+        "Static references to Activity/View/Context causing memory leaks."
+      ],
+      "worked_example": {
+        "scenario": "Compose feed janks at 29ms p95 frame time.",
+        "fix": "Added key={it.id}, contentType, @Immutable model, derivedStateOf for scroll FAB, and viewport-sized Coil requests -> p95 dropped 29ms to 7.4ms on profileable release build."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Fixing Compose state hoisting or recomposition design",
+          "load_skill": "jetpack-compose"
+        },
+        {
+          "condition": "Indexing slow Room SQLite queries",
+          "load_skill": "room-database"
+        },
+        {
+          "condition": "Batching battery-friendly background sync",
+          "load_skill": "workmanager"
+        }
+      ],
+      "verification_checklist": [
+        "Measured on profileable/release build with R8 (or marked NOT RUN honestly).",
+        "Zero blocking disk/DB/compute calls on Dispatchers.Main.",
+        "Lazy lists use stable keys, immutable models, and sized image requests.",
+        "Zero Activity/Context leaks or unnecessary background wakeups."
+      ]
+    },
+    {
+      "id": "android-security",
+      "name": "Android Application Security Hardening",
+      "description": "Protect Android apps against data leaks, component hijacking, insecure WebViews, cleartext traffic, secret extraction, and broken IPC using Keystore/Tink and least-privilege defaults.",
+      "category": "03-android",
+      "license": "MIT",
+      "when_to_use": [
+        "Implementing or auditing Android token storage, WebViews, deep links, Intents, Manifest components, TLS config, or release hardening."
+      ],
+      "when_not_to_use": [
+        "Backend API server auth/SQLi audits (use authentication-authorization or secure-coding)."
+      ],
+      "purpose": "Eliminate high-impact Android flaws (exposed components, insecure storage, WebView RCE/XSS, MITM, hardcoded secrets) via modern Android security defaults.",
+      "decision_rules": [
+        {
+          "if": "Storing auth tokens or sensitive PII locally",
+          "then": "Use Android Keystore + Tink (or Tink-encrypted DataStore)—avoid deprecated EncryptedSharedPreferences and NEVER use plain SharedPrefs or external storage."
+        },
+        {
+          "if": "Declaring any Activity, Service, Receiver, or Provider in AndroidManifest.xml",
+          "then": "Set android:exported='false' by default; validate all incoming Intent/URI/extras strictly when exported='true'."
+        },
+        {
+          "if": "Creating any PendingIntent",
+          "then": "Use PendingIntent.FLAG_IMMUTABLE by default; if mutable is strictly needed, require an explicit ComponentName."
+        },
+        {
+          "if": "Using WebView",
+          "then": "Disable allowFileAccess/allowContentAccess, keep JS off unless needed, enforce HTTPS origin allowlists, never expose @JavascriptInterface to untrusted pages."
+        },
+        {
+          "if": "Handling private API keys in Android",
+          "then": "Treat everything inside an APK (BuildConfig, strings.xml, .so) as public—keep real secrets on a backend server."
+        }
+      ],
+      "workflow": [
+        "1. Manifest Audit: exported=false default, deep-link validation, allowBackup/dataExtractionRules, debuggable=false.",
+        "2. Storage & Logs: Keystore + Tink/encrypted DataStore; zero tokens/OTP/PII in Logcat or external storage.",
+        "3. Network & WebView: cleartextTrafficPermitted=false in network_security_config.xml, zero trust-all TrustManagers, hardened WebViews.",
+        "4. IPC & UI: Strict App Links/URI checks, FLAG_IMMUTABLE PendingIntents, FLAG_SECURE on PIN/OTP screens.",
+        "5. Release Hygiene: R8 enabled, debug logs stripped, repo scanned for keystores/secrets."
+      ],
+      "output_contract": {
+        "android_security_audit": [
+          "Manifest/IPC Exposure",
+          "Storage/Crypto/Log Findings",
+          "Network/WebView Findings",
+          "Prioritized Fixes ([CRITICAL]/[HIGH]/[MEDIUM])"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Legacy app uses deprecated EncryptedSharedPreferences",
+          "action": "Plan tested one-time startup migration into Keystore + Tink DataStore, then securely delete legacy prefs."
+        }
+      ],
+      "anti_patterns": [
+        "Custom X509TrustManager or HostnameVerifier trusting all certificates.",
+        "Hardcoding private backend/LLM/payment API keys inside BuildConfig or strings.xml.",
+        "Logging JWTs, OTPs, passwords, or PII in Logcat.",
+        "Passing unvalidated deep-link URLs straight to WebView.loadUrl()."
+      ],
+      "worked_example": {
+        "scenario": "Hardening an exported deep-link Activity opening WebView.",
+        "fix": "Restricted to verified App Links HTTPS host allowlist (scheme=='https' && host=='app.example.com'), disabled allowFileAccess/allowContentAccess, blocked non-allowlisted redirects in shouldOverrideUrlLoading."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Auditing backend token/RBAC logic",
+          "load_skill": "authentication-authorization"
+        },
+        {
+          "condition": "Protecting signing keystores and repo secrets",
+          "load_skill": "secrets-protection"
+        }
+      ],
+      "verification_checklist": [
+        "Components default to exported=false; exported ones validate all Intents/URIs.",
+        "Sensitive storage uses Keystore + Tink/encrypted DataStore with zero Logcat leaks.",
+        "Cleartext HTTP blocked and zero trust-all TLS overrides exist.",
+        "WebViews disable file/content access and enforce HTTPS origin allowlists.",
+        "Zero private secrets or keystores committed in git or APK."
+      ]
+    },
+    {
+      "id": "android-testing",
+      "name": "Android Testing Strategy & Deterministic Suites",
+      "description": "Build fast, flake-free Android test suites across JVM unit tests (Coroutines/Flow/ViewModel), Room migrations, and Compose UI semantics without Thread.sleep.",
+      "category": "03-android",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing or fixing Android unit tests, ViewModel/Flow tests, Room DAO/migration tests, or Compose UI tests.",
+        "Eliminating flaky instrumented tests or setting up fast CI/Termux test pyramids."
+      ],
+      "when_not_to_use": [
+        "Non-Android web/API testing (use unit-testing or api-testing)."
+      ],
+      "purpose": "Catch Android regressions fast and deterministically via JVM unit tests, controlled Coroutine dispatchers/Turbine, and lean semantic UI tests.",
+      "decision_rules": [
+        {
+          "if": "Testing domain logic, ViewModels, repos, or mappers",
+          "then": "Run as fast JVM unit tests (src/test/) with injected dispatchers, runTest, and lightweight fakes—skip slow emulators."
+        },
+        {
+          "if": "Testing Kotlin Flows or ViewModel UiState",
+          "then": "Use StandardTestDispatcher + runTest + Turbine test {}—NEVER use Thread.sleep()."
+        },
+        {
+          "if": "Testing Compose UI",
+          "then": "Query by accessible semantics (onNodeWithContentDescription, onNodeWithText, stable testTag) and Compose idling."
+        },
+        {
+          "if": "Bumping Room DB version",
+          "then": "ALWAYS write MigrationTestHelper tests against exported schema JSONs (vN -> vN+1)."
+        },
+        {
+          "if": "Running on Termux without emulator",
+          "then": "Run ./gradlew :app:testDebugUnitTest and report connectedDebugAndroidTest honestly as NOT RUN."
+        }
+      ],
+      "workflow": [
+        "1. Pick Fastest Layer: JVM Unit (70-80%) -> Room/Robolectric Integration (15-20%) -> Focused Compose Smoke (5-10%).",
+        "2. Inject Dependencies: CoroutineDispatcher, Clock, and Repo interfaces.",
+        "3. Assert Behavior: Loading -> Success/Error states, edge inputs, config survival, accessibility semantics.",
+        "4. Remove Flakes: Replace Thread.sleep() and wall-clock checks with advanceUntilIdle().",
+        "5. Run & Report Honestly: Separate JVM PASS from Instrumented NOT RUN."
+      ],
+      "output_contract": {
+        "android_test_suite": [
+          "JVM Unit Tests (Domain + ViewModel)",
+          "Room Migration / Compose Semantics Tests",
+          "Exact Gradle PASS/FAIL/NOT RUN Output"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Coroutine test hangs or misses StateFlow emission",
+          "action": "Confirm MainDispatcherRule is installed, call advanceUntilIdle(), and launch infinite collectors in backgroundScope."
+        }
+      ],
+      "anti_patterns": [
+        "Using Thread.sleep(2000) to wait for coroutines or UI.",
+        "Hardcoding Dispatchers.IO/Main inside ViewModels.",
+        "Skipping Room migration tests on DB version bumps."
+      ],
+      "worked_example": {
+        "scenario": "Deterministic ViewModel Flow test.",
+        "pattern": "MainDispatcherRule(StandardTestDispatcher()) + FakeNoteRepo -> inside runTest collect uiState with Turbine -> assert Loading -> call load() -> assert Success -> PASS in <1s on JVM."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Driving implementation with Red-Green-Refactor",
+          "load_skill": "tdd"
+        },
+        {
+          "condition": "Testing Room SQLite migrations",
+          "load_skill": "room-database"
+        },
+        {
+          "condition": "Designing testable stateless Compose screens",
+          "load_skill": "jetpack-compose"
+        }
+      ],
+      "verification_checklist": [
+        "Domain and ViewModels tested on fast JVM with injected dispatchers.",
+        "Zero Thread.sleep() or flaky wall-clock dependencies.",
+        "Room bumps verified with MigrationTestHelper.",
+        "Compose tests assert accessible semantics; Gradle results reported truthfully."
+      ]
+    },
+    {
+      "id": "jetpack-compose",
+      "name": "Jetpack Compose Modern UI Architecture",
+      "description": "Build predictable, jank-free, accessible Jetpack Compose UIs with Unidirectional Data Flow, state hoisting, collectAsStateWithLifecycle, safe side-effects, and stable recomposition.",
+      "category": "03-android",
+      "license": "MIT",
+      "when_to_use": [
+        "Building or refactoring Android screens, reusable components, or navigation in Jetpack Compose.",
+        "Fixing recomposition bugs, lost state on rotation/process death, or side-effect leaks."
+      ],
+      "when_not_to_use": [
+        "Legacy XML View/RecyclerView maintenance unrelated to Compose."
+      ],
+      "purpose": "Keep Compose UI declarative, fast, previewable, and accessible via UDF, clean hoisting, safe effect APIs, and lifecycle-aware Flows.",
+      "decision_rules": [
+        {
+          "if": "Collecting ViewModel StateFlow in Compose on Android",
+          "then": "Use collectAsStateWithLifecycle()—avoid raw collectAsState()."
+        },
+        {
+          "if": "Deciding state ownership",
+          "then": "Business/screen state -> ViewModel StateFlow; ephemeral UI surviving rotation/process death -> rememberSaveable; local animation/toggle -> remember."
+        },
+        {
+          "if": "Running suspend work or listeners from Compose",
+          "then": "Use keyed LaunchedEffect, DisposableEffect (with onDispose), or rememberUpdatedState—NEVER run side-effects inside the Composable body."
+        },
+        {
+          "if": "Rendering LazyColumn/LazyRow",
+          "then": "Provide stable key={it.id}, contentType, and @Immutable UI models."
+        },
+        {
+          "if": "Creating interactive icons/controls",
+          "then": "Add contentDescription/semantics and >=48dp touch targets."
+        }
+      ],
+      "workflow": [
+        "1. Define @Immutable UiState + Event sealed interface.",
+        "2. Split Route (connects ViewModel + collectAsStateWithLifecycle) from Stateless Screen (state, onEvent, modifier=Modifier).",
+        "3. Guard Side-Effects & Recomposition: Key effects cleanly, use derivedStateOf for scroll/input state.",
+        "4. Verify Dark Mode, font scaling, >=48dp touch targets, Previews, and semantics tests."
+      ],
+      "output_contract": {
+        "compose_contract": [
+          "@Immutable UiState + Event",
+          "Thin Route + Stateless Previewable Screen",
+          "Lifecycle-safe Flow & accessible semantics"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "One-shot snackbar/navigation event replays after rotation",
+          "action": "Model as consumed state field with explicit onEventConsumed callback or lifecycle-aware buffered Channel."
+        }
+      ],
+      "anti_patterns": [
+        "Passing ViewModel into reusable child Composables.",
+        "Launching coroutines or mutating state directly inside Composable body.",
+        "Using plain collectAsState() or omitting LazyColumn keys."
+      ],
+      "worked_example": {
+        "scenario": "Stateless NotesScreen with scroll-to-top FAB.",
+        "structure": "NotesRoute collects vm.uiState.collectAsStateWithLifecycle() -> NotesScreen(state, onEvent, modifier) uses LazyColumn(key={it.id}) + derivedStateOf { listState.firstVisibleItemIndex > 3 }."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Profiling Compose frame drops",
+          "load_skill": "android-performance"
+        },
+        {
+          "condition": "Writing Compose semantics UI tests",
+          "load_skill": "android-testing"
+        },
+        {
+          "condition": "Auditing accessibility contrast and screen readers",
+          "load_skill": "accessibility-design"
+        }
+      ],
+      "verification_checklist": [
+        "ViewModel Flows collected via collectAsStateWithLifecycle().",
+        "Screen Composable is stateless and accepts Modifier = Modifier.",
+        "Zero side-effects inside composition body.",
+        "Lazy lists use stable keys + immutable models; touch targets >=48dp."
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Idiomatic Kotlin & Structured Concurrency",
+      "description": "Write null-proof, expressive Kotlin using immutable value/sealed types, structured coroutines, CancellationException rethrow discipline, and clean Flow patterns.",
+      "category": "03-android",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing, reviewing, or refactoring Kotlin for Android, KMP, or JVM backend.",
+        "Designing Coroutines, Flows, sealed error models, and safe domain types."
+      ],
+      "when_not_to_use": [
+        "Compose-specific UI rules (use jetpack-compose) or Room SQLite specifics (use room-database)."
+      ],
+      "purpose": "Eliminate NPEs, leaked coroutines, broken cancellation, and exposed mutable state via modern idiomatic Kotlin standards.",
+      "decision_rules": [
+        {
+          "if": "Tempted to use non-null assertion (!!) in production code",
+          "then": "FORBIDDEN—use safe call (?.), Elvis (?:), requireNotNull() at boundary, or non-null types."
+        },
+        {
+          "if": "Catching Exception/Throwable inside a suspend function",
+          "then": "ALWAYS rethrow CancellationException (`if (e is CancellationException) throw e`) so cancellation never breaks silently."
+        },
+        {
+          "if": "Launching coroutines",
+          "then": "Bind to lifecycle-aware scope (viewModelScope/coroutineScope/supervisorScope) with injected dispatchers—NEVER GlobalScope."
+        },
+        {
+          "if": "Choosing Flow type",
+          "then": "StateFlow for current UI state, SharedFlow for broadcast events, cold Flow for streams/DB queries."
+        },
+        {
+          "if": "Modeling finite states or domain errors",
+          "then": "Use sealed interface/class with exhaustive when (no catch-all else hiding new cases)."
+        }
+      ],
+      "workflow": [
+        "1. Prefer val, immutable collections, data class, value class (typed IDs), and sealed interfaces.",
+        "2. Zero !! assertions; return sealed Result/DomainError cleanly.",
+        "3. Enforce structured concurrency, injected dispatchers, and CancellationException rethrow.",
+        "4. Keep MutableStateFlow private; expose read-only StateFlow; apply flowOn(ioDispatcher) upstream.",
+        "5. Verify exhaustive when and zero main-thread runBlocking."
+      ],
+      "output_contract": {
+        "kotlin_guarantees": [
+          "Zero !! or GlobalScope",
+          "CancellationException always rethrown",
+          "Private MutableStateFlow -> public StateFlow",
+          "Injected dispatchers"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "One child coroutine failure cancels unrelated siblings",
+          "action": "Use supervisorScope/SupervisorJob at the intentional failure boundary and handle each child error explicitly."
+        }
+      ],
+      "anti_patterns": [
+        "Using !! in production code.",
+        "Swallowing CancellationException inside generic catch (e: Exception).",
+        "Using GlobalScope.launch or main-thread runBlocking.",
+        "Exposing MutableStateFlow or MutableList publicly."
+      ],
+      "worked_example": {
+        "scenario": "Cancellation-safe suspend repo fetch.",
+        "code": "suspend fun fetchProfile(id: UserId) = withContext(ioDispatcher) { try { Success(api.get(id.value)) } catch (e: CancellationException) { throw e } catch (e: IOException) { NetError(e.message.orEmpty()) } }"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Modeling rich aggregates and invariants",
+          "load_skill": "domain-modeling"
+        },
+        {
+          "condition": "Testing suspend functions and Flows",
+          "load_skill": "android-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Zero !! assertions, GlobalScope, or main-thread runBlocking.",
+        "Every suspend catch rethrows CancellationException.",
+        "Public state exposes immutable types / read-only StateFlow.",
+        "Sealed types use exhaustive when."
+      ]
+    }
+  ]
+}

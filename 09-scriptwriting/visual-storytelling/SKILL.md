@@ -1,101 +1,59 @@
 ---
-name: visual-storytelling
-description: Communicate story, character, emotion, atmosphere, and information through cinematic images, action, objects, and visual sequences.
+name: "visual-storytelling"
+description: "Communicate story, character psychology, power dynamics, time passage, and theme purely through framing, props, blocking, visual contrast, motifs, and shot juxtaposition (Kuleshov effect) so scripts play cleanly on mute."
+license: "MIT"
 ---
 
-# Visual Storytelling
+# Pure Visual Storytelling & Show-Don't-Tell Cinema
 
 ## When to Use
-When conveying story, power shifts, irony, and emotion purely through blocking, props, framing, and contrast.
+- Transforming talky scripts or concepts into cinema-grade visual sequences for live film, animation, comics, or AI video generation.
+- Designing iconic visual metaphors, mute-testable scenes, and shot-to-shot visual continuity.
 
-## 1. Purpose
+## When Not to Use
+- Audio-only podcasts/radio plays (use podcast-audio-drama).
 
-Create screenplays that communicate through images and observable behavior rather than excessive explanation.
+## Purpose
+Make images carry the emotional and narrative heavy lifting—turning abstract ideas into unmistakable visual behavior, framing, and juxtaposition.
 
-## 2. Visual Storytelling Principles
+## Decision Rules
+- **If** Testing any visual script or storyboard (The Mute Test) -> **Then** Remove 100% of dialogue/narration—if a viewer cannot still tell who holds power, what changed emotionally, and what is at stake, rewrite the visuals BEFORE keeping dialogue.
+- **If** Conveying power, isolation, or intimacy without speaking -> **Then** Use SPATIAL BLOCKING & FRAMING: high-angle/small-in-frame = vulnerability; foreground obstruction/bars = trapped; closing physical distance = intimacy or threat; eye-line asymmetry = status imbalance.
+- **If** Showing emotional change across a story -> **Then** Plant ONE recurring VISUAL MOTIF (object, light color, posture, doorway) that appears at Start, shifts at Midpoint, and transforms meaning at Climax.
+- **If** Creating meaning between two shots (Kuleshov / Visual Juxtaposition) -> **Then** Pair contrasting consecutive shots (e.g., character smiling at empty crib -> cold hospital bill on table) so the viewer's brain supplies the emotion powerfully without a single spoken word.
 
-- Prefer visible action over abstract explanation.
-- Use meaningful objects and environments.
-- Let behavior reveal emotion.
-- Establish visual contrasts.
-- Use recurring visual motifs with purpose.
-- Make important visual information understandable.
-- Avoid describing what cannot be seen or heard.
+## Workflow
+1. 1. Run Mute-Test Audit on target scene/story to spot talky exposition crutches.
+2. 2. Translate Abstract Emotions/Backstory into Concrete Visual Substitutes (props, habits, blocking, light/color shifts).
+3. 3. Design Visual Motifs & Opening/Closing Image Mirror.
+4. 4. Sequence Shot Juxtapositions & Visual Transitions (match cut, contrast cut, lighting shift).
+5. 5. Lock Visual Continuity across props, lighting, and character state for storyboarding/AI generation.
 
-## 3. Show, Do Not Merely Explain
+## Output Contract
+- **visual_story_plan:**
+  - Mute-Test Visual Beat Breakdown
+  - Blocking, Framing & Status Cues
+  - Planted Visual Motif (Start -> Shift -> Payoff)
+  - Key Juxtaposition / Match-Cut Transitions
 
-Instead of naming an emotion, consider showing it through:
+## Failure Recovery
+- **Failure:** Visual metaphor feels cryptic or pretentious so viewers miss the point -> **Recovery:** Anchor every visual cue in plain human physical reality (hands trembling, worn shoes, empty chair) so meaning hits instinctively in 1 second.
 
-- Body language.
-- Facial expressions.
-- Movement.
-- Silence.
-- Interaction with objects.
-- Changes in behavior.
-- Environmental details.
-
-Do not make every emotion obvious; subtlety can be powerful.
-
-## 4. Visual Motifs and Symbolism
-
-A recurring visual element can:
-
-- Connect separate scenes.
-- Represent a character's internal conflict.
-- Signal change.
-- Reinforce a theme.
-- Create emotional continuity.
-
-Use symbolism naturally. Avoid explaining every symbol in dialogue.
-
-## 5. Environment and Atmosphere
-
-Use selective details involving:
-
-- Light and shadow.
-- Weather.
-- Architecture.
-- Color relationships.
-- Sound and silence.
-- Spatial arrangement.
-- Objects with narrative significance.
-
-Choose details that support the scene's purpose.
-
-## 6. Action Description
-
-- Write in present tense.
-- Keep paragraphs concise.
-- Describe observable events.
-- Prioritize important movements.
-- Avoid excessive camera instructions.
-- Preserve clear physical geography.
-- Make action readable and filmable.
-
-## 7. Visual Continuity
-
-Track:
-
-- Character positions.
-- Important props.
-- Clothing changes.
-- Environmental conditions.
-- Damage and physical changes.
-- Direction of movement.
-- Time progression.
+## Anti-Patterns
+- Having characters verbally explain feelings that a single close-up or prop action shows better.
+- Pretty disconnected 'screensaver' visuals with zero narrative or emotional cause-and-effect.
+- Heavy-handed cliché symbolism (literally breaking a mirror to show 'broken soul').
 
 ## Worked Example
-Silent beat: Empty second chair pushed neatly in -> he sets his wedding ring inside the teacup -> walks out of frame.
+- **scenario:** Showing a father's quiet financial struggle in 3 silent shots (zero dialogue).
+- **shots:** Shot 1: Father cheerfully slides a full plate of hilsa curry toward his daughter. Shot 2: Tight insert—under the table, he hides his own plain rice bowl behind a water jug. Shot 3: Wide shot—warm kitchen light surrounds her laughing while his half of the table sits in cool shadow.
 
-## 8. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Converting visual story beats into numbered AI camera shot lists -> load `cinematic-storyboarding-and-shot-list`
+- If Composing high-impact still keyframes for AI video -> load `image-composition-framing-and-style-direction`
 
-- Can the audience understand the important action visually?
-- Are descriptions filmable?
-- Do visual details serve the story?
-- Are recurring motifs consistent?
-- Is spatial continuity clear?
-- Is the screenplay avoiding unnecessary exposition?
-
-## Core Rule
-
-Write images that communicate story and emotion. Do not turn a screenplay into a novel or an unnecessary shot-by-shot camera manual.
+## Verification Checklist
+- [ ] Core conflict, status, and emotional turn remain legible on MUTE.
+- [ ] Blocking, framing, light, and props actively communicate subtext.
+- [ ] Visual motifs and shot juxtapositions feel instinctive (not cryptic or cliché).
+- [ ] Visual continuity is clear and ready for storyboard/AI prompt compilation.

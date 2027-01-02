@@ -1,53 +1,59 @@
 ---
-name: narrative-point-of-view
-description: Choose, control, and polish narrative point of view, tense, psychic distance, and voice filtering. Use when deciding who tells the story or fixing head-hopping, flat distance, and POV leaks.
+name: "narrative-point-of-view"
+description: "Select and enforce disciplined narrative POV (1st, 3rd Close, 3rd Omniscient, Multi-POV, Unreliable), control psychic distance deliberately, and eliminate accidental head-hopping."
+license: "MIT"
 ---
 
-# Narrative Point of View
+# Narrative Point of View & Psychic Distance
 
 ## When to Use
-- Picking POV mode (1st, 2nd, 3rd limited, omniscient, epistolary) and tense before drafting.
-- Auditing scenes for head-hopping, impossible observations, filter-word clutter, or drifting narrative distance.
+- Choosing optimal narrative perspective before drafting fiction, game stories, or narrated videos.
+- Auditing drafts for accidental head-hopping, filter-word clutter, or POV information leaks.
 
-**When Not to Use:** Refining spoken lines between characters (use `dialogue-writing`) or structuring overall act beats (use `plot-development`).
+## When Not to Use
+- Visual camera placement in non-narrated scripts (use cinematic-camera-movement-and-blocking).
 
-## 1. Pick POV by Story Job
-Match the lens to the dramatic payoff:
-- **First Person (`I`):** intimate bias, strong voice, sharp blind spots; limits world visibility.
-- **Third Person Limited:** close empathy plus clean flexibility to rotate POV across chapters/scenes.
-- **Third Person Omniscient:** sweeping scale, ironic narrator commentary, controlled multi-mind framing—requires an unmistakable narrator voice.
-- **Multiple POV:** switch *only* at chapter or clear scene breaks (`***`), giving each POV distinct priorities and notice-habits.
+## Purpose
+Keep readers immersed in one clear perspective lens so voice, perception bias, dramatic irony, and suspense stay airtight.
 
-## 2. Guard Knowledge & Sensory Boundaries
-In close POV, render **only** what that character can physically perceive, infer, or misinterpret:
-- A character cannot watch their own facial expression unless reflected.
-- Show another person's hidden feeling through **visible clues**, never omniscient mind-reading.
-- Strip redundant filter verbs (*"she saw," "he felt," "she noticed"*) so experience hits directly.
+## Decision Rules
+- **If** Selecting story POV -> **Then** 1st Person = intense subjective voice/unreliable secrets; 3rd Close = intimate empathy + scene-break POV shifts; 3rd Omniscient = deliberate thematic/ironic narrator; Multi-POV = epic competing stakes (switch ONLY at clean scene/chapter breaks).
+- **If** Another character's unspoken private thought appears mid-scene in 1st/3rd Close -> **Then** Fix [HEAD-HOPPING] immediately—show other people strictly through observable behavior, tone, and what the POV character infers or misreads.
+- **If** Draft is cluttered with filter words ('he saw the door open', 'she felt cold air') -> **Then** Cut filters in close distance ('The door swung open', 'Cold air stung her wrists') for immediate immersion.
+- **If** Using an Unreliable Narrator -> **Then** Plant subtle objective cracks in external details or others' reactions so alert readers can spot the bias fairly.
 
-## 3. Control Psychic Distance Deliberately
-Zoom smoothly on purpose—never accidentally:
-- **Wide (establishing):** fast context, geography, time skips.
-- **Medium (action):** physical blocking and interaction.
-- **Tight (emotion/crisis):** filtered diction, fractured rhythm, immediate sensation.
+## Workflow
+1. 1. Lock POV Mode, Tense, Focal Character(s) & Reliability.
+2. 2. Filter All Observations through THAT character's expertise, mood, and sightlines.
+3. 3. Modulate Psychic Distance (zoom out for transitions, zoom deep in for high emotion).
+4. 4. Ground Multi-POV shifts by name + voice within lines 1-2 after every break.
+5. 5. Audit Draft for head-hopping, impossible sightlines, and filter clutter.
 
-## Example: Before vs. After (Head-Hopping Fix)
-- **Before (breaks 3rd limited POV):**
-  "Farid slid the envelope across the table. *If she reads it, I'm finished,* he thought. Across from him, Rafia silently decided she would burn it the moment he left."
-- **After (locked to Farid's POV):**
-  "Farid slid the envelope across the table. If she opened the seal, two years of cover burned with it. Rafia kept her thumb pinned over the crease, not reaching for her glasses."
+## Output Contract
+- **pov_spec:**
+  - Locked POV Mode, Tense & Focal Rules
+  - Perception Lens Notes
+  - Fixed Head-Hopping / Filter Edits
 
-## Anti-Patterns & Common Mistakes
-- **Head-hopping:** Jumping into two or three characters' private thoughts inside the same paragraph or beat.
-- **Filter-word fog:** Wrapping every sensation in "heard," "saw," "wondered," "realized," weakening immediacy.
-- **Identical rotating voices:** Three POV characters who notice the exact same details with identical phrasing.
-- **Camera mirror syndrome:** Describing the POV character's own glowing eyes or trembling frown from outside their skull.
+## Failure Recovery
+- **Failure:** Scene needs info the POV character cannot witness -> **Recovery:** Never head-hop mid-scene—either dedicate the entire scene to the witness with highest stakes OR reveal it later via consequence for stronger suspense.
+
+## Anti-Patterns
+- Head-hopping between two minds inside the same paragraph.
+- Repeating 'he saw / she heard / he realized' in every sentence.
+- 1st-person narrator describing their own face as if watching from outside.
+
+## Worked Example
+- **scenario:** Fixing head-hopping in Tariq's 3rd-close POV.
+- **before:** Tariq watched Mina enter. Mina secretly wondered if he read her letter and felt terrified.
+- **after:** Mina stepped inside, dark shadows under her eyes. Her fingers tightened around her purse strap the instant she spotted the unopened envelope on Tariq's desk.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Exploiting POV information gaps for tension -> load `suspense-and-tension`
+- If Tracking who knows what across scenes -> load `continuity-canon-management`
 
 ## Verification Checklist
-- [ ] One intentional POV mode and tense stay consistent within each scene.
-- [ ] Zero accidental head-hopping or unobservable facts leak into close-POV scenes.
-- [ ] Filter words are trimmed where direct sensory prose hits harder.
-- [ ] Every POV character filters the world through unique vocabulary, bias, and blind spots.
-- [ ] Any POV switch occurs at an unmistakable scene or chapter break with clear grounding within two lines.
-
-## Core Rule
-Point of view is not just pronouns—it is the lens that decides what the reader can know, suspect, and feel.
+- [ ] POV and tense remain consistent with zero accidental head-hopping.
+- [ ] Descriptions match focal character's knowledge, bias, and sightlines.
+- [ ] Filter words trimmed in intimate moments.
+- [ ] Multi-POV switches happen strictly at clean scene/chapter breaks.

@@ -56,8 +56,8 @@ jobs:
           errors = []
           names = {}
 
-          if len(domains) != 14:
-              errors.append(f"Expected 14 domains, found {len(domains)}")
+          if len(domains) != 15:
+              errors.append(f"Expected 15 domains, found {len(domains)}")
 
           if not skills:
               errors.append("No SKILL.md files found")

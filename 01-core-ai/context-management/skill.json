@@ -1,0 +1,92 @@
+{
+  "id": "context-management",
+  "name": "Context Management",
+  "description": "Maximize signal-to-token ratio in long sessions through progressive disclosure, lossless fact retention, log compression, and milestone checkpoints.",
+  "category": "01-core-ai",
+  "license": "MIT",
+  "when_to_use": [
+    "Long multi-step chats or multi-file coding sessions approaching context crowding.",
+    "Compressing large logs, search outputs, or completed phases without losing exact technical facts.",
+    "Deciding what files or skill bundles to load now versus deferring."
+  ],
+  "when_not_to_use": [
+    "Short 1-turn tasks needing no compression.",
+    "Ending a session to hand off to a new chat or agent (use handoff)."
+  ],
+  "purpose": "Keep AI reasoning razor-sharp in long workflows by loading just-in-time context, pruning stale noise, and never losing hard facts.",
+  "decision_rules": [
+    {
+      "if": "Command or test output exceeds 50 lines",
+      "then": "Extract only failing test names, root error line, file:line pointers, and exit code; drop repetitive frames."
+    },
+    {
+      "if": "A milestone finishes or subtask switches domain",
+      "then": "Emit a 5-line State Checkpoint and load the new phase's relevant files/skills."
+    },
+    {
+      "if": "Deciding what to keep vs prune during compaction",
+      "then": "NEVER summarize away exact file paths, symbol names, exit codes, locked constraints, or blockers; DO prune dead-ends and raw exploration dumps."
+    },
+    {
+      "if": "Exploring a large repo or multi-bundle skill library",
+      "then": "Load progressively: index/headings first -> specific target files/bundles second."
+    }
+  ],
+  "workflow": [
+    "Separate active state into 4 buckets: Locked Constraints, Current Goal/Step, Verified Facts, Open Blockers.",
+    "Load only files and skill bundles required for the immediate subtask.",
+    "At milestone transitions, compact completed work into a crisp State Checkpoint.",
+    "Tag retained items clearly as Verified (observed) vs Assumed (not yet checked)."
+  ],
+  "output_contract": {
+    "state_checkpoint_fields": [
+      "Goal (1 line)",
+      "Locked Decisions",
+      "Verified State (exact files + check status)",
+      "Blockers / Open Questions",
+      "Next Single Action + skills/files to load"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Unsure of an exact line, path, or command after compaction",
+      "action": "Re-read the authoritative source file directly—never reconstruct from fuzzy memory."
+    },
+    {
+      "failure": "Requirements drift or contradict earlier locked choices",
+      "action": "Pause, restate Locked Decisions, and ask user to confirm before continuing."
+    }
+  ],
+  "anti_patterns": [
+    "Loading all skill bundles or entire repo directories upfront.",
+    "Repeating the same status summary multiple times in one response.",
+    "Compressing exact file paths and error codes into vague prose like 'some tests failed'.",
+    "Blending unverified guesses into verified facts during compaction."
+  ],
+  "worked_example": {
+    "scenario": "Compacting a 40-message API debugging session before moving to docs.",
+    "checkpoint": [
+      "Goal: Fix payment webhook 504 timeout and update ops runbook.",
+      "Locked Decisions: Keep 15s timeout; move PDF generation to async worker queue.",
+      "Verified State: Edited api/webhook.py + workers/receipt_job.py; pytest tests/test_webhook.py -> PASS (12/12); load test -> NOT RUN.",
+      "Blockers: None.",
+      "Next Single Action: Load documentation-writing skill and update docs/runbook-webhooks.md."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Pausing or ending session for another chat/agent",
+      "load_skill": "handoff"
+    },
+    {
+      "condition": "Mapping an unfamiliar codebase cleanly",
+      "load_skill": "codebase-exploration-mapping"
+    }
+  ],
+  "verification_checklist": [
+    "Loaded only immediate subtask context (progressive disclosure).",
+    "Exact paths, symbols, exit codes, and locked decisions preserved losslessly.",
+    "Verified facts separated from assumptions.",
+    "Dead-ends and raw log floods pruned cleanly."
+  ]
+}

@@ -1,85 +1,60 @@
 ---
-name: documentation-writing
-description: Create and maintain useful software and project documentation that helps users and developers understand, install, configure, operate, and maintain systems.
+name: "documentation-writing"
+description: "Write clear, task-oriented user guides, quickstarts, tutorials, FAQs, and reference manuals using the Diataxis framework so users succeed on the first try."
+license: "MIT"
 ---
 
-# Documentation Writing
+# Product & User Documentation (Diataxis)
 
 ## When to Use
-When writing READMEs, onboarding guides, how-tos, and API usage docs verified against real code.
+- Writing user-facing product guides, onboarding quickstarts, tutorials, how-to guides, help-center articles, or public READMEs.
+- Restructuring confusing documentation into fast scannable pages.
 
-## Scope & Disambiguation
-- **Use this skill for:** Writing clear READMEs, onboarding guides, how-to tutorials, and API usage documentation for readers.
-- **Do not confuse with / See also:** `02-engineering/documentation-and-adrs` (architecture decisions/trade-offs) or `14-templates/documentation-template` (blank fill-in skeleton).
+## When Not to Use
+- Internal engineering ADRs (use 02-engineering/documentation-and-adrs).
+- Formal developer RFCs/API specs (use technical-writing).
 
-## 1. Identify Documentation Needs
-Determine the reader and purpose:
-- User documentation.
-- Installation guides.
-- Configuration references.
-- API documentation.
-- Developer guides.
-- Architecture documentation.
-- Troubleshooting guides.
-- Release notes.
+## Purpose
+Help real users finish tasks accurately by separating learning tutorials, goal-driven how-tos, exact lookup references, and conceptual explanations.
 
-## 2. Inspect the Actual Project
-- Review the real source code and configuration.
-- Confirm commands and file paths.
-- Verify supported platforms and versions.
-- Do not document planned features as existing features.
-- Distinguish verified behavior from intended behavior.
+## Decision Rules
+- **If** Structuring any doc page (Diataxis Rule) -> **Then** Commit to ONE primary mode: Tutorial (learning step-by-step), How-To Guide (solve 1 concrete task), Reference (exact lookup table), or Explanation (conceptual 'why')—do not mash all 4 chaotically.
+- **If** Writing a Quickstart or How-To -> **Then** List exact prerequisites upfront, use numbered imperative steps (1 action/step), show expected output checkpoints, and include Troubleshooting for top 2-3 errors.
+- **If** Documenting CLI commands, paths, or UI button labels -> **Then** Verify every label and flag against live code/UI; tag unverified steps explicitly.
+- **If** Guide grows past 1,000 words mixing theory and setup -> **Then** Split into a 5-min Quickstart + focused How-To pages + clean Reference index.
 
-## 3. Organize Documentation
-Use a clear hierarchy:
-- Overview.
-- Requirements.
-- Installation.
-- Configuration.
-- Usage.
-- Examples.
-- Troubleshooting.
-- Security considerations.
-- Maintenance and contribution guidance.
+## Workflow
+1. 1. Pick Diataxis Mode & Audience.
+2. 2. State Prerequisites & Expected Outcome in opening 2 lines.
+3. 3. Write Numbered Imperative Steps with copy-paste blocks and expected output checks.
+4. 4. Add Top 2-3 Troubleshooting Fixes.
+5. 5. Dry-Run from a fresh beginner mental state to catch skipped assumptions.
 
-## 4. Write Actionable Instructions
-- State prerequisites.
-- Provide steps in the correct order.
-- Include expected outputs.
-- Explain common failures.
-- Avoid ambiguous instructions such as "configure it properly."
+## Output Contract
+- **howto_doc:**
+  - Clear Goal (1 line)
+  - Prerequisites
+  - Numbered Steps + Exact Commands/Labels + Expected Output
+  - Troubleshooting & Next Links
 
-## 5. Keep Documentation Consistent
-- Use consistent names and terminology.
-- Keep examples aligned with current implementations.
-- Update references when files or interfaces change.
-- Avoid duplicate contradictory instructions.
+## Failure Recovery
+- **Failure:** Existing docs are bloated and mixed -> **Recovery:** Extract a 5-minute Quickstart first, move specs to Reference tables, and link clearly from the top index.
 
-## 6. API and Code Documentation
-- Document inputs, outputs, errors, and side effects.
-- Explain authentication and permissions.
-- Include realistic examples.
-- Identify compatibility and version requirements.
-- Never expose real credentials.
-
-## 7. Maintenance
-- Review documentation when behavior changes.
-- Identify outdated instructions.
-- Link related documentation.
-- Record important changes and deprecations.
-
-## Anti-Patterns & Common Mistakes
-- Documenting flags or endpoints without checking source.
-- Burying install steps beneath long marketing prose.
+## Anti-Patterns
+- Dumping long theory into the middle of a Quickstart setup guide.
+- Hand-waving prerequisites with 'simply configure X' or 'just run it'.
+- Omitting expected outputs or leaving broken outdated commands.
 
 ## Worked Example
-Quickstart: prereq version -> exact install cmd -> minimal working call -> expected stdout -> top 2 error fixes.
+- **scenario:** Termux Quickstart for syncing JSON skills.
+- **doc:** Goal: Sync skill.json -> SKILL.md + <=23KB bundles-json/. Prereqs: `pkg install python`, inside `~/Universal-AI-Skills`. Step 1: `python3 scripts/sync_json_skills.py` -> Expected: `SYNC PASSED`. Troubleshooting: `FileNotFoundError` -> run `pwd` to confirm repo root.
 
-## 8. Verification
-- Test commands and examples where practical.
-- Validate links and referenced paths.
-- Check formatting and spelling.
-- Confirm that documented behavior matches implementation.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing internal engineering ADRs -> load `documentation-and-adrs`
+- If Writing formal API/protocol specs -> load `technical-writing`
 
-## Core Rule
-Documentation must describe the system that actually exists, not the system someone assumes exists.
+## Verification Checklist
+- [ ] Follows one clear Diataxis mode without chaotic mixing.
+- [ ] Prerequisites, verified commands/UI labels, and expected outputs included.
+- [ ] Zero hand-wavy 'simply/just' skipped steps.
+- [ ] Top troubleshooting errors paired with exact fixes.

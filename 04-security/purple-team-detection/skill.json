@@ -1,0 +1,80 @@
+{
+  "id": "purple-team-detection",
+  "name": "Purple-Team Detection Engineering & Validation",
+  "description": "Pair confirmed security flaws or abuse patterns with behavior-based telemetry, low-noise detection rules, safe positive/benign validation tests, and triage playbooks.",
+  "category": "04-security",
+  "license": "Apache-2.0",
+  "when_to_use": [
+    "Converting a confirmed vulnerability, audit finding, or past incident into durable runtime monitoring and alerts.",
+    "Validating that security logs and alerts fire accurately on attacks with minimal false-positive fatigue."
+  ],
+  "when_not_to_use": [
+    "Unauthorized offensive attacks or noisy testing against live production (verify scope via authorized-scope-evidence)."
+  ],
+  "purpose": "Close the loop between fixing flaws and detecting future abuse via behavior-based, validated, low-noise telemetry and responder playbooks.",
+  "decision_rules": [
+    {
+      "if": "Authoring a detection rule",
+      "then": "Target invariant attacker BEHAVIOR (e.g., high 403 ratio across distinct object IDs by one actor) rather than brittle single IPs or PoC regex strings."
+    },
+    {
+      "if": "Adding security telemetry logs",
+      "then": "Log actor ID, resource ID, action, allow/deny outcome, and correlation ID—NEVER log passwords, JWTs, API keys, or PII."
+    },
+    {
+      "if": "Shipping any new alert",
+      "then": "Validate BOTH a safe synthetic positive test AND a realistic benign traffic test before enabling pages."
+    },
+    {
+      "if": "Alert lacks a clear responder action",
+      "then": "Attach a 3-line triage/containment playbook first or downgrade to dashboard telemetry."
+    }
+  ],
+  "workflow": [
+    "1. Define Threat Behavior: Capture exact observable invariant of the abuse class.",
+    "2. Verify Telemetry: Confirm redacted structured security logs carry actor, action, target, decision, request ID.",
+    "3. Write Rule: Clear query, correlation window, threshold, and severity.",
+    "4. Validate Safely: Run non-destructive synthetic positive trigger + benign check.",
+    "5. Attach Playbook: Document exact verification query and containment step."
+  ],
+  "output_contract": {
+    "detection_spec": [
+      "Behavior Invariant",
+      "Redacted Telemetry Schema",
+      "Rule/Threshold Query",
+      "Positive + Benign Validation Proof",
+      "Triage Playbook"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Alert causes false-positive fatigue",
+      "action": "Switch to shadow mode, inspect benign triggers, tighten behavioral correlation (distinct-resource + auth state), and re-verify."
+    }
+  ],
+  "anti_patterns": [
+    "Brittle signature alerts tied to one User-Agent, IP, or sample PoC string.",
+    "Logging raw Authorization headers or passwords for monitoring.",
+    "Shipping untested alerts or paging without a triage playbook."
+  ],
+  "worked_example": {
+    "scenario": "Detecting IDOR object enumeration on `/api/invoices/{id}`.",
+    "rule": "Alert [MEDIUM] when 1 `actor_id` hits >=15 distinct `target_id` 403 denials in 5 min (telemetry excludes tokens/PII). Validated with synthetic 16-hit sweep (fires <60s) vs benign single 403 (0 alerts)."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Confirming authorization scope and redaction rules",
+      "load_skill": "authorized-scope-evidence"
+    },
+    {
+      "condition": "Executing live containment when an alert fires",
+      "load_skill": "incident-response"
+    }
+  ],
+  "verification_checklist": [
+    "Rule targets invariant attacker behavior (not brittle single strings/IPs).",
+    "Logs contain correlation fields and zero secrets/PII.",
+    "Both positive trigger and benign false-positive checks validated safely.",
+    "Actionable triage & containment playbook attached."
+  ]
+}

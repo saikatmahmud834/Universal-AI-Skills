@@ -1,0 +1,84 @@
+{
+  "id": "workmanager",
+  "name": "Android WorkManager Reliable Background Work",
+  "description": "Schedule guaranteed, battery-friendly, reboot-surviving Android background jobs with idempotent CoroutineWorkers, runAttemptCount retry caps, unique work policies, and OS constraints.",
+  "category": "03-android",
+  "license": "MIT",
+  "when_to_use": [
+    "Implementing deferrable, guaranteed Android background jobs surviving app exit or reboot (offline sync, uploads, backups, periodic cleanup).",
+    "Fixing duplicate sync jobs, infinite retry battery drain, or unreliable background work."
+  ],
+  "when_not_to_use": [
+    "Immediate in-app work while screen is open (use ViewModel coroutines).",
+    "Exact-second alarms (AlarmManager) or continuous live media/navigation (Foreground Service)."
+  ],
+  "purpose": "Guarantee reliable background completion across Doze and restarts without duplicating server records, draining battery, or crashing on 10KB WorkData limits.",
+  "decision_rules": [
+    {
+      "if": "Implementing Worker doWork()",
+      "then": "Make it 100% IDEMPOTENT using client UUID idempotency keys or Room upserts (workers may run more than once)."
+    },
+    {
+      "if": "Handling transient vs permanent errors",
+      "then": "Cap retries explicitly (`if (runAttemptCount >= MAX_RETRIES) return Result.failure()`) with exponential backoff; return Result.failure() immediately on permanent 4xx errors."
+    },
+    {
+      "if": "Scheduling sync or periodic jobs",
+      "then": "ALWAYS use enqueueUniqueWork / enqueueUniquePeriodicWork with intentional ExistingWorkPolicy (KEEP / REPLACE / UPDATE)."
+    },
+    {
+      "if": "Job needs internet or battery safety",
+      "then": "Attach Constraints (NetworkType.CONNECTED, setRequiresBatteryNotLow(true))."
+    },
+    {
+      "if": "Passing inputs to Worker",
+      "then": "Pass only lightweight IDs in WorkData (strict <=10 KB limit); store payloads in Room or app files."
+    }
+  ],
+  "workflow": [
+    "1. Confirm WorkManager fit (deferrable + guaranteed).",
+    "2. Build idempotent CoroutineWorker with CancellationException rethrow and MAX_RETRIES cap.",
+    "3. Schedule via unique work name + ExistingWorkPolicy + Constraints + BackoffPolicy.EXPONENTIAL.",
+    "4. Use setExpedited()/setForeground() with getForegroundInfo() for urgent or long transfers.",
+    "5. Test with WorkManagerTestInitHelper + TestListenableWorkerBuilder (success, permanent fail, retry cap, idempotency)."
+  ],
+  "output_contract": {
+    "workmanager_deliverables": [
+      "Idempotent CoroutineWorker with retry cap",
+      "Unique work scheduler with Constraints + Backoff",
+      "TestListenableWorkerBuilder unit tests"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Worker hits 10-min OS limit or Doze interruption on large sync",
+      "action": "Chunk sync batches with persisted Room cursor checkpoints so next run resumes cleanly without repeating finished items."
+    }
+  ],
+  "anti_patterns": [
+    "Returning Result.retry() infinitely on permanent 4xx errors.",
+    "Enqueueing non-unique work on every Activity.onCreate(), spawning duplicate jobs.",
+    "Passing large JSON blobs through WorkData (>10 KB crash).",
+    "Writing non-idempotent uploads that duplicate records on retry."
+  ],
+  "worked_example": {
+    "scenario": "Offline note sync CoroutineWorker.",
+    "design": "enqueueUniqueWork('sync_notes', KEEP, Constraints(CONNECTED), EXPONENTIAL 30s). Worker uploads with client UUID idempotency key; 4xx -> Result.failure(); 5xx/IO -> if (runAttemptCount >= 4) failure else retry."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Persisting resumable sync outbox state in SQLite",
+      "load_skill": "room-database"
+    },
+    {
+      "condition": "Handling coroutine cancellation cleanly",
+      "load_skill": "kotlin"
+    }
+  ],
+  "verification_checklist": [
+    "Worker logic is 100% idempotent under duplicate/interrupted runs.",
+    "runAttemptCount retry cap prevents infinite retry loops.",
+    "Scheduled via unique work name + ExistingWorkPolicy + Constraints.",
+    "WorkData stays well under 10 KB; tested via TestListenableWorkerBuilder."
+  ]
+}

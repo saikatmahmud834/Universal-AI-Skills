@@ -1,0 +1,80 @@
+{
+  "id": "cicd-security",
+  "name": "CI/CD Release Integrity & Artifact Provenance",
+  "description": "Enforce fail-closed release gates, protected deployment environments, deterministic signed artifacts, SHA-256 checksums, OIDC publishing, and safe rollback readiness.",
+  "category": "04-security",
+  "license": "MIT",
+  "when_to_use": [
+    "Designing or auditing release pipelines, production promotion gates, APK/package signing, artifact checksums, and provenance.",
+    "Ensuring shipped artifacts trace cleanly to audited commits on protected tags/main."
+  ],
+  "when_not_to_use": [
+    "Hardening PR trigger YAMLs and Action SHA pinning (use cicd-pipeline-security).",
+    "Local pre-commit or agent hooks (use hooks-and-automation)."
+  ],
+  "purpose": "Guarantee only verified, reproducible, signed artifacts built from approved commits reach production with a tested rollback path.",
+  "decision_rules": [
+    {
+      "if": "Publishing a release (Play Store, npm, PyPI, GitHub Release)",
+      "then": "Build ONLY from protected main or signed tags inside a protected Deployment Environment with required human approval."
+    },
+    {
+      "if": "Shipping downloadable binaries, APKs, or bundles",
+      "then": "Emit verified SHA-256 checksums and cryptographic signatures directly from clean CI—never upload hand-built laptop binaries."
+    },
+    {
+      "if": "Handling release signing keys or publish tokens",
+      "then": "Prefer short-lived OIDC Trusted Publishing; isolate keystores strictly to the release environment and shred temp files in `if: always()`."
+    },
+    {
+      "if": "Any release quality, test, license, or secret gate fails",
+      "then": "Fail closed and block promotion."
+    }
+  ],
+  "workflow": [
+    "1. Lock Release Source: Restrict release builds to protected tags/main with passing checks.",
+    "2. Isolate Release Secrets: Bind signing keys/OIDC strictly to protected Environment with reviewers.",
+    "3. Build & Sign Cleanly: Deterministic build from lockfiles, sign artifact, emit SHA256SUMS.txt.",
+    "4. Verify Before Upload: Confirm signature (`apksigner verify` / cosign) and checksums match.",
+    "5. Confirm Rollback: Document exact staged-rollout halt, version revert, or package yank command."
+  ],
+  "output_contract": {
+    "release_gate": [
+      "Protected Source & Approval Check",
+      "Signing/OIDC Isolation",
+      "SHA-256 & Signature Proof",
+      "Rollback Procedure"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Shipped release has critical bug or bad artifact",
+      "action": "Halt staged rollout immediately, ship patched higher version or yank broken artifact, preserve logs, run root-cause-analysis."
+    }
+  ],
+  "anti_patterns": [
+    "Uploading manually built laptop release APKs/packages.",
+    "Using debug keys in production or sharing release secrets with PR jobs.",
+    "Static forever-lived publish tokens when OIDC Trusted Publishing exists."
+  ],
+  "worked_example": {
+    "scenario": "Android Release AAB/APK GitHub Release pipeline.",
+    "controls": "Triggers strictly on tag `v*` inside `production` env (human reviewer), decodes keystore to temp runner path, signs, verifies `apksigner verify`, shreds temp keystore in `if: always()`, publishes `SHA256SUMS.txt`."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Hardening CI workflow YAMLs and PR triggers",
+      "load_skill": "cicd-pipeline-security"
+    },
+    {
+      "condition": "Auditing lockfiles and third-party package supply chain",
+      "load_skill": "dependency-supply-chain"
+    }
+  ],
+  "verification_checklist": [
+    "Releases build strictly from protected branches/tags with human environment approval.",
+    "Signing secrets/OIDC isolated from PR and non-release jobs.",
+    "Every shipped artifact carries verified SHA-256 checksums and signatures.",
+    "Release gates fail closed with a clear rollback procedure."
+  ]
+}

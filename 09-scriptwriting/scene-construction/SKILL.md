@@ -1,98 +1,59 @@
 ---
-name: scene-construction
-description: Design, write, analyze, and revise effective screenplay scenes with clear objectives, conflict, progression, and dramatic outcomes.
+name: "scene-construction"
+description: "Architect gripping individual scenes driven by competing character objectives, escalating tactical shifts, an irreversible polarity turn (+ to - or - to +), and late-entry/early-exit discipline."
+license: "MIT"
 ---
 
-# Scene Construction
+# Dramatic Scene Construction & Polarity Turns
 
 ## When to Use
-When building single dramatic scenes with goal, obstacle, turn, and late-in/early-out pacing.
+- Designing or diagnosing individual scenes in screenplays, novels, web series, or narrative short videos.
+- Fixing flat, talky, aimless scenes where nothing actually changes from start to finish.
 
-## 1. Purpose
+## When Not to Use
+- Macro multi-act story outlining (use plot-development) or screenplay margin formatting rules (use screenplay-formatting).
 
-Build scenes that contribute directly to character development, story progression, tension, or emotional impact.
+## Purpose
+Ensure every single scene earns its screen time by forcing a measurable change in power, knowledge, relationship, or stakes before cutting out.
 
-## 2. Scene Foundation
+## Decision Rules
+- **If** Auditing whether a scene deserves to exist (Value-Polarity Test) -> **Then** Check start state vs end state (Trust -> Betrayal, Hope -> Trap, Ignorance -> Dread). If NOTHING irreversibly changes, cut or merge the scene immediately.
+- **If** Drafting scene opening and ending -> **Then** ENTER LATE (after greetings/walking in, right where tension ignites) and EXIT EARLY (on the sharpest emotional/plot turn—never linger for polite goodbyes).
+- **If** Middle of a scene feels static or repetitive -> **Then** Give characters 2-3 shifting TACTICS to pursue their scene objective (charm -> bargain -> threaten -> reveal leverage) until the turning point breaks the deadlock.
+- **If** Scene exists only to deliver exposition -> **Then** Hide the exposition inside an active conflict, deadline, or power struggle so information lands as a weapon.
 
-For each scene, identify:
+## Workflow
+1. 1. Lock Scene Engine: Character A Objective vs Character B Obstacle + Start Polarity -> End Polarity.
+2. 2. Anchor Physical Setting & Activity (characters doing something concrete while clashing).
+3. 3. Build 3-Beat Escalation: Opening Hook -> Tactical Shift -> Irreversible Turning Point (Value Flip).
+4. 4. Trim Entrance & Exit: Cut first 20% throat-clearing and last 15% wind-down.
+5. 5. Verify Bridge: Confirm end-state causally launches the next scene.
 
-- Location: Where does it happen?
-- Time: When does it happen?
-- Participants: Who is present?
-- Objective: What does each important character want?
-- Conflict: What creates resistance?
-- Stakes: Why does the interaction matter?
-- Outcome: What changes by the end?
+## Output Contract
+- **scene_blueprint:**
+  - Scene Objective vs Obstacle
+  - Start Value -> End Value Flip
+  - 3-Beat Tactical Escalation
+  - Late-Entry / Early-Exit Script Draft
 
-## 3. Scene Structure
+## Failure Recovery
+- **Failure:** Two characters agree too quickly and the scene dies flat -> **Recovery:** Raise the personal cost of saying 'yes' for Character B or inject a sudden external interruption/secret.
 
-A useful scene progression:
-
-1. Establish the situation.
-2. Introduce a character objective.
-3. Create resistance or disagreement.
-4. Escalate pressure.
-5. Force a decision, discovery, or action.
-6. End with a meaningful change.
-
-Not every scene needs an identical structure.
-
-## 4. Conflict Design
-
-Conflict may come from:
-
-- Opposing objectives.
-- Conflicting values.
-- Incomplete information.
-- External obstacles.
-- Time pressure.
-- Emotional resistance.
-- Social or environmental pressure.
-
-Avoid artificial conflict that contradicts established character behavior.
-
-## 5. Scene Endings
-
-Consider ending a scene with:
-
-- A consequential decision.
-- New information.
-- An unexpected interruption.
-- A reversal of expectations.
-- An emotional revelation.
-- A new problem.
-- A changed relationship.
-
-Use cliffhangers selectively.
-
-## 6. Scene Revision
-
-For every scene:
-
-- Remove repeated information.
-- Enter as late as practical.
-- Leave after the meaningful dramatic change.
-- Preserve necessary emotional pauses.
-- Keep location and time continuity clear.
-- Check whether the scene belongs in the story.
-- Avoid dialogue that merely explains what the audience already knows.
-
-## Anti-Patterns & Common Mistakes
-- Showing every parking/greeting beat before conflict starts.
-- Static scenes ending in the exact same status they began.
+## Anti-Patterns
+- Hanging-out scenes where characters chat pleasantly and end in the exact same state they started.
+- Starting every scene with characters walking through doors, ordering coffee, and saying hello.
+- Static talking heads with zero physical activity or tactical shifts.
 
 ## Worked Example
-Enter late at the argument peak: `Start: 'Sign it.'` -> Obstacle: missing page -> Turn: he keeps the copy -> Exit on door click.
+- **scenario:** Value-flip scene: Student asks professor for a deadline extension.
+- **turn:** Start: Hope (+) -> Tactic 1 (apology fails) -> Tactic 2 (shows hospital slip) -> Turn: Professor notices the date on the slip is from last year -> End: Caught in lie / expulsion risk (-). Cuts immediately on the professor closing the folder.
 
-## 7. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Polishing spoken subtext inside the scene -> load `screen-character-dialogue`
+- If Breaking the finished scene into camera shots -> load `cinematic-storyboarding-and-shot-list`
 
-- Does the scene have a clear purpose?
-- Are character objectives understandable?
-- Is there meaningful progression?
-- Does the outcome affect what follows?
-- Is the scene appropriately paced?
-- Does the scene sound and feel consistent with the screenplay?
-
-## Core Rule
-
-A scene should change something, reveal something important, or deliberately prepare the audience for a meaningful later event.
+## Verification Checklist
+- [ ] Clear Start -> End polarity flip occurs (status, trust, danger, or truth changes).
+- [ ] Competing objectives and shifting tactics drive momentum.
+- [ ] Scene enters late and exits early with zero greeting/goodbye filler.
+- [ ] Physical activity/blocking grounds the conflict.

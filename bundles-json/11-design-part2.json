@@ -1,0 +1,326 @@
+{
+  "bundle": "11-design-part2.json",
+  "category": "11-design",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "graphic-design",
+      "name": "High-Impact Graphic, Thumbnail & Poster Design",
+      "description": "Design punchy, legible YouTube thumbnails, social visuals, posters, covers, and print layouts with instant focal contrast, <=4-word display hooks, safe margins, and verified export specs.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing YouTube thumbnails, social banners, posters, flyers, book/podcast covers, or print/digital marketing graphics."
+      ],
+      "when_not_to_use": [
+        "Interactive app/web interfaces (use mobile-app-design or web-design) or raw AI image generation prompts alone (pair with ai-image-prompt-engineering)."
+      ],
+      "purpose": "Capture attention in under 1 second at tiny mobile scale with crystal-clear focal hierarchy, bold readable typography, and production-accurate export specs.",
+      "decision_rules": [
+        {
+          "if": "Designing a YouTube thumbnail or social feed visual",
+          "then": "Enforce the 1-Second Thumbnail Rule: 1 unmistakable focal subject + <=3-4 high-contrast display words (extending, never duplicating the video title) + clean background separation + verified legibility shrunk down to 120px wide (keep bottom-right timestamp corner clear!)."
+        },
+        {
+          "if": "Exporting for Digital vs Print",
+          "then": "Digital = sRGB, exact px dimensions (e.g., 1280x720 YouTube, 1080x1350 IG), crisp PNG/WebP; Print = 300 DPI, CMYK profile, 3mm bleed + inner safe margin, outlined/embedded licensed fonts."
+        },
+        {
+          "if": "Overlaying text on photography or AI-generated art",
+          "then": "Guarantee legibility via clean negative space, subtle dark/light gradient scrim, or crisp contrast separation—NEVER drop thin text over busy high-frequency textures."
+        },
+        {
+          "if": "Using photos, icons, illustrations, or fonts",
+          "then": "Verify commercial license clearance and aspect ratio without stretching/distorting subjects."
+        }
+      ],
+      "workflow": [
+        "1. Lock Format, Exact Dimensions, Platform Safe Zones & 1-Second Message.",
+        "2. Establish Dominant Focal Subject + Background Contrast Separation.",
+        "3. Set Bold Concise Typography (<=2 font families, strong size contrast, clean alignment).",
+        "4. Run Tiny-Scale Test (120px mobile width) + Safe-Zone Check (timestamp/crop overlap).",
+        "5. Export Clean Production Files (sRGB digital or 300 DPI CMYK + bleed print) + License Check."
+      ],
+      "output_contract": {
+        "graphic_brief": [
+          "Exact Dimensions, Safe Zones & Color Profile",
+          "Focal Subject & Background Separation Plan",
+          "Display Text (<=4 words for thumbnails) & Font Pairing",
+          "Tiny-Scale Legibility & Export Checklist"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Thumbnail looks fine fullscreen on desktop but turns unreadable on mobile feed",
+          "action": "Zoom subject 40% tighter, blur/darken background, cut text to 2-3 bold words, and boost subject-background luminance contrast."
+        }
+      ],
+      "anti_patterns": [
+        "Cramming 15 words and 4 tiny faces onto a YouTube thumbnail.",
+        "Placing critical text under YouTube's bottom-right duration badge or Reels UI overlays.",
+        "Stretching logos/photos non-proportionally or exporting 72 DPI RGB files for commercial print."
+      ],
+      "worked_example": {
+        "scenario": "1280x720 YouTube documentary thumbnail on Dhaka Muslin.",
+        "layout": "Left 55%: dramatic warm macro close-up of sheer woven cloth glowing against deep indigo shadow (AI keyframe). Right 40%: clean dark negative space + 3 bold high-contrast words 'THE LOST FABRIC' (bottom-right kept empty for timestamp). Readable at 120px wide."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Generating the underlying photorealistic focal visual with AI",
+          "load_skill": "ai-image-prompt-engineering"
+        },
+        {
+          "condition": "Pairing thumbnail concept with high-CTR YouTube titles and metadata",
+          "load_skill": "video-thumbnail-title-and-metadata"
+        }
+      ],
+      "verification_checklist": [
+        "Passes 120px tiny-scale legibility check with 1 clear focal subject.",
+        "Platform safe zones (timestamps/crops/bleed) respected.",
+        "High text-to-background contrast; zero stretched assets.",
+        "Correct color profile (sRGB vs CMYK 300 DPI) and font/asset licenses verified."
+      ]
+    },
+    {
+      "id": "mobile-app-design",
+      "name": "Mobile-First App UX & Ergonomic Design (Android / iOS)",
+      "description": "Design comfortable, thumb-friendly Android and iOS experiences respecting system insets, 48dp/44pt touch ergonomics, native conventions, offline/interrupted lifecycles, and keyboard/localization safety.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing new Android/iOS screens, mobile navigation, onboarding, forms, bottom sheets, or auditing mobile usability."
+      ],
+      "when_not_to_use": [
+        "Desktop-first marketing sites (use web-design) or Kotlin/Compose code implementation alone (pair with jetpack-compose)."
+      ],
+      "purpose": "Make mobile apps feel fast, effortless one-handed, resilient on flaky networks, and genuinely native rather than shrunken desktop web pages.",
+      "decision_rules": [
+        {
+          "if": "Placing primary actions and bottom navigation on phones",
+          "then": "Place frequent primary actions inside the lower thumb-reach zone, cap bottom nav to 3-5 top destinations, and respect system status bars, cutouts, and gesture-bar safe insets."
+        },
+        {
+          "if": "Designing touch controls and gestures",
+          "then": "Enforce >=48x48dp (Android) / >=44x44pt (iOS) tap targets with >=8dp spacing, ZERO hover-dependent states, and provide visible button fallbacks for swipe/long-press gestures."
+        },
+        {
+          "if": "Designing forms and input screens",
+          "then": "Match exact soft keyboard type (email/number/phone), ensure focused field + submit CTA stay unobstructed when keyboard opens, use persistent labels, and preserve valid input on error."
+        },
+        {
+          "if": "Designing for real-world mobile conditions (especially developing/mobile-first networks)",
+          "then": "Design explicit Offline, Slow-Network Skeleton, Retry/Cancel, Duplicate-Tap Guard, and Process-Death recovery states upfront."
+        },
+        {
+          "if": "Requesting sensitive permissions (Camera, Location, Notifications, Storage)",
+          "then": "Ask JUST-IN-TIME in context with a clear 1-line benefit rationale—NEVER ambush users with 4 permission popups on first app launch."
+        }
+      ],
+      "workflow": [
+        "1. Lock Top 3 User Tasks, Platform Targets (Android/iOS), Safe Areas & Offline Needs.",
+        "2. Design Shallow Native IA (<=5 bottom tabs, predictable Back behavior, bottom sheets for quick tasks).",
+        "3. Layout One-Handed Ergonomics (48dp targets, sticky bottom CTA, keyboard-safe forms).",
+        "4. Cover Full Lifecycle States (Loading, Empty, Offline, Error, Large Font 200%, Bangla/Long Strings).",
+        "5. Validate on Real Small Phone Width (360dp) + TalkBack/VoiceOver."
+      ],
+      "output_contract": {
+        "mobile_spec": [
+          "Navigation & Back-Behavior Model",
+          "Screen Specs with Safe Insets & 48dp Touch Ergonomics",
+          "Keyboard, Offline, Empty, Loading & Error States",
+          "Just-in-Time Permission & Accessibility Notes"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Desktop table or complex multi-column dashboard breaks on 360dp phone screen",
+          "action": "Redesign natively as stacked scannable cards with 1 key KPI + tap-to-detail sheet instead of horizontal scroll tables."
+        }
+      ],
+      "anti_patterns": [
+        "Shrinking desktop tables onto 360dp screens or relying on hover tooltips.",
+        "Tiny edge-to-edge icon buttons under 48dp.",
+        "Ambushing first-launch users with 4 permissions before showing value.",
+        "Letting the soft keyboard cover the active input or Submit button."
+      ],
+      "worked_example": {
+        "scenario": "Mobile Checkout Bottom Sheet.",
+        "spec": "Sticky primary CTA ('Pay 450 BDT') inside thumb zone above gesture-bar inset, 48dp fields with numeric keyboard for phone/OTP, inline field errors, disabled loading state preventing double-charge, clear offline retry banner."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Implementing Android screens natively in Compose",
+          "load_skill": "jetpack-compose"
+        },
+        {
+          "condition": "Writing concise mobile buttons, modals, and errors",
+          "load_skill": "ux-writing"
+        }
+      ],
+      "verification_checklist": [
+        "Safe-area insets, cutouts, and soft-keyboard clearance handled cleanly.",
+        "All tap targets >=48dp/44pt; zero hover-only or hidden-gesture traps.",
+        "Offline, slow-network, empty, error, and 200% text-scale states designed.",
+        "Permissions requested just-in-time with clear rationale."
+      ]
+    },
+    {
+      "id": "presentation-design",
+      "name": "Executive & Visual Presentation Deck Design",
+      "description": "Design crisp, persuasive slide decks with 1 takeaway per slide, conclusion-led action titles, honest readable charts, high-contrast legibility, and detailed narration cleanly moved into speaker notes.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing executive strategy decks, pitch decks, proposals, training talks, or research/data presentations."
+      ],
+      "when_not_to_use": [
+        "Long standalone written reports (use report-writing) or video storyboards (use cinematic-storyboarding-and-shot-list)."
+      ],
+      "purpose": "Keep audiences focused on your core message—turning every slide into a 5-second visual billboard that supports the speaker rather than competing via dense walls of bullets.",
+      "decision_rules": [
+        {
+          "if": "Writing ANY slide title",
+          "then": "Use an ACTION / CONCLUSION TITLE stating the insight ('Auto-routing cut support wait 42%') instead of a passive topic label ('Support Data')."
+        },
+        {
+          "if": "Deciding how much text belongs on a live presentation slide vs a read-ahead deck",
+          "then": "Live talk = max 1 takeaway + 1 crisp visual/chart + <=30 words on slide (put full prose in Speaker Notes); Standalone read-ahead = tight scannable summary boxes + appendix for raw tables."
+        },
+        {
+          "if": "Presenting data or charts on a slide",
+          "then": "Show 1 clean chart per slide with honest zero-baseline bars, direct data labels, highlighted focal bar, clear unit/date/source footer—ZERO decorative 3D pie charts or 4 tiny unreadable graphs."
+        },
+        {
+          "if": "Checking room/mobile readability",
+          "then": "Keep body text >=18-24pt (live) / >=14pt (read-ahead), high contrast, colorblind-safe accents, and test the final exported PDF (not just edit mode)."
+        }
+      ],
+      "workflow": [
+        "1. Lock Audience, Desired Decision, Duration & Delivery Mode (Live Talk vs Read-Ahead).",
+        "2. Build Story Spine from Action Titles Alone (reading only titles must tell the whole story).",
+        "3. Pair Each Slide with 1 Focused Visual (chart, clean diagram, comparison table, or proof image).",
+        "4. Move Nuance & Script into Speaker Notes + Backup Appendix Slides.",
+        "5. Export PDF & Audit Typography, Contrast, Citations & Final CTA Slide."
+      ],
+      "output_contract": {
+        "deck_blueprint": [
+          "Narrative Arc of Action Titles (Slide 1 -> N)",
+          "Per-Slide Layout (Action Title | Visual Spec | <=30-Word On-Slide Copy | Source | Speaker Notes)",
+          "Backup Appendix & Export Check"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Stakeholder dumps 15 bullets onto Slide 4",
+          "action": "Split into 2 crisp slides OR convert into a clean 3-column visual diagram + move raw text into Speaker Notes/Appendix."
+        }
+      ],
+      "anti_patterns": [
+        "Reading 12-bullet teleprompter slides verbatim aloud.",
+        "Topic-only titles ('Q3 Update') with zero takeaway.",
+        "Tiny 9pt tables, 3D charts, or distracting bouncy slide animations."
+      ],
+      "worked_example": {
+        "scenario": "Slide 5 of an ops improvement deck.",
+        "slide": "Action Title: '3-category intake form cut triage wait 42% with zero new hires' | Visual: Clean 2-bar Before (18h) -> After (10.4h) chart highlighting delta | Footer: Internal ops log Q3-Q4 | Notes: Walk through form fields & next rollout."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Selecting honest chart types and colorblind-safe palettes",
+          "load_skill": "data-visualization"
+        },
+        {
+          "condition": "Writing compelling film/series pitch treatments",
+          "load_skill": "script-treatment-pitch"
+        }
+      ],
+      "verification_checklist": [
+        "Reading slide titles alone tells the full persuasive narrative.",
+        "Every slide has 1 focal takeaway, generous whitespace, and legible font sizes.",
+        "Charts are honest, directly labeled, colorblind-safe, and cited with dates.",
+        "Detailed script lives in Speaker Notes; exported PDF verified."
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI/UX Pro Max — Complete Design Intelligence",
+      "description": "Deliver high-craft, non-generic UI/UX architecture across all 10 priority domains (Accessibility, Touch, Performance/CLS, Style, Responsive, Typography/Color, Motion, Forms, Navigation, Data) with Design Dials, RTL support, and anti-slop taste guardrails.",
+      "category": "11-design",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing complete web/mobile UIs, landing pages, dashboards, or component systems where elevated visual craft, interaction polish, and zero generic template sameness are required.",
+        "Running full-spectrum UI/UX pre-delivery quality audits."
+      ],
+      "when_not_to_use": [
+        "Pure backend APIs, DB migrations, or non-visual CLI scripts."
+      ],
+      "purpose": "Unify top-tier visual taste, strict usability/accessibility priorities, responsive performance, and honest tooling discipline into one high-craft UI/UX engine.",
+      "decision_rules": [
+        {
+          "if": "Auditing or building ANY UI (10-Tier Priority Order)",
+          "then": "Enforce strictly in priority order: (1) Accessibility (4.5:1, keyboard, focus, aria), (2) Touch & Feedback (44-48px, >=8px gap, loading states), (3) Performance/CLS (WebP/AVIF, reserved dimensions, CLS<0.1), (4) Cohesive Style & SVG icons (zero emoji-as-UI-icons), (5) Mobile-First Responsive (zero horizontal scroll), (6) Type & Semantic Color Tokens (16px base, 1.5 lh), (7) Purposeful Motion + reduced-motion, (8) Forms (visible labels, inline field errors), (9) Predictable Nav (<=5 bottom tabs, deep links), (10) Accessible Charts."
+        },
+        {
+          "if": "Tuning layout character via Design Dials (1-10)",
+          "then": "Set intentionally per product: Variance (1-3 centered minimal | 4-7 balanced | 8-10 editorial/bento/asymmetric), Density (1-3 spacious marketing | 4-7 standard app | 8-10 dense ops dashboard app-shell with zero heavy blur), Motion (1-3 crisp micro | 4-7 standard | 8-10 choreographed)."
+        },
+        {
+          "if": "Building RTL interfaces (Arabic/Hebrew/Urdu/Persian) or Bangla bilingual UI",
+          "then": "Use CSS logical properties (`margin-inline-start`, `text-align: start`), audit directional icons/carousels for RTL mirroring, and leave +35% width headroom for Bangla/long strings."
+        },
+        {
+          "if": "Loaded in Web AI or an environment WITHOUT local `scripts/search.py` or CSV reference files mounted",
+          "then": "Apply all 10 priority tiers and taste guardrails directly—explicitly state local search scripts are not mounted and NEVER claim you ran `scripts/search.py`."
+        }
+      ],
+      "workflow": [
+        "1. Lock Product Type, Audience, Detected Stack (read package.json/Gradle—never assume) & Design Dials (Variance/Density/Motion).",
+        "2. Define Cohesive System: 1 focal aesthetic direction (zero generic purple-gradient card-grid slop), semantic Light/Dark tokens, clean font pairing, SVG icon set.",
+        "3. Design Realistic Full States: Real-length copy, Empty, Loading Skeleton, Error, Keyboard Focus, Mobile 360px + Desktop 1440px.",
+        "4. Run Priority 1->10 Audit (Accessibility -> Touch -> CLS -> Visual Restraint -> Forms -> Nav).",
+        "5. Independent Detached Review: Flag Blocker / Should / Nit and verify fixes."
+      ],
+      "output_contract": {
+        "uiux_deliverable": [
+          "Product Direction, Detected Stack & Design Dials",
+          "Semantic Token & Typography Spec (Light/Dark Verified)",
+          "Layout, Component States & Interaction/Motion Spec",
+          "Priority 1-10 Pre-Delivery QA Sign-Off"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Generated UI looks like generic AI purple-gradient SaaS template slop",
+          "action": "Strip neon gradients and unnecessary glass/blur cards; lock 1 calm neutral surface system + 1 disciplined primary accent + sharp typographic hierarchy + generous whitespace."
+        }
+      ],
+      "anti_patterns": [
+        "Generic AI purple-gradient SaaS sameness or using emojis instead of crisp SVG icons.",
+        "Animating layout-thrashing width/height instead of GPU transform/opacity.",
+        "Ignoring dark-mode contrast, reduced-motion, mobile overflow, or empty/error states.",
+        "Claiming local `scripts/search.py` ran when unmounted."
+      ],
+      "worked_example": {
+        "scenario": "Internal Analytics Ops Console (Variance 4, Density 8, Motion 2).",
+        "direction": "App-shell sidebar + high-contrast crisp neutral surface (zero glass blur), 8-32px dense spacing tokens, tabular numerals for KPI alignment, colorblind-safe Okabe-Ito chart series, keyboard shortcuts + visible focus rings, realistic empty/error states."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Implementing semantic token architecture",
+          "load_skill": "design-systems"
+        },
+        {
+          "condition": "Deep WCAG 2.2 AA accessibility audit",
+          "load_skill": "accessibility-design"
+        }
+      ],
+      "verification_checklist": [
+        "Priority 1-3 (Accessibility, Touch/Feedback, Performance/CLS) verified first.",
+        "Zero generic template slop, zero emoji-as-UI-icons, realistic copy & all edge states tested.",
+        "Stack detected honestly; never claimed unmounted scripts ran.",
+        "Responsive 360px->1440px, semantic tokens, and reduced-motion verified."
+      ]
+    }
+  ]
+}

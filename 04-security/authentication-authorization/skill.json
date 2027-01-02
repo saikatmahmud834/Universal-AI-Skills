@@ -1,0 +1,82 @@
+{
+  "id": "authentication-authorization",
+  "name": "Authentication, Sessions & Authorization Security",
+  "description": "Design and audit hardened login, Argon2id/bcrypt password hashing, session/JWT lifecycles, deny-by-default server-side RBAC/ownership checks, and brute-force defenses.",
+  "category": "04-security",
+  "license": "MIT",
+  "when_to_use": [
+    "Implementing or auditing login, OAuth/OIDC, JWT/cookie sessions, MFA, password resets, RBAC, or per-resource ownership checks.",
+    "Fixing broken access control (IDOR/BOLA), token replay, or session fixation."
+  ],
+  "when_not_to_use": [
+    "Android client Keystore/manifest hardening alone (pair with android-security)."
+  ],
+  "purpose": "Enforce server-side deny-by-default authorization and secure credential/session lifecycles so attackers cannot impersonate users or bypass ownership rules.",
+  "decision_rules": [
+    {
+      "if": "Storing passwords",
+      "then": "Use Argon2id (preferred) or bcrypt/scrypt with unique per-user salt—NEVER MD5, SHA-1, SHA-256, or plaintext."
+    },
+    {
+      "if": "Choosing browser session storage",
+      "then": "Prefer HttpOnly, Secure, SameSite=Lax/Strict cookies or short-lived access tokens with rotating refresh tokens—avoid long-lived tokens in localStorage."
+    },
+    {
+      "if": "Verifying JWTs",
+      "then": "Pin allowed algorithms explicitly (block 'alg: none' and alg confusion), and validate signature, iss, aud, exp, and nbf on every request."
+    },
+    {
+      "if": "Handling any protected resource",
+      "then": "Enforce server-side auth AND per-resource ownership/role check (deny by default)—never trust client-sent userId/role fields."
+    },
+    {
+      "if": "Building login, OTP, or password reset",
+      "then": "Enforce rate limiting/backoff, generic errors (prevent enumeration), short-lived single-use reset tokens, and revoke active sessions on password change."
+    }
+  ],
+  "workflow": [
+    "1. Audit Credentials: Argon2id/bcrypt hashing, constant-time token compare, rate-limited login/reset.",
+    "2. Audit Sessions/JWTs: Short TTLs, secure cookie flags, token rotation, logout & password-change revocation.",
+    "3. Audit Server-Side AuthZ: Map every route to explicit Role + Resource Ownership check.",
+    "4. Negative Tests: Verify missing token -> 401, non-owner/wrong role -> 403/404, expired/tampered token -> 401.",
+    "5. Log Hygiene: Confirm zero passwords, JWTs, cookies, or OTPs enter logs."
+  ],
+  "output_contract": {
+    "auth_audit_matrix": [
+      "Endpoint | Auth | Role/Ownership Rule | Negative Tests",
+      "Hashing/TTL/Rotation Controls",
+      "Abuse & Enumeration Controls"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "JWT signing key or session secret leaked",
+      "action": "Rotate signing key immediately (invalidating leaked tokens), force re-auth for affected users, and audit access logs via incident-response."
+    }
+  ],
+  "anti_patterns": [
+    "Enforcing roles only in frontend/mobile UI while leaving backend routes open.",
+    "Accepting userId or isAdmin directly from request body instead of verified server session.",
+    "Using == instead of constant-time comparison for API keys or HMACs."
+  ],
+  "worked_example": {
+    "scenario": "Securing DELETE /api/projects/{projectId}.",
+    "fix": "Validate pinned RS256 JWT -> query `owner_id` -> if missing or `owner_id != authUserId && !isOrgAdmin` return 403 -> tests verify 401/403/204."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Hardening Android Keystore/Tink token storage",
+      "load_skill": "android-security"
+    },
+    {
+      "condition": "Writing negative auth API tests",
+      "load_skill": "api-testing"
+    }
+  ],
+  "verification_checklist": [
+    "Passwords use Argon2id/bcrypt; secrets use constant-time compare.",
+    "Every protected route enforces server-side auth AND ownership (deny by default).",
+    "Tokens have short TTLs, secure flags, and revocation on logout/password reset.",
+    "Negative auth tests (401/403/expired/IDOR) pass cleanly."
+  ]
+}

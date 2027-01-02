@@ -1,93 +1,62 @@
 ---
-name: cicd-pipeline-security
-description: Secure CI/CD workflows, automation permissions, build environments, secrets, artifact handling, and release approvals.
+name: "cicd-pipeline-security"
+description: "Harden GitHub Actions and CI YAMLs against pull_request_target hijacking, script injection, unpinned third-party Actions, overbroad GITHUB_TOKEN scopes, and secret leaks."
+license: "MIT"
 ---
 
-# CI/CD Pipeline Security
+# CI/CD Pipeline & Workflow YAML Hardening
 
-## Scope & Disambiguation
-- **Use this skill for:** CI/CD workflow YAML hardening, GitHub Actions safety (`pull_request_target`, untrusted input injection), third-party Action SHA pinning, least-privilege `GITHUB_TOKEN`, and secret-exposure prevention.
-- **Do not confuse with / See also:** `04-security/cicd-security` (use that for release-gate promotion policy, commit provenance, APK/package signature verification, and SHA-256 artifact checksums).
+## When to Use
+- Writing, reviewing, or hardening .github/workflows/*.yml or CI pipeline configs.
+- Securing PR triggers, third-party Actions, GITHUB_TOKEN scopes, and CI secrets.
 
-## 1. Workflow Inspection
-- Identify triggers, jobs, dependencies, and permissions.
-- Review every action and external script.
-- Understand which branches and events can execute workflows.
-- Identify which jobs can access secrets or publish artifacts.
+## When Not to Use
+- Release promotion gates, artifact signing, and SHA-256 provenance (use cicd-security).
+- Local developer pre-commit or agent hooks (use hooks-and-automation).
 
-## 2. Least-Privilege Permissions
-- Set explicit workflow and job permissions.
-- Grant only required repository scopes.
-- Avoid unnecessary write access.
-- Separate validation permissions from release permissions.
-- Restrict privileged jobs to trusted events and branches.
+## Purpose
+Prevent untrusted PR code or compromised third-party CI Actions from stealing secrets, poisoning builds, or hijacking repository write permissions.
 
-## 3. Third-Party Actions
-- Prefer trusted and maintained actions.
-- Pin actions to verified full commit SHAs where practical.
-- Review source code and release history.
-- Avoid executing untrusted pull-request code with privileged secrets.
-- Monitor action updates and vulnerabilities.
+## Decision Rules
+- **If** Workflow uses pull_request_target -> **Then** NEVER check out or execute untrusted PR head code inside a privileged job with secrets/write token.
+- **If** Using any third-party GitHub Action -> **Then** Pin to full 40-char commit SHA with version comment (`@<sha> # v4.2.0`)—never float on `@main` or mutable tags.
+- **If** Setting GITHUB_TOKEN permissions -> **Then** Declare top-level `permissions: { contents: read }` and elevate individual job scopes strictly to minimum needed.
+- **If** Using PR title, branch name, commit msg, or issue body in `run:` shell steps -> **Then** NEVER interpolate `${{ github.event.* }}` directly in shell—pass via `env:` and quote safely to block injection.
+- **If** Security or quality job fails -> **Then** Fail closed—never use `continue-on-error: true` to mask failures.
 
-## 4. Secret Protection
-- Use GitHub Actions secrets or approved secret managers.
-- Never hardcode credentials in workflow files.
-- Never print secret values.
-- Prevent secrets from reaching untrusted jobs and artifacts.
-- Rotate credentials after confirmed exposure.
+## Workflow
+1. 1. Trigger Audit: Check `pull_request_target`, `workflow_run`, `issue_comment` for untrusted fork code.
+2. 2. Least-Privilege Token: Top-level `contents: read`, minimal per-job scopes.
+3. 3. SHA Pinning: Pin third-party Actions to audited 40-char SHAs.
+4. 4. Injection & Secret Isolation: Move `${{ github.event.* }}` to `env:`, isolate secrets from untrusted PRs.
+5. 5. Guardrails: Add `timeout-minutes` and clean `concurrency` groups on every job.
 
-## 5. Pull Request Safety
-- Treat external pull-request content as untrusted.
-- Avoid privileged pull_request_target patterns that execute untrusted code.
-- Separate untrusted validation from trusted deployment.
-- Require review for sensitive workflow modifications.
+## Output Contract
+- **workflow_hardening_report:**
+  - Trigger Trust Findings
+  - Token & SHA-Pinning Fixes
+  - Injection & Secret Fixes
+  - Verified YAML Diff
 
-## Anti-Patterns & Common Mistakes
-- Using `pull_request_target` with untrusted PR checkout.
-- Floating `@main` Action tags or printing secrets in logs.
+## Failure Recovery
+- **Failure:** Pinned third-party Action has a CVE -> **Recovery:** Audit upstream release commit diff, bump to verified new 40-char SHA, and confirm workflow passes.
+
+## Anti-Patterns
+- Checking out untrusted PR head SHA inside `pull_request_target` with secrets.
+- Using `permissions: write-all` or floating `@master` Action refs.
+- Interpolating `${{ github.head_ref }}` directly in bash `run:` strings.
+- Setting `continue-on-error: true` on Gitleaks or test gates.
 
 ## Worked Example
-Pin `uses: actions/checkout@<full-40-char-sha>` + top-level `permissions: { contents: read }` + never pass PR title raw to `run:`.
+- **scenario:** Hardening an unsafe PR workflow.
+- **fix:** Switched `pull_request_target` -> `pull_request`, set `permissions: { contents: read }`, pinned checkout to 40-char SHA, moved PR title to `env: PR_TITLE` with quoted `printf`.
 
-## 6. Development Validation Gate
-Required development checks should include applicable:
-- Secret scanning.
-- Unit tests.
-- Static analysis and lint.
-- Debug build.
-- Dependency security checks.
-
-A failed, skipped, or missing required check must not be treated as success.
-
-## 7. Release Gate
-- Release must depend on successful development validation.
-- Validate the exact source commit being released.
-- Keep signing credentials restricted to trusted release jobs.
-- Prevent unvalidated commits from producing publishable releases.
-- Record source commit identity and build provenance.
-- Verify release artifacts before publication.
-
-## 8. Artifact Security
-- Avoid uploading credentials, keystores, or sensitive temporary files.
-- Restrict artifact access and retention.
-- Verify artifact integrity.
-- Generate checksums when appropriate.
-- Avoid publishing debug or intermediate artifacts unintentionally.
-
-## 9. Failure Handling
-- Inspect the exact failed job and first meaningful error.
-- Fix the actual cause with a minimal patch.
-- Do not disable required checks to make workflows green.
-- Rerun and verify the relevant workflow.
-- Distinguish local success from remote CI success.
-
-## 10. Final Report
-Report workflow permissions, checks, secret handling, release dependencies, artifact controls, and verified enforcement status.
-
-## Core Rule
-Untrusted code must not gain privileged access. Development validation must succeed before release is permitted.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening release promotion gates, signing, and checksums -> load `cicd-security`
+- If Auditing dependencies and Action provenance -> load `dependency-supply-chain`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] No untrusted PR code executes with privileged secrets or write tokens.
+- [ ] Top-level GITHUB_TOKEN defaults to read-only; job scopes minimized.
+- [ ] Third-party Actions pinned to 40-char SHAs.
+- [ ] Zero raw `${{ github.event.* }}` shell interpolations; timeouts set.

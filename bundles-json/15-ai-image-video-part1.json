@@ -1,0 +1,272 @@
+{
+  "bundle": "15-ai-image-video-part1.json",
+  "category": "15-ai-image-video",
+  "schema_version": "2.0",
+  "skill_count": 3,
+  "skills": [
+    {
+      "id": "ai-image-and-video-model-adapter",
+      "name": "Model-Agnostic Selector & Prompt Dialect Adapter",
+      "description": "Route every shot or image to the optimal model capability class (Photoreal, Text-in-Image, First+Last I2V, Audio-Native, Local Open-Weight, or FFmpeg Still) and translate prompts cleanly into each model's native dialect without stale hardcoding.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Choosing which AI image, video, audio, or local open-weight model family fits a specific shot's constraints, budget, or free-tier quota.",
+        "Translating a master prompt between natural-language models, tag/weight ComfyUI pipelines, Start+End I2V tools, and camera-parameterized models."
+      ],
+      "when_not_to_use": [
+        "Core visual storytelling or prompt compilation before shot specs exist (run ai-image-prompt-engineering or cinematic-video-prompt-compiler first)."
+      ],
+      "purpose": "Keep workflows future-proof as AI models evolve every quarter—matching every task to the strongest capability class and clean dialect while consulting 15-ai-image-video/tool-registry.md for live tool mapping.",
+      "decision_rules": [
+        {
+          "if": "Selecting a tool or model for a specific shot",
+          "then": "Route strictly by CAPABILITY REQUIREMENT first: (1) Locked Character/Pose Transition -> Start+End Frame I2V; (2) Exact Readable Sign/Poster Text -> Text-Specialized Image Model + Vector Overlay; (3) Zero-Budget/Batch Local -> Open-Weight ComfyUI (Wan/LTX/Flux); (4) Static Map/Diagram/Low-Motion Narration -> 4K Still + FFmpeg Ken-Burns."
+        },
+        {
+          "if": "Adapting a prompt from natural-language cloud models to tag/weight local Stable Diffusion/ComfyUI",
+          "then": "Strip conversational fluff, front-load core subject + camera/light tokens as concise comma-separated descriptors, cap emphasis weights (<=1.25), and add a targeted negative prompt."
+        },
+        {
+          "if": "Adapting a prompt to a model with dedicated UI sliders (Aspect, Camera Pan/Zoom, Motion Strength, Seed, Duration)",
+          "then": "Move numeric specs out of text into explicit tool parameters so text focuses cleanly on subject, action, and lighting."
+        },
+        {
+          "if": "User asks for 'best free tool right now' or live free-tier quotas",
+          "then": "Consult 15-ai-image-video/tool-registry.md and live web verification if online; if offline, tag exact current quota/pricing as [VERIFY CURRENT QUOTA]."
+        }
+      ],
+      "workflow": [
+        "1. Classify Shot Constraints: Aspect Ratio, Identity Lock?, Motion complexity, Exact Text?, Bangla Audio/Lip-Sync?, Budget/Hardware (Free/Cloud/Local GPU/Termux CLI).",
+        "2. Consult Capability Registry (15-ai-image-video/tool-registry.md): Pick Primary Capability Class + Free/Open-Weight Fallback.",
+        "3. Translate Prompt Dialect: Adapt master prompt into target syntax (Natural Prose vs Tag+Negative vs Slider+Motion-Only I2V).",
+        "4. Attach Settings & Fallback: Output aspect, duration (4-5s), seed/motion guidance, and fallback model if Strike-3 fails."
+      ],
+      "output_contract": {
+        "adapter_packet": [
+          "Chosen Capability Class + Primary & Free Fallback Tool (referencing tool-registry.md)",
+          "Adapted Target-Dialect Prompt & Negative/Parameter Settings",
+          "Quota/Cost Optimization Note & Verification Tag ([VERIFY CURRENT QUOTA] if offline)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Primary cloud tool is rate-limited, paywalled, or fails physics/text",
+          "action": "Switch immediately to paired fallback class (e.g., cloud T2V -> 4K Still + local/free I2V or FFmpeg Ken-Burns + Edge-TTS/Whisper) without stalling."
+        }
+      ],
+      "anti_patterns": [
+        "Hardcoding specific 2024 model quirks or temporary free daily credit counts inside core skills.",
+        "Using raw 8k/masterpiece tag soup inside modern natural-language DiT models, or 150-word essays inside older tag-only CLIP checkpoints.",
+        "Asking a video model to render crisp Bangla paragraph text instead of post-production typography.",
+        "Inventing live tool pricing or quotas from stale memory without verification tags."
+      ],
+      "worked_example": {
+        "scenario": "Adapting Shot S01-SH01 across Cloud I2V vs Local ComfyUI Wan-I2V.",
+        "adapters": [
+          "Cloud I2V: Upload KF_S01_SH01_APPROVED.png, set 16:9 | 5s | Motion Low-Mod, paste 65-word motion-only prose prompt.",
+          "Local ComfyUI Wan-I2V: Resize cleanly to 1280x720 (mod-16 aligned), 81 frames @ 16fps + RIFE 24fps, concise motion prompt + targeted negative (static, morphing fingers, flicker, watermark)."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Compiling raw shot specs before dialect adaptation",
+          "load_skill": "cinematic-video-prompt-compiler"
+        },
+        {
+          "condition": "Handling model switches after generation failures",
+          "load_skill": "video-generation-failure-recovery"
+        },
+        {
+          "condition": "Checking commercial license terms of selected free/open-weight models",
+          "load_skill": "ai-media-copyright-license-and-disclosure"
+        }
+      ],
+      "verification_checklist": [
+        "Tool choice matches actual shot constraints (identity, text, physics, budget).",
+        "Prompt syntax cleanly matches target model dialect (prose vs tags vs parameter split).",
+        "Free/open-weight fallback path is ready if primary hits quota or fails.",
+        "Live pricing/quotas are verified or explicitly tagged [VERIFY CURRENT QUOTA]."
+      ]
+    },
+    {
+      "id": "ai-image-prompt-engineering",
+      "name": "Master AI Image Prompt Compiler",
+      "description": "Compile vague image ideas into studio-grade, model-aware AI image prompts using a deterministic 8-slot visual architecture (Framing, Subject Micro-Details, Action, Wardrobe, Depth Layers, Optics, Motivated Lighting, Style Lock) with zero buzzword bloat.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing high-precision still-image prompts for photorealistic portraits, cinematic video keyframes, product photography, YouTube thumbnails, historical scenes, or illustrations.",
+        "Fixing generic, cluttered, plastic-looking, or off-subject AI image generations."
+      ],
+      "when_not_to_use": [
+        "Writing temporal motion/camera-movement prompts for AI video clips (use cinematic-video-prompt-compiler).",
+        "Repairing a single broken hand or typo inside an already-great image (use image-editing-inpainting-upscaling-and-restoration)."
+      ],
+      "purpose": "Turn any simple idea into a crystal-clear, physically coherent image blueprint that modern diffusion and multimodal image models execute accurately on the first or second render.",
+      "decision_rules": [
+        {
+          "if": "Compiling ANY still-image prompt",
+          "then": "Fill the 8-Slot Visual Compiler in exact priority order: (1) Medium & Shot Size/Aspect Ratio, (2) Subject Identity + Micro-Details, (3) Specific Pose/Expression/Action, (4) Wardrobe & Material Texture, (5) Foreground/Midground/Background Spatial Layers, (6) Camera Lens/Aperture/Depth, (7) Motivated Light Direction & Atmosphere, (8) Color Palette, Style Lock & Constraints."
+        },
+        {
+          "if": "Targeting modern natural-language image models (Flux, GPT-Image, Imagen, Midjourney v6+, Seedream, Ideogram)",
+          "then": "Write clear, concrete descriptive sentences—STRIP outdated buzzword spam ('8k, ultra HD, masterpiece, trending on artstation, unreal engine, hyperrealistic') which causes synthetic over-sharpening."
+        },
+        {
+          "if": "Targeting tag/weight-based local models (SDXL, Pony, ComfyUI checkpoints)",
+          "then": "Front-load core subject + lighting in concise comma-separated tags, cap prompt weights cleanly (<=1.25), and pair with a targeted negative prompt."
+        },
+        {
+          "if": "Prompt requires exact visible text, signs, or typography inside the image",
+          "then": "Wrap exact short copy in double quotes with explicit placement, font weight, material, and contrast, and keep text <=5 words."
+        },
+        {
+          "if": "User asks for 4 different characters doing 4 simultaneous actions in one frame",
+          "then": "Simplify to 1-2 clear focal subjects with non-overlapping silhouettes to prevent anatomy merging and prompt bleed."
+        }
+      ],
+      "workflow": [
+        "1. Lock Intent & Canvas: Confirm standalone image vs video keyframe, aspect ratio (16:9 / 9:16 / 1:1 / 4:5), model dialect, and style lock.",
+        "2. Anchor Subject & Micro-Details: Specify exact age, authentic cultural/era features, posture, and tangible textures (linen weave, weathered wood, rain droplets).",
+        "3. Build 3-Plane Depth: Describe Foreground anchor -> Midground hero subject -> Background environment + depth-of-field separation.",
+        "4. Specify Optics & Motivated Lighting: Pair exact focal length/aperture with a physically logical light source and cohesive 2-3 color palette.",
+        "5. Run Conflict & Negative Sweep: Remove contradictory terms ('bright sunny midnight') and attach targeted negative constraints strictly if supported."
+      ],
+      "output_contract": {
+        "compiled_image_pack": [
+          "Target Aspect Ratio, Medium & Model Dialect",
+          "Primary Compiled Prompt (ready to paste, 60-140 crisp words)",
+          "Optional Negative Prompt / Exclusion Constraints (if model supports)",
+          "Quick Variation Knobs (tighter framing, alternate lighting mood)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Model ignores a critical detail or bleeds colors between objects",
+          "action": "Shorten prompt by 30%, front-load the ignored subject in sentence 1, separate spatial regions explicitly ('on the left..., in the background...'), and remove conflicting color adjectives."
+        }
+      ],
+      "anti_patterns": [
+        "Dumping buzzword soup ('8k, octane render, trending on artstation, ultra detailed, photorealistic masterpiece').",
+        "Writing contradictory optics ('24mm ultra-wide extreme macro bokeh') or lighting ('pitch black bright daylight').",
+        "Describing invisible inner thoughts instead of visible facial/body cues.",
+        "Using negative phrasing inside positive-only natural-language prompts ('no hat, no crowd' often draws hats and crowds)."
+      ],
+      "worked_example": {
+        "scenario": "Compiling a photorealistic 16:9 keyframe of an 18th-century Dhaka muslin weaver.",
+        "prompt": "Cinematic 16:9 medium close-up film still of an elderly 65-year-old Bengali master weaver sitting at a handcrafted bamboo pit-loom inside a sunlit clay-walled workshop in 18th-century Sonargaon. Weathered hands with fine wrinkles carefully guide gossamer translucent white cotton muslin thread. Wearing a faded off-white handspun cotton dhoti and kurta with natural fabric creases. Warm late-afternoon sunlight streams through a narrow slatted wooden window on the left, illuminating floating cotton dust motes and casting soft Rembrandt shadows across the textured mud wall. Shot on 50mm cinema prime at f/2.0, shallow depth of field, subtle 35mm film grain, muted earthy ochre and warm ivory palette, authentic documentary realism."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Eliminating plastic AI skin and dialing in exact lenses and studio lighting",
+          "load_skill": "photorealism-optics-and-studio-lighting"
+        },
+        {
+          "condition": "Locking repeatable character identity sheets across shots",
+          "load_skill": "character-sheet-and-visual-identity-lock"
+        },
+        {
+          "condition": "Auditing generated image for anatomy, physics, or realism flaws",
+          "load_skill": "image-quality-audit-and-regeneration-recovery"
+        }
+      ],
+      "verification_checklist": [
+        "All 8 prompt slots are coherent with zero contradictory optics or lighting.",
+        "Zero outdated buzzword spam pollutes modern natural-language prompts.",
+        "Concrete tangible textures and visible cues replace abstract emotional adjectives.",
+        "Aspect ratio, depth layers, and exact quoted text (if any) are unambiguous."
+      ]
+    },
+    {
+      "id": "ai-media-copyright-license-and-disclosure",
+      "name": "AI Media Copyright, Asset License & Platform Disclosure Audit",
+      "description": "Audit every visual, voice, music, SFX, font, and archival asset for commercial license clearance, Content ID safety, likeness/voice consent, and mandatory YouTube/TikTok/Meta synthetic AI disclosure before publishing.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Mandatory pre-publish legal, license, and platform-safety audit for every AI image, YouTube video, Short/Reel, documentary, or commercial client project.",
+        "Preventing copyright strikes, demonetization, Content ID claims, unauthorized voice/likeness risks, or missing AI disclosure penalties."
+      ],
+      "when_not_to_use": [
+        "Open-source software code package license auditing (use dependency-supply-chain)."
+      ],
+      "purpose": "Protect channels, clients, and creators from takedowns, demonetization, and ethical violations by maintaining a clean Asset Clearance Ledger and honest synthetic-media disclosures.",
+      "decision_rules": [
+        {
+          "if": "Including ANY music, SFX, archival photo/video, stock clip, or font in a monetized or client video",
+          "then": "Log explicit license provenance in the Asset Clearance Ledger (`Source | License Type | Commercial Rights? | Attribution Required? | Proof/Receipt`)—NEVER pull random Google Images, copyrighted movie clips, or commercial songs without verified clearance or valid documented fair-use/public-domain status."
+        },
+        {
+          "if": "Using AI Image, Video, Music, or Voice generators on a Free Tier for commercial/monetized videos",
+          "then": "CHECK THE SPECIFIC PROVIDER'S CURRENT TERMS OF SERVICE: many AI music/video/voice tools prohibit commercial monetization on Free Tiers or require paid tiers/attribution—tag `[VERIFY CURRENT TOS]` if offline and never assume 'free to generate = free to monetize'."
+        },
+        {
+          "if": "Generating realistic human likenesses, cloned voices, or real living public figures",
+          "then": "STRICT CONSENT & SAFETY RULE: NEVER clone a real person's voice or depict real living individuals doing/saying things they never did without explicit documented consent; avoid protected brand logos, trademarked characters, and copyrighted movie characters in commercial outputs."
+        },
+        {
+          "if": "Publishing realistic AI-generated visuals, historical reconstructions, or synthetic voices on YouTube, TikTok, Instagram, or Facebook",
+          "then": "Apply platform **'Altered or Synthetic Content' Disclosure** honestly whenever realistic footage/audio could be mistaken for real events/people—and label documentary visual reconstructions clearly on-screen (`AI Reconstruction / Dramatization`)."
+        }
+      ],
+      "workflow": [
+        "1. Build Complete Asset Clearance Ledger: List every AI tool/tier used, music track, SFX pack, archival/stock asset, and font with exact license & attribution terms.",
+        "2. Audit High-Risk Rights Zones: Check (a) Free-tier commercial restrictions on AI tools, (b) Music Content-ID clearance, (c) Real-person likeness/voice consent, (d) Protected logos/characters/trademarks, (e) Font embedding licenses (prefer SIL OFL/Apache fonts like Noto Sans / Noto Sans Bengali).",
+        "3. Check Platform AI Disclosure & Documentary Ethics: Confirm platform synthetic-content checkbox status (YouTube Studio / TikTok / Meta) and clear on-screen labeling of AI reconstructions vs real archival footage.",
+        "4. Resolve Blockers Before Export: Swap any uncleared music/font/image cleanly before upload—never gamble on 'maybe Content ID won't catch it'.",
+        "5. Archive Clearance Receipt + Disclaimer: Store the signed Asset Clearance Ledger alongside the project exports (note: technical/operational checklist only—complex legal disputes require a qualified media attorney)."
+      ],
+      "output_contract": {
+        "clearance_audit_ledger": [
+          "Asset Table (`Asset ID | Type | Tool/Source | Tier/License | Commercial OK? | Attribution Text`)",
+          "Likeness, Voice-Consent & Trademark Risk Check (PASS / BLOCKED)",
+          "Platform AI Synthetic Disclosure Status (YouTube | Shorts | Reels | TikTok) & On-Screen Reconstruction Labels",
+          "Final Legal/Rights Gate Verdict (`CLEARED` | `BLOCKED — REPLACE ASSET`)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "A background music track triggers a Content ID claim or turns out to have non-commercial free-tier terms",
+          "action": "Replace ONLY the `MUSIC_STEM.wav` with a verified royalty-free / YouTube Audio Library / commercially licensed track, re-run the 1-line FFmpeg audio mix + mux, and verify clearance before publishing."
+        }
+      ],
+      "anti_patterns": [
+        "Assuming free-tier AI music/video/voice outputs automatically include commercial YouTube monetization rights without reading ToS.",
+        "Scraping random copyrighted photos from search results for documentary B-roll.",
+        "Clandestinely passing photorealistic AI reconstructions off as real historical photographs or breaking-news footage.",
+        "Cloning celebrity voices or embedding trademarked superhero/brand characters in commercial videos."
+      ],
+      "worked_example": {
+        "scenario": "Pre-upload Clearance Ledger for Bengal Muslin 4-Min Documentary.",
+        "ledger": [
+          "Visuals (AI I2V/Stills): Generated on paid commercial tier (ToS verified) + on-screen label 'Visual Reconstruction' -> CLEARED.",
+          "Archival Map (1750s Bengal): Verified Wikimedia Commons Public Domain (PD-Old-100) -> CLEARED.",
+          "Music: YouTube Audio Library / CC0 instrumental tanpura ambient track -> CLEARED (0 Content ID risk).",
+          "Fonts: Noto Sans & Noto Sans Bengali (SIL Open Font License 1.1) -> CLEARED.",
+          "Platform Disclosure: YouTube Studio 'Altered or synthetic content' toggled YES for realistic historical reconstructions -> READY."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Running final combined technical, visual, audio, and rights sign-off",
+          "load_skill": "video-qa-defect-detection-and-delivery-gate"
+        },
+        {
+          "condition": "Replacing uncleared music stems cleanly in FFmpeg mix",
+          "load_skill": "music-scoring-and-audio-mixing"
+        },
+        {
+          "condition": "Verifying documentary factual citations alongside archival rights",
+          "load_skill": "fact-checking"
+        }
+      ],
+      "verification_checklist": [
+        "Every visual, music, SFX, archival, and font asset is logged with verified commercial clearance.",
+        "AI tool tier ToS checked for commercial/monetization rights (or explicitly tagged `[VERIFY CURRENT TOS]`).",
+        "Zero unauthorized real-person voice clones, misleading deepfakes, or trademarked characters.",
+        "Platform AI synthetic-content disclosure and documentary reconstruction labels are applied honestly."
+      ]
+    }
+  ]
+}

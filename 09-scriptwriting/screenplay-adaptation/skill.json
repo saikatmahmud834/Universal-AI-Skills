@@ -1,0 +1,79 @@
+{
+  "id": "screenplay-adaptation",
+  "name": "Book, Article & True-Story Screenplay Adaptation",
+  "description": "Adapt novels, short stories, articles, or true histories into cinematic scripts by preserving thematic soul, externalizing internal monologue into visual action, compressing subplots/cast, and respecting rights/facts.",
+  "category": "09-scriptwriting",
+  "license": "MIT",
+  "when_to_use": [
+    "Adapting a novel, short story, biography, article, or podcast into a feature, short film, web series, or AI video.",
+    "Solving heavy internal-thought prose or sprawling casts for tight runtimes."
+  ],
+  "when_not_to_use": [
+    "Original screenplays with zero source material (use screenwriting-fundamentals)."
+  ],
+  "purpose": "Stay faithful to the emotional soul of the source rather than making a lifeless page-by-page photocopy.",
+  "decision_rules": [
+    {
+      "if": "Source prose relies heavily on internal monologue",
+      "then": "EXTERNALIZE into physical behavior, prop choices, confrontations, or visual contrast—use VO only for ironic counterpoint."
+    },
+    {
+      "if": "Adapting a large book/history into a tight screen runtime",
+      "then": "Apply ruthless COMPRESSION: merge minor characters, collapse redundant beats into 1 high-stakes scene, cut disconnected subplots."
+    },
+    {
+      "if": "Adapting living people or real historical events",
+      "then": "Flag defamation/privacy/rights risks and separate documented facts from dramatized composites explicitly."
+    },
+    {
+      "if": "Adapting copyrighted work commercially",
+      "then": "Verify Public Domain status, written license/option rights, or fair-commentary limits first."
+    }
+  ],
+  "workflow": [
+    "1. Distill the Untouchable Emotional Core.",
+    "2. Check Copyright/Public Domain & Fact Boundaries.",
+    "3. Compress Cast, Timelines & Subplots.",
+    "4. Externalize Internal Prose into visual scenes.",
+    "5. Deliver Compression Map (Kept | Merged | Cut | Externalized) + Outline."
+  ],
+  "output_contract": {
+    "adaptation_brief": [
+      "Untouchable Core",
+      "Compression Map (Kept | Merged | Cut)",
+      "Internal->Visual Externalization Table",
+      "Rights & Fact Notes"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Adaptation still runs 2x over target runtime",
+      "action": "Cut one secondary subplot entirely and enter main conflict 15 minutes earlier."
+    }
+  ],
+  "anti_patterns": [
+    "Cramming every book chapter into a rushed highlight reel.",
+    "Using nonstop VO narration as a crutch for unadapted prose.",
+    "Assuming online text is copyright-free to adapt."
+  ],
+  "worked_example": {
+    "scenario": "Adapting a 20-page public-domain story into a 4-min short.",
+    "map": "Merged 3 gossips into 1 shopkeeper; cut 6-page backstory; externalized guilt by showing protagonist obsessively scrubbing a clean ledger before burning it."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Converting thoughts into silent visual cinema",
+      "load_skill": "visual-storytelling"
+    },
+    {
+      "condition": "Checking rights and AI disclosure compliance",
+      "load_skill": "ai-media-copyright-license-and-disclosure"
+    }
+  ],
+  "verification_checklist": [
+    "Emotional soul of source preserved.",
+    "Internal thoughts externalized visually (zero lazy VO).",
+    "Cast/subplots compressed cleanly to runtime.",
+    "Copyright and fact-vs-dramatization boundaries noted."
+  ]
+}

@@ -1,77 +1,60 @@
 ---
-name: ai-handoff-template
-description: "Portable AI assistant handoff template for transferring project state, working rules, verified outputs, known issues, pending tasks, and exact next actions between sessions or assistants (ChatGPT, Gemini, Claude, DeepSeek, Kimi)."
+name: "ai-handoff-template"
+description: "Ready-to-fill structured template for transferring active AI/coding/research sessions cleanly across chats, agents, or teammates with verified/unverified tags, dirty files, dead-ends, and exact first next action."
+license: "MIT"
 ---
 
-# AI Handoff Template
+# Reusable AI Session Handoff Template
 
 ## When to Use
-- Switching between AI assistants or starting a fresh chat/session.
-- Pausing a complex multi-phase project so work can resume accurately.
-- Preventing duplicate work, lost context, or unintended overwrites.
+- Generating a standardized copy-paste handoff document when pausing a session, switching AI tools, or handing work to another engineer/agent.
 
-## Instructions for AI Assistants
-- Keep the handoff self-contained: assume the next assistant has zero prior context.
-- Clearly separate **Verified**, **Unverified**, **Blocked**, **Failed**, and **Pending** items.
-- Record exact paths, branches, commit hashes, and command outputs.
-- Never paste secrets, tokens, passwords, or private signing keys.
-- End with one concrete **Immediate Next Action**.
+## When Not to Use
+- Learning handoff judgment rules deeply (pair with 01-core-ai/handoff) or kicking off a brand-new unstarted plan (use project-planning-template).
 
-## Template
+## Purpose
+Provide one crisp, zero-bloat, fill-in-the-blank handoff schema that enforces epistemic honesty (`[Verified]` vs `[Unverified]`), preserves exact paths/SHAs, and prevents repeated dead-ends.
 
-```markdown
-# [Project Name] — AI Handoff
+## Decision Rules
+- **If** Filling ANY section of this template -> **Then** Delete unused placeholder hints, NEVER leave empty vague 'TBD' on critical branch/file/next-action fields, and scrub all secrets/tokens.
+- **If** A test or file check was NOT freshly observed before handoff -> **Then** Tag it strictly `[Unverified]` or `NOT RUN`—never upgrade memory to `[Verified]`.
 
-**Date:** [YYYY-MM-DD]
-**Repository / Location:** [URL or path]
-**Branch / Commit:** [branch @ hash / uncommitted changes present]
-**Environment:** [OS, runtime, device, key tools]
+## Workflow
+1. 1. Copy exact template schema below.
+2. 2. Populate verified live state (Branch, HEAD, Files, Checks, Dead-Ends).
+3. 3. Tag every claim `[Verified]`, `[Inferred]`, or `[Unverified]`.
+4. 4. Verify First Next Action is immediately executable and zero secrets remain.
 
-## 1. Project Goal
-[2–4 sentences describing the end goal and quality bar.]
+## Output Contract
+- **template_markdown:**
+  - # AI Session Handoff — <Task / Feature>
+  - - **Date (UTC):** YYYY-MM-DD HH:MM | **Repo / Branch / HEAD:** `<repo>` | `<branch>` | `<sha>`
+  - - **Objective (1 line):** <exact measurable goal>
+  - - **Completed [Verified]:** <exact files/outputs confirmed>
+  - - **In-Progress / Dirty Files:** <path — complete or mid-edit>
+  - - **Locked Decisions & Dead-Ends NOT to Repeat:** <key choices + failed paths>
+  - - **Verification Status:** `<cmd>` -> PASS | FAIL | NOT RUN | BLOCKED (<reason>)
+  - - **Open Blockers / Risks:** <list or None>
+  - - **Exact First Next Action:** <exact file/skill/command to execute on resume>
 
-## 2. Critical Working Rules
-1. [e.g., Preserve existing uncommitted changes.]
-2. [e.g., Do not commit or push without explicit approval.]
-3. [e.g., Complete one phase before starting the next.]
-4. [e.g., Never claim a check passed without actual output.]
-5. [e.g., Never expose secrets or credentials.]
+## Failure Recovery
+- **Failure:** Chat-only Web AI session has no git repo/SHA -> **Recovery:** Replace Repo/Branch/HEAD cleanly with `Session Scope & Loaded Bundles` while keeping every other field intact.
 
-## 3. Current Status Summary
-| Phase / Area | Status | Notes / Evidence |
-|---|---|---|
-| [Area 1] | [Complete / In Progress / Pending / Blocked] | [Commit, test result, or blocker] |
+## Anti-Patterns
+- Leaving raw placeholder brackets or vague 'almost done' statements.
+- Omitting dirty uncommitted files or failed attempts.
+- Pasting API keys, cookies, or private credentials into the template.
 
-## 4. Completed & Verified
-- [Item] — verified by `[command or output summary]`.
+## Worked Example
+- **scenario:** Mid-upgrade handoff at 180/195 skills.
+- **filled:** Repo/Branch/HEAD: Universal-AI-Skills | upgrade/json-v2-suite | 20ae70a | Completed [Verified]: 180/195 skill.json synced & pushed | Next Action: Apply final 15 skills (13-productivity 5 + 14-templates 10) and run `python3 scripts/sync_json_skills.py`.
 
-## 5. Issues, Conflicts & Limitations
-- **[Issue]:** [Exact evidence, impact, and constraint — do not guess fix]
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying full session-handoff discipline and edge rules -> load `handoff`
+- If Running final claim-to-evidence verification -> load `verification`
 
-## 6. Uncommitted / Local State
-```text
-[Output of `git status --short` or file inventory]
-```
-
-## 7. Remaining Roadmap
-1. [Next phase/task]
-2. [Following phase/task]
-
-## 8. Immediate Next Action
-[Exact single step to run first, including copy-pasteable command if applicable.]
-
-## 9. Restrictions
-- [Explicit "Do NOT" list: no overwrite, no history rewrite, no commit/push, etc.]
-```
-
-## Anti-Patterns & Common Mistakes
-- **Vague status claims:** Writing "almost done" or "tests pass" without exact commit hash, file path, or command output.
-- **Dropping uncommitted work:** Omitting `git status --short` so the next AI silently overwrites local edits.
-- **Leaking secrets:** Pasting `.env` values, tokens, or signing keys into the handoff document.
-- **Missing next action:** Ending with a wish list instead of one exact immediate command/step.
-
-## Quality Checklist
-- [ ] A brand-new AI assistant can resume immediately without asking basic context questions.
-- [ ] Every "Complete" or "Passed" claim cites actual evidence.
-- [ ] Local/uncommitted files and conflicts are accurately listed.
-- [ ] Zero secrets, tokens, or sensitive credentials are included.
+## Verification Checklist
+- [ ] All template placeholders replaced with real verified facts (or explicit NOT RUN/None).
+- [ ] Every factual claim tagged Verified/Inferred/Unverified.
+- [ ] First Next Action is immediately executable.
+- [ ] Zero secrets or credentials included.

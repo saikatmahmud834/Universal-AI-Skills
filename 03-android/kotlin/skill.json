@@ -1,0 +1,84 @@
+{
+  "id": "kotlin",
+  "name": "Idiomatic Kotlin & Structured Concurrency",
+  "description": "Write null-proof, expressive Kotlin using immutable value/sealed types, structured coroutines, CancellationException rethrow discipline, and clean Flow patterns.",
+  "category": "03-android",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing, reviewing, or refactoring Kotlin for Android, KMP, or JVM backend.",
+    "Designing Coroutines, Flows, sealed error models, and safe domain types."
+  ],
+  "when_not_to_use": [
+    "Compose-specific UI rules (use jetpack-compose) or Room SQLite specifics (use room-database)."
+  ],
+  "purpose": "Eliminate NPEs, leaked coroutines, broken cancellation, and exposed mutable state via modern idiomatic Kotlin standards.",
+  "decision_rules": [
+    {
+      "if": "Tempted to use non-null assertion (!!) in production code",
+      "then": "FORBIDDEN—use safe call (?.), Elvis (?:), requireNotNull() at boundary, or non-null types."
+    },
+    {
+      "if": "Catching Exception/Throwable inside a suspend function",
+      "then": "ALWAYS rethrow CancellationException (`if (e is CancellationException) throw e`) so cancellation never breaks silently."
+    },
+    {
+      "if": "Launching coroutines",
+      "then": "Bind to lifecycle-aware scope (viewModelScope/coroutineScope/supervisorScope) with injected dispatchers—NEVER GlobalScope."
+    },
+    {
+      "if": "Choosing Flow type",
+      "then": "StateFlow for current UI state, SharedFlow for broadcast events, cold Flow for streams/DB queries."
+    },
+    {
+      "if": "Modeling finite states or domain errors",
+      "then": "Use sealed interface/class with exhaustive when (no catch-all else hiding new cases)."
+    }
+  ],
+  "workflow": [
+    "1. Prefer val, immutable collections, data class, value class (typed IDs), and sealed interfaces.",
+    "2. Zero !! assertions; return sealed Result/DomainError cleanly.",
+    "3. Enforce structured concurrency, injected dispatchers, and CancellationException rethrow.",
+    "4. Keep MutableStateFlow private; expose read-only StateFlow; apply flowOn(ioDispatcher) upstream.",
+    "5. Verify exhaustive when and zero main-thread runBlocking."
+  ],
+  "output_contract": {
+    "kotlin_guarantees": [
+      "Zero !! or GlobalScope",
+      "CancellationException always rethrown",
+      "Private MutableStateFlow -> public StateFlow",
+      "Injected dispatchers"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "One child coroutine failure cancels unrelated siblings",
+      "action": "Use supervisorScope/SupervisorJob at the intentional failure boundary and handle each child error explicitly."
+    }
+  ],
+  "anti_patterns": [
+    "Using !! in production code.",
+    "Swallowing CancellationException inside generic catch (e: Exception).",
+    "Using GlobalScope.launch or main-thread runBlocking.",
+    "Exposing MutableStateFlow or MutableList publicly."
+  ],
+  "worked_example": {
+    "scenario": "Cancellation-safe suspend repo fetch.",
+    "code": "suspend fun fetchProfile(id: UserId) = withContext(ioDispatcher) { try { Success(api.get(id.value)) } catch (e: CancellationException) { throw e } catch (e: IOException) { NetError(e.message.orEmpty()) } }"
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Modeling rich aggregates and invariants",
+      "load_skill": "domain-modeling"
+    },
+    {
+      "condition": "Testing suspend functions and Flows",
+      "load_skill": "android-testing"
+    }
+  ],
+  "verification_checklist": [
+    "Zero !! assertions, GlobalScope, or main-thread runBlocking.",
+    "Every suspend catch rethrows CancellationException.",
+    "Public state exposes immutable types / read-only StateFlow.",
+    "Sealed types use exhaustive when."
+  ]
+}

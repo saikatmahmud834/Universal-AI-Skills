@@ -1,88 +1,58 @@
 ---
-name: animation-scriptwriting
-description: Develop animated film, television, and short-form scripts with visual clarity, expressive characters, imaginative worlds, and production-aware storytelling.
+name: "animation-scriptwriting"
+description: "Write expressive, visual-first scripts for 2D/3D/anime/AI animation leveraging silhouette readability, exaggerated physical acting, concise dialogue, squash-and-stretch comedy/emotion, and production-aware scope."
+license: "MIT"
 ---
 
-# Animation Scriptwriting
+# Animation & Stylized Visual Scriptwriting
 
 ## When to Use
-When writing visual-first scripts for 2D/3D/motion animation with readable poses and timing.
+- Scripting 2D/3D animated shorts, anime episodes, explainer animations, or stylized AI-animated stories.
+- Adapting wordy live-action ideas into visual-first animated storytelling.
 
-## 1. Purpose
+## When Not to Use
+- Live-action multi-cam sitcoms or photoreal documentary scripts (use comedy-writing or documentary-scriptwriting).
 
-Write stories designed for animated performance, visual expression, and coherent production.
+## Purpose
+Exploit what animation does uniquely well—pure visual acting, expressive silhouettes, imaginative worlds, and impossible transitions—while keeping asset/crowd counts production-feasible.
 
-## 2. Animation Format
+## Decision Rules
+- **If** A scene relies on 10 lines of talking-head dialogue to explain an emotion or gag -> **Then** Cut 60% of the dialogue and replace with pure VISUAL ACTING (posture, silhouette, eye-darts, prop reactions, stylized exaggeration).
+- **If** Designing scenes for indie, 2D/3D, or AI-animated production -> **Then** Enforce ASSET DISCIPLINE: minimize unique locations, crowd counts, and costume swaps unless dramatically vital—every new asset multiplies consistency cost.
+- **If** Pacing visual gags or dramatic beats -> **Then** Build clear ANTICIPATION -> ACTION -> REACTION/BEAT timing cues directly into action lines so storyboarders and animators feel exact rhythm.
+- **If** Choosing animation genre tone -> **Then** Match visual physics strictly to genre rules (grounded anime weight vs elastic cartoon squash-and-stretch vs sleek stylized explainer)—never mix conflicting physics randomly.
 
-Identify:
-- Intended audience.
-- Animation medium and style.
-- Episode or film format.
-- Runtime target.
-- Tone and genre.
-- Visual complexity.
-- Production constraints when known.
+## Workflow
+1. 1. Lock Visual Style, Target Age/Audience & Runtime Budget.
+2. 2. Design Visual-First Beats: Confirm the story still reads clearly on MUTE.
+3. 3. Control Asset & Character Scope: Track recurring locations, core cast, and key props cleanly.
+4. 4. Write Crisp Visual Action + Lean Dialogue with clear comedic/emotional beat pauses.
+5. 5. Prepare Storyboard/Visual-Bible Handoff notes (expressions, key visual gags, transitions).
 
-## 3. Character Design Through Writing
+## Output Contract
+- **animation_script_pack:**
+  - Visual Style, Physics Rules & Asset Count Summary
+  - Mute-Test Verified Beat Sheet
+  - Animation Script with Visual Acting & Timing Cues
 
-Consider:
-- Silhouette and physical identity.
-- Movement and expressive behavior.
-- Character-specific abilities and limitations.
-- Emotional range.
-- Relationships.
-- Visual continuity.
+## Failure Recovery
+- **Failure:** Script accidentally calls for 12 locations and a 500-person battle in a 2-minute indie/AI short -> **Recovery:** Consolidate to 2-3 iconic high-impact locations and tell the scale through tight foreground character silhouettes, sound design, and smart framing.
 
-Do not assume animation requires exaggerated or childish storytelling.
-
-## 4. Visual Storytelling
-
-Use:
-- Strong visual actions.
-- Clear spatial relationships.
-- Expressive poses.
-- Visual contrasts.
-- Meaningful transformations.
-- Environment-based storytelling.
-
-Write observable actions that an animation team can interpret.
-
-## 5. Dialogue and Performance
-
-- Keep dialogue appropriate to character and audience.
-- Consider timing and performance.
-- Avoid describing emotions already communicated visually.
-- Identify important nonverbal reactions.
-- Preserve clarity in fast-paced sequences.
-
-## 6. Production Awareness
-
-When relevant, track:
-- Character appearances.
-- Props and costume continuity.
-- Locations and backgrounds.
-- Effects and transformations.
-- Repeated animation requirements.
-- Scene complexity.
-
-Do not invent production budgets or technical limits.
-
-## Anti-Patterns & Common Mistakes
-- Dialogue-heavy talking heads ignoring visual humor.
-- Unproducible crowd/camera chaos per 3-second shot.
+## Anti-Patterns
+- Writing radio plays (nonstop talking heads) that waste the animated medium.
+- Ignoring production/asset scope with dozens of throwaway locations and crowds.
+- Writing unfilmable internal thoughts ('he remembers his childhood philosophy') instead of visualizable behavior.
 
 ## Worked Example
-Action: `Milo slams the tea tin—lid pops, bounces off his forehead, lands upright on the cat.` (visual gag, zero narration).
+- **scenario:** Visual-first animated beat for a shy robot trying to return a lost scarf.
+- **beat:** TINY-BOT approaches the girl. Stops three feet short. Extends the scarf. Pulls it back. Extends it again—its chest indicator blinks rapid yellow. Drops the scarf neatly on her shoe, spins 180 degrees, and rolls straight into a potted fern.
 
-## 7. Quality Checklist
+## Auto-Switch Triggers (Load Next Skill When)
+- If Creating multi-angle turnaround & expression sheets for animated characters -> load `character-sheet-and-visual-identity-lock`
+- If Translating animated beats into shot-by-shot storyboards -> load `cinematic-storyboarding-and-shot-list`
 
-- Is the story visually compelling?
-- Are actions animatable and understandable?
-- Are characters distinctive?
-- Is continuity maintained?
-- Does dialogue support the visual action?
-- Is the script suitable for its intended audience?
-
-## Core Rule
-
-Write for the possibilities of animation while keeping every scene clear, purposeful, and emotionally meaningful.
+## Verification Checklist
+- [ ] Core story and emotions remain legible even with sound muted.
+- [ ] Dialogue is lean; physical acting and visual gags carry the heavy lifting.
+- [ ] Location, cast, and prop counts stay disciplined and production-feasible.
+- [ ] Visual physics match the locked animation style consistently.

@@ -1,53 +1,58 @@
 ---
-name: character-development
-description: Build believable, multidimensional characters with coherent desires, contradictions, distinct voices, meaningful flaws, and earned arcs. Use when creating protagonists, antagonists, or fixing flat characters.
+name: "character-development"
+description: "Build memorable, active characters driven by conflicting Want vs Need, specific flaws/wounds, distinct voice, costly choices under pressure, and clear transformation arcs."
+license: "MIT"
 ---
 
-# Character Development
+# Deep Character Development & Arc Design
 
 ## When to Use
-- Designing protagonists, antagonists, or supporting casts before drafting.
-- Diagnosing passive, inconsistent, or stereotypical characters whose choices feel forced by plot.
+- Creating protagonists, antagonists, or casts for fiction, films, games, animations, or narrative videos.
+- Fixing flat, passive, overpowered, or interchangeable characters.
 
-**When Not to Use:** Polishing line-by-line spoken rhythm (use `dialogue-writing`) or tracking scene-by-scene historical facts across books (use `continuity-canon-management`).
+## When Not to Use
+- Locking facial features, outfits, and turnaround plates for AI image/video (use character-sheet-and-visual-identity-lock).
 
-## 1. Anchor Core Engine (Want vs. Need)
-Define five pillars so choices generate plot naturally:
-- **External Want:** concrete goal they pursue on-page.
-- **Internal Need:** unspoken wound, lie, or flaw holding them back.
-- **Value vs. Flaw:** strength that turns destructive under pressure (e.g., loyalty → blind enabling).
-- **Fear / Stake:** what they refuse to lose.
-- **Contradiction:** two genuine traits that clash in crisis.
+## Purpose
+Replace trivia character sheets with psychologically coherent, active characters whose choices under pressure generate plot and emotion.
 
-## 2. Ground Behavior & Relationships
-- Show character through decisions under pressure, habits, and trade-offs—not adjective lists.
-- Build **dynamic relationships**: define what each character wants *from* the other, what they hide, and where values collide.
-- Give antagonists rational self-interest and real leverage; avoid cartoon evil.
+## Decision Rules
+- **If** A character feels flat or passive -> **Then** Lock 4 engines immediately: External WANT (goal), Internal NEED (truth), Core FLAW/LIE (obstacle), and ACTIVE CHOICE when blocked.
+- **If** Designing an antagonist -> **Then** Give them coherent logic, real competence, and a value clash that directly pressures the protagonist's core flaw—never cartoon evil.
+- **If** Choosing arc type -> **Then** Pick intentionally: Positive Change (overcomes flaw), Tragic/Negative (doubles down on lie), or Flat/Testing (steadfast truth changes world).
+- **If** Two cast members sound identical -> **Then** Differentiate worldview, stress reflex (fight/freeze/joke/manipulate), cadence, and one physical habit.
 
-## 3. Shape Earned Arcs & Consistency
-- Track arc type intentionally: positive change, negative fall, or flat steadfast arc (changes others).
-- Every shift in belief requires a **costly turning point**—never an instant speech.
-- Track knowledge, skills, physical limits, and moral boundaries across chapters.
+## Workflow
+1. 1. Lock Want, Need, Ghost/Wound, Core Flaw & Moral Line.
+2. 2. Enforce Agency: Protagonist drives major turns via active, costly choices.
+3. 3. Build Foils: Relationships that challenge different facets of the hero.
+4. 4. Lock Voice & Physical Tells.
+5. 5. Map Arc Checkpoints: Start -> Midpoint Test -> Climax Choice -> End State.
 
-## Example: Before vs. After (Character Sheet)
-- **Before (generic adjectives):** "Amina is a brave, smart, stubborn detective with a dark past."
-- **After (actionable conflict engine):**
-  - **Want:** Clear her brother's arson conviction before Friday's parole hearing.
-  - **Flaw / Lie:** Trusts no one with partial proof—buries allies' leads to keep control.
-  - **Pressure Test:** When a rival offers key CCTV footage only if she signs off on a dirty raid, her justice code collides with her family loyalty.
+## Output Contract
+- **character_card:**
+  - Want vs Need vs Flaw/Lie
+  - Stress Reflex & Voice Fingerprint
+  - Foils/Relationships & Arc Beats
 
-## Anti-Patterns & Common Mistakes
-- **Plot puppet:** Making a smart character act stupidly just to trigger the next twist.
-- **CV syndrome:** Writing ten paragraphs of backstory that never affects present-scene choices.
-- **All-flaw or flaw-free:** Making heroes flawless "chosen ones" or villains pure evil with no coherent motive.
-- **Instant epiphany:** Flipping a lifelong belief after one pep talk with no sacrifice.
+## Failure Recovery
+- **Failure:** Sheet reads like hair-color/hobby trivia with zero dramatic tension -> **Recovery:** Delete trivia; rebuild strictly around current urgent goal, sabotaging flaw, and upcoming irreversible choice.
+
+## Anti-Patterns
+- Passive protagonists rescued repeatedly by coincidence.
+- Flawless heroes with zero real consequences or unearned sudden redemptions.
+- Interchangeable characters all speaking in the author's exact voice.
+
+## Worked Example
+- **scenario:** Reluctant investigative journalist in a thriller short.
+- **card:** Want: Publish leak to save dying newsroom | Need: Protect vulnerable source over personal glory | Flaw: 'Truth justifies collateral damage' | Climax: Delays exclusive to get whistleblower across border safely.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Locking visual face, costume, and turnaround consistency for AI media -> load `character-sheet-and-visual-identity-lock`
+- If Writing distinct subtext-rich dialogue for these characters -> load `dialogue-writing`
 
 ## Verification Checklist
-- [ ] External want, internal need, core flaw, and fear create active tension.
-- [ ] Supporting characters and antagonists hold independent goals—not just prop roles.
-- [ ] Key decisions follow logically from established values, skills, and pressure.
-- [ ] Any character arc shift is earned through visible cost and consequence.
-- [ ] Speech patterns, habits, and blind spots distinguish the character from the rest of the cast.
-
-## Core Rule
-Characters become memorable when their deepest strength and flaw collide under real pressure.
+- [ ] Want, Need, and Core Flaw generate genuine internal conflict.
+- [ ] Protagonist drives key turning points through costly active choices.
+- [ ] Antagonist has coherent motive directly pressuring protagonist's flaw.
+- [ ] Major characters have distinct voices and stress behaviors.

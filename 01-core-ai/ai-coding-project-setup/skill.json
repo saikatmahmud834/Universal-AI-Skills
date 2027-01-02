@@ -1,0 +1,96 @@
+{
+  "id": "ai-coding-project-setup",
+  "name": "AI Coding Project Setup",
+  "description": "Bootstrap or standardize a repository with a single source of truth (AGENTS.md), verified commands, safety boundaries, and thin tool adapters for all AI coding tools.",
+  "category": "01-core-ai",
+  "license": "MIT",
+  "when_to_use": [
+    "Bootstrapping a new repository for AI-assisted coding.",
+    "Standardizing an existing repo so Claude Code, Codex, Cursor, Gemini CLI, and Web AIs follow one rulebook.",
+    "Consolidating conflicting AI config files (.cursorrules, CLAUDE.md, copilot-instructions.md)."
+  ],
+  "when_not_to_use": [
+    "One-off throwaway scripts with no repository.",
+    "Writing feature implementation plans (use planning or project-planning-handoff)."
+  ],
+  "purpose": "Establish AGENTS.md as a lean, verified single source of truth so every AI starts accurately with zero guessed commands or context waste.",
+  "decision_rules": [
+    {
+      "if": "Multiple conflicting AI config files exist",
+      "then": "Merge shared rules into root AGENTS.md and reduce tool-specific files to <15-line pointers."
+    },
+    {
+      "if": "Monorepo contains distinct tech stacks",
+      "then": "Keep global rules in root AGENTS.md and put stack commands in scoped subdir AGENTS.md files."
+    },
+    {
+      "if": "AGENTS.md exceeds ~120 lines",
+      "then": "Move deep docs into docs/ and keep root AGENTS.md as a crisp index + command/boundary card."
+    },
+    {
+      "if": "Developing on Termux or constrained hardware",
+      "then": "Document both fast lightweight checks and full CI commands to prevent OOM crashes."
+    }
+  ],
+  "workflow": [
+    "Inspect real repo files (build.gradle, package.json, Makefile, .github/workflows/) before writing any command.",
+    "Write root AGENTS.md with 5 concise blocks: Map, Verified Commands, Conventions, Approval Boundaries, Workflow.",
+    "Add thin tool adapters pointing to AGENTS.md without duplicating rules.",
+    "Audit .gitignore to exclude secrets (.env, *.pem, *.keystore), build caches, and local AI scratch files.",
+    "Verify every command against real config files and explicitly tag unrun commands."
+  ],
+  "output_contract": {
+    "required_artifacts": [
+      "Root AGENTS.md (40-120 lines, verified commands, do-not-touch boundaries)",
+      "Thin tool adapters if needed",
+      "Clean .gitignore protecting secrets and scratch files"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Cannot execute build commands in current environment",
+      "action": "Extract exact commands from CI/build configs and mark them [Extracted from CI - not locally run]."
+    },
+    {
+      "failure": "Legacy repo has no automated tests",
+      "action": "Document reality honestly (no tests yet), add safest lint/compile check, and recommend a first smoke test."
+    }
+  ],
+  "anti_patterns": [
+    "Copying 200-line rules across AGENTS.md, CLAUDE.md, and .cursorrules so they immediately drift.",
+    "Guessing build/test flags without reading actual build or CI configs.",
+    "Committing secrets, tokens, or personal absolute paths inside instruction files.",
+    "Writing generic textbook advice instead of repo-specific facts."
+  ],
+  "worked_example": {
+    "scenario": "Setting up AGENTS.md for a Kotlin Android repo used with Claude Code and Termux.",
+    "artifact": [
+      "# AGENTS.md",
+      "Map: app/src/main (code), app/src/test (JVM unit tests), docs/adr/ (decisions).",
+      "Commands: Unit: ./gradlew :app:testDebugUnitTest | Lint: ./gradlew :app:lintDebug | Termux fast: ./gradlew :app:compileDebugKotlin --no-daemon",
+      "Boundaries: Never modify *.keystore, local.properties, or DB migrations without approval.",
+      "Workflow: Explore -> small plan -> minimal diff -> verify -> report PASS/FAIL/NOT RUN honestly."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Need automated pre-edit secret guards or formatters",
+      "load_skill": "hooks-and-automation"
+    },
+    {
+      "condition": "Need to audit repo secrets or git history hygiene",
+      "load_skill": "git-repository-security"
+    },
+    {
+      "condition": "Ready to kick off first feature implementation",
+      "load_skill": "project-planning-handoff"
+    }
+  ],
+  "verification_checklist": [
+    "Single source of truth exists in AGENTS.md with zero duplicate rule drift.",
+    "Every documented command matches real repo/CI config files.",
+    "Approval boundaries (migrations, deps, deletes, pushes) are explicit.",
+    ".gitignore excludes secrets, keystores, and local AI state files.",
+    "Root AGENTS.md stays lean (~40-120 lines)."
+  ]
+}

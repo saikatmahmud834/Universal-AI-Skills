@@ -1,583 +1,364 @@
-# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 3/11)
+# Universal-AI-Skills Bundle: Business, Design, Data Science & Productivity (Part 3/8)
 
-> Auto-generated copyright-safe bundle. Contains 4 verified skill(s).
+> Auto-generated copyright-safe bundle. Contains 6 verified skill(s).
 > For full attribution list, see `NOTICE-BUNDLES.md` and `SOURCES.md`.
 
 ---
 
-## Skill: `10-business/project-management/SKILL.md`
+## Skill: `11-design/design-fundamentals/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Project Management
+# Visual Design Fundamentals & Craft Critique
+
+## When to Use
+- Designing or critiquing any visual layout (UI, poster, thumbnail, slide, dashboard) where visual clarity, hierarchy, spacing, or balance feels off.
+- Diagnosing why a layout looks cluttered, amateur, or hard to scan.
+
+## When Not to Use
+- Pure backend code or detailed Figma component library tooling (use figma-workflow).
 
 ## Purpose
-Help teams deliver projects within agreed scope, time, budget, and quality constraints while managing dependencies, risks, stakeholders, and changing requirements.
+Guide the viewer's eye effortlessly in the intended reading order (1st -> 2nd -> 3rd) through disciplined hierarchy, alignment, spacing, and restraint.
 
-## Core Principles
-- Define success before execution begins.
-- Make scope and acceptance criteria explicit.
-- Assign clear ownership and decision authority.
-- Base estimates on evidence and stated assumptions.
-- Identify dependencies and risks early.
-- Communicate progress honestly.
-- Manage changes through documented decisions.
-- Measure accepted deliverables and outcomes, not activity alone.
+## Decision Rules
+- **If** A layout feels cluttered, loud, or confusing (Squint Test) -> **Then** Squint at the design: if 4+ elements scream for attention equally, pick ONE dominant focal point, mute secondary borders/colors, and double negative space around the hero.
+- **If** Grouping related labels, metrics, or controls (Law of Proximity) -> **Then** Make spacing INSIDE a group strictly tighter than spacing BETWEEN groups (e.g., 8px label-to-value vs 24px between cards)—use whitespace before adding heavy divider boxes.
+- **If** Choosing type hierarchy and spacing -> **Then** Use a disciplined modular scale (e.g., 4/8px spacing grid; max 3-4 distinct font sizes per screen; 1.4-1.6 body line-height; 45-75 char measure) instead of random 13px/15px/19px values.
+- **If** Adding decorative icons, borders, gradients, or shadows -> **Then** Apply the Subtraction Test: remove every ornament that does not clarify hierarchy, grouping, or interactive state.
 
 ## Workflow
+1. 1. Lock Communication Goal & Strict 1-2-3 Reading Order.
+2. 2. Establish Grid, Margins & 4/8px Spacing Rhythm.
+3. 3. Build Clear Contrast Hierarchy (size, weight, value, whitespace—not random colors).
+4. 4. Group via Proximity & Align Every Edge Cleanly.
+5. 5. Run Squint Test + Subtraction Pass (cut redundant boxes, lines, and competing accents).
 
-### Step 1: Initiate the Project
-Document:
-- Project purpose and business justification.
-- Desired outcomes.
-- Sponsor and project owner.
-- Key stakeholders.
-- Initial scope and exclusions.
-- Budget and resource constraints.
-- Major assumptions and risks.
+## Output Contract
+- **design_critique:**
+  - Intended 1-2-3 Focal Hierarchy
+  - Spacing, Grid & Typography Scale Spec
+  - Concrete Subtraction/Alignment Fixes
 
-### Step 2: Define Scope
-Break the work into manageable deliverables and work packages.
+## Failure Recovery
+- **Failure:** Stakeholder keeps demanding 'make every button and banner bigger and brighter' -> **Recovery:** Demonstrate side-by-side that when everything is bold red 24px, NOTHING stands out—prove higher click clarity via disciplined focal contrast.
 
-For each deliverable specify:
-- Description.
-- Owner.
-- Acceptance criteria.
-- Dependencies.
-- Required resources.
-- Expected completion evidence.
-
-### Step 3: Plan the Schedule
-Estimate work using appropriate methods and confidence ranges.
-
-Identify:
-- Tasks and milestones.
-- Dependencies.
-- Critical path.
-- Resource availability.
-- Review and approval periods.
-- Contingency buffers.
-
-Do not present uncertain estimates as guaranteed dates.
-
-### Step 4: Allocate Resources
-Clarify team capacity, skills, responsibilities, budget, equipment, suppliers, and external dependencies.
-
-Use a RACI matrix or equivalent where useful.
-
-### Step 5: Establish Risk Management
-Maintain a risk, assumption, issue, and dependency register.
-
-For each item record:
-- Description.
-- Likelihood.
-- Impact.
-- Owner.
-- Mitigation or response.
-- Trigger or warning indicator.
-- Review date.
-
-### Step 6: Establish Communication
-Define reporting frequency, stakeholder audiences, decision-making processes, escalation paths, meeting expectations, and documentation locations.
-
-### Step 7: Execute and Monitor
-Track:
-- Completed and accepted deliverables.
-- Schedule performance.
-- Budget and spending.
-- Scope changes.
-- Quality and defects.
-- Resource capacity.
-- Risks and blockers.
-- Stakeholder decisions.
-
-Use actual evidence rather than optimistic percentage estimates.
-
-### Step 8: Control Changes
-Evaluate proposed changes for scope, time, cost, quality, risk, and dependencies.
-
-Record approvals and update the baseline when changes are accepted.
-
-### Step 9: Validate Delivery
-Conduct appropriate testing, reviews, documentation, training, approvals, and operational readiness checks.
-
-Confirm acceptance against the original criteria.
-
-### Step 10: Close the Project
-Obtain formal acceptance, document outstanding issues, record lessons learned, finalize costs, archive essential records, and transfer ongoing responsibilities to an accountable owner.
-
-## Useful Methods
-- Work Breakdown Structure.
-- Gantt scheduling.
-- Critical Path Method.
-- RACI responsibility matrix.
-- RAID register.
-- Agile delivery.
-- Kanban.
-- Milestone reviews.
-- Earned Value Management where suitable.
-
-Select methods according to project complexity and organizational needs.
-
-## Deliverables
-1. Project charter.
-2. Stakeholder register.
-3. Scope statement.
-4. Work breakdown structure.
-5. Schedule and milestones.
-6. Resource and responsibility plan.
-7. Risk and issue register.
-8. Change log.
-9. Status reports.
-10. Acceptance and closure report.
+## Anti-Patterns
+- Center-aligning long multi-line paragraphs or mixing random unaligned margins.
+- Putting heavy drop-shadows and thick borders around every single element ('boxitis').
+- Using 5 fonts and 6 competing accent colors on one view.
 
 ## Worked Example
-**Illustrative Example — RAID Risk Row:** Risk: Payment sandbox keys delayed. Impact: High (blocks QA). Owner: Ops Lead. Mitigation: Mock adapter for dev tests; escalate if unissued by Day 5.
+- **scenario:** Fixing a cluttered KPI card grid.
+- **fix:** Removed 6 nested borders and colored card backgrounds; set 8px internal label-to-metric gap vs 24px inter-card gap; bold 28px metric + muted 12px uppercase label -> instant 1-second scannability.
 
-## Quality Checklist
-- [ ] Project objectives are measurable.
-- [ ] Scope and exclusions are clear.
-- [ ] Deliverables have acceptance criteria.
-- [ ] Every major task has an owner.
-- [ ] Dependencies are documented.
-- [ ] Estimates include assumptions.
-- [ ] Risks have response plans.
-- [ ] Changes are controlled.
-- [ ] Stakeholders receive accurate updates.
-- [ ] Delivery is formally accepted.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying fundamentals specifically to thumbnails/posters -> load `graphic-design`
+- If Translating visual craft into full UI/UX systems -> load `ui-ux-pro-max`
 
-## Common Mistakes
-- Starting without clear objectives.
-- Treating estimates as commitments.
-- Ignoring resource constraints.
-- Failing to assign ownership.
-- Allowing uncontrolled scope expansion.
-- Hiding delays and risks.
-- Reporting activity instead of accepted progress.
-- Closing without operational handover.
-
-## Ethical Requirements
-Never falsify progress, conceal material risks, manipulate project reports, misuse stakeholder information, or knowingly misrepresent delivery status.
+## Verification Checklist
+- [ ] Unmistakable 1-2-3 focal hierarchy passes the Squint Test.
+- [ ] Consistent 4/8px spacing grid and clean edge alignment throughout.
+- [ ] Proximity groups items naturally without redundant box clutter.
+- [ ] Typography scale, contrast, and restraint stay disciplined.
 
 ---
 
-## Skill: `10-business/startup-validation/SKILL.md`
+## Skill: `11-design/design-systems/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Startup Validation
+# Scalable Design Systems & Semantic Tokens
 
 ## When to Use
-When testing demand, willingness-to-pay, and riskiest assumptions before building full product. **When not to use:** Scaling an already validated repeatable channel (`business-growth-scaling`).
+- Creating or scaling a UI token system, component library, theming/dark mode architecture, or cross-platform (Web/Android/iOS) UI parity.
+
+## When Not to Use
+- One-off marketing posters (use graphic-design) or solo single-page prototypes needing zero reuse.
 
 ## Purpose
-Help founders determine whether a startup idea solves a meaningful problem, serves a reachable customer segment, and can become a viable business. Replace unsupported optimism with structured evidence.
+Keep product interfaces visually cohesive, fast to build, and effortlessly themeable across light/dark modes without rigid over-engineering.
 
-## Core Principles
-- Treat startup ideas as hypotheses, not established facts.
-- Validate the problem before building a complex solution.
-- Talk to potential customers about real behavior.
-- Prefer observable behavior over compliments or hypothetical interest.
-- Test the riskiest assumptions first.
-- Use the smallest experiment that can produce useful evidence.
-- Define success and failure criteria before running experiments.
-- Protect participants' privacy and communicate honestly.
+## Decision Rules
+- **If** Naming design tokens for colors, typography, and spacing -> **Then** Use a 2-TIER TOKEN ARCHITECTURE: Primitive (`blue-600`, `space-4`) -> Semantic (`color.action.primary`, `color.surface.card`, `color.text.muted`)—NEVER hardcode raw hex or primitive names directly inside UI components.
+- **If** Defining ANY reusable interactive component (Button, Input, Card, Modal, Tab) -> **Then** Spec ALL 7 States upfront: Default, Hover, Focus-Visible, Active/Pressed, Disabled, Loading, and Error—plus short/long text overflow.
+- **If** Supporting Dark Mode or high-contrast themes -> **Then** Switch ONLY semantic token mappings (never invert colors blindly); verify >=4.5:1 text and >=3:1 border contrast in BOTH light and dark modes.
+- **If** Deciding whether a new pattern belongs in the Design System -> **Then** Rule of Three: keep one-off experiments local first; promote into the shared system once reused cleanly across >=2-3 real surfaces.
 
 ## Workflow
+1. 1. Audit Existing UI & Collapse redundant colors/fonts/radii into lean primitives.
+2. 2. Define Semantic Token Layer (W3C DTCG JSON / CSS vars / Compose MaterialTheme tokens).
+3. 3. Build Core Components First (Button, Input, Text, Card, Dialog, Banner, Nav) with full 7-state matrices and a11y contracts.
+4. 4. Sync Figma <-> Code naming 1-to-1 so zero translation guesswork exists.
+5. 5. Maintain Lean Docs & Deprecation Policy (version cleanly, never silently break consumers).
 
-### Step 1: Define the Startup Hypothesis
-Describe the proposed customer, problem, solution, value, business model, and expected outcome in clear language.
+## Output Contract
+- **design_system_spec:**
+  - 2-Tier Token Table (Primitive -> Semantic for Light & Dark)
+  - Component State Matrix (7 States + Overflow + A11y)
+  - Figma-to-Code Naming Contract
 
-### Step 2: Identify Critical Assumptions
-Group assumptions into:
-- Problem: Is the problem real and frequent?
-- Customer: Who experiences it?
-- Solution: Does the proposed solution help?
-- Demand: Will customers adopt or pay?
-- Distribution: Can customers be reached affordably?
-- Economics: Can the business become financially sustainable?
-- Execution: Can the team deliver reliably?
+## Failure Recovery
+- **Failure:** Design system becomes so rigid that teams fork rogue copies everywhere -> **Recovery:** Add clean composable slots/variants for genuine use cases and prune unused bloated variants.
 
-Rank assumptions by uncertainty and potential impact.
-
-### Step 3: Conduct Customer Discovery
-Recruit participants who represent the intended customer segment.
-
-Ask about:
-- Recent experiences with the problem.
-- Current solutions and workarounds.
-- Frequency and consequences.
-- Existing spending and decision processes.
-- Reasons for switching or refusing alternatives.
-
-Avoid leading questions and recording personal information without appropriate consent.
-
-### Step 4: Evaluate Existing Evidence
-Review customer interviews, behavioral data, competitor offerings, public market information, pilot results, and actual purchasing behavior.
-
-Separate direct evidence from assumptions and opinions.
-
-### Step 5: Design Experiments
-Choose proportionate experiments such as:
-- Problem interviews.
-- Clickable prototypes.
-- Landing-page tests.
-- Concierge pilots.
-- Small paid pilots.
-- Pre-orders where legally and ethically appropriate.
-- Pricing and onboarding experiments.
-
-For every experiment define the hypothesis, audience, method, duration, budget, success threshold, and failure threshold.
-
-### Step 6: Measure Results
-Track relevant metrics:
-- Qualified customer interest.
-- Problem frequency.
-- Activation and completion.
-- Conversion.
-- Retention.
-- Repeat usage.
-- Willingness to pay.
-- Acquisition cost.
-- Customer satisfaction and complaints.
-
-Use meaningful denominators and disclose sample-size limitations.
-
-### Step 7: Make a Decision
-Choose one:
-- Continue: Evidence supports the critical assumptions.
-- Iterate: The problem appears real, but the solution or delivery needs improvement.
-- Pivot: Evidence suggests a different customer, problem, or business model.
-- Stop: The opportunity is not sufficiently supported or viable.
-
-Explain the evidence and uncertainty behind the decision.
-
-### Step 8: Plan the Next Validation Cycle
-Record lessons, revise assumptions, select the next highest-risk question, and design a smaller or more informative experiment.
-
-## Evidence Hierarchy
-Generally, stronger evidence includes:
-1. Repeated real customer behavior.
-2. Actual purchases or paid pilots.
-3. Consistent use and retention.
-4. Observed problem-solving behavior.
-5. Specific customer interviews.
-6. Survey responses.
-7. General expressions of interest.
-8. Founder intuition alone.
-
-Evidence strength depends on context, sampling, and experiment quality.
-
-## Deliverables
-1. Startup hypothesis.
-2. Customer and problem definition.
-3. Assumption register.
-4. Customer discovery findings.
-5. Experiment plans.
-6. Results and metric definitions.
-7. Evidence limitations.
-8. Continue, iterate, pivot, or stop decision.
-9. Updated business model assumptions.
-10. Next validation roadmap.
+## Anti-Patterns
+- Hardcoding raw `#3B82F6` hex values inside 40 components instead of semantic tokens.
+- Shipping components that only define the Default happy state (zero focus/error/loading/long-text specs).
+- Building 60 speculative components nobody uses yet.
 
 ## Worked Example
-**Illustrative Example — Smoke Test Criteria:** Run landing page + manual concierge offer to 50 target buyers. Pass threshold: >= 5 prepaid pilots or signed LOIs (not "likes" or polite survey yeses).
+- **scenario:** Semantic token mapping for Light + Dark mode.
+- **tokens:** `color.surface.base`: Light `#FFFFFF` / Dark `#0B1120` | `color.text.primary`: Light `#0F172A` / Dark `#F8FAFC` | `color.action.primary`: Light `#1D4ED8` / Dark `#60A5FA` (all pairs verified >=4.5:1).
 
-## Quality Checklist
-- [ ] Critical assumptions are explicit.
-- [ ] Target participants match the customer segment.
-- [ ] Questions avoid leading language.
-- [ ] Experiments test meaningful risks.
-- [ ] Success criteria were defined in advance.
-- [ ] Results include denominators and limitations.
-- [ ] Decisions follow evidence.
-- [ ] Customer privacy is protected.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Organizing Figma variables, auto-layout, and dev handoff -> load `figma-workflow`
+- If Implementing Material 3 tokens in Jetpack Compose -> load `jetpack-compose`
 
-## Common Mistakes
-- Building before validating the problem.
-- Asking people whether they like an idea.
-- Treating survey interest as proof of demand.
-- Ignoring negative feedback.
-- Changing success criteria after seeing results.
-- Testing too many assumptions at once.
-- Scaling before repeatable demand exists.
-
-## Ethical Requirements
-Never fabricate traction, testimonials, customer commitments, or experiment results. Obtain appropriate consent, protect personal information, and clearly communicate pricing, limitations, and risks.
+## Verification Checklist
+- [ ] 2-tier primitive -> semantic token hierarchy enforced (zero raw hex in components).
+- [ ] Every interactive component specifies all 7 states + overflow + accessibility.
+- [ ] Light and dark semantic pairs verified for WCAG AA contrast.
+- [ ] 1-to-1 naming parity between design files and code.
 
 ---
 
-## Skill: `11-design/accessibility-design/SKILL.md`
+## Skill: `11-design/figma-workflow/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Accessibility Design
-
-## Purpose
-
-Make products perceivable, operable, understandable, and robust for people with diverse abilities, contexts, and assistive technologies.
-
-Accessibility is a design and engineering requirement, not a final visual polish step.
+# Clean Figma Architecture & Dev Handoff Workflow
 
 ## When to Use
+- Setting up Figma pages, Auto Layout responsive components, Variables/modes, or preparing clean developer handoff specs.
 
-- Designing new interfaces and content.
-- Auditing an existing product.
-- Defining design-system requirements.
-- Reviewing forms, navigation, media, and dynamic content.
-- Preparing accessibility acceptance criteria.
+## When Not to Use
+- Writing production frontend/Android code directly without Figma files.
 
-## 1. Understand Users and Context
+## Purpose
+Eliminate 'Frame 482' chaos and messy handoffs by keeping Figma components responsive, token-bound, cleanly named, and mapped 1-to-1 to engineering states.
 
-Consider people with:
-- Visual disabilities.
-- Hearing disabilities.
-- Motor disabilities.
-- Cognitive and learning disabilities.
-- Speech disabilities.
-- Temporary or situational limitations.
+## Decision Rules
+- **If** Building any reusable UI container or screen in Figma -> **Then** Use AUTO LAYOUT (`Fill`, `Hug`, explicit gap/padding bound to Variables) everywhere—NEVER position UI children with fragile absolute pixel coordinates.
+- **If** Managing component variations (sizes, icons, states) -> **Then** Use Figma Component Properties (Boolean, Text, Instance Swap) + minimal Variant axes instead of creating 250 exploding copy-pasted variants.
+- **If** Structuring a Figma file for team/dev collaboration -> **Then** Separate pages clearly: `00 Cover & Status`, `01 Ready for Dev (Locked)`, `02 Prototypes & Flows`, `03 Local Components`, `99 Exploration / Archive`.
+- **If** Handing off a screen to Engineering -> **Then** Include ALL real states on the Ready-for-Dev canvas (Default, Empty, Loading, Error, Long-Text/Bangla expansion, Mobile + Desktop breakpoints, and Focus/A11y notes)—never hand off 1 happy-path desktop frame.
 
-Consider assistive technology, environmental conditions, device limitations, and user preferences. Do not assume all users interact in the same way.
+## Workflow
+1. 1. Bind Colors, Spacing & Radii to Figma Variables (Light/Dark modes).
+2. 2. Build Auto-Layout Responsive Components with semantic layer names (zero `Rectangle 19`).
+3. 3. Test Resize & Long-String Stress inside Figma before marking Ready for Dev.
+4. 4. Annotate Edge States, Interactions, Touch Targets & Token Names cleanly.
+5. 5. Lock Dev-Ready Version & Archive old drafts.
 
-## 2. Use Standards Carefully
+## Output Contract
+- **figma_handoff_pack:**
+  - Clean Page & Layer Structure
+  - Auto-Layout + Variables Spec
+  - Complete Edge-State Frames (Empty | Loading | Error | Long-Text | Responsive)
+  - Interaction & A11y Dev Annotations
 
-Use WCAG 2.2 AA as a common target unless the project, jurisdiction, or contract requires another standard.
+## Failure Recovery
+- **Failure:** Inherited a messy legacy Figma file with 400 detached components -> **Recovery:** Create a clean `01 Ready for Dev` page using rebuilt tokenized components for the active sprint rather than spending 3 weeks reorganizing archived screens.
 
-Distinguish:
-- Design guidance.
-- Testable success criteria.
-- Legal obligations.
-- Platform-specific accessibility behavior.
-
-Do not claim compliance from a visual inspection alone.
-
-## 3. Perceivable Information
-
-### Text and Contrast
-- Use readable text sizes and line spacing.
-- Check text contrast against its actual background.
-- Check meaningful icons and control boundaries.
-- Do not communicate status through color alone.
-- Support text resizing and zoom.
-- Avoid text embedded in images when real text is possible.
-
-### Non-text Content
-- Provide meaningful alternative text for informative images.
-- Use empty alternatives for purely decorative images when appropriate.
-- Provide captions and transcripts for relevant media.
-- Describe charts and complex visuals in text.
-
-### Color and Visual Meaning
-Use labels, icons, patterns, or text alongside color to communicate state.
-
-## 4. Operable Interfaces
-
-- Ensure all functionality is keyboard accessible.
-- Provide visible focus indicators.
-- Keep focus order logical.
-- Avoid keyboard traps.
-- Provide alternatives to complex gestures.
-- Allow sufficient time or a way to extend it where appropriate.
-- Avoid flashing content that may trigger seizures.
-- Ensure interactive targets are sufficiently large and separated.
-
-## 5. Understandable Content and Behavior
-
-- Use clear labels and instructions.
-- Keep navigation consistent.
-- Explain errors in plain language.
-- Identify the affected field.
-- Suggest how to correct errors.
-- Avoid unexpected context changes.
-- Use headings and content structure logically.
-- Explain unusual terms and abbreviations.
-
-## 6. Robust Semantics
-
-- Prefer native semantic controls.
-- Give controls accessible names and roles.
-- Associate form labels and descriptions.
-- Expose state changes programmatically.
-- Ensure custom controls reproduce expected keyboard and assistive behavior.
-- Avoid using visual styling as a substitute for semantic meaning.
-
-## 7. Focus and Dynamic Content
-
-Define:
-- Initial focus for dialogs and new views.
-- Focus order.
-- Focus restoration after dismissal.
-- Error focus behavior.
-- Announcements for important asynchronous updates.
-- Handling of content inserted or removed dynamically.
-
-Do not move focus unexpectedly during routine updates.
-
-## 8. Motion and Sensory Considerations
-
-- Respect reduced-motion settings.
-- Avoid unnecessary parallax and continuous motion.
-- Do not rely on animation to convey essential information.
-- Provide pause or stop controls for applicable moving content.
-- Avoid audio-only or visual-only alerts for critical information.
-
-## 9. Forms and Authentication
-
-- Use persistent labels.
-- Identify required fields clearly.
-- Avoid relying only on placeholder text.
-- Provide accessible validation messages.
-- Preserve entered data after errors.
-- Support password managers and paste where possible.
-- Avoid cognitive puzzles as the only authentication method.
-- Provide accessible alternatives for verification steps.
-
-## 10. Accessibility Review Workflow
-
-1. Identify relevant users and tasks.
-2. Review content and information structure.
-3. Check text and non-text contrast.
-4. Test keyboard operation.
-5. Inspect focus order and visibility.
-6. Test screen-reader names, roles, and states.
-7. Review forms and error recovery.
-8. Check zoom, text scaling, and reflow.
-9. Review motion and media alternatives.
-10. Test with automated tools and manual evaluation.
-11. Record failures with steps and impact.
-12. Retest fixes.
-
-Automated tools detect only a portion of accessibility issues. Manual testing is essential.
-
-## 11. Severity and Documentation
-
-For each issue record:
-- Affected page or component.
-- User impact.
-- Reproduction steps.
-- Relevant success criterion when known.
-- Expected behavior.
-- Actual behavior.
-- Suggested correction.
-- Verification method.
-
-Prioritize barriers that prevent core tasks or exclude users from essential information.
-
-## Common Failure Modes
-
-Avoid color-only status, missing labels, invisible focus, keyboard traps, inaccessible custom widgets, unlabeled icon buttons, unexplained errors, forced time limits, and claims of compliance based only on automated scans.
-
-## Deliverables
-
-Provide accessibility requirements, annotated design specifications, component behavior, contrast results, keyboard and screen-reader expectations, test cases, and a prioritized issue report.
-
-## Anti-Patterns & Common Mistakes
-- Color-only error states without icon/text.
-- Low-contrast placeholder text posing as labels.
-- Keyboard traps inside modals.
+## Anti-Patterns
+- Detaching component instances casually to tweak spacing.
+- Handing devs only a single happy-path 1440px frame with 'Lorem ipsum' short words.
+- Leaving unnamed layers (`Group 14`, `Frame 99`) and raw hardcoded hex values.
 
 ## Worked Example
-Icon-only close button: add `aria-label='Close dialog'`, 44x44px hit area, visible 2px focus ring, Esc closes.
+- **scenario:** Dev-ready Checkout Card in Figma.
+- **spec:** Auto Layout vertical (gap `space-3`, padding `space-4`), `Fill container` width, Variables bound for Light/Dark, tested at 360px + 1280px with 2-line Bangla title + inline error + loading spinner states.
 
-## Quality Gate
+## Auto-Switch Triggers (Load Next Skill When)
+- If Defining the underlying semantic token architecture -> load `design-systems`
+- If Designing responsive mobile touch ergonomics -> load `mobile-app-design`
 
-An experience is not ready until essential tasks can be completed with supported input methods and assistive technologies, content remains perceivable, and identified barriers have been tested and addressed.
+## Verification Checklist
+- [ ] Auto Layout and Variables used consistently (zero hardcoded random spacing/hex).
+- [ ] Component Properties prevent variant explosion; zero detached overrides.
+- [ ] Dev handoff includes Empty, Loading, Error, Long-Text, and Responsive states.
+- [ ] Layers, pages, and Dev-Ready status are cleanly named.
 
 ---
 
-## Skill: `11-design/brand-identity/SKILL.md`
+## Skill: `11-design/graphic-design/SKILL.md`
 - **License:** `MIT`
 - **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
 - **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
 
-# Brand Identity
-
-## Purpose
-Build a recognizable and consistent identity that communicates an organization's values, positioning, personality, and promise. A brand identity is a strategic and visual system, not just a logo.
+# High-Impact Graphic, Thumbnail & Poster Design
 
 ## When to Use
-- Creating or refreshing a brand.
-- Developing logo directions.
-- Defining brand colors and typography.
-- Creating brand guidelines.
-- Auditing brand consistency.
-- Preparing identity assets for multiple platforms.
+- Designing YouTube thumbnails, social banners, posters, flyers, book/podcast covers, or print/digital marketing graphics.
 
-## 1. Brand Discovery
-Understand the organization, product, mission, business goals, audience, market category, competitors, differentiators, history, existing assets, and cultural context. Separate verified facts from stakeholder assumptions.
+## When Not to Use
+- Interactive app/web interfaces (use mobile-app-design or web-design) or raw AI image generation prompts alone (pair with ai-image-prompt-engineering).
 
-## 2. Brand Positioning
-Define target audience, category, customer problem, distinctive value, reason to believe, brand promise, and desired perception. Write a concise positioning statement. Do not claim uniqueness without market evidence.
+## Purpose
+Capture attention in under 1 second at tiny mobile scale with crystal-clear focal hierarchy, bold readable typography, and production-accurate export specs.
 
-## 3. Personality and Voice
-Choose a small set of meaningful traits. For each, document what it means, how it affects communication, what it does not mean, and examples.
+## Decision Rules
+- **If** Designing a YouTube thumbnail or social feed visual -> **Then** Enforce the 1-Second Thumbnail Rule: 1 unmistakable focal subject + <=3-4 high-contrast display words (extending, never duplicating the video title) + clean background separation + verified legibility shrunk down to 120px wide (keep bottom-right timestamp corner clear!).
+- **If** Exporting for Digital vs Print -> **Then** Digital = sRGB, exact px dimensions (e.g., 1280x720 YouTube, 1080x1350 IG), crisp PNG/WebP; Print = 300 DPI, CMYK profile, 3mm bleed + inner safe margin, outlined/embedded licensed fonts.
+- **If** Overlaying text on photography or AI-generated art -> **Then** Guarantee legibility via clean negative space, subtle dark/light gradient scrim, or crisp contrast separation—NEVER drop thin text over busy high-frequency textures.
+- **If** Using photos, icons, illustrations, or fonts -> **Then** Verify commercial license clearance and aspect ratio without stretching/distorting subjects.
 
-Define tone, vocabulary, writing style, formality, messaging principles, and prohibited claims. Keep the voice consistent without making every message identical.
+## Workflow
+1. 1. Lock Format, Exact Dimensions, Platform Safe Zones & 1-Second Message.
+2. 2. Establish Dominant Focal Subject + Background Contrast Separation.
+3. 3. Set Bold Concise Typography (<=2 font families, strong size contrast, clean alignment).
+4. 4. Run Tiny-Scale Test (120px mobile width) + Safe-Zone Check (timestamp/crop overlap).
+5. 5. Export Clean Production Files (sRGB digital or 300 DPI CMYK + bleed print) + License Check.
 
-## 4. Visual Identity
+## Output Contract
+- **graphic_brief:**
+  - Exact Dimensions, Safe Zones & Color Profile
+  - Focal Subject & Background Separation Plan
+  - Display Text (<=4 words for thumbnails) & Font Pairing
+  - Tiny-Scale Legibility & Export Checklist
 
-### Logo
-Explore wordmark, symbol, combination mark, or monogram where appropriate. Define primary, secondary, monochrome, and reversed versions; clear space; minimum size; background restrictions; and incorrect usage.
+## Failure Recovery
+- **Failure:** Thumbnail looks fine fullscreen on desktop but turns unreadable on mobile feed -> **Recovery:** Zoom subject 40% tighter, blur/darken background, cut text to 2-3 bold words, and boost subject-background luminance contrast.
 
-Test recognition at small sizes and in monochrome.
-
-### Color
-Define primary, secondary, neutral, and functional palettes. Specify approved combinations and verify accessibility for text and interface use.
-
-### Typography
-Specify primary and supporting typefaces, heading and body hierarchy, numeric styles, fallback fonts, language coverage, and font licenses.
-
-### Supporting Graphics
-Define icon, illustration, photography, pattern, shape, layout, and motion principles.
-
-## 5. Brand Applications
-Test the identity across websites, mobile applications, social media, marketing materials, presentations, documents, packaging where relevant, and internal communication. An identity that works only in a large logo presentation is incomplete.
-
-## 6. Naming and Trademark Caution
-For naming exploration:
-1. Define naming criteria.
-2. Generate varied candidates.
-3. Check pronunciation and meaning.
-4. Review linguistic and cultural implications.
-5. Search existing uses and relevant domains.
-6. Obtain qualified trademark review before adoption.
-
-Do not claim legal availability based only on a basic web search.
-
-## 7. Brand Guidelines
-Document positioning, audience, personality, voice, logo rules, color values, typography, imagery, layout principles, accessibility, application examples, incorrect usage, and asset ownership or licenses. Use realistic examples.
-
-## 8. Identity Refresh
-Preserve recognized assets unless there is a reason to change them. Identify outdated elements, map old-to-new assets, plan channel transitions, check legal and operational constraints, test recognition where possible, and document migration dates.
-
-Do not redesign solely to follow a short-lived trend.
-
-## 9. Evaluation
-Assess distinctiveness, relevance, memorability, legibility, adaptability, consistency, cultural suitability, accessibility, and production feasibility. Separate subjective preference from evidence.
-
-## 10. Common Failure Modes
-Avoid designing a logo before understanding the brand, copying competitors, depending on trends, overcomplicated marks, inconsistent colors, unlicensed assets, unsupported claims, and guidelines without real applications.
-
-## Deliverables
-- Brand discovery summary and positioning statement.
-- Personality and voice principles.
-- Logo directions and variants.
-- Color and typography specifications.
-- Supporting visual language.
-- Brand application examples.
-- Brand guideline document.
-- Asset and licensing register.
-
-## Anti-Patterns & Common Mistakes
-- Five competing accent colors with no hierarchy.
-- Stretching logos or mixing clashing font moods.
-- Unusable color contrast on brand cards.
+## Anti-Patterns
+- Cramming 15 words and 4 tiny faces onto a YouTube thumbnail.
+- Placing critical text under YouTube's bottom-right duration badge or Reels UI overlays.
+- Stretching logos/photos non-proportionally or exporting 72 DPI RGB files for commercial print.
 
 ## Worked Example
-Palette roles: primary `#1D4ED8` (CTAs), neutral `#0F172A` (text), surface `#F8FAFC`, accent only for alerts.
+- **scenario:** 1280x720 YouTube documentary thumbnail on Dhaka Muslin.
+- **layout:** Left 55%: dramatic warm macro close-up of sheer woven cloth glowing against deep indigo shadow (AI keyframe). Right 40%: clean dark negative space + 3 bold high-contrast words 'THE LOST FABRIC' (bottom-right kept empty for timestamp). Readable at 120px wide.
 
-## Quality Gate
-The strategy, visual language, assets, usage rules, and real-world applications must be coherent, reproducible, and appropriately documented.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Generating the underlying photorealistic focal visual with AI -> load `ai-image-prompt-engineering`
+- If Pairing thumbnail concept with high-CTR YouTube titles and metadata -> load `video-thumbnail-title-and-metadata`
+
+## Verification Checklist
+- [ ] Passes 120px tiny-scale legibility check with 1 clear focal subject.
+- [ ] Platform safe zones (timestamps/crops/bleed) respected.
+- [ ] High text-to-background contrast; zero stretched assets.
+- [ ] Correct color profile (sRGB vs CMYK 300 DPI) and font/asset licenses verified.
+
+---
+
+## Skill: `11-design/mobile-app-design/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Mobile-First App UX & Ergonomic Design (Android / iOS)
+
+## When to Use
+- Designing new Android/iOS screens, mobile navigation, onboarding, forms, bottom sheets, or auditing mobile usability.
+
+## When Not to Use
+- Desktop-first marketing sites (use web-design) or Kotlin/Compose code implementation alone (pair with jetpack-compose).
+
+## Purpose
+Make mobile apps feel fast, effortless one-handed, resilient on flaky networks, and genuinely native rather than shrunken desktop web pages.
+
+## Decision Rules
+- **If** Placing primary actions and bottom navigation on phones -> **Then** Place frequent primary actions inside the lower thumb-reach zone, cap bottom nav to 3-5 top destinations, and respect system status bars, cutouts, and gesture-bar safe insets.
+- **If** Designing touch controls and gestures -> **Then** Enforce >=48x48dp (Android) / >=44x44pt (iOS) tap targets with >=8dp spacing, ZERO hover-dependent states, and provide visible button fallbacks for swipe/long-press gestures.
+- **If** Designing forms and input screens -> **Then** Match exact soft keyboard type (email/number/phone), ensure focused field + submit CTA stay unobstructed when keyboard opens, use persistent labels, and preserve valid input on error.
+- **If** Designing for real-world mobile conditions (especially developing/mobile-first networks) -> **Then** Design explicit Offline, Slow-Network Skeleton, Retry/Cancel, Duplicate-Tap Guard, and Process-Death recovery states upfront.
+- **If** Requesting sensitive permissions (Camera, Location, Notifications, Storage) -> **Then** Ask JUST-IN-TIME in context with a clear 1-line benefit rationale—NEVER ambush users with 4 permission popups on first app launch.
+
+## Workflow
+1. 1. Lock Top 3 User Tasks, Platform Targets (Android/iOS), Safe Areas & Offline Needs.
+2. 2. Design Shallow Native IA (<=5 bottom tabs, predictable Back behavior, bottom sheets for quick tasks).
+3. 3. Layout One-Handed Ergonomics (48dp targets, sticky bottom CTA, keyboard-safe forms).
+4. 4. Cover Full Lifecycle States (Loading, Empty, Offline, Error, Large Font 200%, Bangla/Long Strings).
+5. 5. Validate on Real Small Phone Width (360dp) + TalkBack/VoiceOver.
+
+## Output Contract
+- **mobile_spec:**
+  - Navigation & Back-Behavior Model
+  - Screen Specs with Safe Insets & 48dp Touch Ergonomics
+  - Keyboard, Offline, Empty, Loading & Error States
+  - Just-in-Time Permission & Accessibility Notes
+
+## Failure Recovery
+- **Failure:** Desktop table or complex multi-column dashboard breaks on 360dp phone screen -> **Recovery:** Redesign natively as stacked scannable cards with 1 key KPI + tap-to-detail sheet instead of horizontal scroll tables.
+
+## Anti-Patterns
+- Shrinking desktop tables onto 360dp screens or relying on hover tooltips.
+- Tiny edge-to-edge icon buttons under 48dp.
+- Ambushing first-launch users with 4 permissions before showing value.
+- Letting the soft keyboard cover the active input or Submit button.
+
+## Worked Example
+- **scenario:** Mobile Checkout Bottom Sheet.
+- **spec:** Sticky primary CTA ('Pay 450 BDT') inside thumb zone above gesture-bar inset, 48dp fields with numeric keyboard for phone/OTP, inline field errors, disabled loading state preventing double-charge, clear offline retry banner.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Implementing Android screens natively in Compose -> load `jetpack-compose`
+- If Writing concise mobile buttons, modals, and errors -> load `ux-writing`
+
+## Verification Checklist
+- [ ] Safe-area insets, cutouts, and soft-keyboard clearance handled cleanly.
+- [ ] All tap targets >=48dp/44pt; zero hover-only or hidden-gesture traps.
+- [ ] Offline, slow-network, empty, error, and 200% text-scale states designed.
+- [ ] Permissions requested just-in-time with clear rationale.
+
+---
+
+## Skill: `11-design/presentation-design/SKILL.md`
+- **License:** `MIT`
+- **Attribution:** Copyright (c) 2026 Saikat Mahmud / Universal-AI-Skills (MIT)
+- **Source:** https://github.com/saikatmahmud834/Universal-AI-Skills
+
+# Executive & Visual Presentation Deck Design
+
+## When to Use
+- Designing executive strategy decks, pitch decks, proposals, training talks, or research/data presentations.
+
+## When Not to Use
+- Long standalone written reports (use report-writing) or video storyboards (use cinematic-storyboarding-and-shot-list).
+
+## Purpose
+Keep audiences focused on your core message—turning every slide into a 5-second visual billboard that supports the speaker rather than competing via dense walls of bullets.
+
+## Decision Rules
+- **If** Writing ANY slide title -> **Then** Use an ACTION / CONCLUSION TITLE stating the insight ('Auto-routing cut support wait 42%') instead of a passive topic label ('Support Data').
+- **If** Deciding how much text belongs on a live presentation slide vs a read-ahead deck -> **Then** Live talk = max 1 takeaway + 1 crisp visual/chart + <=30 words on slide (put full prose in Speaker Notes); Standalone read-ahead = tight scannable summary boxes + appendix for raw tables.
+- **If** Presenting data or charts on a slide -> **Then** Show 1 clean chart per slide with honest zero-baseline bars, direct data labels, highlighted focal bar, clear unit/date/source footer—ZERO decorative 3D pie charts or 4 tiny unreadable graphs.
+- **If** Checking room/mobile readability -> **Then** Keep body text >=18-24pt (live) / >=14pt (read-ahead), high contrast, colorblind-safe accents, and test the final exported PDF (not just edit mode).
+
+## Workflow
+1. 1. Lock Audience, Desired Decision, Duration & Delivery Mode (Live Talk vs Read-Ahead).
+2. 2. Build Story Spine from Action Titles Alone (reading only titles must tell the whole story).
+3. 3. Pair Each Slide with 1 Focused Visual (chart, clean diagram, comparison table, or proof image).
+4. 4. Move Nuance & Script into Speaker Notes + Backup Appendix Slides.
+5. 5. Export PDF & Audit Typography, Contrast, Citations & Final CTA Slide.
+
+## Output Contract
+- **deck_blueprint:**
+  - Narrative Arc of Action Titles (Slide 1 -> N)
+  - Per-Slide Layout (Action Title | Visual Spec | <=30-Word On-Slide Copy | Source | Speaker Notes)
+  - Backup Appendix & Export Check
+
+## Failure Recovery
+- **Failure:** Stakeholder dumps 15 bullets onto Slide 4 -> **Recovery:** Split into 2 crisp slides OR convert into a clean 3-column visual diagram + move raw text into Speaker Notes/Appendix.
+
+## Anti-Patterns
+- Reading 12-bullet teleprompter slides verbatim aloud.
+- Topic-only titles ('Q3 Update') with zero takeaway.
+- Tiny 9pt tables, 3D charts, or distracting bouncy slide animations.
+
+## Worked Example
+- **scenario:** Slide 5 of an ops improvement deck.
+- **slide:** Action Title: '3-category intake form cut triage wait 42% with zero new hires' | Visual: Clean 2-bar Before (18h) -> After (10.4h) chart highlighting delta | Footer: Internal ops log Q3-Q4 | Notes: Walk through form fields & next rollout.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Selecting honest chart types and colorblind-safe palettes -> load `data-visualization`
+- If Writing compelling film/series pitch treatments -> load `script-treatment-pitch`
+
+## Verification Checklist
+- [ ] Reading slide titles alone tells the full persuasive narrative.
+- [ ] Every slide has 1 focal takeaway, generous whitespace, and legible font sizes.
+- [ ] Charts are honest, directly labeled, colorblind-safe, and cited with dates.
+- [ ] Detailed script lives in Speaker Notes; exported PDF verified.

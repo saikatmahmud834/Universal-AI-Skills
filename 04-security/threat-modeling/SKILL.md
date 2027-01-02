@@ -1,98 +1,58 @@
 ---
-name: threat-modeling
-description: Identify assets, trust boundaries, attacker capabilities, abuse cases, and security mitigations before and during system design.
+name: "threat-modeling"
+description: "Identify and mitigate architectural security and abuse risks BEFORE coding by mapping assets, trust boundaries, STRIDE threats, concrete controls, and abuse-case tests."
+license: "MIT"
 ---
 
-# Threat Modeling
+# Practical Threat Modeling (DFD + STRIDE)
 
 ## When to Use
-When mapping trust boundaries, assets, attacker paths (STRIDE), abuse cases, and mitigations before coding.
+- Before building a new feature, auth flow, payment/export pipeline, AI agent/MCP integration, or external API.
+- Whenever a major architecture change introduces new trust boundaries, storage, or untrusted inputs.
 
-## 1. Define the System
-- Identify system boundaries and major components.
-- Map users, services, external systems, and data flows.
-- Identify deployment and execution environments.
-- Record assumptions and exclusions.
+## When Not to Use
+- Patching a localized already-confirmed code bug (use surgical-code-repair or secure-coding).
 
-## 2. Identify Assets
-Consider:
-- Credentials and cryptographic keys.
-- Personal and confidential data.
-- User accounts and authorization state.
-- Source code and build pipelines.
-- Release artifacts.
-- Critical business operations.
+## Purpose
+Catch costly architectural security flaws on paper in 20 minutes instead of discovering them after launch as breaches or rewrites.
 
-## 3. Identify Trust Boundaries
-- Locate transitions between trusted and untrusted components.
-- Identify external inputs and outputs.
-- Examine client-server boundaries.
-- Review privileged operations and administrative interfaces.
-- Identify where data changes trust level.
+## Decision Rules
+- **If** Starting a threat model -> **Then** Answer the 4 questions in order: (1) What are we building? (DFD + Assets + Boundaries), (2) What can go wrong? (STRIDE + Abuse), (3) What are we doing about it? (Mitigations + Tests), (4) Did we verify controls?
+- **If** Data crosses a trust boundary (Browser->API, DeepLink->Android, LLM->Tool, Fork PR->CI) -> **Then** Concentrate 80% of analysis on boundary crossings rather than trusted internal memory.
+- **If** Prioritizing threats -> **Then** Rank by Impact x Exposure; every High/Critical threat MUST have a concrete technical control or explicit risk-acceptance owner.
+- **If** System uses AI agents, MCP servers, or external web/user text -> **Then** Model Indirect Prompt Injection, tool-privilege escalation, and untrusted output execution as first-class threats.
 
-## 4. Identify Threat Actors and Capabilities
-Consider realistic capabilities and access:
-- Unauthenticated external users.
-- Authenticated but malicious users.
-- Compromised dependencies or services.
-- Malicious insiders.
-- Compromised automation credentials.
+## Workflow
+1. 1. Map Assets & Actors: Crown jewels (PII, tokens, keys, funds, integrity) and realistic attackers.
+2. 2. Build Compact DFD & Trust Boundaries: Entry Points -> Processes -> Stores -> External Calls.
+3. 3. Apply STRIDE at Every Boundary: Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege (+ Business Logic / Prompt Injection).
+4. 4. Assign Concrete Mitigations + Abuse-Case Tests per High/Medium threat.
+5. 5. Store alongside design/ADR and revisit whenever a new boundary appears.
 
-Avoid speculative assumptions about specific individuals.
+## Output Contract
+- **threat_model_brief:**
+  - Assets & Trust Boundaries (compact DFD)
+  - STRIDE Threat Table (ID | Boundary | Threat | Severity | Mitigation | Verify Test)
+  - Accepted Residual Risks
 
-## 5. Analyze Threats
-Use suitable frameworks such as STRIDE:
-- Spoofing.
-- Tampering.
-- Repudiation.
-- Information disclosure.
-- Denial of service.
-- Elevation of privilege.
+## Failure Recovery
+- **Failure:** Threat list balloons into 50 unrealistic theoretical scenarios -> **Recovery:** Trim strictly to realistic attacker capabilities for the system's actual exposure so the top 5-8 real risks get mitigated.
 
-Also consider abuse cases and business-specific threats.
-
-## 6. Evaluate Risk
-Assess:
-- Likelihood.
-- Impact.
-- Exploit prerequisites.
-- Exposure.
-- Existing mitigations.
-- Potential consequences to users and systems.
-
-Explain uncertainty instead of inventing precise risk values.
-
-## 7. Select Mitigations
-- Apply least privilege.
-- Validate untrusted input.
-- Enforce authorization at trusted boundaries.
-- Protect secrets and sensitive data.
-- Add monitoring and safe failure behavior.
-- Prefer established security mechanisms.
-
-## 8. Validate Mitigations
-- Create tests for important threats.
-- Review whether controls actually enforce the intended boundary.
-- Test failure and abuse scenarios safely.
-- Reassess residual risk.
-
-## 9. Maintain the Model
-Update the threat model when architecture, dependencies, permissions, data flows, or deployment environments change.
-
-## 10. Final Report
-Document system scope, assets, trust boundaries, threats, mitigations, residual risks, and validation evidence.
-
-## Core Rule
-Model realistic threats around valuable assets and trust boundaries, then verify that mitigations actually work.
-
-## Anti-Patterns & Common Mistakes
-- Drawing pretty diagrams with no trust boundaries or abuse cases.
-- Treating threat modeling as a post-launch paperwork checkbox.
+## Anti-Patterns
+- Drawing architecture boxes with zero explicit trust boundaries.
+- Listing vague threats ('hacker attacks') and vague fixes ('use good security').
+- Ignoring authenticated horizontal escalation (IDOR) or malicious PR forks in CI.
 
 ## Worked Example
-Boundary: Mobile client -> Public API (untrusted). Threat: token theft/IDOR -> Control: short TTL JWT + server ownership check.
+- **scenario:** Threat model for an AI agent connected to GitHub + DB MCP servers.
+- **threats:** [CRITICAL] Indirect Prompt Injection via issue comment triggering DB writes -> Mitigation: read-only DB token + human confirmation gate on writes. [HIGH] `.env` exfiltration -> Mitigation: PreToolUse secret guard hook + Gitleaks CI.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Designing underlying module boundaries -> load `architecture`
+- If Translating threats into runtime detection alerts -> load `purple-team-detection`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Assets, actors, data flows, and explicit trust boundaries mapped.
+- [ ] All 6 STRIDE categories (plus business logic / prompt injection where relevant) checked at boundaries.
+- [ ] Every High/Critical threat paired with a concrete control and test.
+- [ ] Residual accepted risks documented transparently.

@@ -1,89 +1,59 @@
 ---
-name: evidence-based-decision-making
-description: Make and explain decisions using verified evidence, explicit assumptions, uncertainty analysis, trade-offs, and measurable outcomes.
+name: "evidence-based-decision-making"
+description: "Make transparent, high-quality choices under uncertainty by weighing evidence strength, quantifying tradeoffs, checking 1-way vs 2-way reversibility, and setting kill/revisit criteria."
+license: "MIT"
 ---
 
 # Evidence-Based Decision Making
 
 ## When to Use
-When weighing options using source strength, trade-offs, reversibility, base rates, and explicit uncertainty.
+- Selecting among competing strategies, tools, vendors, product bets, or policy paths when evidence is mixed or stakes are high.
+- Preventing gut-feel bias, sunk-cost fallacy, or hype-driven choices.
 
-## 1. Define the Decision
-- State the decision that must be made.
-- Identify the decision owner and deadline.
-- Clarify constraints and non-negotiable requirements.
-- Define what success looks like.
+## When Not to Use
+- Gathering raw background facts before options exist (use deep-research) or daily personal task sorting (use prioritization-planning).
 
-## 2. Identify Alternatives
-- Include viable options.
-- Consider maintaining the current approach.
-- Avoid false choices.
-- Exclude infeasible alternatives with explicit reasons.
+## Purpose
+Connect verified evidence directly to decision criteria, reversibility, pre-mortem risks, and measurable revisit triggers.
 
-## 3. Gather Evidence
-Use relevant evidence from:
-- Direct measurements.
-- Controlled experiments.
-- Reliable research.
-- Official documentation.
-- User feedback.
-- Operational experience.
+## Decision Rules
+- **If** Comparing a 1-way irreversible choice vs a 2-way reversible choice -> **Then** Move fast on reversible 2-way bets; demand strong primary evidence, small pilots, and downside caps on irreversible 1-way bets.
+- **If** Evidence is weak or conflicting -> **Then** Design the cheapest fast pilot/experiment that resolves the biggest uncertainty instead of guessing blind.
+- **If** Using a weighted decision matrix -> **Then** Lock weights and dealbreakers BEFORE scoring options so math isn't rigged for a favorite.
+- **If** Finalizing any major recommendation -> **Then** Attach explicit Success Metrics AND Kill/Revisit Triggers ('If X has not occurred by Day 30, switch to Option B').
 
-Assess source quality and relevance.
+## Workflow
+1. 1. Frame Decision: Choice, constraints, dealbreakers, and 1-way vs 2-way reversibility.
+2. 2. Grade Evidence: Separate Hard Primary Evidence, Proxy Signals, and Explicit Assumptions.
+3. 3. Compare >=2 Realistic Options (including Status Quo / Small Pilot) across upside, cost, risk, effort.
+4. 4. Pre-Mortem Check: Assume failure 6 months out -> list top cause -> add mitigation.
+5. 5. Recommend & Set Review Trigger: Clear pick, rationale, confidence, and revisit date/metric.
 
-## 4. Separate Evidence Types
-Label:
-- Verified facts.
-- Estimates.
-- Assumptions.
-- Expert judgments.
-- Preferences.
-- Unknowns.
+## Output Contract
+- **decision_memo:**
+  - Decision, Constraints & Reversibility
+  - Evidence Quality (Verified vs Assumed)
+  - Options Comparison Table
+  - Recommendation, Pre-Mortem & Revisit Trigger
 
-Never present assumptions as established facts.
+## Failure Recovery
+- **Failure:** Post-launch evidence contradicts the chosen path -> **Recovery:** Honor the pre-set revisit trigger without sunk-cost ego—log the lesson and pivot cleanly.
 
-## 5. Compare Trade-offs
-Evaluate relevant criteria:
-- Expected benefit.
-- Cost and effort.
-- Reliability.
-- Security and privacy.
-- Performance.
-- Reversibility.
-- Long-term maintenance.
-- Opportunity cost.
-
-Use weights only when their rationale is clear.
-
-## 6. Handle Uncertainty
-- Identify critical unknowns.
-- Estimate likelihood and impact where defensible.
-- Test high-impact assumptions.
-- Use scenarios when outcomes are uncertain.
-- Avoid false numerical precision.
-
-## 7. Make the Decision
-- Explain why the preferred option meets the objectives.
-- State disadvantages and rejected alternatives.
-- Identify conditions that would change the conclusion.
-- Distinguish recommendation from certainty.
-
-## 8. Implementation and Review
-- Define measurable success indicators.
-- Assign responsibilities when requested.
-- Set review points.
-- Monitor actual outcomes.
-- Reconsider the decision when evidence changes.
-
-## 9. Decision Record
-Record the decision, date, context, evidence, alternatives, assumptions, risks, rationale, and review conditions.
-
-## Core Rule
-Make decisions traceable to evidence and remain willing to revise them when new evidence appears.
-
-## Anti-Patterns & Common Mistakes
-- Cherry-picking anecdotes over broader base rates.
-- Hiding unknowns to sound falsely decisive.
+## Anti-Patterns
+- Cherry-picking data after picking a favorite option.
+- Equating anecdotes or loud opinions with controlled evidence.
+- Omitting status-quo cost or revisit/kill triggers.
 
 ## Worked Example
-Table: `Option | Evidence strength | Upside | Downside | Reversal cost | Trigger to revisit`.
+- **scenario:** Cloud Video API vs Local GPU pipeline for a new YouTube channel.
+- **decision:** 2-way door -> Start with Cloud API for first 5 videos to validate audience retention first; Revisit Trigger: if API spend exceeds $120/mo for 2 months, migrate core B-roll to local pipeline.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying structured reasoning modes and falsification checks -> load `reasoning`
+- If Generating causal proof via controlled A/B tests -> load `experimentation-ab-testing`
+
+## Verification Checklist
+- [ ] Constraints, dealbreakers, and 1-way vs 2-way reversibility locked upfront.
+- [ ] Verified evidence cleanly separated from weak proxies and assumptions.
+- [ ] At least 2 serious options plus status quo/pilot compared honestly.
+- [ ] Pre-mortem mitigations and concrete revisit/kill triggers attached.

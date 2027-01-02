@@ -1,91 +1,60 @@
 ---
-name: room-database
-description: Design, implement, migrate, and test reliable local Android databases using Room.
+name: "room-database"
+description: "Design fast, zero-data-loss Room databases on Android with exported JSON schemas, MigrationTestHelper tests, SQLite @Index annotations, Flow queries, and Entity/Domain separation."
+license: "MIT"
 ---
 
-# Room Database
+# Room Persistence & Safe SQLite Migrations
 
 ## When to Use
-When modeling Room entities, DAOs, Flow queries, transactions, indexes, and tested schema migrations.
+- Designing Room entities, DAOs, relations, FTS search, or bumping Room DB versions.
+- Fixing slow SQLite queries or migration crash risks on Android.
 
-## 1. Inspect Existing Database
-- Inspect Room and SQLite versions.
-- Review entities, DAOs, database configuration, and migrations.
-- Understand existing schema and stored user data.
-- Check destructive migration settings.
-- Never assume the database can safely be recreated.
+## When Not to Use
+- Small key-value preferences or encrypted tokens (use DataStore + Tink/Keystore via android-security).
+- Server analytics SQL (use sql-data-workflows).
 
-## 2. Entity Design
-- Define explicit primary keys.
-- Use appropriate column types and constraints.
-- Add indexes for frequently queried fields when justified.
-- Model relationships carefully.
-- Avoid storing unnecessary sensitive information.
+## Purpose
+Guarantee zero user data loss across app updates and fast offline-first speed via tested migrations, indexed queries, and atomic transactions.
 
-## 3. DAO Design
-- Use clear query methods.
-- Prefer parameterized queries.
-- Use transactions for logically related operations.
-- Handle empty results and nullable values correctly.
-- Avoid unnecessary database calls.
+## Decision Rules
+- **If** Bumping @Database version in a released app -> **Then** Export schema JSON, write explicit Migration(old, new) or AutoMigration, and verify via MigrationTestHelper—NEVER fallbackToDestructiveMigration() in production.
+- **If** Running multi-step writes or @Relation queries -> **Then** Annotate DAO method with @Transaction.
+- **If** Filtering (WHERE), sorting (ORDER BY), or declaring Foreign Keys -> **Then** Add explicit @Index on those columns to avoid full table scans.
+- **If** Returning live UI data vs writes -> **Then** Use Flow<List<T>> for reactive reads and suspend/@Upsert for writes; NEVER allowMainThreadQueries().
+- **If** Separating DB from business/UI layers -> **Then** Keep @Entity classes in data/db/ and map to pure domain models at Repository boundary.
 
-## 4. Database Architecture
-- Keep database access behind appropriate repository boundaries.
-- Avoid accessing the database directly from UI components.
-- Use suspend functions or Flow appropriately.
-- Respect coroutine cancellation.
-- Avoid blocking the main thread.
+## Workflow
+1. 1. Design normalized @Entity tables with Foreign Keys + @Index annotations.
+2. 2. Enable schemaLocation export and commit versioned schemas/*.json in git.
+3. 3. Author parameterized Flow/suspend DAOs with @Transaction boundaries.
+4. 4. Write explicit Migration(vN, vN+1) + MigrationTestHelper asserting old data survives intact.
+5. 5. Use Paging 3 for large lists (>500 rows) and keep all DB access off Main.
 
-## 5. Migrations
-- Increase database version when the schema changes.
-- Provide explicit migrations for existing installations.
-- Preserve existing user data.
-- Test migrations from every supported historical schema.
-- Never use destructive migration as a shortcut for production data.
+## Output Contract
+- **room_deliverables:**
+  - Indexed @Entity + Domain Mappers
+  - Parameterized Flow/suspend @Transaction DAO
+  - Exported Schema JSON + Migration + MigrationTestHelper
 
-## 6. Transactions and Consistency
-- Use transactions for multi-step updates.
-- Prevent partial writes where consistency matters.
-- Handle constraint violations.
-- Verify relationships and cascading behavior.
+## Failure Recovery
+- **Failure:** SQLite ALTER TABLE cannot drop or change column type -> **Recovery:** Use 4-step table rebuild in Migration: CREATE new -> INSERT SELECT -> DROP old -> RENAME new -> recreate indexes.
 
-## 7. Performance
-- Avoid loading unnecessarily large datasets.
-- Use pagination when appropriate.
-- Inspect query plans for expensive queries.
-- Add indexes based on measured query patterns.
-- Close or release resources according to lifecycle requirements.
-
-## 8. Security and Privacy
-- Do not store passwords or secrets in plaintext.
-- Apply encryption when sensitive stored data requires it.
-- Protect database backups and exports.
-- Avoid logging private database contents.
-
-## 9. Testing
-- Test DAO queries and edge cases.
-- Test transactions and relationships.
-- Test migrations with existing database fixtures.
-- Verify persistence across app restarts.
-- Test concurrent access where relevant.
-
-## 10. Safe Changes
-- Preserve existing data and schema compatibility.
-- Make targeted changes.
-- Never delete user data without explicit authorization.
-- Verify migration and regression behavior.
-
-## Core Rule
-Treat local databases as durable user data. Protect schema compatibility, preserve existing records, and test migrations.
-
-## Anti-Patterns & Common Mistakes
-- Enabling `fallbackToDestructiveMigration()` on production user data.
-- Running queries without indexes or blocking main thread.
+## Anti-Patterns
+- fallbackToDestructiveMigration() in production (silently wipes all user data).
+- allowMainThreadQueries() or unpaged thousands-of-rows UI queries.
+- Missing @Index on foreign key columns or leaking @Entity into Compose UI.
 
 ## Worked Example
-Migration: export schema JSON -> write `Migration(1, 2)` SQL -> verify upgrade path with `MigrationTestHelper` before release.
+- **scenario:** Safe Room Migration v3 -> v4 adding non-null priority column + index.
+- **sql:** ALTER TABLE tasks ADD COLUMN priority INTEGER NOT NULL DEFAULT 1; CREATE INDEX IF NOT EXISTS index_tasks_priority ON tasks(priority); verified via MigrationTestHelper.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Designing pure domain models separate from DB entities -> load `domain-modeling`
+- If Writing MigrationTestHelper and DAO tests -> load `android-testing`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Zero fallbackToDestructiveMigration() or allowMainThreadQueries() in production.
+- [ ] Schema JSON exported/committed and every version bump tested with MigrationTestHelper.
+- [ ] Foreign keys and hot filter/sort columns have explicit @Index.
+- [ ] Multi-step writes and @Relation queries use @Transaction; entities mapped cleanly to domain.

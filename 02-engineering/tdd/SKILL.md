@@ -1,78 +1,58 @@
 ---
-name: test-driven-development
-description: Apply disciplined test-driven development using red-green-refactor cycles, meaningful tests, and verified behavior.
+name: "tdd"
+description: "Drive clean modular design and regression safety with strict Red-Green-Refactor cycles testing observable behavior and verifying every test fails before passing."
+license: "MIT"
 ---
 
-# Test-Driven Development (TDD)
+# Test-Driven Development (Red-Green-Refactor)
 
 ## When to Use
-When driving implementation via tight Red -> Green -> Refactor loops with fast, behavior-focused tests.
+- Implementing business logic, parsers, state machines, APIs, or fixing any reproducible bug.
+- Whenever high confidence and zero untested boundary cases matter.
 
-## 1. Core Principle
-Use tests to define expected behavior before implementing the corresponding functionality.
+## When Not to Use
+- Throwaway exploratory spikes (convert proven logic to TDD before merge).
 
-## 2. Red-Green-Refactor
-1. Red: Write a focused test that demonstrates the missing or incorrect behavior.
-2. Green: Implement the smallest change that makes the test pass.
-3. Refactor: Improve the implementation without changing verified behavior.
-4. Repeat for the next requirement.
+## Purpose
+Ensure every behavior is verified before production code exists, preventing hollow tests, overengineering, and regressions.
 
-Never claim a test failed or passed unless it was actually executed.
+## Decision Rules
+- **If** Building a new behavior or fixing a bug -> **Then** Write the smallest failing test FIRST and confirm it fails for the EXPECTED behavioral reason (not a typo/compile error).
+- **If** Test passes before writing production code -> **Then** STOP—fix the test so it genuinely reproduces the missing behavior.
+- **If** Test needs 5 mocks of private internals -> **Then** Refactor design to inject clean interfaces/pure functions and test observable input->output with fakes.
+- **If** In Refactor phase -> **Then** Clean duplication/naming ONLY while tests stay green—never add untested behavior.
 
-## 3. Understand Requirements
-- Identify expected inputs, outputs, and side effects.
-- Define normal, boundary, and failure cases.
-- Clarify ambiguous requirements before encoding assumptions.
-- Identify compatibility and security constraints.
+## Workflow
+1. 1. List Cases: Happy path, boundaries (0, empty, max), invalid inputs, errors.
+2. 2. RED: Write ONE failing test -> run -> verify expected failure reason.
+3. 3. GREEN: Write simplest code to pass -> run -> PASS.
+4. 4. REFACTOR: Clean production + test code while green.
+5. 5. Repeat one small case at a time.
 
-## 4. Test Design
-- Test observable behavior rather than private implementation details.
-- Include meaningful edge cases and invalid inputs.
-- Keep tests deterministic and isolated.
-- Use descriptive names and clear assertions.
-- Avoid unnecessary mocking.
-- Test security-sensitive behavior explicitly.
+## Output Contract
+- **tdd_evidence:**
+  - Behavior Case List
+  - Confirmed RED -> GREEN Proof
+  - Clean Refactored Suite
 
-## 5. Implementation
-- Write only enough production code to satisfy the current test.
-- Avoid speculative features and premature abstractions.
-- Preserve existing APIs and working functionality.
-- Keep changes focused and reviewable.
+## Failure Recovery
+- **Failure:** Legacy code is too coupled to unit-test directly -> **Recovery:** Add characterization test at nearest seam, extract pure core, then run strict TDD on core.
 
-## 6. Refactoring
-- Refactor only after relevant tests pass.
-- Preserve the behavior established by tests.
-- Remove duplication when justified.
-- Avoid unrelated cleanup and large rewrites.
-
-## 7. Existing Projects
-- Inspect existing test frameworks and conventions first.
-- Do not replace a test framework without justification.
-- Add tests around existing behavior before risky changes.
-- Never delete or weaken a failing test merely to obtain a passing build.
-
-## Anti-Patterns & Common Mistakes
-- Writing tests *after* code that merely mirror buggy logic.
-- Skipping the Red failure check (risks always-passing tests).
+## Anti-Patterns
+- Writing production code first and adding weak tests that never failed.
+- Asserting private method call counts instead of observable outcomes.
+- Leaving uninjected clocks, randoms, or real network calls in unit tests.
 
 ## Worked Example
-Cycle: 1) Red test `rejects expired token` -> 2) minimal check -> Green -> 3) clean helper -> re-run suite green.
+- **scenario:** TDD for RFC-4180 CSV escaping with Bangla UTF-8.
+- **cycle:** RED: testEscapesQuotes('a"b') failed -> GREEN: quote doubling + wrapping -> RED/GREEN: Bangla UTF-8 test -> REFACTOR: extracted pure needsQuoting() -> 6/6 PASS.
 
-## 8. Verification
-- Run the focused test first.
-- Run relevant regression tests.
-- Run lint, static analysis, and build checks when applicable.
-- Report skipped tests and environmental blockers honestly.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Structuring unit test suites cleanly -> load `unit-testing`
+- If Writing Android Coroutines/Compose/Room tests -> load `android-testing`
 
-## 9. Final Report
-Describe the behavior tested, tests added, implementation changed, commands executed, actual results, and remaining limitations.
-
-## Core Rule
-Test the behavior, implement the smallest solution, and refactor only while preserving verified results.
-
-## 10. Agent-Assisted TDD Safeguards
-
-- **Confirm Failure Reason:** In the Red step, inspect the actual failure message to prove the test fails for the *missing behavior*—not because of a typo, missing import, or broken fixture.
-- **Do Not Mock Away the Unit:** Avoid over-mocking internal logic until tests merely assert mock wiring. Test observable contracts and real invariants.
-- **Bug-Fix Lock-In:** When fixing a bug, keep the new regression test proving it fails before the patch and passes after.
-- **Deterministic & Fast Tests:** Eliminate wall-clock sleeps, live network calls, random ordering, and shared mutable global state from unit tests so AI loops can re-run them reliably.
+## Verification Checklist
+- [ ] Every behavior/fix started with a verified RED failure for the right reason.
+- [ ] Tests check observable outcomes and boundaries, not private internals.
+- [ ] Time, randomness, I/O, and dispatchers are injected cleanly.
+- [ ] Full suite stays green after Refactor.

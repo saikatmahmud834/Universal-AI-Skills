@@ -1,75 +1,59 @@
 ---
-name: integration-testing
-description: Verify that connected modules, databases, services, queues, and external boundaries work correctly together.
+name: "integration-testing"
+description: "Verify real interactions between code and databases, queues, file systems, caches, and HTTP boundaries using realistic ephemeral test doubles/containers without mocking away the seam being tested."
+license: "MIT"
 ---
 
-# Integration Testing
+# Boundary & Service Integration Testing
 
 ## When to Use
-When verifying real boundaries across services, repositories, queues, migrations, and DB constraints.
+- Testing repositories against real SQL/SQLite/Room schemas, migrations, transactions, serialization, file I/O, queues, or external HTTP client adapters.
+- Catching seam bugs (SQL syntax, constraint errors, JSON mapping, timeout handling) that unit mocks hide.
 
-## 1. Objective
-Find defects at boundaries between components that isolated unit tests cannot detect.
+## When Not to Use
+- Pure algorithmic logic with no external boundary (use unit-testing) or full browser clicks (use end-to-end-testing).
 
-## 2. Identify Integration Boundaries
-- Map the components involved.
-- Identify databases, APIs, message queues, storage, and platform services.
-- Understand data formats and interface contracts.
-- Identify configuration and environment dependencies.
+## Purpose
+Prove that real components wire together accurately across storage, serialization, network, and transaction boundaries—catching bugs mocks always miss.
 
-## 3. Test Environment
-- Use controlled test infrastructure.
-- Isolate test databases and external resources.
-- Avoid production credentials and user data.
-- Keep test configuration reproducible.
-- Document required services and setup.
+## Decision Rules
+- **If** Testing a DB repository, SQL query, or migration -> **Then** Run against the REAL database engine (in-memory SQLite/Room or ephemeral Testcontainers Postgres)—NEVER mock the DB cursor/ORM and call it an integration test.
+- **If** Testing an outbound third-party HTTP/API client -> **Then** Use a local HTTP mock server (MockWebServer/WireMock/respx) to verify real serialization, headers, 4xx/5xx errors, retries, and timeouts without hitting live internet.
+- **If** Integration test mutates DB or filesystem -> **Then** Isolate every test with a fresh temp dir (`tmp_path`) or rolled-back DB transaction/clean schema so parallel or repeated runs never collide.
+- **If** Integration suite slows down local inner-loop feedback -> **Then** Tag/separate fast unit tests from heavier integration tests so developers run targeted checks fast locally and full integration in CI.
 
-## 4. Integration Scenarios
-Test:
-- Successful communication between components.
-- Invalid and unexpected responses.
-- Timeouts and connection failures.
-- Partial failures and retries.
-- Transaction consistency.
-- Duplicate and out-of-order events where relevant.
+## Workflow
+1. 1. Identify High-Risk Seams: DB queries/constraints/migrations, JSON/YAML serialization, file I/O, auth middleware, queue workers, and outbound HTTP adapters.
+2. 2. Provision Ephemeral Real Dependencies: Real SQLite/Testcontainers DB, temp directories, and local HTTP stub servers.
+3. 3. Test Seam Failures Too: Unique constraint conflicts, rollback on mid-transaction error, corrupt JSON, HTTP 429/500/timeout, and missing files.
+4. 4. Guarantee Teardown Isolation: Every test cleans up state cleanly and passes in any order.
+5. 5. Report Explicitly: Distinguish unit vs integration pass/not-run clearly.
 
-## 5. Data Integrity
-- Verify persisted data and relationships.
-- Check transaction boundaries.
-- Confirm serialization and deserialization.
-- Test migration and schema compatibility.
-- Clean up temporary test data safely.
+## Output Contract
+- **integration_test_plan:**
+  - Seams & Real Engines Verified
+  - Happy + Failure Seam Cases (constraints, rollbacks, timeouts)
+  - Isolation & Teardown Strategy
+  - Runner Command & Status
 
-## 6. External Services
-- Use provider sandboxes or controlled test doubles where practical.
-- Verify request and response contracts.
-- Test rate limits and unavailable services.
-- Avoid uncontrolled calls to production systems.
+## Failure Recovery
+- **Failure:** Docker/Testcontainers is unavailable in constrained environment (e.g., Termux) -> **Recovery:** Run real local SQLite/filesystem/MockWebServer integration tests directly and mark container-dependent DB tests honestly as NOT RUN (CI-only).
 
-## 7. Reliability
-- Test cancellation and resource cleanup.
-- Verify retry behavior is bounded.
-- Check duplicate processing and idempotency.
-- Ensure failures do not silently corrupt data.
-
-## 8. Diagnosis
-- Locate the first broken component boundary.
-- Inspect request, response, and state transitions.
-- Separate configuration failures from application defects.
-- Apply minimal corrections.
-
-## Anti-Patterns & Common Mistakes
-- Mocking the very database/adapter you claim to integrate.
-- Shared mutable test DB state leaking order-dependent flakes.
+## Anti-Patterns
+- Mocking out the exact database or HTTP client whose wiring you claim to be integration-testing.
+- Testing against a shared staging database where concurrent runs corrupt each other.
+- Ignoring transaction rollbacks, unique constraints, and network timeout paths.
 
 ## Worked Example
-Test `OrderRepo.create()` against real temp Postgres/SQLite container verifying unique constraint rollback & transaction atomicity.
+- **scenario:** Integration test for `scripts/sync_json_skills.py`.
+- **test:** Create temp repo in `tmp_path` with valid + oversized (>23KB) `skill.json` -> run script -> assert valid generates parseable YAML frontmatter `SKILL.md` + `bundles-json/` and oversized exits non-zero (fail-closed).
 
-## 9. Verification
-- Run focused integration tests.
-- Run relevant unit and regression tests.
-- Record environment and service versions.
-- Report unavailable external dependencies honestly.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Testing HTTP API routes, status codes, and authz contracts -> load `api-testing`
+- If Testing Room migrations and SQLite schemas on Android -> load `room-database`
 
-## Core Rule
-Verify real component interactions, data integrity, and failure handling in a controlled environment.
+## Verification Checklist
+- [ ] Real boundary engines/parsers (real SQLite/DB, temp FS, local HTTP server) were exercised.
+- [ ] Failure paths (constraints, rollbacks, timeouts, malformed payloads) are tested alongside happy paths.
+- [ ] Every test is fully isolated with deterministic teardown.
+- [ ] Environment-blocked container tests are marked NOT RUN honestly.

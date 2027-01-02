@@ -1,0 +1,79 @@
+{
+  "id": "dependency-supply-chain",
+  "name": "Dependency & Software Supply-Chain Security",
+  "description": "Prevent supply-chain attacks, typosquatting, vulnerable transitives, and license violations using frozen lockfiles, digest pinning, reachability triage, and minimal dependencies.",
+  "category": "04-security",
+  "license": "MIT",
+  "when_to_use": [
+    "Adding, upgrading, or auditing third-party libraries, Gradle/npm/PyPI packages, container base images, or CI Actions.",
+    "Triaging CVE alerts (Dependabot/SCA) or checking open-source license compatibility."
+  ],
+  "when_not_to_use": [
+    "Auditing custom first-party code logic (use taint-analysis-code-audit or secure-coding)."
+  ],
+  "purpose": "Keep the dependency surface minimal, reproducible, copyright-safe, and resilient against malicious packages or reachable CVEs.",
+  "decision_rules": [
+    {
+      "if": "Adding a library for a trivial <30-line helper",
+      "then": "Write the clean small helper yourself instead of pulling a deep transitive tree."
+    },
+    {
+      "if": "Installing packages in CI or builds",
+      "then": "Enforce frozen lockfiles (`npm ci`, `pip --require-hashes`, Gradle lockfiles) and pin Docker base images by `@sha256:...` digest."
+    },
+    {
+      "if": "SCA flags multiple CVEs",
+      "then": "Triage by production REACHABILITY first—patch reachable Critical/High immediately; group dev-only updates cleanly without blind breakage."
+    },
+    {
+      "if": "Evaluating a new package",
+      "then": "Verify exact spelling (typosquatting check), maintainer health, install scripts, and license compatibility (MIT/Apache vs GPL/unknown) before adding."
+    }
+  ],
+  "workflow": [
+    "1. Minimize & Vet: Confirm necessity, exact spelling, maintenance, and compatible license.",
+    "2. Lock & Pin: Commit lockfiles, enforce frozen CI installs, pin Actions/containers by SHA/digest.",
+    "3. Scan Transitives & Licenses: Run SCA/audit tools and license allowlists.",
+    "4. Triage by Reachability: Prioritize reachable production Critical/High CVEs and test upgrades.",
+    "5. Automate Safely: Enable Dependabot/Renovate PRs gated by CI tests."
+  ],
+  "output_contract": {
+    "supply_chain_audit": [
+      "Lockfile & Digest Pin Status",
+      "Reachable vs Dev-Only CVE Triage",
+      "License Compatibility Check",
+      "Upgrade Plan + Verify Cmds"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Critical CVE sits in transitive dep with no upstream fix",
+      "action": "Apply safe version override if compatible; otherwise disable/isolate affected path, add compensating control, and replace abandoned parent library."
+    }
+  ],
+  "anti_patterns": [
+    "Running unpinned `pip install pkg` or `npm install` without lockfiles in CI.",
+    "Pulling massive frameworks for a 10-line helper.",
+    "Ignoring typosquatting or `postinstall` scripts on unfamiliar packages."
+  ],
+  "worked_example": {
+    "scenario": "Triaging 2 Dependabot alerts in Python + CI repo.",
+    "triage": "Alert 1: PyYAML unsafe load CVE -> repo uses `yaml.safe_load` only, still bump pinned version + hash. Alert 2: Dev linter ReDoS -> zero prod exposure, batch in weekly test-gated bump."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Pinning GitHub Actions SHAs in workflows",
+      "load_skill": "cicd-pipeline-security"
+    },
+    {
+      "condition": "Auditing AI/media asset copyright licenses",
+      "load_skill": "ai-media-copyright-license-and-disclosure"
+    }
+  ],
+  "verification_checklist": [
+    "Lockfiles committed and enforced in CI; Actions/base images digest-pinned.",
+    "New deps vetted for necessity, exact spelling, maintenance, and license.",
+    "CVEs triaged by production reachability.",
+    "Full tests pass after dependency upgrades."
+  ]
+}

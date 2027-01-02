@@ -1,91 +1,61 @@
 ---
-name: technical-spec-template
-description: "Technical specification and RFC template for designing features, APIs, architectures, or migrations, covering goals, non-goals, interfaces, data models, edge cases, security, testing, and rollout plans."
+name: "technical-spec-template"
+description: "Concise, implementation-ready technical design spec / RFC template covering problem, non-goals, architecture & data/API contracts, security/failure modes, migration/rollback, and concrete test plan."
+license: "MIT"
 ---
 
-# Technical Specification Template
+# Reusable Engineering & Technical Specification Template
 
 ## When to Use
-- Designing a non-trivial feature, service, API, schema change, or migration.
-- Aligning engineering decisions before writing production code.
-- Documenting failure modes, security boundaries, and rollback steps.
+- Drafting a pre-implementation engineering design doc, RFC, API/schema contract, or system-change specification for review before coding.
 
-## Instructions for AI Assistants
-- Define **Non-Goals** explicitly to constrain complexity.
-- Document interfaces, schemas, invariants, and error behavior concretely.
-- Address security, privacy, backward compatibility, and rollback for every design.
-- List viable alternatives considered and why they were not chosen.
+## When Not to Use
+- Product user-story PRDs (use product-management) or post-decision 1-page ADRs (use decision-record-template).
 
-## Template
+## Purpose
+Surface edge cases, schema/API contracts, security boundaries, failure modes, and rollback plans on paper BEFORE writing costly code.
 
-```markdown
-# Technical Spec: [Feature / System Name]
+## Decision Rules
+- **If** Populating Interfaces, Data Models, or Schemas -> **Then** Specify EXACT types, nullability, bounds, units, encodings, defaults, and error codes—zero vague hand-waving ('returns error object').
+- **If** Spec modifies persistent storage, auth, or public APIs -> **Then** Require explicit Backward Compatibility, Migration Steps, Security/AuthZ Boundary, and Deterministic Rollback Plan—block approval if omitted.
 
-**Author:** [Name]
-**Date:** [YYYY-MM-DD]
-**Status:** [Draft / In Review / Approved / Superseded]
-**Related Docs / Issues:** [Links]
+## Workflow
+1. 1. Fill Context, Goals & Explicit Non-Goals.
+2. 2. Define Architecture, Data Model & Exact Interface/Error Contracts.
+3. 3. Detail Security/Privacy Boundaries, Failure Modes, Performance/Scale Targets & Observability.
+4. 4. Specify Migration, Staged Rollout, Rollback & Concrete Test/Verification Matrix.
+5. 5. List Open Questions & Sign-Off Owners before coding.
 
-## 1. Context & Problem Statement
-[What problem exists today? What evidence motivates this change?]
+## Output Contract
+- **template_markdown:**
+  - # Technical Spec / RFC: <Feature or System Change>
+  - - **Author:** <name> | **Status:** Draft / In Review / Approved | **Target Version:** <ver>
+  - ## 1. Problem, Goals & Explicit Non-Goals
+  - ## 2. Proposed Architecture & Data Flow (Modules, Ownership, Alternatives Considered)
+  - ## 3. Exact Contracts (Data Schema | API/CLI Signatures | Types, Bounds & Error Codes)
+  - ## 4. Security, Privacy, Failure Modes & Performance Budgets
+  - ## 5. Migration, Rollout & Deterministic Rollback Plan
+  - ## 6. Verification & Test Matrix (Unit | Integration | Security | Monitoring)
+  - ## 7. Open Questions & Sign-Off
 
-## 2. Goals & Non-Goals
-### Goals
-- [Measurable goal]
+## Failure Recovery
+- **Failure:** Spec turns into a 25-page unread novel delaying implementation -> **Recovery:** Cut prose repetition down to 2-4 crisp pages anchored by exact schema/API tables, failure matrix, and verification commands.
 
-### Non-Goals
-- [Explicitly excluded behavior]
+## Anti-Patterns
+- Writing happy-path architecture diagrams while omitting error codes, retries, security, and rollback.
+- Leaving ambiguous types/units ('timeout: fast', 'payload: json').
+- Skipping Alternatives Considered or Open Questions.
 
-## 3. Proposed Design
-### Architecture / Data Flow
-[High-level flow diagram in text/mermaid or concise component breakdown.]
+## Worked Example
+- **scenario:** Mini Tech Spec for `bundles-json/` Dual-Sync Pipeline.
+- **filled:** Goals: Deterministic `skill.json -> SKILL.md + <=23KB bundles-json/*.json`. Non-Goals: Do not break YAML frontmatter CI. Contract: 16 required UTF-8 keys; hard fail-closed exit !=0 if any bundle >23,000B or duplicate ID. Rollback: pure git revert on feature branch. Verify: `sync_json_skills.py` + `build_bundles.py` + `quality.yml` parity.
 
-### Data Model / Schema
-```text
-[Fields, types, constraints, defaults, migration notes]
-```
+## Auto-Switch Triggers (Load Next Skill When)
+- If Designing underlying module boundaries and tradeoffs -> load `architecture`
+- If Writing precise normative API documentation -> load `technical-writing`
 
-### Interfaces / API Contract
-- **Input:** [Schema, validation rules]
-- **Output:** [Success response]
-- **Errors:** [Status/error codes and failure behavior]
-
-## 4. Edge Cases & Failure Modes
-| Case | Expected Behavior | Recovery / Fallback |
-|---|---|---|
-| [Edge case or dependency failure] | [Behavior] | [Retry/degrade/fail-closed] |
-
-## 5. Security, Privacy & Performance
-- **Auth / Permissions:** [Rules]
-- **Data Protection / Secrets:** [Handling outside repo/logs]
-- **Input Validation / Abuse:** [Protections]
-- **Performance / Limits:** [Budgets, scaling limits, timeouts]
-
-## 6. Testing Strategy
-- **Unit:** [What is covered]
-- **Integration / E2E:** [Key flows]
-- **Security / Regression:** [Checks required]
-
-## 7. Rollout & Rollback Plan
-- **Rollout:** [Feature flag, staged release, migration order]
-- **Rollback:** [Safe reversal steps + data safety note]
-
-## 8. Alternatives Considered
-| Option | Pros | Cons | Why Rejected |
-|---|---|---|---|
-| [Alt A] | [Pros] | [Cons] | [Reason] |
-
-## 9. Open Questions
-- [Question — Owner — Target resolution date]
-```
-
-## Anti-Patterns & Common Mistakes
-- **No non-goals:** Omitting explicit exclusions and letting architecture balloon mid-build.
-- **Happy-path only:** Leaving timeouts, partial failures, and fail-closed defaults unspecified.
-- **No rollback plan:** Shipping destructive migrations with zero safe reversal path.
-
-## Quality Checklist
-- [ ] Goals and non-goals are clearly bounded.
-- [ ] Error handling and edge cases are specified (including fail-closed defaults where security applies).
-- [ ] Rollout and rollback steps are realistic and safe.
-- [ ] Alternatives and open questions are captured honestly.
+## Verification Checklist
+- [ ] Goals, Non-Goals, and exact typed data/API/error contracts defined.
+- [ ] Security boundaries, failure modes, and performance budgets covered.
+- [ ] Backward compatibility, migration, and rollback steps specified.
+- [ ] Concrete test/verification matrix and sign-off owners included.
