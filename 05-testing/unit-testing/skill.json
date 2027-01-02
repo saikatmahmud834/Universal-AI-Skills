@@ -1,0 +1,85 @@
+{
+  "id": "unit-testing",
+  "name": "Fast, Deterministic Unit Testing",
+  "description": "Write crystal-clear, millisecond, isolated unit tests using Arrange-Act-Assert, boundary/equivalence partitioning, clean fakes over brittle mocks, and deterministic injected time/IO.",
+  "category": "05-testing",
+  "license": "MIT",
+  "when_to_use": [
+    "Testing pure functions, domain models, validators, parsers, state machines, view models, and business rules in isolation.",
+    "Building the fast foundational base of any test pyramid."
+  ],
+  "when_not_to_use": [
+    "Testing real SQL/DB constraints or HTTP wiring (use integration-testing or api-testing).",
+    "Full browser/device user journeys (use end-to-end-testing)."
+  ],
+  "purpose": "Deliver instant (<10ms per test), rock-solid, self-documenting unit tests that catch logic and boundary bugs immediately without breaking on harmless internal refactors.",
+  "decision_rules": [
+    {
+      "if": "Structuring any unit test",
+      "then": "Follow clean Arrange-Act-Assert (Given-When-Then) testing ONE clear behavior per test with a descriptive name (`rejectsNegativeQuantityWithValidationError`, never `test1`)."
+    },
+    {
+      "if": "Choosing test inputs",
+      "then": "Always cover: (1) Happy path, (2) Boundaries (0, 1, empty, null, max, off-by-one), (3) Invalid/malformed inputs & Unicode/Bangla/special chars, (4) Error/exception paths."
+    },
+    {
+      "if": "Isolating collaborators",
+      "then": "Prefer pure functions and lightweight in-memory Fakes over heavy mock frameworks—NEVER assert private method calls or exact internal call order unless a side-effect contract strictly requires it."
+    },
+    {
+      "if": "Code depends on current time, UUID/random, env vars, or filesystem",
+      "then": "Inject Clock, ID generator, or temp path so tests run 100% deterministically in any timezone, OS, or order."
+    }
+  ],
+  "workflow": [
+    "1. Identify Pure Behavior & Boundaries: Map input partitions, edge cases, and expected observable outputs/errors.",
+    "2. Isolate Cleanly: Inject external dependencies (Clock, RNG, Repo interface) with zero real network/DB/sleep.",
+    "3. Write Crisp AAA Tests: One logical behavior per test, exact meaningful assertions (avoid loose `assertNotNull` only).",
+    "4. Keep Tests Readable: Inline minimal test data near each test; use small factory helpers only to eliminate noisy setup.",
+    "5. Run & Verify Determinism: Execute suite and confirm zero order-dependence or flakiness."
+  ],
+  "output_contract": {
+    "unit_test_suite": [
+      "Descriptive AAA Tests covering Happy + Boundaries + Invalid + Error paths",
+      "Deterministic Injected Clock/IO/Fakes",
+      "Exact Runner Command & PASS/FAIL Output"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "A unit test breaks every time internal code is refactored even though behavior is unchanged",
+      "action": "Delete brittle internal-mock assertions and rewrite the test strictly against the public input->output contract."
+    }
+  ],
+  "anti_patterns": [
+    "Testing private methods or asserting mock call counts that couple tests to implementation details.",
+    "Calling real network, real wall-clock `Date.now()`, or `Thread.sleep()` inside unit tests.",
+    "Giant 100-line test functions asserting 15 unrelated behaviors at once.",
+    "Weak assertions like `assertTrue(result != null)` that pass even when computed values are completely wrong."
+  ],
+  "worked_example": {
+    "scenario": "Unit tests for `split_bundle_chunks(skills, max_bytes=23000)`.",
+    "cases": [
+      "1. Packs 4 normal skills under 23,000B into 1 bundle.",
+      "2. Splits cleanly at exact 23,000B vs 23,001B boundary into 2 bundles.",
+      "3. Fails closed with ValueError when a single skill exceeds 23,000B.",
+      "4. Handles Bangla UTF-8 multi-byte characters accurately using byte length (not char length)."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Driving design via strict Red-Green-Refactor before coding",
+      "load_skill": "tdd"
+    },
+    {
+      "condition": "Testing real DB/filesystem/HTTP boundaries",
+      "load_skill": "integration-testing"
+    }
+  ],
+  "verification_checklist": [
+    "Tests run in milliseconds with zero real network, DB, or sleep calls.",
+    "Happy path, boundaries (0/empty/max/UTF-8), invalid inputs, and error paths covered.",
+    "Assertions verify observable outcomes (not brittle private internals).",
+    "Tests are 100% deterministic across timezones, order, and repeated runs."
+  ]
+}

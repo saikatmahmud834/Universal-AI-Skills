@@ -1,72 +1,59 @@
 ---
-name: dependency-supply-chain-security
-description: Secure software dependencies, build inputs, package sources, and release provenance against supply-chain compromise.
+name: "dependency-supply-chain"
+description: "Prevent supply-chain attacks, typosquatting, vulnerable transitives, and license violations using frozen lockfiles, digest pinning, reachability triage, and minimal dependencies."
+license: "MIT"
 ---
 
-# Dependency and Supply Chain Security
+# Dependency & Software Supply-Chain Security
 
 ## When to Use
-When auditing lockfiles, CVEs, typosquatting, transitive packages, licenses, and upgrade safety.
+- Adding, upgrading, or auditing third-party libraries, Gradle/npm/PyPI packages, container base images, or CI Actions.
+- Triaging CVE alerts (Dependabot/SCA) or checking open-source license compatibility.
 
-## 1. Dependency Inventory
-- Identify direct and transitive dependencies.
-- Inspect package manifests, lockfiles, repositories, and versions.
-- Identify abandoned, unmaintained, or suspicious packages.
-- Prefer trusted and official package sources.
+## When Not to Use
+- Auditing custom first-party code logic (use taint-analysis-code-audit or secure-coding).
 
-## 2. Vulnerability Monitoring
-- Use maintained dependency scanning tools.
-- Check known vulnerabilities and security advisories.
-- Evaluate severity, exploitability, and actual project exposure.
-- Do not assume every scanner finding is exploitable.
+## Purpose
+Keep the dependency surface minimal, reproducible, copyright-safe, and resilient against malicious packages or reachable CVEs.
 
-## 3. Version Management
-- Pin or lock dependencies where appropriate.
-- Review automated update pull requests.
-- Test compatibility before upgrading.
-- Avoid unnecessary major-version upgrades.
-- Do not downgrade security-sensitive dependencies without justification.
+## Decision Rules
+- **If** Adding a library for a trivial <30-line helper -> **Then** Write the clean small helper yourself instead of pulling a deep transitive tree.
+- **If** Installing packages in CI or builds -> **Then** Enforce frozen lockfiles (`npm ci`, `pip --require-hashes`, Gradle lockfiles) and pin Docker base images by `@sha256:...` digest.
+- **If** SCA flags multiple CVEs -> **Then** Triage by production REACHABILITY first—patch reachable Critical/High immediately; group dev-only updates cleanly without blind breakage.
+- **If** Evaluating a new package -> **Then** Verify exact spelling (typosquatting check), maintainer health, install scripts, and license compatibility (MIT/Apache vs GPL/unknown) before adding.
 
-## 4. Supply Chain Integrity
-- Verify package provenance and publisher identity.
-- Prefer signed releases and verified checksums when available.
-- Avoid downloading executable dependencies from unknown sources.
-- Investigate unexpected dependency changes.
-- Generate software bills of materials (SBOMs) when appropriate.
+## Workflow
+1. 1. Minimize & Vet: Confirm necessity, exact spelling, maintenance, and compatible license.
+2. 2. Lock & Pin: Commit lockfiles, enforce frozen CI installs, pin Actions/containers by SHA/digest.
+3. 3. Scan Transitives & Licenses: Run SCA/audit tools and license allowlists.
+4. 4. Triage by Reachability: Prioritize reachable production Critical/High CVEs and test upgrades.
+5. 5. Automate Safely: Enable Dependabot/Renovate PRs gated by CI tests.
 
-## 5. Build System Protection
-- Protect build scripts and dependency configuration.
-- Review Gradle plugins, GitHub Actions, and external build tools.
-- Pin high-risk CI actions to verified immutable commit SHAs where practical.
-- Restrict unnecessary network and filesystem permissions.
+## Output Contract
+- **supply_chain_audit:**
+  - Lockfile & Digest Pin Status
+  - Reachable vs Dev-Only CVE Triage
+  - License Compatibility Check
+  - Upgrade Plan + Verify Cmds
 
-## 6. Automated Controls
-- Enable Dependabot or an equivalent update service.
-- Run dependency scanning in CI.
-- Fail required security checks for confirmed policy violations.
-- Review exceptions and document their expiration.
+## Failure Recovery
+- **Failure:** Critical CVE sits in transitive dep with no upstream fix -> **Recovery:** Apply safe version override if compatible; otherwise disable/isolate affected path, add compensating control, and replace abandoned parent library.
 
-## 7. Safe Remediation
-- Identify the vulnerable dependency and affected usage.
-- Upgrade to a supported secure version when compatible.
-- Apply the smallest necessary dependency change.
-- Run tests and builds after updates.
-- Do not blindly update the entire dependency tree.
-
-## 8. Reporting
-Report affected packages, versions, advisory references, severity, remediation, and verification results.
-
-## Core Rule
-Trust dependencies only after reviewing their source, integrity, maintenance, and security impact.
-
-## Anti-Patterns & Common Mistakes
-- Blindly installing unmaintained or typo-named packages.
-- Deleting lockfiles or skipping hash verification in CI.
+## Anti-Patterns
+- Running unpinned `pip install pkg` or `npm install` without lockfiles in CI.
+- Pulling massive frameworks for a 10-line helper.
+- Ignoring typosquatting or `postinstall` scripts on unfamiliar packages.
 
 ## Worked Example
-Upgrade check: pin exact lockfile -> inspect changelog/diff -> run `npm audit`/OSV check -> verify CI & smoke tests.
+- **scenario:** Triaging 2 Dependabot alerts in Python + CI repo.
+- **triage:** Alert 1: PyYAML unsafe load CVE -> repo uses `yaml.safe_load` only, still bump pinned version + hash. Alert 2: Dev linter ReDoS -> zero prod exposure, batch in weekly test-gated bump.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Pinning GitHub Actions SHAs in workflows -> load `cicd-pipeline-security`
+- If Auditing AI/media asset copyright licenses -> load `ai-media-copyright-license-and-disclosure`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Lockfiles committed and enforced in CI; Actions/base images digest-pinned.
+- [ ] New deps vetted for necessity, exact spelling, maintenance, and license.
+- [ ] CVEs triaged by production reachability.
+- [ ] Full tests pass after dependency upgrades.

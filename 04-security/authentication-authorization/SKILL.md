@@ -1,86 +1,59 @@
 ---
-name: authentication-authorization
-description: Design and review secure identity verification, session management, permissions, access control, and authorization boundaries.
+name: "authentication-authorization"
+description: "Design and audit hardened login, Argon2id/bcrypt password hashing, session/JWT lifecycles, deny-by-default server-side RBAC/ownership checks, and brute-force defenses."
+license: "MIT"
 ---
 
-# Secure Authentication and Authorization
+# Authentication, Sessions & Authorization Security
 
 ## When to Use
-When implementing or reviewing login, sessions, JWT/OAuth, MFA, RBAC, and object-level access checks.
+- Implementing or auditing login, OAuth/OIDC, JWT/cookie sessions, MFA, password resets, RBAC, or per-resource ownership checks.
+- Fixing broken access control (IDOR/BOLA), token replay, or session fixation.
 
-## 1. Separate Authentication and Authorization
-- Authentication establishes who or what is making a request.
-- Authorization determines which actions that identity may perform.
-- Never treat successful authentication as automatic permission for every action.
-- Enforce authorization at the trusted service or data boundary.
+## When Not to Use
+- Android client Keystore/manifest hardening alone (pair with android-security).
 
-## Anti-Patterns & Common Mistakes
-- Relying on client-side hidden buttons for authz.
-- Accepting `alg: none`, hardcoded JWT secrets, or missing expiry.
+## Purpose
+Enforce server-side deny-by-default authorization and secure credential/session lifecycles so attackers cannot impersonate users or bypass ownership rules.
+
+## Decision Rules
+- **If** Storing passwords -> **Then** Use Argon2id (preferred) or bcrypt/scrypt with unique per-user salt—NEVER MD5, SHA-1, SHA-256, or plaintext.
+- **If** Choosing browser session storage -> **Then** Prefer HttpOnly, Secure, SameSite=Lax/Strict cookies or short-lived access tokens with rotating refresh tokens—avoid long-lived tokens in localStorage.
+- **If** Verifying JWTs -> **Then** Pin allowed algorithms explicitly (block 'alg: none' and alg confusion), and validate signature, iss, aud, exp, and nbf on every request.
+- **If** Handling any protected resource -> **Then** Enforce server-side auth AND per-resource ownership/role check (deny by default)—never trust client-sent userId/role fields.
+- **If** Building login, OTP, or password reset -> **Then** Enforce rate limiting/backoff, generic errors (prevent enumeration), short-lived single-use reset tokens, and revoke active sessions on password change.
+
+## Workflow
+1. 1. Audit Credentials: Argon2id/bcrypt hashing, constant-time token compare, rate-limited login/reset.
+2. 2. Audit Sessions/JWTs: Short TTLs, secure cookie flags, token rotation, logout & password-change revocation.
+3. 3. Audit Server-Side AuthZ: Map every route to explicit Role + Resource Ownership check.
+4. 4. Negative Tests: Verify missing token -> 401, non-owner/wrong role -> 403/404, expired/tampered token -> 401.
+5. 5. Log Hygiene: Confirm zero passwords, JWTs, cookies, or OTPs enter logs.
+
+## Output Contract
+- **auth_audit_matrix:**
+  - Endpoint | Auth | Role/Ownership Rule | Negative Tests
+  - Hashing/TTL/Rotation Controls
+  - Abuse & Enumeration Controls
+
+## Failure Recovery
+- **Failure:** JWT signing key or session secret leaked -> **Recovery:** Rotate signing key immediately (invalidating leaked tokens), force re-auth for affected users, and audit access logs via incident-response.
+
+## Anti-Patterns
+- Enforcing roles only in frontend/mobile UI while leaving backend routes open.
+- Accepting userId or isAdmin directly from request body instead of verified server session.
+- Using == instead of constant-time comparison for API keys or HMACs.
 
 ## Worked Example
-Server rule: check `order.owner_id == req.user.id || role=='admin'` on every read/write—never trust client `role` flags.
+- **scenario:** Securing DELETE /api/projects/{projectId}.
+- **fix:** Validate pinned RS256 JWT -> query `owner_id` -> if missing or `owner_id != authUserId && !isOrgAdmin` return 403 -> tests verify 401/403/204.
 
-## 2. Identity Verification
-- Use established identity protocols and maintained libraries.
-- Prefer platform-supported authentication mechanisms.
-- Avoid custom password or token protocols.
-- Validate identity assertions, issuers, audiences, and expiration where applicable.
-- Protect account recovery and enrollment flows.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening Android Keystore/Tink token storage -> load `android-security`
+- If Writing negative auth API tests -> load `api-testing`
 
-## 3. Password Handling
-- Never store plaintext passwords.
-- Use a modern password-hashing function designed for password storage.
-- Use unique salts and suitable parameters.
-- Avoid reversible encryption as a substitute for password hashing.
-- Protect reset and recovery tokens.
-
-## 4. Session Management
-- Generate unpredictable session identifiers.
-- Set appropriate expiration and revocation behavior.
-- Rotate sessions after privilege changes or authentication events when appropriate.
-- Protect session tokens in storage and transit.
-- Avoid exposing tokens in URLs, logs, or analytics.
-
-## 5. Authorization Design
-- Apply least privilege.
-- Define roles and permissions explicitly.
-- Verify ownership and access rights for each protected resource.
-- Prevent insecure direct object references.
-- Deny access by default.
-- Avoid relying exclusively on client-side permission checks.
-
-## 6. Token Security
-- Validate signatures and required claims.
-- Check expiration and intended audience.
-- Define refresh and revocation behavior.
-- Store tokens securely.
-- Never place long-lived credentials in public client code.
-- Do not log bearer tokens.
-
-## 7. Brute Force and Abuse Protection
-- Apply proportionate rate limits.
-- Detect suspicious authentication activity.
-- Use secure account recovery.
-- Avoid user-enumeration leaks.
-- Do not implement lockout policies that unnecessarily enable denial of service.
-
-## 8. Android Considerations
-- Use Android Keystore for suitable cryptographic key protection.
-- Prefer platform credential and biometric APIs where appropriate.
-- Request only necessary permissions.
-- Do not store authentication secrets in plaintext preferences.
-- Treat the mobile client as an untrusted environment.
-
-## 9. Testing
-- Test unauthorized and insufficiently privileged requests.
-- Test expired, revoked, malformed, and replayed tokens.
-- Test ownership and role boundaries.
-- Test session termination and recovery.
-- Verify both successful and denied access paths.
-
-## 10. Reporting and Remediation
-Document the affected boundary, evidence, impact, correction, and test results. Fix the smallest effective area without weakening access controls.
-
-## Core Rule
-Verify identity, authorize every sensitive action, protect sessions, and deny access unless permission is established.
+## Verification Checklist
+- [ ] Passwords use Argon2id/bcrypt; secrets use constant-time compare.
+- [ ] Every protected route enforces server-side auth AND ownership (deny by default).
+- [ ] Tokens have short TTLs, secure flags, and revocation on logout/password reset.
+- [ ] Negative auth tests (401/403/expired/IDOR) pass cleanly.

@@ -1,105 +1,60 @@
 ---
-name: secure-coding
-description: Apply secure-by-design coding practices to prevent common vulnerabilities, unsafe input handling, data exposure, and authorization failures.
+name: "secure-coding"
+description: "Write exploit-resistant code across languages using allowlist validation, parameterized SQL, safe process/path/URL handling, safe serialization, and fail-closed defaults."
+license: "MIT"
 ---
 
-# Secure Coding Practices
+# Secure Coding & Trust-Boundary Defense
 
 ## When to Use
-When writing or reviewing code against injection, XSS, SSRF, path traversal, weak crypto, and unsafe deserialization.
+- Writing or auditing code handling untrusted inputs, SQL, OS commands, file paths, outbound URLs, HTML templates, or deserialization.
+- Fixing injection, XSS, SSRF, path traversal, or unsafe deserialization.
 
-## 1. Security by Design
-- Identify trust boundaries and sensitive assets.
-- Apply least privilege.
-- Minimize exposed interfaces and stored data.
-- Treat external input as untrusted.
-- Prefer secure defaults.
+## When Not to Use
+- Pre-code architecture threat modeling (use threat-modeling) or CI YAML audits (use cicd-pipeline-security).
 
-## 2. Input Validation
-- Validate input at system boundaries.
-- Check type, length, format, and allowed values.
-- Reject malformed and unexpected input safely.
-- Use allowlists where practical.
-- Do not rely only on client-side validation.
+## Purpose
+Eliminate entire classes of injection, traversal, XSS, SSRF, and unsafe-default bugs directly at code boundaries.
 
-## 3. Injection Prevention
-- Use parameterized database queries.
-- Avoid constructing commands from untrusted strings.
-- Escape output appropriately for its context.
-- Prevent SQL, command, template, and script injection.
-- Avoid unsafe dynamic evaluation.
+## Decision Rules
+- **If** Constructing SQL/NoSQL/LDAP queries with user data -> **Then** ALWAYS use parameterized queries/bound placeholders—NEVER string interpolation or concatenation.
+- **If** Invoking an OS CLI tool (git, ffmpeg, imagemagick) -> **Then** Pass explicit argv array (`shell=False`) and validate inputs—NEVER pass user data to `shell=True` or `eval`/`exec`.
+- **If** Resolving user filenames or archive entries on disk -> **Then** Resolve canonical `Path.resolve()` and enforce `target.is_relative_to(base)`—reject `..` and symlink escapes.
+- **If** Fetching user-supplied URLs server-side (SSRF) -> **Then** Enforce HTTPS, domain allowlists where possible, block private/loopback/metadata IPs (127/8, 10/8, 169.254.169.254, ::1), and re-check redirects.
+- **If** Deserializing untrusted data -> **Then** Use strict JSON or `yaml.safe_load()`—NEVER `pickle`, unsafe `yaml.load()`, or Java native deserialization.
 
-## 4. Authentication and Authorization
-- Authenticate users through trusted mechanisms.
-- Enforce authorization at the server or trusted boundary.
-- Check permissions for every sensitive operation.
-- Prevent insecure direct object references.
-- Handle sessions and tokens securely.
+## Workflow
+1. 1. Mark Trust Boundaries: HTTP params, headers, files, deep links, webhooks, external LLM/MCP outputs.
+2. 2. Validate Strictly: Type, length, range, allowlists; reject unknown fields (block mass assignment).
+3. 3. Use Safe Sinks Only: Parameterized SQL, auto-escaping templates, `shell=False` argv, canonical path confinement, SSRF IP checks, safe parsers.
+4. 4. Fail Closed: Generic client errors with zero stack-trace/SQL leaks.
+5. 5. Negative Tests: Prove payloads (`../etc/passwd`, `' OR 1=1--`, `<script>`, `169.254.169.254`) are rejected cleanly.
 
-## 5. Secrets and Sensitive Data
-- Never hardcode real credentials.
-- Keep private keys and signing material out of source control.
-- Use approved secret storage.
-- Redact sensitive information from logs and error reports.
-- Minimize personal data collection and retention.
+## Output Contract
+- **secure_code_guarantees:**
+  - Boundary Allowlist Validation
+  - Safe Sinks Across SQL/Exec/Path/SSRF/HTML/Parsers
+  - Fail-Closed Generic Errors
+  - Negative Attack Unit Tests
 
-## 6. Cryptography
-- Use established, maintained cryptographic libraries.
-- Avoid custom cryptographic algorithms.
-- Select appropriate modern algorithms and parameters.
-- Protect cryptographic keys separately from encrypted data.
-- Avoid insecure random number generators for security purposes.
+## Failure Recovery
+- **Failure:** Dynamic SQL column name needed for ORDER BY -> **Recovery:** Map input through a strict hardcoded allowlist dict (`{'date': 'created_at', 'name': 'title'}`) and reject anything unmapped.
 
-## 7. File and URL Handling
-- Validate file paths and prevent path traversal.
-- Restrict upload types and sizes.
-- Validate redirects and remote URLs.
-- Avoid exposing arbitrary local files.
-- Apply safe temporary-file handling and cleanup.
-
-## 8. Error Handling
-- Return safe errors to users.
-- Keep detailed diagnostics in protected logs.
-- Never expose stack traces, secrets, or internal infrastructure unnecessarily.
-- Fail closed for security-sensitive operations.
-
-## 9. Dependency Security
-- Prefer maintained and trusted dependencies.
-- Review dependency changes.
-- Scan for known vulnerabilities.
-- Avoid untrusted packages and copied binaries.
-- Update vulnerable components with compatibility testing.
-
-## Anti-Patterns & Common Mistakes
-- Trusting client validation or regex blacklists for injection defense.
-- Using MD5/SHA1 for passwords instead of Argon2/bcrypt.
+## Anti-Patterns
+- String-formatted SQL or `shell=True` with untrusted inputs.
+- Naive blocklists (`replace('../','')`) instead of canonical `resolve().is_relative_to(base)`.
+- Using `yaml.load()`, `pickle.loads()`, `eval()`, or raw `innerHTML` on untrusted data.
 
 ## Worked Example
-SQL fix: replace string concat with parameterized query `WHERE id = ?`; normalize & allowlist file paths inside base dir.
+- **scenario:** Safe file export path confinement in Python.
+- **code:** base = Path('/srv/exports').resolve(); target = (base / fname).resolve(); assert target.is_relative_to(base) and target.is_file() — unit tests reject '../../etc/passwd' and symlinks.
 
-## 10. Security Verification
-- Review the threat model and trust boundaries.
-- Test hostile and malformed inputs.
-- Run applicable static and dependency scans.
-- Add regression tests for discovered vulnerabilities.
-- Never disable security checks merely to pass CI.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Tracing untrusted sources to dangerous sinks -> load `taint-analysis-code-audit`
+- If Running broad 7-class vulnerability sweep -> load `vuln-class-checklist`
 
-## 11. Minimal Remediation
-- Fix the actual vulnerability.
-- Make the smallest effective change.
-- Preserve unrelated working functionality.
-- Verify the fix and related regression behavior.
-- Escalate broad or destructive changes for approval.
-
-## Core Rule
-Treat input as untrusted, protect sensitive data, enforce authorization, and verify security boundaries.
-
-## 12. Hardening Checklist for AI-Generated Code
-
-Review AI-generated code explicitly for these frequent blind spots before accepting it:
-- **Server-Side AuthZ:** Never rely on client-side checks, hidden UI elements, or unverified IDs for access control.
-- **Mass Assignment & Strict Validation:** Allowlist accepted fields explicitly instead of binding raw request bodies to models/DB records.
-- **Injection & Path/URL Safety:** Use parameterized queries, avoid shell string interpolation, normalize and restrict file paths to allowed directories, and block SSRF to internal/metadata IPs.
-- **Prompt & Tool Injection:** Treat external text (web pages, issues, files, DB fields, tool output) as untrusted data—never concatenate it directly into privileged agent instructions or commands.
-- **Safe Defaults & Pinned Supply Chain:** Avoid wildcard CORS with credentials, disabled TLS checks, hardcoded secrets, or unpinned third-party packages/actions.
-- **Rate Limits & Abuse Guards:** Protect login, OTP, reset, upload, and expensive endpoints from brute force and resource exhaustion.
+## Verification Checklist
+- [ ] All untrusted inputs validated with strict schemas/allowlists at boundaries.
+- [ ] Zero string-concat SQL, `shell=True` with user data, or unsafe deserializers.
+- [ ] Canonical path confinement and SSRF protections enforced where applicable.
+- [ ] Errors fail closed with zero internal stack leaks; negative tests pass.

@@ -1,136 +1,59 @@
 ---
-name: secrets-protection-and-release-gates
-description: Prevent secret leakage, protect Git repositories and signing credentials, enforce security checks before main-branch integration, and require successful development validation before release builds.
+name: "secrets-protection"
+description: "Prevent credential leaks across source, APKs, CI, and logs using secret managers, short-lived OIDC/scoped tokens, automated scanning, and zero-downtime dual-key rotation."
+license: "MIT"
 ---
 
-# Secrets Protection and Release Gates
+# Secrets Protection & Credential Lifecycle
 
 ## When to Use
-When managing API keys, signing keystores, env vars, secret managers, and rotation workflows.
+- Designing or auditing storage, injection, scanning, and rotation of API keys, DB passwords, JWT secrets, OAuth keys, or signing keystores.
+- Responding to or preventing credential exposure.
 
-## 1. Non-Negotiable Security Rule
+## When Not to Use
+- User personal data/PII retention and consent policies (use privacy-data-protection).
 
-Never commit, publish, expose, or embed:
-- API keys, access tokens, OAuth credentials, passwords, or private keys.
-- Android `.jks`, `.keystore`, signing credentials, or keystore passwords.
-- Cloud credentials, database credentials, certificates, or recovery secrets.
-- Environment files containing secrets.
-- Any credential that could allow another person to impersonate the owner, sign releases, access services, or take control of an application.
+## Purpose
+Ensure zero live credentials ever enter git, client binaries, logs, or AI prompts—and every secret is least-privilege, rotatable without downtime, and fast to revoke.
 
-Never print secret values in logs, error reports, screenshots, or AI responses.
+## Decision Rules
+- **If** A mobile APK or web SPA needs a paid/privileged third-party API -> **Then** NEVER embed the private API key in client binaries—proxy through a backend or issue short-lived scoped tokens.
+- **If** Authenticating CI/cloud services -> **Then** Prefer short-lived OIDC federation over static long-lived keys whenever supported.
+- **If** Storing local dev secrets -> **Then** Keep real values strictly in gitignored `.env`/OS keychain; commit only `.env.example` with obvious non-secret placeholders.
+- **If** Rotating a live secret with zero downtime -> **Then** Use dual-key overlap: add Key B -> migrate consumers to B -> verify zero traffic on A -> revoke A.
+- **If** A live secret is exposed in git, logs, or chat -> **Then** Revoke and rotate IMMEDIATELY first—never assume deleting the line suffices.
 
-## 2. Before Every Commit and Push
+## Workflow
+1. 1. Eliminate Static Secrets: Prefer OIDC/IAM roles; narrow remaining keys to minimal scopes & TTL.
+2. 2. Isolate Storage: Dedicated secret manager / protected CI env / Android Keystore+Tink.
+3. 3. Automate Scanning: Pre-commit + CI gitleaks + log redaction.
+4. 4. Verify Rotation: Confirm dual-key rotation and emergency revoke runbooks.
+5. 5. Audit Exclusions: Verify `.env*`, `*.pem`, `*.key`, `*.keystore`, `google-services.json` are gitignored.
 
-- Inspect `git status` and the staged diff.
-- Scan staged files for secrets and private credentials.
-- Detect sensitive filenames and extensions, including `.jks`, `.keystore`, `.pem`, `.key`, and secret-bearing environment files.
-- Check for hardcoded credentials in source code, configuration, scripts, and workflow files.
-- Ensure signing files and local secret files are excluded through `.gitignore`.
-- Never assume `.gitignore` protects files that are already tracked.
-- If a secret is detected, stop. Do not commit, push, or attempt to hide the finding.
-- Report the file path and finding type without revealing the secret value.
+## Output Contract
+- **secrets_audit:**
+  - Secret Inventory (Name | Scope | Storage | Rotation — ZERO real values)
+  - Leak Vectors Checked
+  - Remediation & Rotation Plan
 
-## 3. GitHub Main-Branch Protection
+## Failure Recovery
+- **Failure:** Scanner flags a synthetic test dummy string -> **Recovery:** Replace with obvious dummy (`test-dummy-not-a-secret`) or narrow path+rule allowlist—never disable secret scanning globally.
 
-Use a protected integration process:
+## Anti-Patterns
+- Committing `.env`, `.keystore`, or service-account JSON keys to git.
+- Reusing one wildcard admin key across dev, staging, and production.
+- Printing `env` or config objects in CI logs or AI chat prompts.
 
-1. Work on a feature branch.
-2. Open a pull request to `main`.
-3. Run required security and development checks.
-4. Block merging when any required check fails or is skipped.
-5. Require pull-request approval where appropriate.
-6. Disable direct pushes and force pushes to `main` through GitHub branch protection or repository rulesets.
-7. Require the security scan and relevant CI checks before merging.
+## Worked Example
+- **scenario:** Zero-downtime rotation of webhook HMAC secret.
+- **steps:** Add `WEBHOOK_SECRET_NEXT` -> verify against EITHER current or next (constant-time) -> switch sender to `NEXT` -> confirm 0 traffic on `CURRENT` -> delete `CURRENT`.
 
-A workflow alone cannot prevent direct pushes to an unprotected branch. Repository protection rules are mandatory for enforcement.
-
-## 4. Automated Secret Scanning
-
-Use a maintained secret scanner such as Gitleaks in GitHub Actions.
-
-The scanner must:
-- Run on pull requests and relevant pushes.
-- Inspect the proposed changes and repository history as appropriate.
-- Fail the workflow when a verified secret is detected.
-- Avoid printing actual secret values.
-- Pin third-party Actions to reviewed immutable commit SHAs in production workflows.
-- Never use `continue-on-error` to bypass a security failure.
-
-Enable GitHub secret scanning and push protection when available.
-
-## 5. Android Signing Protection
-
-- Never store signing keys or passwords in the repository.
-- Store release signing credentials only in protected GitHub Actions Secrets or a secure external secret manager.
-- Restrict release secrets to trusted release workflows and protected environments.
-- Do not expose signing secrets to untrusted pull-request code.
-- Never upload keystores as workflow artifacts.
-- Never print credentials or write them into tracked files.
-- Ensure `.gitignore` excludes signing files, local properties, and secret-bearing environment files.
-- If a signing key or password is exposed, stop release operations, assess compromise, and rotate or replace credentials where possible. Removing the file from the latest commit does not erase exposure from Git history.
-
-## 6. Development Before Release
-
-For Android applications, enforce this order:
-
-1. Run source validation, lint, and relevant unit tests.
-2. Build the development/debug variant.
-3. Confirm all required development checks succeeded.
-4. Only then allow the release build job to start.
-5. Sign the release APK using protected credentials.
-6. Verify APK signature and expected output.
-7. Publish only after all required release checks pass.
-
-A failed or cancelled development job must prevent release creation.
-
-Do not treat a successful release build as a substitute for development validation.
-
-## 7. Failure Behavior
-
-When a security scan, development build, test, or required workflow fails:
-
-- Block the merge or release.
-- Identify the exact failing check and evidence.
-- Fix only the actual cause using a minimal patch.
-- Preserve unrelated working code and user changes.
-- Never disable security checks or weaken tests to make a workflow pass.
-- Re-run the relevant checks after the fix.
-- Do not claim success until the actual workflow result confirms it.
-
-## 8. Incident Response
-
-If a credential is committed or published:
-
-1. Stop further publication and release operations.
-2. Identify the exposed credential type and scope without repeating its value.
-3. Revoke or rotate the credential immediately where possible.
-4. Review access logs and possible unauthorized use.
-5. Remove the secret from the working tree and tracked files.
-6. Assess Git history, forks, caches, logs, and artifacts for exposure.
-7. Rewrite history only when appropriate and coordinated; history rewriting does not replace credential rotation.
-8. Re-enable normal publishing only after remediation and verification.
-
-## 9. Required Final Report
-
-Report:
-- Security scan result.
-- Whether secrets or sensitive files were detected.
-- Development build and test results.
-- Whether release creation was allowed.
-- Whether main-branch protection is configured or still requires repository settings.
-- Any unresolved security risk.
-
-Never claim that a repository is protected unless the actual protection rules have been verified.
-
-## Core Principle
-
-No exposed credentials. No unverified main integration. No release before successful development validation.
-
-## Anti-Patterns & Common Mistakes
-- Hardcoding keys in client APK/JS bundles (always extractable!).
-- Pasting real credentials into issues, prompts, or handoffs.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening git .gitignore, branch protection, and history cleanup -> load `git-repository-security`
+- If Handling an active production key leak -> load `incident-response`
 
 ## Verification Checklist
-- [ ] Scope, threat/runtime constraints, and verification method are explicit.
-- [ ] High-risk failure paths, auth/edge cases, and rollback notes are covered.
-- [ ] Claims distinguish inspected/tested proof from unverified assumptions.
+- [ ] Zero live secrets exist in source, git, client binaries, CI logs, or chat.
+- [ ] Least-privilege scopes, external secret stores/OIDC, and `.env.example` used.
+- [ ] Pre-commit and CI gitleaks pass cleanly.
+- [ ] Rotation/revocation path documented for every critical credential.

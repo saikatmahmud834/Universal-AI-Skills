@@ -1,0 +1,79 @@
+{
+  "id": "regression-testing",
+  "name": "Risk-Targeted Regression Testing",
+  "description": "Prevent previously fixed bugs and core features from breaking silently across changes using bug-locked regression tests, impact-based test selection, and clean release smoke gates.",
+  "category": "05-testing",
+  "license": "MIT",
+  "when_to_use": [
+    "After any bugfix, refactor, dependency upgrade, schema migration, or before cutting a release.",
+    "Choosing the smartest high-signal regression test set when running everything on every keystroke is too slow."
+  ],
+  "when_not_to_use": [
+    "Writing brand-new greenfield unit tests from scratch (use tdd or unit-testing)."
+  ],
+  "purpose": "Guarantee every fixed bug stays fixed forever and every high-risk change verifies its full blast radius without bloating CI into a slow swamp.",
+  "decision_rules": [
+    {
+      "if": "Fixing ANY real bug (local or production)",
+      "then": "Lock a minimal targeted regression test reproducing that exact bug BEFORE closing the fix—so the bug can never silently return."
+    },
+    {
+      "if": "Selecting regression scope for a PR vs a full release",
+      "then": "On PR: run affected module tests + impacted callers + fast core smoke suite; On Release/Dependency Bump: run full regression suite across critical paths and integrations."
+    },
+    {
+      "if": "A regression test starts failing after an intentional behavior change",
+      "then": "Verify whether the behavior change was genuinely approved—update the assertion explicitly to the new contract (never silently delete or skip the test)."
+    },
+    {
+      "if": "Regression suite grows sluggish (>10 min on PR)",
+      "then": "Prune redundant duplicate tests and push slow UI checks down to fast unit/API tests rather than disabling regression checks."
+    }
+  ],
+  "workflow": [
+    "1. Map Blast Radius: Identify modified modules, shared utilities, callers, schemas, and upgraded dependencies.",
+    "2. Lock New Bug Tests: Verify every bugfix has a failing-before -> passing-after regression test.",
+    "3. Run Tiered Regression: Fast impacted unit/API tests -> cross-module integration -> release critical-path smoke.",
+    "4. Triage Failures Cleanly: Distinguish genuine regression vs intentional contract update vs test flake.",
+    "5. Record Coverage Honestly: Report exact regression suites run and any skipped/CI-only tiers."
+  ],
+  "output_contract": {
+    "regression_report": [
+      "Change Blast Radius Mapped",
+      "New Bug-Lock Regression Tests Added",
+      "Suites Executed (PASS/FAIL/NOT RUN)",
+      "Triage Notes on Any Updated Expectations"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Regression appears only on older persisted data or upgrade path",
+      "action": "Add an explicit fixture/migration regression test using the exact old-version data shape so future releases catch it automatically."
+    }
+  ],
+  "anti_patterns": [
+    "Fixing production bugs without adding an automated regression test.",
+    "Silently deleting or `@Ignore`-ing failing regression tests to make CI green.",
+    "Running only one modified file's tests after changing a shared library or schema."
+  ],
+  "worked_example": {
+    "scenario": "Upgrading `scripts/sync_json_skills.py` schema validation.",
+    "regression": "Ran full sync across all existing `skill.json` files + verified `scripts/build_bundles.py` passes with `0 skipped` + verified oversized test fixture fails closed."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Fixing the confirmed regression with minimal diff",
+      "load_skill": "surgical-code-repair"
+    },
+    {
+      "condition": "Structuring fast automated CI test tiers",
+      "load_skill": "test-automation"
+    }
+  ],
+  "verification_checklist": [
+    "Every fixed bug has a permanent minimal regression test.",
+    "Shared dependency/schema changes ran tests across impacted callers.",
+    "Zero failing regression tests were silently skipped or weakened.",
+    "Exact PASS/FAIL/NOT RUN scope is reported transparently."
+  ]
+}

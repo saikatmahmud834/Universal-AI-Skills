@@ -1,39 +1,57 @@
 ---
-name: vuln-class-checklist
-description: Perform structured defensive reviews across high-level vulnerability classes including injection, access control, resource boundaries, cryptography, and lifecycle exposure.
+name: "vuln-class-checklist"
+description: "Audit apps systematically across 7 parent vulnerability classes (Access Control, Injection, Auth/Session, Crypto/Secrets, Config, Business Logic/Race, Supply Chain) and sweep sibling routes to close whole bug classes."
+license: "Apache-2.0"
 ---
 
-# Vulnerability Class Review Checklist
+# Vulnerability Class Sweep & Sibling Audit
 
 ## When to Use
-When conducting systematic security reviews of pull requests, new features, APIs, mobile modules, or AI agent integrations.
+- Running a broad defensive security review of a PR, feature, mobile app, or API with zero blind spots.
+- After finding ONE bug, sweeping all sibling endpoints/handlers so the entire class is closed at once.
 
-## 1. Injection (SQL / Command / Markup / Prompt)
-- Check for untrusted strings concatenated into DB queries, shell commands, templates, WebView markup, or privileged LLM instructions.
-- Mitigate with parameterized queries, avoiding shell wrappers, context-aware output encoding, and strict instruction/data separation.
+## When Not to Use
+- Unauthorized external targets (confirm scope via authorized-scope-evidence).
 
-## 2. Broken Access Control & Authentication
-- Check for missing per-resource ownership checks, client-only authorization, overly broad exported interfaces, or stale session tokens.
-- Mitigate with boundary-level authz on every sensitive action, least privilege, session revocation on logout/wipe, and device/MFA gating where needed.
+## Purpose
+Prevent tunnel vision in security reviews by sweeping all 7 parent classes and expanding every confirmed flaw to sibling code paths.
 
-## 3. Resource & Path Boundaries (SSRF / Traversal)
-- Check for unvalidated outbound URLs, unsafe redirects, or raw filenames joined onto storage paths and multipart headers.
-- Mitigate with HTTPS + host allowlists, strict redirect rules, path canonicalization inside a fixed base directory, and CRLF/control-char stripping.
+## Decision Rules
+- **If** Starting a feature or code security review -> **Then** Sweep all 7 classes: (1) Access Control/IDOR, (2) Injection/Traversal/SSRF, (3) Auth/Session, (4) Crypto/Secrets, (5) Config/Headers/Exposure, (6) Business Logic/State/Race, (7) Supply Chain/Deserialization.
+- **If** ONE bug is confirmed in a route (e.g., missing owner check on GET /orders/{id}) -> **Then** IMMEDIATELY sweep EVERY sibling route (PUT/DELETE /orders/{id}, /invoices/{id}, /exports/{id}) for the same gap.
+- **If** Auditing business logic and concurrency -> **Then** Explicitly test negative/zero amounts, skipped workflow steps, coupon/balance TOCTOU races, and mass assignment of privileged fields (`role`, `isAdmin`, `balance`).
+- **If** A class does not apply (e.g., no SQL DB in a static CLI) -> **Then** Mark N/A with 1-line reason instead of padding the report.
 
-## 4. Cryptography & Data Handling
-- Check for unauthenticated encryption, reused nonces/IVs, weak KDF settings, committed secrets, or unsafe deserialization.
-- Mitigate with AEAD (e.g., AES-GCM) using unique nonces, strong salted KDFs, platform keystores, CI secret scanning, and strict schema validation.
+## Workflow
+1. 1. Confirm Scope via authorized-scope-evidence.
+2. 2. Execute the 7-Class Sweep across target code and configs.
+3. 3. Expand Siblings: Grep all sibling handlers/sinks sharing any confirmed anti-pattern.
+4. 4. Prioritize by Exploitability x Blast Radius and attach minimal fixes + regression tests.
 
-## 5. Sensitive Data & Lifecycle Exposure
-- Check for plaintext temp artifacts left on disk, secrets written to logs/analytics, or private scopes leaking into shared views/caches.
-- Mitigate with streaming crypto where feasible, guaranteed cleanup in `finally`/teardown hooks, isolated vault queries, and minimal release logging.
+## Output Contract
+- **class_sweep_report:**
+  - 7-Class Coverage Summary (Class | Checked/N/A | Count)
+  - Confirmed Findings (Severity | Class | file:line | Siblings | Fix)
+  - Regression Tests
 
-## Anti-Patterns & Common Mistakes
-- Relying on a generic checklist without inspecting actual repository trust boundaries and runtime platforms.
-- Fixing one endpoint while leaving sibling helpers with the same insecure pattern.
+## Failure Recovery
+- **Failure:** Scope is too large for full repo sweep in one session -> **Recovery:** Prioritize internet-facing, auth, payment/export, and file-handling modules first; mark unchecked modules explicitly as Not Checked.
+
+## Anti-Patterns
+- Looking only for SQLi/XSS while missing IDOR, mass assignment, or race conditions.
+- Patching one endpoint while leaving 4 sibling routes vulnerable.
+- Skipping business-logic abuse tests (negative amounts, double-spend races).
 
 ## Worked Example
-While reviewing a temporary file-share helper, verify three controls: (1) filename strips `\r\n"` to prevent header injection, (2) returned URL passes `https://` + valid host validation, and (3) temporary decrypted file is deleted inside `finally` and UI teardown.
+- **scenario:** 7-Class sweep of a Wallet Transfer API.
+- **finding:** Class 6 (Business Logic/Race): [CRITICAL] `WalletService.kt:64` reads balance then updates in two non-transactional queries (double-spend TOCTOU); sibling `redeemVoucher()` had same bug. Fix: atomic SQL `UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?` inside transaction.
 
-## Core Rule
-Audit the highest-impact parent vulnerability classes systematically, verify real mitigations in code, and close sister gaps consistently.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Deep Source->Sink taint tracing for Class 2 flaws -> load `taint-analysis-code-audit`
+- If Scoring and prioritizing multi-system remediation backlogs -> load `vulnerability-assessment`
+
+## Verification Checklist
+- [ ] All 7 parent vulnerability classes evaluated or marked N/A with reason.
+- [ ] Every confirmed bug triggered a sibling-endpoint sweep.
+- [ ] Business-logic and concurrency race abuse cases explicitly checked.
+- [ ] Findings cite file:line, severity, minimal fix, and regression check.

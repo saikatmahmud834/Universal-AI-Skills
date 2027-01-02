@@ -1,0 +1,163 @@
+{
+  "bundle": "04-security-part4.json",
+  "category": "04-security",
+  "schema_version": "2.0",
+  "skill_count": 2,
+  "skills": [
+    {
+      "id": "vuln-class-checklist",
+      "name": "Vulnerability Class Sweep & Sibling Audit",
+      "description": "Audit apps systematically across 7 parent vulnerability classes (Access Control, Injection, Auth/Session, Crypto/Secrets, Config, Business Logic/Race, Supply Chain) and sweep sibling routes to close whole bug classes.",
+      "category": "04-security",
+      "license": "Apache-2.0",
+      "when_to_use": [
+        "Running a broad defensive security review of a PR, feature, mobile app, or API with zero blind spots.",
+        "After finding ONE bug, sweeping all sibling endpoints/handlers so the entire class is closed at once."
+      ],
+      "when_not_to_use": [
+        "Unauthorized external targets (confirm scope via authorized-scope-evidence)."
+      ],
+      "purpose": "Prevent tunnel vision in security reviews by sweeping all 7 parent classes and expanding every confirmed flaw to sibling code paths.",
+      "decision_rules": [
+        {
+          "if": "Starting a feature or code security review",
+          "then": "Sweep all 7 classes: (1) Access Control/IDOR, (2) Injection/Traversal/SSRF, (3) Auth/Session, (4) Crypto/Secrets, (5) Config/Headers/Exposure, (6) Business Logic/State/Race, (7) Supply Chain/Deserialization."
+        },
+        {
+          "if": "ONE bug is confirmed in a route (e.g., missing owner check on GET /orders/{id})",
+          "then": "IMMEDIATELY sweep EVERY sibling route (PUT/DELETE /orders/{id}, /invoices/{id}, /exports/{id}) for the same gap."
+        },
+        {
+          "if": "Auditing business logic and concurrency",
+          "then": "Explicitly test negative/zero amounts, skipped workflow steps, coupon/balance TOCTOU races, and mass assignment of privileged fields (`role`, `isAdmin`, `balance`)."
+        },
+        {
+          "if": "A class does not apply (e.g., no SQL DB in a static CLI)",
+          "then": "Mark N/A with 1-line reason instead of padding the report."
+        }
+      ],
+      "workflow": [
+        "1. Confirm Scope via authorized-scope-evidence.",
+        "2. Execute the 7-Class Sweep across target code and configs.",
+        "3. Expand Siblings: Grep all sibling handlers/sinks sharing any confirmed anti-pattern.",
+        "4. Prioritize by Exploitability x Blast Radius and attach minimal fixes + regression tests."
+      ],
+      "output_contract": {
+        "class_sweep_report": [
+          "7-Class Coverage Summary (Class | Checked/N/A | Count)",
+          "Confirmed Findings (Severity | Class | file:line | Siblings | Fix)",
+          "Regression Tests"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Scope is too large for full repo sweep in one session",
+          "action": "Prioritize internet-facing, auth, payment/export, and file-handling modules first; mark unchecked modules explicitly as Not Checked."
+        }
+      ],
+      "anti_patterns": [
+        "Looking only for SQLi/XSS while missing IDOR, mass assignment, or race conditions.",
+        "Patching one endpoint while leaving 4 sibling routes vulnerable.",
+        "Skipping business-logic abuse tests (negative amounts, double-spend races)."
+      ],
+      "worked_example": {
+        "scenario": "7-Class sweep of a Wallet Transfer API.",
+        "finding": "Class 6 (Business Logic/Race): [CRITICAL] `WalletService.kt:64` reads balance then updates in two non-transactional queries (double-spend TOCTOU); sibling `redeemVoucher()` had same bug. Fix: atomic SQL `UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?` inside transaction."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Deep Source->Sink taint tracing for Class 2 flaws",
+          "load_skill": "taint-analysis-code-audit"
+        },
+        {
+          "condition": "Scoring and prioritizing multi-system remediation backlogs",
+          "load_skill": "vulnerability-assessment"
+        }
+      ],
+      "verification_checklist": [
+        "All 7 parent vulnerability classes evaluated or marked N/A with reason.",
+        "Every confirmed bug triggered a sibling-endpoint sweep.",
+        "Business-logic and concurrency race abuse cases explicitly checked.",
+        "Findings cite file:line, severity, minimal fix, and regression check."
+      ]
+    },
+    {
+      "id": "vulnerability-assessment",
+      "name": "Risk-Based Vulnerability Assessment & Triage",
+      "description": "Assess, deduplicate, and prioritize vulnerabilities across apps, dependencies, and configs using real exploitability, exposure, reachability, compensating controls, and concrete remediation SLAs.",
+      "category": "04-security",
+      "license": "MIT",
+      "when_to_use": [
+        "Consolidating findings from SAST, SCA/Dependabot, config audits, and manual reviews into one prioritized remediation plan.",
+        "Deciding which security issues must block release immediately versus scheduled patching."
+      ],
+      "when_not_to_use": [
+        "Active breach containment (use incident-response) or unauthorized external scanning (confirm scope via authorized-scope-evidence)."
+      ],
+      "purpose": "Turn noisy raw vulnerability lists into accurate, reachability-verified risk priorities so engineering fixes the flaws that truly threaten users first.",
+      "decision_rules": [
+        {
+          "if": "A scanner assigns CVSS 9.8 Critical to a library CVE",
+          "then": "Do NOT blindly panic or ignore—adjust effective priority by ACTUAL context: internet exposure, auth required, code reachability, data sensitivity, and active compensating controls."
+        },
+        {
+          "if": "Multiple tools flag the same underlying root issue in 12 places",
+          "then": "Deduplicate into ONE parent finding listing all 12 affected locations and ONE systemic fix."
+        },
+        {
+          "if": "Assigning remediation windows",
+          "then": "P0/Critical (actively exploitable / exposed secret / auth bypass) = Immediate block; P1/High = 7-14 days; P2/Medium = 30 days; P3/Low = next maintenance cycle."
+        },
+        {
+          "if": "An issue cannot be patched immediately (upstream fix pending)",
+          "then": "Document concrete temporary compensating controls (WAF/rate-limit/feature-disable/network isolation) plus a fixed re-check date."
+        }
+      ],
+      "workflow": [
+        "1. Lock Authorized Scope & Asset Criticality (crown jewels, internet-facing vs internal).",
+        "2. Collect & Deduplicate findings across code, dependencies, configs, and CI.",
+        "3. Verify Reachability & Context: Separate Confirmed Exploitable from Theoretical/Dev-Only/False Positive.",
+        "4. Rank & Assign Ownership: Output risk-scored backlog with minimal fixes, compensating controls, and verification checks.",
+        "5. Track Closure: Require fresh post-fix re-test evidence before closing any Critical/High item."
+      ],
+      "output_contract": {
+        "risk_register": [
+          "Scope & Asset Criticality",
+          "Deduplicated Prioritized Table (ID | Effective Risk | Raw vs Contextual Rationale | Locations | Fix | SLA | Verify Check)",
+          "Compensating Controls & Accepted Risks"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Backlog has 100+ legacy low/medium alerts overwhelming the team",
+          "action": "Freeze new regressions via CI gate first, fix all reachable Critical/High items immediately, and burn down legacy debt by highest-exposure module."
+        }
+      ],
+      "anti_patterns": [
+        "Sorting remediation strictly by raw CVSS score without checking exposure or reachability.",
+        "Handing engineers an undeduplicated 200-row scanner dump with zero fix guidance.",
+        "Closing vulnerabilities as 'fixed' without verifying a post-patch re-scan or regression test."
+      ],
+      "worked_example": {
+        "scenario": "Triaging 3 pre-release findings on an Android + API project.",
+        "triage": "1. Exposed IDOR on `/api/invoices/{id}` -> Effective [CRITICAL / Release Blocker]. 2. Dev-only linter ReDoS CVE (CVSS 7.5) -> Downgraded to [LOW / Next Sprint] (unreachable in prod). 3. Missing HSTS header -> [MEDIUM / 14d]."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Confirming authorization scope and reporting hygiene",
+          "load_skill": "authorized-scope-evidence"
+        },
+        {
+          "condition": "Auditing dependency lockfiles and transitive CVEs",
+          "load_skill": "dependency-supply-chain"
+        }
+      ],
+      "verification_checklist": [
+        "Findings deduplicated and adjusted for real reachability, exposure, and data impact.",
+        "Confirmed flaws clearly separated from false positives and dev-only alerts.",
+        "Every P0/P1 item has concrete fix, SLA/blocker status, and post-fix verification check.",
+        "Any unpatched risk has documented compensating controls and owner."
+      ]
+    }
+  ]
+}

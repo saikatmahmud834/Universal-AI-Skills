@@ -1,0 +1,326 @@
+{
+  "bundle": "05-testing-part1.json",
+  "category": "05-testing",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "api-testing",
+      "name": "API Contract, Negative & Reliability Testing",
+      "description": "Test REST/GraphQL/RPC APIs thoroughly across schemas, status codes, authz/IDOR negative paths, pagination, idempotency, rate limits, and clean deterministic fixtures.",
+      "category": "05-testing",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing or auditing automated HTTP/REST/GraphQL API test suites before shipping backend changes.",
+        "Verifying response contracts, error envelopes, auth boundaries, and retry/idempotency safety."
+      ],
+      "when_not_to_use": [
+        "Pure in-memory single-function logic tests (use unit-testing) or high-concurrency stress tests (use performance-load-testing)."
+      ],
+      "purpose": "Catch breaking API contracts, missing authz checks, inconsistent error formats, and duplicate-write bugs automatically without brittle test data.",
+      "decision_rules": [
+        {
+          "if": "Testing any API endpoint",
+          "then": "Cover ALL 5 categories: (1) Happy path + schema/type check, (2) Validation errors (400/422 missing/wrong/boundary fields), (3) Auth & AuthZ (no token -> 401, non-owner/wrong role -> 403/404), (4) Missing resource -> 404, (5) Idempotency/duplicate write safety."
+        },
+        {
+          "if": "Testing endpoints with side effects (POST/PUT/PATCH/DELETE)",
+          "then": "Assert BOTH HTTP response body/headers AND actual persisted DB/state change (and verify invalid writes leave state unchanged)."
+        },
+        {
+          "if": "Tests depend on pre-existing shared database rows or execution order",
+          "then": "Refactor immediately—each API test must seed its own isolated fixture data and clean up or run inside a rolled-back transaction/fresh test DB."
+        },
+        {
+          "if": "Checking error responses",
+          "then": "Assert consistent machine-readable error envelope AND confirm zero raw SQL errors or stack traces leak to clients."
+        }
+      ],
+      "workflow": [
+        "1. Lock Contract Matrix: Enumerate endpoints, HTTP methods, schemas, status codes, auth rules, and pagination/filter params.",
+        "2. Isolate Test Fixtures: Seed deterministic synthetic data per test; mock/stub unstable external third-party APIs at HTTP boundary.",
+        "3. Implement Positive & Negative Suites: Happy path, boundary values, malformed JSON, 401/403/IDOR, 404, 409/idempotency, and pagination edges.",
+        "4. Assert Full Invariants: Verify status, Content-Type, schema fields, side-effect persistence, and zero leaked internals.",
+        "5. Run Independently & Twice: Confirm tests pass in random order and across repeated runs with zero state leakage."
+      ],
+      "output_contract": {
+        "api_test_matrix": [
+          "Endpoint | Positive Contract | Validation 400/422 | Auth/IDOR 401/403 | Idempotency/Edge",
+          "Exact Runner Command & PASS/FAIL/NOT RUN"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "API test flakes intermittently when run in parallel",
+          "action": "Eliminate shared hardcoded emails/IDs/ports—generate unique per-test IDs and isolate DB schemas/transactions."
+        }
+      ],
+      "anti_patterns": [
+        "Asserting only `assert response.status_code == 200` without verifying response schema or DB state.",
+        "Testing only happy paths while skipping 401, 403/IDOR, malformed payloads, and duplicate retries.",
+        "Hitting live third-party paid/production APIs inside automated test runs.",
+        "Chaining tests where Test 2 silently relies on a record created by Test 1."
+      ],
+      "worked_example": {
+        "scenario": "API test matrix for POST /api/v1/orders.",
+        "cases": "201 valid order (persisted + exact JSON schema) | 400 negative qty (0 rows written) | 401 missing JWT | 403 using another user's cartId | 200/201 replay with same Idempotency-Key returns original order without double-charging."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Hardening auth/JWT/RBAC logic uncovered during negative tests",
+          "load_skill": "authentication-authorization"
+        },
+        {
+          "condition": "Stress-testing API throughput and latency under load",
+          "load_skill": "performance-load-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Positive schema, validation errors, 401/403/IDOR, 404, and idempotency cases covered.",
+        "Tests verify both HTTP response AND persisted state changes.",
+        "Error responses contain zero raw stack traces or SQL leaks.",
+        "Each test owns isolated fixtures and passes cleanly in any order."
+      ]
+    },
+    {
+      "id": "end-to-end-testing",
+      "name": "Lean, Flake-Free End-to-End (E2E) Testing",
+      "description": "Design focused, resilient end-to-end user-journey tests covering critical revenue/safety flows using semantic selectors, deterministic wait conditions, and zero sleep()-based flakiness.",
+      "category": "05-testing",
+      "license": "MIT",
+      "when_to_use": [
+        "Verifying critical full-stack user journeys (signup/login, core create-edit-export flow, checkout, permissions) across real UI + API + DB.",
+        "Fixing slow, brittle, flaky Playwright/Cypress/Espresso/Compose E2E suites."
+      ],
+      "when_not_to_use": [
+        "Testing exhaustive permutations, math edge cases, or error codes (push those down to fast unit-testing and api-testing)."
+      ],
+      "purpose": "Catch real cross-layer integration and UI wiring failures on critical user journeys without creating a slow, flaky E2E maintenance nightmare.",
+      "decision_rules": [
+        {
+          "if": "Deciding what belongs in E2E vs Unit/API tests",
+          "then": "Keep E2E strictly to the top 5-15 highest-value user journeys (the 'smoke & critical path' tip of the pyramid)—NEVER duplicate 50 input-validation permutations in slow E2E browsers/emulators."
+        },
+        {
+          "if": "Selecting UI elements in E2E tests",
+          "then": "Use user-visible accessible locators first (role, label, text, contentDescription), then stable explicit `data-testid`/`testTag`—NEVER brittle CSS classes, deep XPaths, or nth-child indexes."
+        },
+        {
+          "if": "Waiting for async UI or network updates",
+          "then": "Use deterministic condition waits (element visible, network response completed, idling resource)—FORBID hardcoded `sleep(3000)` waits."
+        },
+        {
+          "if": "An E2E test fails in CI",
+          "then": "Capture screenshot, DOM/accessibility trace, console errors, and network logs automatically on failure so diagnosis takes seconds."
+        }
+      ],
+      "workflow": [
+        "1. Pick Critical Journeys Only: Auth, core user value flow, critical write/export, and key error recovery.",
+        "2. Isolate Clean State: Seed fresh synthetic test account/data via API/fixture before each test (skip slow UI login setup when testing downstream flows).",
+        "3. Use Resilient Selectors & Waits: Accessible role/label selectors + explicit condition waits (zero arbitrary sleeps).",
+        "4. Assert Real User Outcomes: Visible confirmation, persisted state after reload, and zero uncaught console/crash errors.",
+        "5. Quarantine & Fix Flakes Immediately: Never leave a flaky E2E test silently eroding CI trust."
+      ],
+      "output_contract": {
+        "e2e_suite_spec": [
+          "Critical User Journeys Covered (5-15 max)",
+          "Locator & Deterministic Wait Standards",
+          "Failure Artifacts Enabled (Trace/Screenshot/Logs)",
+          "Exact Runner Command & Status"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "E2E test passes locally but flakes intermittently in CI",
+          "action": "Inspect failure trace/screenshot for race between animation/network response and click; replace blind wait with explicit readiness assertion and verify 5 consecutive runs pass."
+        }
+      ],
+      "anti_patterns": [
+        "Writing 200 slow E2E tests for edge cases that belong in millisecond unit tests (inverted ice-cream cone).",
+        "Using fragile XPaths (`div > div:nth-child(3) > span`) or hardcoded `sleep(5000)`.",
+        "Sharing one mutable test user across parallel E2E workers.",
+        "Ignoring flaky E2E retries instead of fixing the underlying race condition."
+      ],
+      "worked_example": {
+        "scenario": "Playwright E2E critical journey: Create -> Export -> Reload verification.",
+        "flow": "Seed clean user via API -> `page.getByRole('button', { name: 'New Note' }).click()` -> fill title -> click `Save` -> wait for POST 201 + toast visible -> `page.reload()` -> assert note persists."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Pushing exhaustive logic/API checks down into faster layers",
+          "load_skill": "api-testing"
+        },
+        {
+          "condition": "Writing Android Compose/Espresso UI tests specifically",
+          "load_skill": "android-testing"
+        }
+      ],
+      "verification_checklist": [
+        "E2E scope stays focused on high-value critical user journeys (not unit-level permutations).",
+        "Zero hardcoded sleep() waits or brittle CSS/XPath selectors exist.",
+        "Each test owns isolated state and verifies persisted user-visible outcomes.",
+        "Failure traces/screenshots/logs are captured automatically."
+      ]
+    },
+    {
+      "id": "integration-testing",
+      "name": "Boundary & Service Integration Testing",
+      "description": "Verify real interactions between code and databases, queues, file systems, caches, and HTTP boundaries using realistic ephemeral test doubles/containers without mocking away the seam being tested.",
+      "category": "05-testing",
+      "license": "MIT",
+      "when_to_use": [
+        "Testing repositories against real SQL/SQLite/Room schemas, migrations, transactions, serialization, file I/O, queues, or external HTTP client adapters.",
+        "Catching seam bugs (SQL syntax, constraint errors, JSON mapping, timeout handling) that unit mocks hide."
+      ],
+      "when_not_to_use": [
+        "Pure algorithmic logic with no external boundary (use unit-testing) or full browser clicks (use end-to-end-testing)."
+      ],
+      "purpose": "Prove that real components wire together accurately across storage, serialization, network, and transaction boundaries—catching bugs mocks always miss.",
+      "decision_rules": [
+        {
+          "if": "Testing a DB repository, SQL query, or migration",
+          "then": "Run against the REAL database engine (in-memory SQLite/Room or ephemeral Testcontainers Postgres)—NEVER mock the DB cursor/ORM and call it an integration test."
+        },
+        {
+          "if": "Testing an outbound third-party HTTP/API client",
+          "then": "Use a local HTTP mock server (MockWebServer/WireMock/respx) to verify real serialization, headers, 4xx/5xx errors, retries, and timeouts without hitting live internet."
+        },
+        {
+          "if": "Integration test mutates DB or filesystem",
+          "then": "Isolate every test with a fresh temp dir (`tmp_path`) or rolled-back DB transaction/clean schema so parallel or repeated runs never collide."
+        },
+        {
+          "if": "Integration suite slows down local inner-loop feedback",
+          "then": "Tag/separate fast unit tests from heavier integration tests so developers run targeted checks fast locally and full integration in CI."
+        }
+      ],
+      "workflow": [
+        "1. Identify High-Risk Seams: DB queries/constraints/migrations, JSON/YAML serialization, file I/O, auth middleware, queue workers, and outbound HTTP adapters.",
+        "2. Provision Ephemeral Real Dependencies: Real SQLite/Testcontainers DB, temp directories, and local HTTP stub servers.",
+        "3. Test Seam Failures Too: Unique constraint conflicts, rollback on mid-transaction error, corrupt JSON, HTTP 429/500/timeout, and missing files.",
+        "4. Guarantee Teardown Isolation: Every test cleans up state cleanly and passes in any order.",
+        "5. Report Explicitly: Distinguish unit vs integration pass/not-run clearly."
+      ],
+      "output_contract": {
+        "integration_test_plan": [
+          "Seams & Real Engines Verified",
+          "Happy + Failure Seam Cases (constraints, rollbacks, timeouts)",
+          "Isolation & Teardown Strategy",
+          "Runner Command & Status"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Docker/Testcontainers is unavailable in constrained environment (e.g., Termux)",
+          "action": "Run real local SQLite/filesystem/MockWebServer integration tests directly and mark container-dependent DB tests honestly as NOT RUN (CI-only)."
+        }
+      ],
+      "anti_patterns": [
+        "Mocking out the exact database or HTTP client whose wiring you claim to be integration-testing.",
+        "Testing against a shared staging database where concurrent runs corrupt each other.",
+        "Ignoring transaction rollbacks, unique constraints, and network timeout paths."
+      ],
+      "worked_example": {
+        "scenario": "Integration test for `scripts/sync_json_skills.py`.",
+        "test": "Create temp repo in `tmp_path` with valid + oversized (>23KB) `skill.json` -> run script -> assert valid generates parseable YAML frontmatter `SKILL.md` + `bundles-json/` and oversized exits non-zero (fail-closed)."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Testing HTTP API routes, status codes, and authz contracts",
+          "load_skill": "api-testing"
+        },
+        {
+          "condition": "Testing Room migrations and SQLite schemas on Android",
+          "load_skill": "room-database"
+        }
+      ],
+      "verification_checklist": [
+        "Real boundary engines/parsers (real SQLite/DB, temp FS, local HTTP server) were exercised.",
+        "Failure paths (constraints, rollbacks, timeouts, malformed payloads) are tested alongside happy paths.",
+        "Every test is fully isolated with deterministic teardown.",
+        "Environment-blocked container tests are marked NOT RUN honestly."
+      ]
+    },
+    {
+      "id": "performance-load-testing",
+      "name": "Performance, Load & Stress Testing",
+      "description": "Design and run realistic load, stress, soak, and spike tests against isolated non-production environments to verify p95/p99 latency, error budgets, saturation points, and memory stability.",
+      "category": "05-testing",
+      "license": "MIT",
+      "when_to_use": [
+        "Validating that an API, backend service, DB, or batch pipeline meets throughput and p95/p99 latency SLAs under expected or peak traffic.",
+        "Detecting memory leaks, connection-pool exhaustion, lock contention, or graceful degradation limits before launch."
+      ],
+      "when_not_to_use": [
+        "Running unauthorized traffic floods against third-party or live production hosts (STRICTLY FORBIDDEN—confirm isolated staging target first).",
+        "Single-user code micro-profiling (use performance-optimization)."
+      ],
+      "purpose": "Measure true system breaking points, tail latency (p95/p99), and long-running stability under realistic traffic profiles BEFORE real users trigger outages.",
+      "decision_rules": [
+        {
+          "if": "Planning any load/stress test",
+          "then": "Target ONLY an isolated staging/test environment with realistic data volume and explicit abort/kill-switch thresholds—NEVER flood production without formal canary/capacity authorization."
+        },
+        {
+          "if": "Reporting latency results",
+          "then": "ALWAYS report p50, p95, p99 latency, throughput (RPS), error rate %, and resource utilization (CPU/RAM/DB connections)—NEVER report only average latency (averages hide catastrophic tail spikes)."
+        },
+        {
+          "if": "Selecting test profile",
+          "then": "Match profile to goal: Load Test (expected peak), Stress Test (ramp until breaking point), Spike Test (sudden burst), Soak/Endurance Test (sustained load to catch memory/connection leaks)."
+        },
+        {
+          "if": "Synthetic requests hit the exact same 1 cached URL or 10-row DB",
+          "then": "Fix the workload immediately—parameterize realistic user mix, read/write ratios, think time, and production-like DB row counts."
+        }
+      ],
+      "workflow": [
+        "1. Lock SLAs & Safety: Define target RPS, p95/p99 latency caps, max error rate (e.g., <0.5%), target staging env, and emergency abort criteria.",
+        "2. Build Realistic Workload: Match real endpoint ratios (reads vs writes), varied payload IDs, warm-up phase, and realistic DB size.",
+        "3. Instrument System: Capture server CPU, RAM, GC, DB query latency, pool wait times, and client generator health (ensure load generator itself isn't the bottleneck).",
+        "4. Execute & Analyze: Run baseline -> target load -> ramp/soak; identify exact saturation bottleneck (DB pool, CPU, lock, GC, external API).",
+        "5. Re-Test After Fix: Verify improvements on the identical script and record BEFORE vs AFTER p95/p99."
+      ],
+      "output_contract": {
+        "load_test_report": [
+          "Target Env, Data Volume & Traffic Profile",
+          "Metrics Table (RPS | p50 | p95 | p99 | Error % | Peak CPU/RAM/DB Pool)",
+          "Saturation Bottleneck Identified",
+          "Pass/Fail Against SLA"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Load generator hits OS socket/CPU limit and fakes high latency",
+          "action": "Monitor generator CPU/open-file limits separately; scale/tune generator before trusting measured server latency."
+        }
+      ],
+      "anti_patterns": [
+        "Reporting only mean/average latency while p99 sits at 8 seconds.",
+        "Load-testing against an empty 20-row DB or hitting one hot cached endpoint repeatedly.",
+        "Running stress tests against live production without authorization or abort gates.",
+        "Forgetting warm-up period so cold-start JIT/cache fills distort steady-state numbers."
+      ],
+      "worked_example": {
+        "scenario": "k6 load test on /api/v1/search before launch.",
+        "result": "Profile: 500k DB rows, 2m warmup -> 10m @ 200 RPS (80% search / 20% write). Run 1 failed SLA: p95=920ms, DB connections saturated at 20/20 -> added composite index + pool size tuning -> Run 2 PASS: p95=68ms, p99=140ms, 0.0% errors."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Profiling and fixing the discovered code/query bottleneck",
+          "load_skill": "performance-optimization"
+        },
+        {
+          "condition": "Verifying functional API contracts before load testing",
+          "load_skill": "api-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Executed strictly against authorized isolated staging with realistic data volume.",
+        "Reports p50, p95, p99, RPS, error rate, and resource saturation (not just averages).",
+        "Workload uses realistic parameterized traffic mix and warm-up window.",
+        "Load generator health checked so client limits did not skew results."
+      ]
+    }
+  ]
+}

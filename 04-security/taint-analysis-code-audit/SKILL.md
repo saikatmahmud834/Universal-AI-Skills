@@ -1,42 +1,60 @@
 ---
-name: taint-analysis-code-audit
-description: Trace untrusted inputs from entry points to sensitive sinks through read-only code review, eliminate false positives, and prioritize remediations.
+name: "taint-analysis-code-audit"
+description: "Trace untrusted inputs systematically from Sources through Transformations and Sanitizers to dangerous Sinks (SQL, shell, path, SSRF, HTML, deserialization) with exact file:line proof."
+license: "Apache-2.0"
 ---
 
-# Taint Analysis Code Audit
+# Taint Analysis & Source-to-Sink Code Audit
 
 ## When to Use
-When auditing source code (backend, Android/Kotlin, CLI, or AI apps) to verify whether untrusted data can reach sensitive operations without effective validation or authorization.
+- Auditing source code for SQLi, Command Injection, SSTI, XSS, Path Traversal, SSRF, Open Redirect, or Unsafe Deserialization.
+- Verifying whether a SAST scanner alert is genuinely reachable from untrusted input.
 
-## 1. Enumerate Untrusted Sources
-- List external entry points: HTTP params/headers/bodies, deep links, Intent extras, ContentResolver/SAF URIs, IPC boundaries, webhooks, and LLM user prompts.
-- Mark third-party API responses and persisted user-generated fields as untrusted when reused in privileged contexts.
+## When Not to Use
+- Pre-code architecture threat modeling (use threat-modeling) or pure authz logic audits (use authentication-authorization).
 
-## 2. Trace Data Propagation
-- Follow assignments, wrapper helpers, DTO mappers, serialization, background workers, and local caches.
-- Note transformations that preserve risk (string formatting, partial filtering, lossy decoding).
+## Purpose
+Prove or disprove real exploitability surgically by tracing exact Source -> Hop -> Sanitizer -> Sink data flows directly in code.
 
-## 3. Inspect Sensitive Sinks
-- Review database queries, filesystem path joins, outbound HTTP clients, dynamic code/shell execution, crypto routines, WebView/HTML renderers, and privilege-bearing state changes.
+## Decision Rules
+- **If** Starting a taint audit -> **Then** Work BOTH directions: enumerate dangerous Sinks first (`execute`, `subprocess`, `open/Path`, `requests/fetch`, `innerHTML`, `yaml.load`, `pickle`), then trace backward to untrusted Sources.
+- **If** A sanitizer or validator exists on the path -> **Then** Verify exact sink context match (HTML escaping does NOT stop SQLi; naive `replace('../','')` is bypassed by `....//`; unanchored regexes fail).
+- **If** Data enters via DB columns, webhooks, uploaded archive entries, deep links, or external API/MCP outputs -> **Then** Treat it as SECOND-ORDER untrusted taint unless strictly validated or confined at the sink.
+- **If** Sink is reached only by hardcoded constants with zero external input -> **Then** Classify as Not Reachable / Defense-in-Depth—do not inflate into a Critical finding.
 
-## 4. Verify Boundary Controls
-- Confirm allowlists, parameterized bindings, canonical path checks, authz enforcement, or context-aware encoding execute on *every* code branch reaching the sink.
-- Check fail-closed behavior when validation errors or returns null/empty.
+## Workflow
+1. 1. Enumerate Sinks: SQL, OS exec, file/archive paths, outbound HTTP/SSRF, HTML/templates, deserializers.
+2. 2. Enumerate Sources: HTTP params/headers/body, deep links, uploads, webhooks, external tool outputs.
+3. 3. Trace Exact Hops: Record file:line across variable assignments and helper functions.
+4. 4. Inspect Controls: Verify parameterized queries, argv arrays, canonical confinement, or strict allowlists break taint.
+5. 5. Report & Fix: Output Source->Sink chain, confirmed vs static tag, safe-sink fix, and negative unit test.
 
-## 5. Eliminate False Positives
-- Discard or downgrade findings when input is strictly constant, unreachable, gated by an unbypassable upstream check, or lacks realistic impact in context.
-- Separate real control gaps from stylistic warnings.
+## Output Contract
+- **taint_trace:**
+  - Sink Class & file:line
+  - Source Entry file:line
+  - Propagation Hops
+  - Sanitizer Gap Analysis
+  - Safe-Sink Fix + Negative Test
 
-## 6. Calibrate Severity
-- Classify findings at a high level (Critical / High / Medium / Low / Informational) based on exposure, required privileges, and confidentiality/integrity/availability impact.
+## Failure Recovery
+- **Failure:** Dynamic dispatch or DI hides an intermediate hop -> **Recovery:** Inspect framework routing/DI config directly, confirm via unit test, and tag any unresolved branch [Inferred].
 
-## Anti-Patterns & Common Mistakes
-- Flagging every sink keyword via regex without tracing whether untrusted data actually reaches it.
-- Treating regex blocklists or client-side checks as sufficient sanitization.
-- Reporting theoretical issues without checking authorization and deployment context.
+## Anti-Patterns
+- Marking a sink Critical without proving any untrusted Source reaches it.
+- Trusting one sanitizer across mismatched contexts or proposing brittle regex blocklists.
+- Ignoring second-order taint from ZIP filenames, webhooks, or DB records.
 
 ## Worked Example
-During an Android review, trace `intent.getStringExtra("name")` → helper `buildTarget(baseDir, name)` → file write sink. If `buildTarget` lacks canonical root-directory verification, report a Path Boundary flaw with exact `file:line`, and fix it using filename sanitization plus `canonicalPath.startsWith(baseDir.canonicalPath)`.
+- **scenario:** Command injection in an FFmpeg render helper.
+- **trace:** Source: query param `title` (render.py:24) -> Sink: `os.system(f'ffmpeg ... title={title}')` (ffmpeg.py:19). Fix: `subprocess.run(['ffmpeg', ..., f'title={safe_title}'], shell=False)` + strict allowlist.
 
-## Core Rule
-Trace source to sink across every branch, verify real boundary controls, eliminate false positives, and recommend minimal root-cause fixes.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Applying safe-sink coding patterns to fix confirmed flows -> load `secure-coding`
+- If Checking remaining parent vulnerability classes -> load `vuln-class-checklist`
+
+## Verification Checklist
+- [ ] Both untrusted Sources (including second-order) and high-risk Sinks were mapped.
+- [ ] Every finding shows an exact file:line Source -> Sink trace.
+- [ ] Sanitizers checked for sink-context match and bypass resistance.
+- [ ] Fixes use structural safe sinks rather than brittle blocklists.

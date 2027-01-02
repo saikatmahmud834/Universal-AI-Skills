@@ -1,0 +1,413 @@
+{
+  "bundle": "04-security-part1.json",
+  "category": "04-security",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "application-security-testing",
+      "name": "Application Security Testing (SAST / DAST / AuthZ)",
+      "description": "Execute authorized, non-destructive security testing across SAST, dependency checks, auth/IDOR boundaries, and input validation with reproducible redacted evidence.",
+      "category": "04-security",
+      "license": "MIT",
+      "when_to_use": [
+        "Testing web apps, APIs, or mobile backends for broken access control, injection, session flaws, or misconfigurations within authorized scope.",
+        "Combining static checks (SAST), dependency audits (SCA), and safe dynamic checks (DAST) before release."
+      ],
+      "when_not_to_use": [
+        "Unauthorized third-party targets (strictly forbidden—verify scope first via authorized-scope-evidence).",
+        "Pure functional QA without security focus (use api-testing or end-to-end-testing)."
+      ],
+      "purpose": "Uncover real exploitable application vulnerabilities safely in controlled environments and pair every confirmed flaw with a minimal fix and regression test.",
+      "decision_rules": [
+        {
+          "if": "Scope or written authorization is unclear or target is live production",
+          "then": "STOP immediately—confirm scope via authorized-scope-evidence and test only against isolated staging/local targets."
+        },
+        {
+          "if": "Automated scanner emits 30 warnings",
+          "then": "Verify reachability, auth preconditions, and real impact before reporting—never dump unverified noise as confirmed flaws."
+        },
+        {
+          "if": "Testing authorization boundaries",
+          "then": "Explicitly test horizontal (User A -> User B IDOR/BOLA) and vertical (regular user -> admin) privilege boundaries."
+        },
+        {
+          "if": "A vulnerability is confirmed",
+          "then": "Add an automated security regression test proving fail-closed behavior; redact all real secrets/PII from PoCs."
+        }
+      ],
+      "workflow": [
+        "1. Lock Scope & Safety: Confirm authorized targets, synthetic test accounts, and non-destructive boundaries.",
+        "2. Static & Dependency Pass: Run SAST, secret, and dependency scans first.",
+        "3. Boundary & AuthZ Verification: Test unauthenticated access, tampered tokens, IDOR/BOLA, mass assignment, SSRF, traversal, and injection safely.",
+        "4. Triage & Prioritize: Separate confirmed exploitable flaws from false positives by blast radius.",
+        "5. Patch & Sweep Siblings: Fix root issue plus sibling routes and verify regression tests pass."
+      ],
+      "output_contract": {
+        "appsec_report": [
+          "Authorized Scope & Env",
+          "Confirmed Findings (Severity | file:line | Safe Repro | Fix)",
+          "Unverified Warnings Separated",
+          "Post-Fix Regression Status"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "No staging server or DAST runner available locally",
+          "action": "Run static code/config/taint checks and unit security tests; mark live DAST explicitly as NOT RUN."
+        }
+      ],
+      "anti_patterns": [
+        "Running destructive payloads against live production or unauthorized hosts.",
+        "Reporting raw scanner alerts without verifying reachability.",
+        "Testing happy-path login while skipping cross-user IDOR and role checks."
+      ],
+      "worked_example": {
+        "scenario": "Safe IDOR check on GET /api/v1/invoices/{id}.",
+        "check": "Synthetic User A hits User B invoice #102 in test DB -> returned 200 -> Confirmed [HIGH] IDOR. Fix: scope query by `WHERE id=? AND owner_id=?` + regression test asserting 404."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Confirming authorization scope and evidence format",
+          "load_skill": "authorized-scope-evidence"
+        },
+        {
+          "condition": "Tracing untrusted inputs to dangerous code sinks",
+          "load_skill": "taint-analysis-code-audit"
+        }
+      ],
+      "verification_checklist": [
+        "Authorization and non-destructive isolated environment confirmed.",
+        "Horizontal (IDOR) and vertical privilege boundaries explicitly tested.",
+        "Confirmed flaws separated from unverified scanner alerts.",
+        "Zero real secrets or production PII in PoCs."
+      ]
+    },
+    {
+      "id": "authentication-authorization",
+      "name": "Authentication, Sessions & Authorization Security",
+      "description": "Design and audit hardened login, Argon2id/bcrypt password hashing, session/JWT lifecycles, deny-by-default server-side RBAC/ownership checks, and brute-force defenses.",
+      "category": "04-security",
+      "license": "MIT",
+      "when_to_use": [
+        "Implementing or auditing login, OAuth/OIDC, JWT/cookie sessions, MFA, password resets, RBAC, or per-resource ownership checks.",
+        "Fixing broken access control (IDOR/BOLA), token replay, or session fixation."
+      ],
+      "when_not_to_use": [
+        "Android client Keystore/manifest hardening alone (pair with android-security)."
+      ],
+      "purpose": "Enforce server-side deny-by-default authorization and secure credential/session lifecycles so attackers cannot impersonate users or bypass ownership rules.",
+      "decision_rules": [
+        {
+          "if": "Storing passwords",
+          "then": "Use Argon2id (preferred) or bcrypt/scrypt with unique per-user salt—NEVER MD5, SHA-1, SHA-256, or plaintext."
+        },
+        {
+          "if": "Choosing browser session storage",
+          "then": "Prefer HttpOnly, Secure, SameSite=Lax/Strict cookies or short-lived access tokens with rotating refresh tokens—avoid long-lived tokens in localStorage."
+        },
+        {
+          "if": "Verifying JWTs",
+          "then": "Pin allowed algorithms explicitly (block 'alg: none' and alg confusion), and validate signature, iss, aud, exp, and nbf on every request."
+        },
+        {
+          "if": "Handling any protected resource",
+          "then": "Enforce server-side auth AND per-resource ownership/role check (deny by default)—never trust client-sent userId/role fields."
+        },
+        {
+          "if": "Building login, OTP, or password reset",
+          "then": "Enforce rate limiting/backoff, generic errors (prevent enumeration), short-lived single-use reset tokens, and revoke active sessions on password change."
+        }
+      ],
+      "workflow": [
+        "1. Audit Credentials: Argon2id/bcrypt hashing, constant-time token compare, rate-limited login/reset.",
+        "2. Audit Sessions/JWTs: Short TTLs, secure cookie flags, token rotation, logout & password-change revocation.",
+        "3. Audit Server-Side AuthZ: Map every route to explicit Role + Resource Ownership check.",
+        "4. Negative Tests: Verify missing token -> 401, non-owner/wrong role -> 403/404, expired/tampered token -> 401.",
+        "5. Log Hygiene: Confirm zero passwords, JWTs, cookies, or OTPs enter logs."
+      ],
+      "output_contract": {
+        "auth_audit_matrix": [
+          "Endpoint | Auth | Role/Ownership Rule | Negative Tests",
+          "Hashing/TTL/Rotation Controls",
+          "Abuse & Enumeration Controls"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "JWT signing key or session secret leaked",
+          "action": "Rotate signing key immediately (invalidating leaked tokens), force re-auth for affected users, and audit access logs via incident-response."
+        }
+      ],
+      "anti_patterns": [
+        "Enforcing roles only in frontend/mobile UI while leaving backend routes open.",
+        "Accepting userId or isAdmin directly from request body instead of verified server session.",
+        "Using == instead of constant-time comparison for API keys or HMACs."
+      ],
+      "worked_example": {
+        "scenario": "Securing DELETE /api/projects/{projectId}.",
+        "fix": "Validate pinned RS256 JWT -> query `owner_id` -> if missing or `owner_id != authUserId && !isOrgAdmin` return 403 -> tests verify 401/403/204."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Hardening Android Keystore/Tink token storage",
+          "load_skill": "android-security"
+        },
+        {
+          "condition": "Writing negative auth API tests",
+          "load_skill": "api-testing"
+        }
+      ],
+      "verification_checklist": [
+        "Passwords use Argon2id/bcrypt; secrets use constant-time compare.",
+        "Every protected route enforces server-side auth AND ownership (deny by default).",
+        "Tokens have short TTLs, secure flags, and revocation on logout/password reset.",
+        "Negative auth tests (401/403/expired/IDOR) pass cleanly."
+      ]
+    },
+    {
+      "id": "authorized-scope-evidence",
+      "name": "Authorized Scope & Evidence Reporting",
+      "description": "Enforce strict written/repo authorization boundaries, non-destructive testing discipline, secret redaction, and crisp file:line evidence reporting on all security reviews.",
+      "category": "04-security",
+      "license": "Apache-2.0",
+      "when_to_use": [
+        "Mandatory gate before starting any security audit, config review, or vulnerability assessment.",
+        "Structuring defensive findings with redacted, verifiable primary evidence."
+      ],
+      "when_not_to_use": [
+        "Never skipped on security work; unneeded for non-security creative/writing tasks."
+      ],
+      "purpose": "Guarantee every security review stays authorized, non-destructive, privacy-safe, and anchored in reproducible primary evidence.",
+      "decision_rules": [
+        {
+          "if": "Target lacks explicit ownership or written authorization",
+          "then": "REFUSE active testing immediately—require explicit scope confirmation first."
+        },
+        {
+          "if": "Finding involves tokens, keys, passwords, or real PII",
+          "then": "Redact all sensitive values (show only key name + file:line)—NEVER paste live secrets into reports."
+        },
+        {
+          "if": "Flaw was spotted statically without runtime execution",
+          "then": "Tag explicitly as [Static / Runtime Unverified] rather than claiming confirmed exploitation."
+        },
+        {
+          "if": "Reporting any security finding",
+          "then": "Include Severity, file:line, Category, 1-2 line Observation, Impact, Minimal Fix, and Verification step."
+        }
+      ],
+      "workflow": [
+        "1. Confirm Scope: Record exact in-scope repos/hosts and out-of-scope boundaries.",
+        "2. Stay Non-Destructive: Prefer read-only static inspection and isolated unit tests.",
+        "3. Redact Secrets/PII: Mask all credentials and personal records before logging.",
+        "4. Report Precisely: Cite exact file:line, confirmed vs inferred tag, minimal fix, and verify check."
+      ],
+      "output_contract": {
+        "finding_schema": [
+          "[SEVERITY] file:line — Category",
+          "Factual Observation (Verified vs Static)",
+          "Impact",
+          "Minimal Fix + Verification Check"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Accidental real secret pasted in diagnostic notes",
+          "action": "Scrub immediately, never commit/share, and trigger key rotation via secrets-protection."
+        }
+      ],
+      "anti_patterns": [
+        "Probing third-party hosts without explicit written approval.",
+        "Filing vague complaints ('auth feels weak') with no file:line or verify step.",
+        "Pasting live keys, cookies, or user PII into audit reports."
+      ],
+      "worked_example": {
+        "scenario": "Reporting an Android SAF URI permission bug.",
+        "finding": "[HIGH] SettingsViewModel.kt:412 — Access Control. Persists SAF URI before confirming takePersistableUriPermission() succeeded. Fix: save only on verified grant; verify via non-persistable URI unit test."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Running systematic 7-class vulnerability sweep",
+          "load_skill": "vuln-class-checklist"
+        },
+        {
+          "condition": "Tracing untrusted sources to sensitive sinks",
+          "load_skill": "taint-analysis-code-audit"
+        }
+      ],
+      "verification_checklist": [
+        "Authorization and in-scope/out-of-scope boundaries confirmed.",
+        "All checks remained non-destructive and isolated from live user data.",
+        "Zero live secrets or PII appear in notes or findings.",
+        "Every finding cites file:line, verified vs static tag, fix, and verify step."
+      ]
+    },
+    {
+      "id": "cicd-pipeline-security",
+      "name": "CI/CD Pipeline & Workflow YAML Hardening",
+      "description": "Harden GitHub Actions and CI YAMLs against pull_request_target hijacking, script injection, unpinned third-party Actions, overbroad GITHUB_TOKEN scopes, and secret leaks.",
+      "category": "04-security",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing, reviewing, or hardening .github/workflows/*.yml or CI pipeline configs.",
+        "Securing PR triggers, third-party Actions, GITHUB_TOKEN scopes, and CI secrets."
+      ],
+      "when_not_to_use": [
+        "Release promotion gates, artifact signing, and SHA-256 provenance (use cicd-security).",
+        "Local developer pre-commit or agent hooks (use hooks-and-automation)."
+      ],
+      "purpose": "Prevent untrusted PR code or compromised third-party CI Actions from stealing secrets, poisoning builds, or hijacking repository write permissions.",
+      "decision_rules": [
+        {
+          "if": "Workflow uses pull_request_target",
+          "then": "NEVER check out or execute untrusted PR head code inside a privileged job with secrets/write token."
+        },
+        {
+          "if": "Using any third-party GitHub Action",
+          "then": "Pin to full 40-char commit SHA with version comment (`@<sha> # v4.2.0`)—never float on `@main` or mutable tags."
+        },
+        {
+          "if": "Setting GITHUB_TOKEN permissions",
+          "then": "Declare top-level `permissions: { contents: read }` and elevate individual job scopes strictly to minimum needed."
+        },
+        {
+          "if": "Using PR title, branch name, commit msg, or issue body in `run:` shell steps",
+          "then": "NEVER interpolate `${{ github.event.* }}` directly in shell—pass via `env:` and quote safely to block injection."
+        },
+        {
+          "if": "Security or quality job fails",
+          "then": "Fail closed—never use `continue-on-error: true` to mask failures."
+        }
+      ],
+      "workflow": [
+        "1. Trigger Audit: Check `pull_request_target`, `workflow_run`, `issue_comment` for untrusted fork code.",
+        "2. Least-Privilege Token: Top-level `contents: read`, minimal per-job scopes.",
+        "3. SHA Pinning: Pin third-party Actions to audited 40-char SHAs.",
+        "4. Injection & Secret Isolation: Move `${{ github.event.* }}` to `env:`, isolate secrets from untrusted PRs.",
+        "5. Guardrails: Add `timeout-minutes` and clean `concurrency` groups on every job."
+      ],
+      "output_contract": {
+        "workflow_hardening_report": [
+          "Trigger Trust Findings",
+          "Token & SHA-Pinning Fixes",
+          "Injection & Secret Fixes",
+          "Verified YAML Diff"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Pinned third-party Action has a CVE",
+          "action": "Audit upstream release commit diff, bump to verified new 40-char SHA, and confirm workflow passes."
+        }
+      ],
+      "anti_patterns": [
+        "Checking out untrusted PR head SHA inside `pull_request_target` with secrets.",
+        "Using `permissions: write-all` or floating `@master` Action refs.",
+        "Interpolating `${{ github.head_ref }}` directly in bash `run:` strings.",
+        "Setting `continue-on-error: true` on Gitleaks or test gates."
+      ],
+      "worked_example": {
+        "scenario": "Hardening an unsafe PR workflow.",
+        "fix": "Switched `pull_request_target` -> `pull_request`, set `permissions: { contents: read }`, pinned checkout to 40-char SHA, moved PR title to `env: PR_TITLE` with quoted `printf`."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Hardening release promotion gates, signing, and checksums",
+          "load_skill": "cicd-security"
+        },
+        {
+          "condition": "Auditing dependencies and Action provenance",
+          "load_skill": "dependency-supply-chain"
+        }
+      ],
+      "verification_checklist": [
+        "No untrusted PR code executes with privileged secrets or write tokens.",
+        "Top-level GITHUB_TOKEN defaults to read-only; job scopes minimized.",
+        "Third-party Actions pinned to 40-char SHAs.",
+        "Zero raw `${{ github.event.* }}` shell interpolations; timeouts set."
+      ]
+    },
+    {
+      "id": "cicd-security",
+      "name": "CI/CD Release Integrity & Artifact Provenance",
+      "description": "Enforce fail-closed release gates, protected deployment environments, deterministic signed artifacts, SHA-256 checksums, OIDC publishing, and safe rollback readiness.",
+      "category": "04-security",
+      "license": "MIT",
+      "when_to_use": [
+        "Designing or auditing release pipelines, production promotion gates, APK/package signing, artifact checksums, and provenance.",
+        "Ensuring shipped artifacts trace cleanly to audited commits on protected tags/main."
+      ],
+      "when_not_to_use": [
+        "Hardening PR trigger YAMLs and Action SHA pinning (use cicd-pipeline-security).",
+        "Local pre-commit or agent hooks (use hooks-and-automation)."
+      ],
+      "purpose": "Guarantee only verified, reproducible, signed artifacts built from approved commits reach production with a tested rollback path.",
+      "decision_rules": [
+        {
+          "if": "Publishing a release (Play Store, npm, PyPI, GitHub Release)",
+          "then": "Build ONLY from protected main or signed tags inside a protected Deployment Environment with required human approval."
+        },
+        {
+          "if": "Shipping downloadable binaries, APKs, or bundles",
+          "then": "Emit verified SHA-256 checksums and cryptographic signatures directly from clean CI—never upload hand-built laptop binaries."
+        },
+        {
+          "if": "Handling release signing keys or publish tokens",
+          "then": "Prefer short-lived OIDC Trusted Publishing; isolate keystores strictly to the release environment and shred temp files in `if: always()`."
+        },
+        {
+          "if": "Any release quality, test, license, or secret gate fails",
+          "then": "Fail closed and block promotion."
+        }
+      ],
+      "workflow": [
+        "1. Lock Release Source: Restrict release builds to protected tags/main with passing checks.",
+        "2. Isolate Release Secrets: Bind signing keys/OIDC strictly to protected Environment with reviewers.",
+        "3. Build & Sign Cleanly: Deterministic build from lockfiles, sign artifact, emit SHA256SUMS.txt.",
+        "4. Verify Before Upload: Confirm signature (`apksigner verify` / cosign) and checksums match.",
+        "5. Confirm Rollback: Document exact staged-rollout halt, version revert, or package yank command."
+      ],
+      "output_contract": {
+        "release_gate": [
+          "Protected Source & Approval Check",
+          "Signing/OIDC Isolation",
+          "SHA-256 & Signature Proof",
+          "Rollback Procedure"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Shipped release has critical bug or bad artifact",
+          "action": "Halt staged rollout immediately, ship patched higher version or yank broken artifact, preserve logs, run root-cause-analysis."
+        }
+      ],
+      "anti_patterns": [
+        "Uploading manually built laptop release APKs/packages.",
+        "Using debug keys in production or sharing release secrets with PR jobs.",
+        "Static forever-lived publish tokens when OIDC Trusted Publishing exists."
+      ],
+      "worked_example": {
+        "scenario": "Android Release AAB/APK GitHub Release pipeline.",
+        "controls": "Triggers strictly on tag `v*` inside `production` env (human reviewer), decodes keystore to temp runner path, signs, verifies `apksigner verify`, shreds temp keystore in `if: always()`, publishes `SHA256SUMS.txt`."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Hardening CI workflow YAMLs and PR triggers",
+          "load_skill": "cicd-pipeline-security"
+        },
+        {
+          "condition": "Auditing lockfiles and third-party package supply chain",
+          "load_skill": "dependency-supply-chain"
+        }
+      ],
+      "verification_checklist": [
+        "Releases build strictly from protected branches/tags with human environment approval.",
+        "Signing secrets/OIDC isolated from PR and non-release jobs.",
+        "Every shipped artifact carries verified SHA-256 checksums and signatures.",
+        "Release gates fail closed with a clear rollback procedure."
+      ]
+    }
+  ]
+}

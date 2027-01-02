@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 20,
-  "total_skills": 67,
+  "total_bundles": 26,
+  "total_skills": 92,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -118,6 +118,85 @@
         "workmanager"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part2.json"
+    },
+    {
+      "bundle": "04-security-part1.json",
+      "category": "04-security",
+      "bytes": 21326,
+      "kb": 20.8,
+      "skills": [
+        "application-security-testing",
+        "authentication-authorization",
+        "authorized-scope-evidence",
+        "cicd-pipeline-security",
+        "cicd-security"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part1.json"
+    },
+    {
+      "bundle": "04-security-part2.json",
+      "category": "04-security",
+      "bytes": 21078,
+      "kb": 20.6,
+      "skills": [
+        "dependency-supply-chain",
+        "git-repository-security",
+        "incident-response",
+        "privacy-data-protection",
+        "purple-team-detection"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part2.json"
+    },
+    {
+      "bundle": "04-security-part3.json",
+      "category": "04-security",
+      "bytes": 21824,
+      "kb": 21.3,
+      "skills": [
+        "secrets-protection",
+        "secure-coding",
+        "security-audit-compliance",
+        "taint-analysis-code-audit",
+        "threat-modeling"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part3.json"
+    },
+    {
+      "bundle": "04-security-part4.json",
+      "category": "04-security",
+      "bytes": 9107,
+      "kb": 8.9,
+      "skills": [
+        "vuln-class-checklist",
+        "vulnerability-assessment"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part4.json"
+    },
+    {
+      "bundle": "05-testing-part1.json",
+      "category": "05-testing",
+      "bytes": 19515,
+      "kb": 19.1,
+      "skills": [
+        "api-testing",
+        "end-to-end-testing",
+        "integration-testing",
+        "performance-load-testing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part1.json"
+    },
+    {
+      "bundle": "05-testing-part2.json",
+      "category": "05-testing",
+      "bytes": 18746,
+      "kb": 18.3,
+      "skills": [
+        "regression-testing",
+        "test-automation",
+        "test-coverage-quality-gates",
+        "unit-testing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part2.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",

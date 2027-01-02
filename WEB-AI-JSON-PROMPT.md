@@ -55,6 +55,18 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part1.json
 - **03-android-part2.json** (8.7 KB) | Skills: room-database, workmanager
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/03-android-part2.json
+- **04-security-part1.json** (20.8 KB) | Skills: application-security-testing, authentication-authorization, authorized-scope-evidence, cicd-pipeline-security, cicd-security
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part1.json
+- **04-security-part2.json** (20.6 KB) | Skills: dependency-supply-chain, git-repository-security, incident-response, privacy-data-protection, purple-team-detection
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part2.json
+- **04-security-part3.json** (21.3 KB) | Skills: secrets-protection, secure-coding, security-audit-compliance, taint-analysis-code-audit, threat-modeling
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part3.json
+- **04-security-part4.json** (8.9 KB) | Skills: vuln-class-checklist, vulnerability-assessment
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/04-security-part4.json
+- **05-testing-part1.json** (19.1 KB) | Skills: api-testing, end-to-end-testing, integration-testing, performance-load-testing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part1.json
+- **05-testing-part2.json** (18.3 KB) | Skills: regression-testing, test-automation, test-coverage-quality-gates, unit-testing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/05-testing-part2.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync
