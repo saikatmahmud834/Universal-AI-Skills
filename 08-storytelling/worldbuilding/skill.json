@@ -1,0 +1,80 @@
+{
+  "id": "worldbuilding",
+  "name": "Cohesive Worldbuilding & Iceberg Lore Design",
+  "description": "Design believable, lived-in fictional, sci-fi, fantasy, or historical worlds using first-order ripple effects, hard rule/cost systems, cultural texture, and iceberg delivery (zero lore dumps).",
+  "category": "08-storytelling",
+  "license": "MIT",
+  "when_to_use": [
+    "Building fantasy, sci-fi, dystopian, alt-history, animation, or game universes.",
+    "Making settings feel lived-in, internally consistent, and culturally grounded without drowning readers in encyclopedias."
+  ],
+  "when_not_to_use": [
+    "Single-room contemporary scene grounding (use scene-setting-writing) or AI environment reference plates alone (use visual-bible-and-continuity-lock)."
+  ],
+  "purpose": "Create original, believable worlds where every magic/tech/social rule produces logical ripple effects on economy, politics, daily life, and story conflict.",
+  "decision_rules": [
+    {
+      "if": "Introducing ANY big world premise (magic, AI ubiquity, scarce water, immortal elites)",
+      "then": "Trace 3 Second-Order Ripple Effects immediately: how does it reshape (1) Economy/Work, (2) Law/Power/Factions, and (3) Ordinary Daily Habits/Slang/Architecture?"
+    },
+    {
+      "if": "Designing a magic or sci-fi technology system",
+      "then": "Define HARD LIMITS, COSTS, and FAILURE MODES first—limits create far better story tension than limitless powers."
+    },
+    {
+      "if": "Revealing lore inside a story or script (Iceberg Rule)",
+      "then": "Know 100% in the World Bible, show only the 15-20% directly needed for active scenes through lived artifacts, slang, and conflict—FORBID 3-page prologue history lectures."
+    },
+    {
+      "if": "Creating cultures, factions, or regions",
+      "then": "Avoid monolithic 'Planet of Hats' stereotypes—give every culture internal factions, disagreements, everyday food/architecture, and authentic non-Western/diverse inspiration."
+    }
+  ],
+  "workflow": [
+    "1. Define Core Premise & Thematic Lens (what central tension does this world amplify?).",
+    "2. Build Rule/Cost Engine: Hard laws of tech, magic, ecology, scarcity, and governance.",
+    "3. Trace Everyday Ripple Effects: Economy, trade, architecture, transit, religion/customs, slang, class divides.",
+    "4. Design Active Factions with competing goals and internal fractures.",
+    "5. Package Compact World Bible + Iceberg Integration Rules for scenes and visual design."
+  ],
+  "output_contract": {
+    "world_bible": [
+      "Core Premise & Hard Rules/Costs",
+      "Ripple Effects (Economy | Power | Daily Life)",
+      "Competing Factions & Internal Tensions",
+      "Sensory & Visual Signature (for Art Direction)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Worldbuilding becomes endless procrastination with 50 pages of lore and zero story",
+      "action": "Freeze lore immediately; keep ONLY rules touching the protagonist's active conflict and move straight to plot-development."
+    }
+  ],
+  "anti_patterns": [
+    "Opening with a 2-page encyclopedia history lecture ('A thousand years ago, the five kingdoms...').",
+    "Monolithic 'Planet of Hats' cultures where every citizen shares one personality.",
+    "Limitless magic/tech systems with zero cost that kill story stakes.",
+    "Unexamined world premises (e.g., teleportation exists yet medieval caravans still haul grain unchanged)."
+  ],
+  "worked_example": {
+    "scenario": "Delta-city sci-fi world where fresh water is currency.",
+    "ripples": "Rule: desalination requires rare salt-moss reactors -> Economy: wages paid in liter-chits -> Power: dam guilds control high-ground terraces -> Daily Life: rain-catching roofs are sacred, wasteful fountains signal ruthless wealth."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Locking visual art direction, architecture, and color palette for AI media",
+      "load_skill": "visual-style-and-art-direction"
+    },
+    {
+      "condition": "Tracking world rules and canon consistency across episodes",
+      "load_skill": "continuity-canon-management"
+    }
+  ],
+  "verification_checklist": [
+    "Core rules have clear limits, costs, and failure modes.",
+    "Second-order ripples on economy, power, and daily life are consistent.",
+    "Cultures/factions have internal nuance (no monolithic stereotypes).",
+    "Lore follows Iceberg delivery—woven into action, zero encyclopedia dumps."
+  ]
+}

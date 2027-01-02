@@ -1,0 +1,78 @@
+{
+  "id": "suspense-and-tension",
+  "name": "Suspense, Dread & Tension Engineering",
+  "description": "Sustain gripping page-turning or edge-of-seat tension using dramatic irony (Hitchcock's bomb), ticking clocks, narrowing options, delayed answers, and controlled micro-releases.",
+  "category": "08-storytelling",
+  "license": "MIT",
+  "when_to_use": [
+    "Building thrillers, mysteries, horror, high-stakes dramas, or suspenseful documentary/YouTube hooks.",
+    "Fixing flat predictable scenes or cheap shock-only jump scares that fail to sustain dread."
+  ],
+  "when_not_to_use": [
+    "Cozy low-stakes slice-of-life or straight reference documentation."
+  ],
+  "purpose": "Keep audiences leaning forward relentlessly by controlling information asymmetry, escalating time pressure, and making every escape hatch close one by one.",
+  "decision_rules": [
+    {
+      "if": "Choosing Surprise vs Suspense (Hitchcock Bomb Rule)",
+      "then": "Surprise = sudden unexpected explosion (15 seconds of shock); Suspense = show the audience the ticking bomb under the table while the characters chat unknowingly (15 minutes of agony). Default to Suspense for sustained grip."
+    },
+    {
+      "if": "A tense sequence starts going numb or exhausting",
+      "then": "Modulate tension like a sine wave—give a brief micro-relief or false safety beat, THEN drop a sharper complication immediately."
+    },
+    {
+      "if": "Raising stakes inside a trapped scene",
+      "then": "Combine 3 levers: (1) Hard Ticking Clock (visible countdown), (2) Narrowing Exits (Plan A fails -> Plan B costs more -> Plan C risks everything), (3) Personal Moral Dilemma (saving X endangers Y)."
+    },
+    {
+      "if": "Building mystery/curiosity tension",
+      "then": "Answer one small question while opening a deeper, higher-stakes question right behind it—never withhold unfairly or cheat established clues."
+    }
+  ],
+  "workflow": [
+    "1. Establish Vulnerability & Care: Make audience care what happens BEFORE introducing danger.",
+    "2. Plant Information Asymmetry or Countdown: Dramatic irony, looming threat, or hard deadline.",
+    "3. Close Exits Progressively: Let smart character plans fail realistically due to active opposition.",
+    "4. Control Rhythm: Slow down micro-beats right before irreversible moments (stretching time); snap fast at impact.",
+    "5. Pay Off Honestly: Deliver a shocking yet fair twist/resolution that honors every planted clue."
+  ],
+  "output_contract": {
+    "tension_blueprint": [
+      "Suspense Lever Used (Dramatic Irony | Ticking Clock | Narrowing Exits | Mystery)",
+      "Escalation Curve (Tension -> Micro-Relief -> Higher Spike)",
+      "Fair Clue / Payoff Check"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Tension collapses because protagonist behaves stupidly just to stay in danger ('idiot plot')",
+      "action": "Make the character act smart AND let the antagonist/environment outmaneuver or trap them through genuine constraints."
+    }
+  ],
+  "anti_patterns": [
+    "Idiot plots where danger only exists because smart characters refuse to communicate or make obviously dumb choices.",
+    "Relentless 10/10 screaming intensity with zero contrast or quiet dread.",
+    "Fake-out cliffhangers or unearned twists that contradict earlier clues."
+  ],
+  "worked_example": {
+    "scenario": "Raising suspense in a 2-minute heist escape scene.",
+    "beats": "Audience sees guard's keycard already deactivated (dramatic irony) while hero calmly approaches exit -> 45s countdown -> card flashes red -> hero pivots to service stair -> hears footsteps climbing up from below."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Applying suspense to high-tempo action thriller set-pieces",
+      "load_skill": "action-thriller-writing"
+    },
+    {
+      "condition": "Engineering retention hooks and curiosity gaps for video",
+      "load_skill": "hook-retention-and-emotional-pacing"
+    }
+  ],
+  "verification_checklist": [
+    "Audience cares about stakes before threat hits.",
+    "Uses sustained suspense levers (dramatic irony, clock, narrowing exits) rather than cheap shock alone.",
+    "Characters act smart—zero idiot-plot contrivances.",
+    "Tension modulates with micro-reliefs and pays off fairly."
+  ]
+}

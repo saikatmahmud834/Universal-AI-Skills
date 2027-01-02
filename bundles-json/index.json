@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 32,
-  "total_skills": 120,
+  "total_bundles": 36,
+  "total_skills": 135,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -279,6 +279,57 @@
         "ux-writing"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part3.json"
+    },
+    {
+      "bundle": "08-storytelling-part1.json",
+      "category": "08-storytelling",
+      "bytes": 20160,
+      "kb": 19.7,
+      "skills": [
+        "character-development",
+        "continuity-canon-management",
+        "dialogue-writing",
+        "emotional-storytelling",
+        "narrative-point-of-view"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/08-storytelling-part1.json"
+    },
+    {
+      "bundle": "08-storytelling-part2.json",
+      "category": "08-storytelling",
+      "bytes": 22768,
+      "kb": 22.2,
+      "skills": [
+        "plot-development",
+        "scene-setting-writing",
+        "storytelling-fundamentals",
+        "suspense-and-tension",
+        "worldbuilding"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/08-storytelling-part2.json"
+    },
+    {
+      "bundle": "09-scriptwriting-part1.json",
+      "category": "09-scriptwriting",
+      "bytes": 19266,
+      "kb": 18.8,
+      "skills": [
+        "action-thriller-writing",
+        "animation-scriptwriting",
+        "comedy-writing",
+        "documentary-scriptwriting"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part1.json"
+    },
+    {
+      "bundle": "09-scriptwriting-part2.json",
+      "category": "09-scriptwriting",
+      "bytes": 5261,
+      "kb": 5.1,
+      "skills": [
+        "game-narrative-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part2.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",

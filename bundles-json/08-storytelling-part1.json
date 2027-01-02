@@ -1,0 +1,402 @@
+{
+  "bundle": "08-storytelling-part1.json",
+  "category": "08-storytelling",
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "id": "character-development",
+      "name": "Deep Character Development & Arc Design",
+      "description": "Build memorable, active characters driven by conflicting Want vs Need, specific flaws/wounds, distinct voice, costly choices under pressure, and clear transformation arcs.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Creating protagonists, antagonists, or casts for fiction, films, games, animations, or narrative videos.",
+        "Fixing flat, passive, overpowered, or interchangeable characters."
+      ],
+      "when_not_to_use": [
+        "Locking facial features, outfits, and turnaround plates for AI image/video (use character-sheet-and-visual-identity-lock)."
+      ],
+      "purpose": "Replace trivia character sheets with psychologically coherent, active characters whose choices under pressure generate plot and emotion.",
+      "decision_rules": [
+        {
+          "if": "A character feels flat or passive",
+          "then": "Lock 4 engines immediately: External WANT (goal), Internal NEED (truth), Core FLAW/LIE (obstacle), and ACTIVE CHOICE when blocked."
+        },
+        {
+          "if": "Designing an antagonist",
+          "then": "Give them coherent logic, real competence, and a value clash that directly pressures the protagonist's core flaw—never cartoon evil."
+        },
+        {
+          "if": "Choosing arc type",
+          "then": "Pick intentionally: Positive Change (overcomes flaw), Tragic/Negative (doubles down on lie), or Flat/Testing (steadfast truth changes world)."
+        },
+        {
+          "if": "Two cast members sound identical",
+          "then": "Differentiate worldview, stress reflex (fight/freeze/joke/manipulate), cadence, and one physical habit."
+        }
+      ],
+      "workflow": [
+        "1. Lock Want, Need, Ghost/Wound, Core Flaw & Moral Line.",
+        "2. Enforce Agency: Protagonist drives major turns via active, costly choices.",
+        "3. Build Foils: Relationships that challenge different facets of the hero.",
+        "4. Lock Voice & Physical Tells.",
+        "5. Map Arc Checkpoints: Start -> Midpoint Test -> Climax Choice -> End State."
+      ],
+      "output_contract": {
+        "character_card": [
+          "Want vs Need vs Flaw/Lie",
+          "Stress Reflex & Voice Fingerprint",
+          "Foils/Relationships & Arc Beats"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Sheet reads like hair-color/hobby trivia with zero dramatic tension",
+          "action": "Delete trivia; rebuild strictly around current urgent goal, sabotaging flaw, and upcoming irreversible choice."
+        }
+      ],
+      "anti_patterns": [
+        "Passive protagonists rescued repeatedly by coincidence.",
+        "Flawless heroes with zero real consequences or unearned sudden redemptions.",
+        "Interchangeable characters all speaking in the author's exact voice."
+      ],
+      "worked_example": {
+        "scenario": "Reluctant investigative journalist in a thriller short.",
+        "card": "Want: Publish leak to save dying newsroom | Need: Protect vulnerable source over personal glory | Flaw: 'Truth justifies collateral damage' | Climax: Delays exclusive to get whistleblower across border safely."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Locking visual face, costume, and turnaround consistency for AI media",
+          "load_skill": "character-sheet-and-visual-identity-lock"
+        },
+        {
+          "condition": "Writing distinct subtext-rich dialogue for these characters",
+          "load_skill": "dialogue-writing"
+        }
+      ],
+      "verification_checklist": [
+        "Want, Need, and Core Flaw generate genuine internal conflict.",
+        "Protagonist drives key turning points through costly active choices.",
+        "Antagonist has coherent motive directly pressuring protagonist's flaw.",
+        "Major characters have distinct voices and stress behaviors."
+      ]
+    },
+    {
+      "id": "continuity-canon-management",
+      "name": "Narrative Continuity & Canon Bible Management",
+      "description": "Track story timelines, character knowledge states, injuries/props, world rules, Chekhov's guns, and retcon logs cleanly across multi-scene, episodic, or franchise narratives.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Managing multi-chapter fiction, TV/web series, multi-episode YouTube arcs, games, or screenplays.",
+        "Auditing drafts for timeline contradictions, impossible travel times, or characters knowing unlearned secrets."
+      ],
+      "when_not_to_use": [
+        "Managing AI visual plates, seeds, and shot-to-shot pixel continuity (use visual-bible-and-continuity-lock)."
+      ],
+      "purpose": "Maintain one authoritative Narrative Canon Bible so timelines, secrets, wounds, items, and world laws stay 100% consistent.",
+      "decision_rules": [
+        {
+          "if": "A character acts on a secret or off-screen event",
+          "then": "Audit the Knowledge Matrix (Who Knows What & When)—flag [CANON BREAK] if they had zero valid way to learn it."
+        },
+        {
+          "if": "Establishing a magic/sci-fi rule, injury, or key prop",
+          "then": "Log exact limits/costs in the Canon Bible—never break established rules later to escape a corner."
+        },
+        {
+          "if": "An intentional revision changes established canon (retcon)",
+          "then": "Record in Retcon Ledger and sweep ALL prior and future scenes referencing it."
+        },
+        {
+          "if": "Planting a Chekhov's Gun (weapon, clue, promise, countdown)",
+          "then": "Track Plant Scene -> Reminder -> Payoff Scene so zero setups dangle forgotten."
+        }
+      ],
+      "workflow": [
+        "1. Master Timeline: Chronology (Day/Time/Travel) vs Narrative Order (flashbacks tagged).",
+        "2. Character Ledgers: Physical state (wounds/items/location) + Knowledge Matrix.",
+        "3. World Rules & Chekhov's Gun Tracker.",
+        "4. 5-Point Continuity Sweep on every new draft/episode.",
+        "5. Log Retcons & Cascade Fixes."
+      ],
+      "output_contract": {
+        "canon_bible": [
+          "Master Chronology",
+          "Knowledge & Physical State Ledger",
+          "World Rules & Setup/Payoff Tracker",
+          "Continuity Audit & Retcon Log"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Late-stage timeline or secret contradiction discovered",
+          "action": "Propose minimal-ripple fixes (shift 1 date/line vs insert 1 brief relay beat) instead of ignoring the plot hole."
+        }
+      ],
+      "anti_patterns": [
+        "Characters teleporting across cities in impossible travel windows.",
+        "Severe injuries disappearing magically in the next scene.",
+        "Inventing convenient new world rules in Act 3 to solve Act 2 problems."
+      ],
+      "worked_example": {
+        "scenario": "Ep3 mystery continuity sweep.",
+        "finding": "[CANON BREAK] Ep3 Sc4 detective confronts suspect about red keycard found only in Ep3 Sc7. Fix: move discovery before Sc4 OR have informant text photo in Sc2."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Locking visual plates, outfits, and AI shot continuity",
+          "load_skill": "visual-bible-and-continuity-lock"
+        },
+        {
+          "condition": "Designing universe rules, history, and factions",
+          "load_skill": "worldbuilding"
+        }
+      ],
+      "verification_checklist": [
+        "Master timeline verifies elapsed times and realistic travel.",
+        "Knowledge matrix proves no character acts on unlearned secrets.",
+        "Injuries, props, spellings, and world rules stay consistent.",
+        "Major planted setups have tracked payoffs."
+      ]
+    },
+    {
+      "id": "dialogue-writing",
+      "name": "Subtext-Rich Dialogue Writing",
+      "description": "Write sharp, natural, conflict-driven dialogue with distinct character voices, unspoken subtext, purposeful silences/interruptions, and zero 'As you know, Bob' exposition dumps.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing or punching up spoken conversations in novels, stories, comics, games, or narrative scripts.",
+        "Fixing stiff, robotic, overly polite, or exposition-heavy exchanges."
+      ],
+      "when_not_to_use": [
+        "Film screenplay layout/parentheticals (pair with screen-character-dialogue) or TTS pacing tags (use ai-voiceover-dialogue-and-lipsync)."
+      ],
+      "purpose": "Make every spoken turn crackle with hidden agenda, unique character voice, and dramatic momentum instead of flat verbal ping-pong.",
+      "decision_rules": [
+        {
+          "if": "A character states feelings or backstory directly ('I am angry because you betrayed him!')",
+          "then": "Rewrite with SUBTEXT—argue over a small surface proxy while the real wound leaks through evasions, deflections, and silence."
+        },
+        {
+          "if": "Testing voice distinctiveness (Name-Cover Test)",
+          "then": "Hide speaker names—if cadence, diction, and attitude do not immediately reveal who is speaking, rewrite until voices diverge."
+        },
+        {
+          "if": "Scene opens with polite small talk ('Hi, how are you?')",
+          "then": "Cut greetings—enter late where goals or secrets already collide and exit early on a sharp beat."
+        },
+        {
+          "if": "Prose uses flashy tags ('hissed angrily', 'retorted sarcastically')",
+          "then": "Replace with invisible 'said', concrete action beats, or clean unmarked turns."
+        }
+      ],
+      "workflow": [
+        "1. Lock Hidden Agendas: What A wants, what B hides, who holds status.",
+        "2. Enter Late / Leave Early: Strip filler greetings.",
+        "3. Layer Oblique Answers, Interruptions & Silences.",
+        "4. Pair with Physical Action Beats revealing lies or tension.",
+        "5. Read Aloud Check (English or Bangla spoken cadence)."
+      ],
+      "output_contract": {
+        "dialogue_standards": [
+          "Passes Name-Cover Test",
+          "Clear Subtext & Agenda Clash",
+          "Natural Spoken Rhythm + Silences",
+          "Zero Info-Dump Exposition"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Mandatory plot facts MUST be spoken in conversation",
+          "action": "Turn exposition into ammunition inside conflict—characters reveal facts only to accuse, bargain, or defend."
+        }
+      ],
+      "anti_patterns": [
+        "'As you know, Bob' speeches explaining shared history for the audience.",
+        "On-the-nose therapy-speak explaining exact emotions neatly.",
+        "Cluttered adverb dialogue tags ('whispered menacingly')."
+      ],
+      "worked_example": {
+        "scenario": "Son confronting father who skipped his graduation.",
+        "after": "'Your suit's still wet.' / 'Traffic by the bridge.' / 'Ceremony ended at four, Baba. It didn't rain till six.' / Silence. His father reaches for the kettle."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Adapting spoken lines for film/TV screenplays",
+          "load_skill": "screen-character-dialogue"
+        },
+        {
+          "condition": "Writing audio-only drama or voiceover cues",
+          "load_skill": "podcast-audio-drama"
+        }
+      ],
+      "verification_checklist": [
+        "Every speaker passes the Name-Cover Test with distinct voice.",
+        "Subtext and conflicting goals drive turns (not on-the-nose speeches).",
+        "Zero 'As you know, Bob' dumps or bloated adverb tags.",
+        "Reads naturally aloud in target language."
+      ]
+    },
+    {
+      "id": "emotional-storytelling",
+      "name": "Earned Emotional Storytelling & Resonance",
+      "description": "Build genuine emotional impact—empathy, grief, triumph, wonder—through earned setup, personal stakes, restraint, concrete motifs, and tonal contrast rather than cheap melodrama.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Crafting moving scenes, climactic payoffs, documentary human angles, brand/creator stories, or resonant endings.",
+        "Fixing emotionally flat or manipulatively melodramatic drafts."
+      ],
+      "when_not_to_use": [
+        "Dry technical specifications or API references (use technical-writing)."
+      ],
+      "purpose": "Make audiences truly feel something lasting by earning every emotional turn through lived vulnerability, specific physical anchors, and disciplined restraint.",
+      "decision_rules": [
+        {
+          "if": "An emotional climax lands flat or unearned",
+          "then": "Audit SETUP—did the audience first bond with what is threatened (a small ritual, promise, or kindness) BEFORE endangering it?"
+        },
+        {
+          "if": "A sad or dramatic beat feels melodramatic",
+          "then": "Apply RESTRAINT—dial down screaming/crying speeches and focus on one small concrete object or brave attempt NOT to break down."
+        },
+        {
+          "if": "Pacing emotion across a whole piece",
+          "then": "Use CONTRAST—place brief warmth/humor right before loss, and real cost right before triumph, so emotion hits twice as hard."
+        },
+        {
+          "if": "Aiming for universal resonance",
+          "then": "Go hyper-SPECIFIC (a chipped mug, an unsent draft) rather than abstract words like 'loss' or 'love'."
+        }
+      ],
+      "workflow": [
+        "1. Anchor Empathy Early via small relatable vulnerability or kindness.",
+        "2. Plant 1-2 Tangible Motifs whose meaning transforms by the finale.",
+        "3. Tie External Danger to Intimate Personal Cost.",
+        "4. Shape Emotional Contrast (avoid flat nonstop bleakness).",
+        "5. Land with Restraint and stop cleanly without lecturing."
+      ],
+      "output_contract": {
+        "emotional_arc": [
+          "Empathy Hook",
+          "Planted Motif (Setup -> Transformation -> Payoff)",
+          "Contrast Beats",
+          "Restrained Climax Payoff"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Audience remains detached from a tragic loss",
+          "action": "Insert ONE brief earlier scene showing ordinary warmth or quiet effort tied to the threatened bond."
+        }
+      ],
+      "anti_patterns": [
+        "Melodramatic speeches telling the audience how sad this moment is.",
+        "Killing a newly introduced character and expecting instant tears.",
+        "Nonstop misery with zero warmth or contrast (causes numbness)."
+      ],
+      "worked_example": {
+        "scenario": "3-minute short about a retiring watchmaker.",
+        "arc": "Setup: winds his late wife's stopped watch daily -> Contrast: gentle humor teaching grandson -> Payoff (Restraint): leaves shop tools behind, silently slips the stopped watch into grandson's pocket."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Tuning emotional peaks for YouTube/Shorts watch-time",
+          "load_skill": "hook-retention-and-emotional-pacing"
+        },
+        {
+          "condition": "Showing emotional beats purely through visuals",
+          "load_skill": "visual-storytelling"
+        }
+      ],
+      "verification_checklist": [
+        "Payoff is earned via earlier setup and bonded personal stakes.",
+        "Specific tangible motifs carry feeling instead of abstract labels.",
+        "Contrast prevents monotonous tone.",
+        "Climax lands with restraint rather than melodrama."
+      ]
+    },
+    {
+      "id": "narrative-point-of-view",
+      "name": "Narrative Point of View & Psychic Distance",
+      "description": "Select and enforce disciplined narrative POV (1st, 3rd Close, 3rd Omniscient, Multi-POV, Unreliable), control psychic distance deliberately, and eliminate accidental head-hopping.",
+      "category": "08-storytelling",
+      "license": "MIT",
+      "when_to_use": [
+        "Choosing optimal narrative perspective before drafting fiction, game stories, or narrated videos.",
+        "Auditing drafts for accidental head-hopping, filter-word clutter, or POV information leaks."
+      ],
+      "when_not_to_use": [
+        "Visual camera placement in non-narrated scripts (use cinematic-camera-movement-and-blocking)."
+      ],
+      "purpose": "Keep readers immersed in one clear perspective lens so voice, perception bias, dramatic irony, and suspense stay airtight.",
+      "decision_rules": [
+        {
+          "if": "Selecting story POV",
+          "then": "1st Person = intense subjective voice/unreliable secrets; 3rd Close = intimate empathy + scene-break POV shifts; 3rd Omniscient = deliberate thematic/ironic narrator; Multi-POV = epic competing stakes (switch ONLY at clean scene/chapter breaks)."
+        },
+        {
+          "if": "Another character's unspoken private thought appears mid-scene in 1st/3rd Close",
+          "then": "Fix [HEAD-HOPPING] immediately—show other people strictly through observable behavior, tone, and what the POV character infers or misreads."
+        },
+        {
+          "if": "Draft is cluttered with filter words ('he saw the door open', 'she felt cold air')",
+          "then": "Cut filters in close distance ('The door swung open', 'Cold air stung her wrists') for immediate immersion."
+        },
+        {
+          "if": "Using an Unreliable Narrator",
+          "then": "Plant subtle objective cracks in external details or others' reactions so alert readers can spot the bias fairly."
+        }
+      ],
+      "workflow": [
+        "1. Lock POV Mode, Tense, Focal Character(s) & Reliability.",
+        "2. Filter All Observations through THAT character's expertise, mood, and sightlines.",
+        "3. Modulate Psychic Distance (zoom out for transitions, zoom deep in for high emotion).",
+        "4. Ground Multi-POV shifts by name + voice within lines 1-2 after every break.",
+        "5. Audit Draft for head-hopping, impossible sightlines, and filter clutter."
+      ],
+      "output_contract": {
+        "pov_spec": [
+          "Locked POV Mode, Tense & Focal Rules",
+          "Perception Lens Notes",
+          "Fixed Head-Hopping / Filter Edits"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Scene needs info the POV character cannot witness",
+          "action": "Never head-hop mid-scene—either dedicate the entire scene to the witness with highest stakes OR reveal it later via consequence for stronger suspense."
+        }
+      ],
+      "anti_patterns": [
+        "Head-hopping between two minds inside the same paragraph.",
+        "Repeating 'he saw / she heard / he realized' in every sentence.",
+        "1st-person narrator describing their own face as if watching from outside."
+      ],
+      "worked_example": {
+        "scenario": "Fixing head-hopping in Tariq's 3rd-close POV.",
+        "before": "Tariq watched Mina enter. Mina secretly wondered if he read her letter and felt terrified.",
+        "after": "Mina stepped inside, dark shadows under her eyes. Her fingers tightened around her purse strap the instant she spotted the unopened envelope on Tariq's desk."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Exploiting POV information gaps for tension",
+          "load_skill": "suspense-and-tension"
+        },
+        {
+          "condition": "Tracking who knows what across scenes",
+          "load_skill": "continuity-canon-management"
+        }
+      ],
+      "verification_checklist": [
+        "POV and tense remain consistent with zero accidental head-hopping.",
+        "Descriptions match focal character's knowledge, bias, and sightlines.",
+        "Filter words trimmed in intimate moments.",
+        "Multi-POV switches happen strictly at clean scene/chapter breaks."
+      ]
+    }
+  ]
+}

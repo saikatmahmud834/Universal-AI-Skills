@@ -1,0 +1,79 @@
+{
+  "id": "narrative-point-of-view",
+  "name": "Narrative Point of View & Psychic Distance",
+  "description": "Select and enforce disciplined narrative POV (1st, 3rd Close, 3rd Omniscient, Multi-POV, Unreliable), control psychic distance deliberately, and eliminate accidental head-hopping.",
+  "category": "08-storytelling",
+  "license": "MIT",
+  "when_to_use": [
+    "Choosing optimal narrative perspective before drafting fiction, game stories, or narrated videos.",
+    "Auditing drafts for accidental head-hopping, filter-word clutter, or POV information leaks."
+  ],
+  "when_not_to_use": [
+    "Visual camera placement in non-narrated scripts (use cinematic-camera-movement-and-blocking)."
+  ],
+  "purpose": "Keep readers immersed in one clear perspective lens so voice, perception bias, dramatic irony, and suspense stay airtight.",
+  "decision_rules": [
+    {
+      "if": "Selecting story POV",
+      "then": "1st Person = intense subjective voice/unreliable secrets; 3rd Close = intimate empathy + scene-break POV shifts; 3rd Omniscient = deliberate thematic/ironic narrator; Multi-POV = epic competing stakes (switch ONLY at clean scene/chapter breaks)."
+    },
+    {
+      "if": "Another character's unspoken private thought appears mid-scene in 1st/3rd Close",
+      "then": "Fix [HEAD-HOPPING] immediately—show other people strictly through observable behavior, tone, and what the POV character infers or misreads."
+    },
+    {
+      "if": "Draft is cluttered with filter words ('he saw the door open', 'she felt cold air')",
+      "then": "Cut filters in close distance ('The door swung open', 'Cold air stung her wrists') for immediate immersion."
+    },
+    {
+      "if": "Using an Unreliable Narrator",
+      "then": "Plant subtle objective cracks in external details or others' reactions so alert readers can spot the bias fairly."
+    }
+  ],
+  "workflow": [
+    "1. Lock POV Mode, Tense, Focal Character(s) & Reliability.",
+    "2. Filter All Observations through THAT character's expertise, mood, and sightlines.",
+    "3. Modulate Psychic Distance (zoom out for transitions, zoom deep in for high emotion).",
+    "4. Ground Multi-POV shifts by name + voice within lines 1-2 after every break.",
+    "5. Audit Draft for head-hopping, impossible sightlines, and filter clutter."
+  ],
+  "output_contract": {
+    "pov_spec": [
+      "Locked POV Mode, Tense & Focal Rules",
+      "Perception Lens Notes",
+      "Fixed Head-Hopping / Filter Edits"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Scene needs info the POV character cannot witness",
+      "action": "Never head-hop mid-scene—either dedicate the entire scene to the witness with highest stakes OR reveal it later via consequence for stronger suspense."
+    }
+  ],
+  "anti_patterns": [
+    "Head-hopping between two minds inside the same paragraph.",
+    "Repeating 'he saw / she heard / he realized' in every sentence.",
+    "1st-person narrator describing their own face as if watching from outside."
+  ],
+  "worked_example": {
+    "scenario": "Fixing head-hopping in Tariq's 3rd-close POV.",
+    "before": "Tariq watched Mina enter. Mina secretly wondered if he read her letter and felt terrified.",
+    "after": "Mina stepped inside, dark shadows under her eyes. Her fingers tightened around her purse strap the instant she spotted the unopened envelope on Tariq's desk."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Exploiting POV information gaps for tension",
+      "load_skill": "suspense-and-tension"
+    },
+    {
+      "condition": "Tracking who knows what across scenes",
+      "load_skill": "continuity-canon-management"
+    }
+  ],
+  "verification_checklist": [
+    "POV and tense remain consistent with zero accidental head-hopping.",
+    "Descriptions match focal character's knowledge, bias, and sightlines.",
+    "Filter words trimmed in intimate moments.",
+    "Multi-POV switches happen strictly at clean scene/chapter breaks."
+  ]
+}

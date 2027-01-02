@@ -1,56 +1,59 @@
 ---
-name: plot-development
-description: Design coherent, engaging story plots driven by cause-and-effect, escalating stakes, character choices, meaningful subplots, turning points, and earned resolutions. Use when outlining or fixing sagging acts.
+name: "plot-development"
+description: "Engineer propulsive story plots using causal 'Therefore / But' turns, active protagonist choices, midpoint paradigm shifts, converging subplots, and earned climaxes."
+license: "MIT"
 ---
 
-# Plot Development
+# Causal Plot Architecture & Pacing
 
 ## When to Use
-- Outlining novels, novellas, or serial arcs from premise to ending.
-- Fixing sagging middles, disconnected episodes, random coincidences, or unsatisfying endings.
+- Outlining novels, films, short stories, web series, games, or narrative videos from premise to climax.
+- Fixing sagging Act 2 middles, episodic filler, weak stakes, or coincidence-driven endings.
 
-**When Not to Use:** Writing single-scene sensory blocking (use `scene-setting-writing`), building world lore systems (use `worldbuilding`), or tracking canon details (use `continuity-canon-management`).
+## When Not to Use
+- Individual scene blocking (use scene-construction) or pure dialogue polish (use dialogue-writing).
 
-## 1. Lock the Dramatic Core
-State the engine before building chapters:
-- **Premise + Central Dramatic Question:** what single question keeps readers turning pages?
-- **Protagonist Goal & Active Choice:** why *this* character cannot walk away.
-- **Antagonistic Force:** rival, system, environment, or flaw pushing back intelligently.
+## Purpose
+Convert loose premises into airtight cause-and-effect narratives where every beat raises stakes and leads inevitably yet surprisingly to the climax.
 
-## 2. Connect Beats With Cause-and-Effect
-Test every scene pair using **"Therefore / But"** instead of **"And then"**:
-- Bad: "He loses his job, *and then* finds a map, *and then* meets a stranger."
-- Good: "He loses his job, **therefore** takes a risky courier gig, **but** the package opens early and exposes a murder."
+## Decision Rules
+- **If** Auditing beats in an outline (Therefore / But Test) -> **Then** Every beat transition MUST be 'THEREFORE' (consequence) or 'BUT' (reversal/complication)—cut or re-link any aimless 'AND THEN' episodic filler.
+- **If** Act 2 middle feels flat or repetitive -> **Then** Insert a true MIDPOINT SHIFT (false victory or revelation turning hero from reactive to proactive) plus a ticking clock or narrowing exits.
+- **If** Resolving the climax -> **Then** Protagonist MUST decide the outcome through an active costly choice using earlier planted setups—FORBID deus-ex-machina rescues.
+- **If** Including a B-plot / subplot -> **Then** Force the subplot to collide with and complicate the main A-plot before the climax.
 
-## 3. Engineer Escalation & Turning Points
-Use structure as a compass, not a cage:
-- **Inciting Disruption:** breaks the status quo and forces a question.
-- **Progressive Complications:** raise cost, shrink options, and force harder trade-offs.
-- **Midpoint Shift:** new truth flips the character from reactive to proactive (or reverses stakes).
-- **Crisis & Climax:** force an irreversible choice that proves or breaks the protagonist's core flaw.
-- **Resolution:** deliver proportional aftermath tied directly to earlier setups.
+## Workflow
+1. 1. Lock Premise, Central Dramatic Question, Opposition, Ticking Clock & Stakes.
+2. 2. Build Spine: Hook -> Inciting Incident -> Point of No Return -> Complications -> Midpoint Shift -> Rising Cost -> All-Is-Lost -> Active Climax -> Earned Resolution.
+3. 3. Run 'Therefore / But' Causal Audit across every turn.
+4. 4. Plant Setups naturally in Act 1/early Act 2 for every Act 3 payoff.
+5. 5. Verify Climax resolves both external plot and internal character arc.
 
-## 4. Weave Subplots With Purpose
-Every subplot should mirror the main theme, raise pressure on the main plot, or force growth in a key relationship—cut side quests that solve nothing and change nothing.
+## Output Contract
+- **plot_blueprint:**
+  - Premise, Dramatic Question & Stakes
+  - Causal Beat Sheet (THEREFORE / BUT tagged)
+  - Midpoint, All-Is-Lost & Active Climax
+  - Subplot Convergence & Setup/Payoff Map
 
-## Example: Before vs. After (Plot Outline Beat)
-- **Before (episodic "and then" chain):**
-  "Ch 5: Sara searches the library. Ch 6: Sara argues with her mentor. Ch 7: Sara gets captured by bandits."
-- **After (causal escalation):**
-  "Ch 5: Sara finds the forged treaty **but** triggers the archive seal. Ch 6: **Therefore** she begs her mentor to hide the proof—he refuses and burns her pass. Ch 7: **But** fleeing without safe papers forces her straight onto the bandit toll road."
+## Failure Recovery
+- **Failure:** Outline stalls because opposition feels too weak -> **Recovery:** Give antagonist an active counter-move after each hero action, remove easy exits, and tighten the ticking clock.
 
-## Anti-Patterns & Common Mistakes
-- **"And then" plotting:** Strings of events that don't cause, complicate, or pay off each other.
-- **Passive protagonist:** Hero merely dragged along by coincidences until the final act.
-- **Sagging middle:** Repeating the same obstacle or chase twice without raising cost or revelation.
-- **Convenience ending:** Solving the climax with a brand-new weapon, ally, or coincidence (deus ex machina).
+## Anti-Patterns
+- Episodic 'and then...' chains where scenes could be shuffled randomly.
+- Coincidence solving the climax (coincidence may START trouble, never END it).
+- Disconnected subplots that vanish without affecting the finale.
+
+## Worked Example
+- **scenario:** Causal chain for a 5-min sci-fi short.
+- **beats:** Archivist finds deleted 10s memory -> THEREFORE restores it -> BUT triggers lockdown -> THEREFORE flees via vents -> BUT Midpoint reveals SHE erased it to protect her daughter -> THEREFORE must choose truth vs safety before breach.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Deepening character arc driving plot choices -> load `character-development`
+- If Breaking plot beats into dramatic scenes -> load `scene-construction`
 
 ## Verification Checklist
-- [ ] A clear central dramatic question drives every act from opening to climax.
-- [ ] Major plot beats connect via *therefore/but* causality rather than *and then* sequence.
-- [ ] Midpoint and climax force costly, character-defining decisions—not passive luck.
-- [ ] Every subplot reinforces the theme, stakes, or primary character arc.
-- [ ] The resolution pays off seeded promises and consequences proportionally.
-
-## Core Rule
-Plot is not a list of events that happen to characters—it is the chain of escalating consequences forced by their choices.
+- [ ] Major beats connect via causal THEREFORE / BUT (zero aimless 'and then').
+- [ ] Midpoint shifts stakes and moves protagonist from reactive to proactive.
+- [ ] Climax resolved by protagonist's costly active choice using planted setups.
+- [ ] Subplots converge into the central conflict.

@@ -1,54 +1,60 @@
 ---
-name: worldbuilding
-description: Design coherent, story-serving fictional worlds covering physical rules, culture, economy, power, history, and lived-in texture without info-dumping. Use when building fantasy, sci-fi, or alternate-history settings.
+name: "worldbuilding"
+description: "Design believable, lived-in fictional, sci-fi, fantasy, or historical worlds using first-order ripple effects, hard rule/cost systems, cultural texture, and iceberg delivery (zero lore dumps)."
+license: "MIT"
 ---
 
-# Worldbuilding
+# Cohesive Worldbuilding & Iceberg Lore Design
 
 ## When to Use
-- Inventing original settings, magic/tech systems, factions, cultures, or alternate histories.
-- Auditing whether a setting's rules, economy, and daily life actually reinforce the story's conflict.
+- Building fantasy, sci-fi, dystopian, alt-history, animation, or game universes.
+- Making settings feel lived-in, internally consistent, and culturally grounded without drowning readers in encyclopedias.
 
-**When Not to Use:** Auditing cross-chapter timeline/character contradictions (use `continuity-canon-management`) or writing vivid single-scene sensory prose (use `scene-setting-writing`).
+## When Not to Use
+- Single-room contemporary scene grounding (use scene-setting-writing) or AI environment reference plates alone (use visual-bible-and-continuity-lock).
 
-## 1. Build What the Story Touches (Iceberg Rule)
-Start with elements that create friction for the characters' goals:
-- What scarce resource, danger, or law shapes daily choices?
-- What social divide drives conflict in Act 1?
-- Leave distant continents undefined until a scene requires them.
+## Purpose
+Create original, believable worlds where every magic/tech/social rule produces logical ripple effects on economy, politics, daily life, and story conflict.
 
-## 2. Enforce Cause-and-Effect & Hard Costs
-Every technology, magic system, or institution ripples outward:
-- Define **limits, costs, and failure modes** before coolest abilities.
-- Trace secondary effects: if teleportation exists, how do borders, armies, trade, and smuggling change?
-- Track who benefits, who pays the price, and who enforces the rules.
+## Decision Rules
+- **If** Introducing ANY big world premise (magic, AI ubiquity, scarce water, immortal elites) -> **Then** Trace 3 Second-Order Ripple Effects immediately: how does it reshape (1) Economy/Work, (2) Law/Power/Factions, and (3) Ordinary Daily Habits/Slang/Architecture?
+- **If** Designing a magic or sci-fi technology system -> **Then** Define HARD LIMITS, COSTS, and FAILURE MODES first—limits create far better story tension than limitless powers.
+- **If** Revealing lore inside a story or script (Iceberg Rule) -> **Then** Know 100% in the World Bible, show only the 15-20% directly needed for active scenes through lived artifacts, slang, and conflict—FORBID 3-page prologue history lectures.
+- **If** Creating cultures, factions, or regions -> **Then** Avoid monolithic 'Planet of Hats' stereotypes—give every culture internal factions, disagreements, everyday food/architecture, and authentic non-Western/diverse inspiration.
 
-## 3. Ground Culture, Economy & History
-- Avoid monoliths: split factions by region, class, profession, and generation.
-- Anchor believable survival basics: water, food, energy, currency, transit, communication.
-- Let history show up in scars, slang, architecture, and grudges—not encyclopedic lectures.
+## Workflow
+1. 1. Define Core Premise & Thematic Lens (what central tension does this world amplify?).
+2. 2. Build Rule/Cost Engine: Hard laws of tech, magic, ecology, scarcity, and governance.
+3. 3. Trace Everyday Ripple Effects: Economy, trade, architecture, transit, religion/customs, slang, class divides.
+4. 4. Design Active Factions with competing goals and internal fractures.
+5. 5. Package Compact World Bible + Iceberg Integration Rules for scenes and visual design.
 
-## 4. Reveal Through Friction, Never Lectures
-Introduce one unfamiliar detail alongside a familiar action or problem so readers infer the rule effortlessly.
+## Output Contract
+- **world_bible:**
+  - Core Premise & Hard Rules/Costs
+  - Ripple Effects (Economy | Power | Daily Life)
+  - Competing Factions & Internal Tensions
+  - Sensory & Visual Signature (for Art Direction)
 
-## Example: Before vs. After (Worldbuilding Rule)
-- **Before (isolated lore dump):**
-  "In the Kingdom of Vael, mages can create unlimited fresh water using blue crystals discovered 800 years ago."
-- **After (cost + economy + conflict engine):**
-  "Water-binding drains body salt and shatters the blue lens within ten refills. Guild appraisers ration every lens along the drought line—so stealing one cracked shard can feed a village for a week or trigger a border raid."
+## Failure Recovery
+- **Failure:** Worldbuilding becomes endless procrastination with 50 pages of lore and zero story -> **Recovery:** Freeze lore immediately; keep ONLY rules touching the protagonist's active conflict and move straight to plot-development.
 
-## Anti-Patterns & Common Mistakes
-- **Worldbuilder's disease:** Spending months documenting calendars and royal lineages while zero story conflicts exist.
-- **Unexamined magic/tech:** Adding instant healing or FTL travel without updating war, medicine, or crime.
-- **Monoculture planets/factions:** Portraying an entire species or nation with one accent, temperament, and belief system.
-- **Opening-page info dump:** Dropping three paragraphs of world history before grounding a character's desire or danger.
+## Anti-Patterns
+- Opening with a 2-page encyclopedia history lecture ('A thousand years ago, the five kingdoms...').
+- Monolithic 'Planet of Hats' cultures where every citizen shares one personality.
+- Limitless magic/tech systems with zero cost that kill story stakes.
+- Unexamined world premises (e.g., teleportation exists yet medieval caravans still haul grain unchanged).
+
+## Worked Example
+- **scenario:** Delta-city sci-fi world where fresh water is currency.
+- **ripples:** Rule: desalination requires rare salt-moss reactors -> Economy: wages paid in liter-chits -> Power: dam guilds control high-ground terraces -> Daily Life: rain-catching roofs are sacred, wasteful fountains signal ruthless wealth.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Locking visual art direction, architecture, and color palette for AI media -> load `visual-style-and-art-direction`
+- If Tracking world rules and canon consistency across episodes -> load `continuity-canon-management`
 
 ## Verification Checklist
-- [ ] Every core magic/tech/rule has explicit limits, costs, and social consequences.
-- [ ] Economy, transit, food/resources, and power structures logically coexist.
-- [ ] Cultures and factions show internal disagreement rather than flat stereotypes.
-- [ ] World details enter scenes through character friction instead of encyclopedic lectures.
-- [ ] Confirmed world rules are ready to lock in `continuity-canon-management`.
-
-## Core Rule
-Invent fewer lore facts and deeper consequences—a great world pushes back against every choice your characters make.
+- [ ] Core rules have clear limits, costs, and failure modes.
+- [ ] Second-order ripples on economy, power, and daily life are consistent.
+- [ ] Cultures/factions have internal nuance (no monolithic stereotypes).
+- [ ] Lore follows Iceberg delivery—woven into action, zero encyclopedia dumps.

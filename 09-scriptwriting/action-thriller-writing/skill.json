@@ -1,0 +1,78 @@
+{
+  "id": "action-thriller-writing",
+  "name": "Action & Thriller Set-Piece Scriptwriting",
+  "description": "Write kinetic, spatially legible action and thriller scripts built on escalating tactical reversals, clear geography, character-driven stakes, ticking clocks, and punchy white-space pacing.",
+  "category": "09-scriptwriting",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing chase, heist, survival, espionage, combat, or high-stakes thriller scenes and scripts.",
+    "Fixing chaotic unreadable action blocks or mindless fight choreography with zero emotional stakes."
+  ],
+  "when_not_to_use": [
+    "Quiet dialogue-only drama (use scene-construction) or pure suspense prose without script pacing (use suspense-and-tension)."
+  ],
+  "purpose": "Make every action sequence crystal clear in spatial geography, emotionally tied to character stakes, and relentlessly paced through tactical reversals.",
+  "decision_rules": [
+    {
+      "if": "Designing any action set-piece (chase, fight, heist, escape)",
+      "then": "Give it its own 3-beat mini-story: Clear Tactical Objective -> Unexpected Escalation/Complication (geography/prop shift) -> Costly Improvised Turn (victory with scar OR forced retreat)."
+    },
+    {
+      "if": "Writing action lines on the script page",
+      "then": "Keep action blocks <=2-3 crisp lines with punchy active verbs and generous white space so page speed physically mirrors screen speed—zero dense 8-line paragraphs."
+    },
+    {
+      "if": "Choreographing physical conflict or chases",
+      "then": "Establish clear SPATIAL GEOGRAPHY first (who is where, obstacles, escape route, weapon/prop location) so the camera/viewer never gets lost in blurry chaos."
+    },
+    {
+      "if": "An action scene feels hollow despite explosions",
+      "then": "Anchor every blow/risk to character vulnerability, physical exhaustion/cost, and what happens to someone they care about if they lose."
+    }
+  ],
+  "workflow": [
+    "1. Lock Tactical Goal, Hard Countdown & Physical Geography.",
+    "2. Design 3-Stage Escalation (Plan A -> Plan A Breaks -> Improvised Desperation -> Costly Resolution).",
+    "3. Use Environment & Props Inventively (unique location traits shape the fight/chase).",
+    "4. Write Kinetic White-Space Beats (short visual sentences, sound/impact cues, minimal dialogue).",
+    "5. Verify Consequence: Wounds, lost gear, and shifted power carry into the next scene."
+  ],
+  "output_contract": {
+    "action_sequence_pack": [
+      "Spatial Geography & Tactical Stakes Brief",
+      "3-Stage Escalation Beat Sheet",
+      "Kinetic Action Script Pages (<=3-line visual blocks)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Set-piece feels repetitive ('they trade 10 punches in an empty warehouse')",
+      "action": "Change the terrain/constraint mid-fight (lights cut out, vehicle loses brakes, hostage enters line of fire, ammo runs dry) to force tactical adaptation."
+    }
+  ],
+  "anti_patterns": [
+    "Mindless weightless fights where characters take lethal hits with zero fatigue or injury.",
+    "Wall-of-text 8-line action paragraphs that bog down reading pace.",
+    "Confusing geography where viewers cannot tell who is chasing whom or where the exit is."
+  ],
+  "worked_example": {
+    "scenario": "Rooftop rain chase beat.",
+    "script": "A narrow gap between two tin roofs. Four meters. Slick with rain.\nTariq sprints—leaps—catches the rusted gutter.\nIT SNAPS. He slams against the wet brick wall, dangling three stories above the alley.\nAbove him, heavy boots stop at the edge."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Storyboarding kinetic camera moves for AI video generation",
+      "load_skill": "cinematic-camera-movement-and-blocking"
+    },
+    {
+      "condition": "Controlling complex physical motion safely in AI video models",
+      "load_skill": "motion-action-and-physics-control"
+    }
+  ],
+  "verification_checklist": [
+    "Set-piece has clear tactical goal, spatial geography, and escalating reversals.",
+    "Action blocks stay punchy (<=3 lines) with kinetic verbs and white space.",
+    "Environment/props actively shape choreography.",
+    "Physical injuries, lost gear, and stakes persist into following scenes."
+  ]
+}

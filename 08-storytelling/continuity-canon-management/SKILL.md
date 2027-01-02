@@ -1,53 +1,59 @@
 ---
-name: continuity-canon-management
-description: Track and audit story canon, timelines, character knowledge, locations, injuries, inventory, and world rules to eliminate contradictions across chapters or installments. Use when managing multi-chapter or series drafts.
+name: "continuity-canon-management"
+description: "Track story timelines, character knowledge states, injuries/props, world rules, Chekhov's guns, and retcon logs cleanly across multi-scene, episodic, or franchise narratives."
+license: "MIT"
 ---
 
-# Continuity & Canon Management
+# Narrative Continuity & Canon Bible Management
 
 ## When to Use
-- Auditing drafts, outlines, or multi-book series for timeline, location, knowledge, or rule contradictions.
-- Building or updating a living Story Bible after major revisions or worldbuilding changes.
+- Managing multi-chapter fiction, TV/web series, multi-episode YouTube arcs, games, or screenplays.
+- Auditing drafts for timeline contradictions, impossible travel times, or characters knowing unlearned secrets.
 
-**When Not to Use:** Inventing new world systems from scratch (use `worldbuilding`) or shaping character psychology/arcs (use `character-development`).
+## When Not to Use
+- Managing AI visual plates, seeds, and shot-to-shot pixel continuity (use visual-bible-and-continuity-lock).
 
-## 1. Establish a Single Source of Truth
-Maintain a concise **Canon Ledger** with only facts that affect scenes:
-- **Timeline:** day/date, elapsed travel time, season, moon/weather if relevant.
-- **Character State:** age, location, injuries, stamina, relationships, active goals.
-- **Knowledge Matrix:** *who knows what, and in which scene did they learn it?*
-- **World Rules & Inventory:** magic/tech limits, costs, weapons, currency, key objects.
+## Purpose
+Maintain one authoritative Narrative Canon Bible so timelines, secrets, wounds, items, and world laws stay 100% consistent.
 
-## 2. Enforce Canon Tiers
-Separate confirmed truth from working ideas so revisions don't pollute facts:
-- **Locked Canon:** published or approved chapters (changing requires an explicit ripple audit).
-- **Working Draft:** changeable scene details pending edit lock.
-- **Cut / Retconned:** archived notes marked deprecated so they never sneak back in.
+## Decision Rules
+- **If** A character acts on a secret or off-screen event -> **Then** Audit the Knowledge Matrix (Who Knows What & When)—flag [CANON BREAK] if they had zero valid way to learn it.
+- **If** Establishing a magic/sci-fi rule, injury, or key prop -> **Then** Log exact limits/costs in the Canon Bible—never break established rules later to escape a corner.
+- **If** An intentional revision changes established canon (retcon) -> **Then** Record in Retcon Ledger and sweep ALL prior and future scenes referencing it.
+- **If** Planting a Chekhov's Gun (weapon, clue, promise, countdown) -> **Then** Track Plant Scene -> Reminder -> Payoff Scene so zero setups dangle forgotten.
 
-## 3. Run Ripple-Impact Checks on Every Edit
-Whenever you move a scene, kill a character, or tweak a rule, check downstream dependencies:
-1. Who now hears the news too early—or never hears it?
-2. Do travel durations, daylight, and healing times still fit?
-3. Does an established prop or scar vanish or switch hands?
+## Workflow
+1. 1. Master Timeline: Chronology (Day/Time/Travel) vs Narrative Order (flashbacks tagged).
+2. 2. Character Ledgers: Physical state (wounds/items/location) + Knowledge Matrix.
+3. 3. World Rules & Chekhov's Gun Tracker.
+4. 4. 5-Point Continuity Sweep on every new draft/episode.
+5. 5. Log Retcons & Cascade Fixes.
 
-## Example: Before vs. After (Canon Ledger Entry)
-- **Before (vague memory note):** "Tariq got hurt in Act 1 and later goes to the port."
-- **After (auditable ledger row):**
-  - `Ch 4 (Day 2, night)`: Tariq fractures **left** wrist at the warehouse; loses brass cipher key (taken by Nila).
-  - `Ch 6 (Day 3, dawn)`: **Conflict check** — draft had Tariq scaling the dock rope two-handed and unlocking the crate. **Fix:** use rigged hoist; force him to bargain with Nila for the key.
+## Output Contract
+- **canon_bible:**
+  - Master Chronology
+  - Knowledge & Physical State Ledger
+  - World Rules & Setup/Payoff Tracker
+  - Continuity Audit & Retcon Log
 
-## Anti-Patterns & Common Mistakes
-- **Instant healing:** Grievous wounds, exhaustion, or shattered ribs forgotten two scenes later.
-- **Telepathic knowledge leak:** Characters acting on secrets revealed only in another character's private scene.
-- **Teleporting travel:** Crossing two days of mountain road between breakfast and lunch without explanation.
-- **Silent retcons:** Overwriting earlier locked rules without logging or updating downstream references.
+## Failure Recovery
+- **Failure:** Late-stage timeline or secret contradiction discovered -> **Recovery:** Propose minimal-ripple fixes (shift 1 date/line vs insert 1 brief relay beat) instead of ignoring the plot hole.
+
+## Anti-Patterns
+- Characters teleporting across cities in impossible travel windows.
+- Severe injuries disappearing magically in the next scene.
+- Inventing convenient new world rules in Act 3 to solve Act 2 problems.
+
+## Worked Example
+- **scenario:** Ep3 mystery continuity sweep.
+- **finding:** [CANON BREAK] Ep3 Sc4 detective confronts suspect about red keycard found only in Ep3 Sc7. Fix: move discovery before Sc4 OR have informant text photo in Sc2.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Locking visual plates, outfits, and AI shot continuity -> load `visual-bible-and-continuity-lock`
+- If Designing universe rules, history, and factions -> load `worldbuilding`
 
 ## Verification Checklist
-- [ ] Timeline dates, elapsed travel times, and injury recovery durations match across chapters.
-- [ ] Every character acts strictly on facts they personally observed or were told on-page.
-- [ ] Key objects, clothing, scars, and inventories stay physically consistent from scene to scene.
-- [ ] World rules, costs, and limits obey previously locked canon (or log an explicit retcon).
-- [ ] Revised scenes were checked for downstream ripple contradictions.
-
-## Core Rule
-Readers forgive almost any invented rule—they rarely forgive a story breaking its own established facts.
+- [ ] Master timeline verifies elapsed times and realistic travel.
+- [ ] Knowledge matrix proves no character acts on unlearned secrets.
+- [ ] Injuries, props, spellings, and world rules stay consistent.
+- [ ] Major planted setups have tracked payoffs.

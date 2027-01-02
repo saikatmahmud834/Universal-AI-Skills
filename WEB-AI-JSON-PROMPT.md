@@ -79,6 +79,14 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part2.json
 - **07-writing-part3.json** (21.6 KB) | Skills: resume-cover-letter, seo-writing, social-media-writing, technical-writing, ux-writing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part3.json
+- **08-storytelling-part1.json** (19.7 KB) | Skills: character-development, continuity-canon-management, dialogue-writing, emotional-storytelling, narrative-point-of-view
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/08-storytelling-part1.json
+- **08-storytelling-part2.json** (22.2 KB) | Skills: plot-development, scene-setting-writing, storytelling-fundamentals, suspense-and-tension, worldbuilding
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/08-storytelling-part2.json
+- **09-scriptwriting-part1.json** (18.8 KB) | Skills: action-thriller-writing, animation-scriptwriting, comedy-writing, documentary-scriptwriting
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part1.json
+- **09-scriptwriting-part2.json** (5.1 KB) | Skills: game-narrative-writing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/09-scriptwriting-part2.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync
