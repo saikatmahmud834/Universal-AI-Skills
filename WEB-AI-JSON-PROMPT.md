@@ -37,6 +37,14 @@
 - **index.json** (All bundles map): https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/index.json
 
 ## Live JSON Skill Bundles (<= 23 KB each — Zero-Truncation)
+- **01-core-ai-part1.json** (18.6 KB) | Skills: ai-coding-project-setup, caveman, claude-code-master-workflow, context-management
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part1.json
+- **01-core-ai-part2.json** (18.7 KB) | Skills: handoff, hooks-and-automation, humanizer, karpathy-guidelines
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part2.json
+- **01-core-ai-part3.json** (19.9 KB) | Skills: mcp-server-integration, multi-agent-orchestration, planning, project-planning-handoff
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part3.json
+- **01-core-ai-part4.json** (9.5 KB) | Skills: reasoning, verification
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part4.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync

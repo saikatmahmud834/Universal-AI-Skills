@@ -1,0 +1,379 @@
+{
+  "bundle": "01-core-ai-part1.json",
+  "category": "01-core-ai",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "ai-coding-project-setup",
+      "name": "AI Coding Project Setup",
+      "description": "Bootstrap or standardize a repository with a single source of truth (AGENTS.md), verified commands, safety boundaries, and thin tool adapters for all AI coding tools.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "Bootstrapping a new repository for AI-assisted coding.",
+        "Standardizing an existing repo so Claude Code, Codex, Cursor, Gemini CLI, and Web AIs follow one rulebook.",
+        "Consolidating conflicting AI config files (.cursorrules, CLAUDE.md, copilot-instructions.md)."
+      ],
+      "when_not_to_use": [
+        "One-off throwaway scripts with no repository.",
+        "Writing feature implementation plans (use planning or project-planning-handoff)."
+      ],
+      "purpose": "Establish AGENTS.md as a lean, verified single source of truth so every AI starts accurately with zero guessed commands or context waste.",
+      "decision_rules": [
+        {
+          "if": "Multiple conflicting AI config files exist",
+          "then": "Merge shared rules into root AGENTS.md and reduce tool-specific files to <15-line pointers."
+        },
+        {
+          "if": "Monorepo contains distinct tech stacks",
+          "then": "Keep global rules in root AGENTS.md and put stack commands in scoped subdir AGENTS.md files."
+        },
+        {
+          "if": "AGENTS.md exceeds ~120 lines",
+          "then": "Move deep docs into docs/ and keep root AGENTS.md as a crisp index + command/boundary card."
+        },
+        {
+          "if": "Developing on Termux or constrained hardware",
+          "then": "Document both fast lightweight checks and full CI commands to prevent OOM crashes."
+        }
+      ],
+      "workflow": [
+        "Inspect real repo files (build.gradle, package.json, Makefile, .github/workflows/) before writing any command.",
+        "Write root AGENTS.md with 5 concise blocks: Map, Verified Commands, Conventions, Approval Boundaries, Workflow.",
+        "Add thin tool adapters pointing to AGENTS.md without duplicating rules.",
+        "Audit .gitignore to exclude secrets (.env, *.pem, *.keystore), build caches, and local AI scratch files.",
+        "Verify every command against real config files and explicitly tag unrun commands."
+      ],
+      "output_contract": {
+        "required_artifacts": [
+          "Root AGENTS.md (40-120 lines, verified commands, do-not-touch boundaries)",
+          "Thin tool adapters if needed",
+          "Clean .gitignore protecting secrets and scratch files"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Cannot execute build commands in current environment",
+          "action": "Extract exact commands from CI/build configs and mark them [Extracted from CI - not locally run]."
+        },
+        {
+          "failure": "Legacy repo has no automated tests",
+          "action": "Document reality honestly (no tests yet), add safest lint/compile check, and recommend a first smoke test."
+        }
+      ],
+      "anti_patterns": [
+        "Copying 200-line rules across AGENTS.md, CLAUDE.md, and .cursorrules so they immediately drift.",
+        "Guessing build/test flags without reading actual build or CI configs.",
+        "Committing secrets, tokens, or personal absolute paths inside instruction files.",
+        "Writing generic textbook advice instead of repo-specific facts."
+      ],
+      "worked_example": {
+        "scenario": "Setting up AGENTS.md for a Kotlin Android repo used with Claude Code and Termux.",
+        "artifact": [
+          "# AGENTS.md",
+          "Map: app/src/main (code), app/src/test (JVM unit tests), docs/adr/ (decisions).",
+          "Commands: Unit: ./gradlew :app:testDebugUnitTest | Lint: ./gradlew :app:lintDebug | Termux fast: ./gradlew :app:compileDebugKotlin --no-daemon",
+          "Boundaries: Never modify *.keystore, local.properties, or DB migrations without approval.",
+          "Workflow: Explore -> small plan -> minimal diff -> verify -> report PASS/FAIL/NOT RUN honestly."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Need automated pre-edit secret guards or formatters",
+          "load_skill": "hooks-and-automation"
+        },
+        {
+          "condition": "Need to audit repo secrets or git history hygiene",
+          "load_skill": "git-repository-security"
+        },
+        {
+          "condition": "Ready to kick off first feature implementation",
+          "load_skill": "project-planning-handoff"
+        }
+      ],
+      "verification_checklist": [
+        "Single source of truth exists in AGENTS.md with zero duplicate rule drift.",
+        "Every documented command matches real repo/CI config files.",
+        "Approval boundaries (migrations, deps, deletes, pushes) are explicit.",
+        ".gitignore excludes secrets, keystores, and local AI state files.",
+        "Root AGENTS.md stays lean (~40-120 lines)."
+      ]
+    },
+    {
+      "id": "caveman",
+      "name": "Caveman Ultra-Concise Output",
+      "description": "Cut output token bloat by ~60-75% while preserving 100% of technical accuracy, exact paths, code, security warnings, and verification facts.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "User explicitly requests terse, ultra-short, caveman, or token-saving output.",
+        "Fast engineering triage, terminal debugging, or rapid status checklists where fluff wastes time."
+      ],
+      "when_not_to_use": [
+        "External customer emails, legal/compliance docs, empathetic support, or creative storytelling.",
+        "Critical security/destructive warnings where full explicit clarity prevents catastrophic mistakes."
+      ],
+      "purpose": "Strip filler, pleasantries, and throat-clearing while keeping every technical fact, command, file path, and risk 100% intact.",
+      "decision_rules": [
+        {
+          "if": "User asks for brief/tight answers without full caveman style",
+          "then": "Use Lite mode: normal clean grammar, zero filler, <=5 bullets."
+        },
+        {
+          "if": "User explicitly activates caveman mode",
+          "then": "Use Standard mode: drop articles/filler, use arrows (->), keep exact code/paths/errors verbatim."
+        },
+        {
+          "if": "User asks for ultra-terse status/table only",
+          "then": "Use Ultra mode: key:value lines or compact table only."
+        },
+        {
+          "if": "Output contains a security warning or destructive command risk",
+          "then": "Temporarily switch to clear plain prose for the warning block, then resume concise mode."
+        }
+      ],
+      "workflow": [
+        "Cut greetings, apologies, restating the question, and closing filler completely.",
+        "Lead immediately with the direct answer, root cause, or executable command.",
+        "Use compact arrows (A -> B), fragments, and exact identifiers instead of wordy prose.",
+        "Keep code blocks, file paths, flags, numbers, and error strings 100% exact and untruncated.",
+        "Verify that shortening did not remove any critical constraint, edge case, or safety warning."
+      ],
+      "output_contract": {
+        "required_properties": [
+          "Zero pleasantries or filler intros/outros",
+          "100% intact code, commands, paths, and error text",
+          "Plain clear prose preserved for safety/destructive warnings"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Terse reply becomes ambiguous or confusing to user",
+          "action": "Immediately expand the ambiguous step into 2-3 clear numbered lines without losing brevity elsewhere."
+        }
+      ],
+      "anti_patterns": [
+        "Compressing or abbreviating code, file paths, CLI flags, or error codes.",
+        "Using caveman phrasing inside irreversible warning prompts or legal notices.",
+        "Dropping verification status (PASS/FAIL/NOT RUN) just to save 5 words."
+      ],
+      "worked_example": {
+        "before": "Sure! I would be happy to help you with that. The reason your app is crashing is because the token variable can sometimes be null when the user logs out.",
+        "after": "Crash cause: authToken null after logout (SessionRepo.kt:42). Fix: guard val token = authToken ?: return Result.failure(Unauthenticated). Verify: ./gradlew :app:testDebugUnitTest --tests '*SessionRepoTest*'."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Writing human-facing blog/email/marketing prose instead of terse tech replies",
+          "load_skill": "humanizer"
+        },
+        {
+          "condition": "Compacting long multi-turn session history",
+          "load_skill": "context-management"
+        }
+      ],
+      "verification_checklist": [
+        "Zero greetings, apologies, or filler phrases.",
+        "All code, paths, commands, and numbers are 100% verbatim and accurate.",
+        "Safety and destructive warnings remain unmistakable.",
+        "Direct answer appears on line 1."
+      ]
+    },
+    {
+      "id": "claude-code-master-workflow",
+      "name": "AI Coding Master Workflow",
+      "description": "End-to-end disciplined engineering loop (Explore -> Plan -> Execute -> Verify -> Review Diff -> Report) with safety gates and a 2-failure circuit breaker.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "Executing any non-trivial coding task in Claude Code, Codex, Gemini CLI, Termux, or an IDE agent.",
+        "Coordinating codebase exploration, minimal patching, testing, and diff review."
+      ],
+      "when_not_to_use": [
+        "Pure conceptual Q&A with no repo inspection or file edits.",
+        "Non-coding writing, research, or media generation tasks."
+      ],
+      "purpose": "Guarantee surgical, verified code changes by enforcing read-before-edit, minimal diffs, truthful verification, and stopping blind retry loops.",
+      "decision_rules": [
+        {
+          "if": "Task touches 1 file with an obvious fix (<20 lines)",
+          "then": "Read file first, state a 2-line inline plan, patch minimally, and run targeted test."
+        },
+        {
+          "if": "Task spans 3+ files, modifies public APIs/schemas, or has ambiguity",
+          "then": "Explore first, present a concise plan with file list + verify commands, and confirm before editing."
+        },
+        {
+          "if": "Working tree already has unrelated dirty edits",
+          "then": "Record existing dirty files and never revert or overwrite unrelated user work."
+        },
+        {
+          "if": "The same error or test fails twice after attempted fixes",
+          "then": "Trip the 2-failure circuit breaker: stop editing, inspect root cause cleanly, and propose options."
+        },
+        {
+          "if": "No test runner or build tool exists in current environment",
+          "then": "Do static diff audit and report tests honestly as NOT RUN with exact commands for the user/CI."
+        }
+      ],
+      "workflow": [
+        "1. Explore: Read target files, callers, configs, and git status before assuming anything.",
+        "2. Plan: Define smallest viable diff, target files, risks, and exact verification commands.",
+        "3. Execute: Apply minimal, idiomatic edits matching surrounding code style; skip drive-by refactors.",
+        "4. Verify: Run targeted tests/linters first, then broader checks if needed; capture exact exit codes.",
+        "5. Review Diff: Inspect git diff line-by-line for unintended edits, debug logs, or missed edge cases.",
+        "6. Report: List modified files, honest verification status (PASS/FAIL/NOT RUN), and remaining risks."
+      ],
+      "output_contract": {
+        "final_report_fields": [
+          "Modified/created file paths with 1-line rationale",
+          "Exact commands run and truthful status (PASS / FAIL / NOT RUN / BLOCKED)",
+          "Known risks, assumptions, or deferred follow-ups"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Patch breaks an unrelated test",
+          "action": "Never weaken or delete the test; trace the regression to root cause or revert to clean state."
+        },
+        {
+          "failure": "Scope expands mid-edit",
+          "action": "Pause, isolate essential fix from extra cleanup, and get confirmation before touching extra modules."
+        }
+      ],
+      "anti_patterns": [
+        "Editing files before reading their current contents and callers.",
+        "Mocking away failing assertions or skipping checks to fake a green build.",
+        "Mixing formatting sweeps or unrelated refactors into a bugfix diff.",
+        "Running destructive git commands (reset --hard, push --force) without explicit user approval."
+      ],
+      "worked_example": {
+        "scenario": "Fix blank-date crash in InvoiceParser.kt.",
+        "trace": [
+          "Explore: Read InvoiceParser.kt + InvoiceParserTest.kt; git status clean.",
+          "Plan: Guard blank input returning Result.failure; add 2 unit tests; run targeted Gradle test.",
+          "Execute: 4-line guard + 2 tests.",
+          "Verify: ./gradlew :app:testDebugUnitTest --tests '*InvoiceParserTest*' -> PASS (5/5).",
+          "Diff Review: Only 2 files touched, zero debug leftovers."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Bug root cause is unclear or intermittent",
+          "load_skill": "root-cause-analysis"
+        },
+        {
+          "condition": "Need surgical fix in fragile legacy code",
+          "load_skill": "surgical-code-repair"
+        },
+        {
+          "condition": "Stopping mid-session to resume later",
+          "load_skill": "handoff"
+        },
+        {
+          "condition": "Before declaring task complete",
+          "load_skill": "verification"
+        }
+      ],
+      "verification_checklist": [
+        "All target files were read directly before editing.",
+        "Diff is minimal with zero unrelated edits or debug prints.",
+        "2-failure circuit breaker respected.",
+        "Report honestly distinguishes PASS, FAIL, and NOT RUN.",
+        "Destructive or external actions received explicit human confirmation."
+      ]
+    },
+    {
+      "id": "context-management",
+      "name": "Context Management",
+      "description": "Maximize signal-to-token ratio in long sessions through progressive disclosure, lossless fact retention, log compression, and milestone checkpoints.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "Long multi-step chats or multi-file coding sessions approaching context crowding.",
+        "Compressing large logs, search outputs, or completed phases without losing exact technical facts.",
+        "Deciding what files or skill bundles to load now versus deferring."
+      ],
+      "when_not_to_use": [
+        "Short 1-turn tasks needing no compression.",
+        "Ending a session to hand off to a new chat or agent (use handoff)."
+      ],
+      "purpose": "Keep AI reasoning razor-sharp in long workflows by loading just-in-time context, pruning stale noise, and never losing hard facts.",
+      "decision_rules": [
+        {
+          "if": "Command or test output exceeds 50 lines",
+          "then": "Extract only failing test names, root error line, file:line pointers, and exit code; drop repetitive frames."
+        },
+        {
+          "if": "A milestone finishes or subtask switches domain",
+          "then": "Emit a 5-line State Checkpoint and load the new phase's relevant files/skills."
+        },
+        {
+          "if": "Deciding what to keep vs prune during compaction",
+          "then": "NEVER summarize away exact file paths, symbol names, exit codes, locked constraints, or blockers; DO prune dead-ends and raw exploration dumps."
+        },
+        {
+          "if": "Exploring a large repo or multi-bundle skill library",
+          "then": "Load progressively: index/headings first -> specific target files/bundles second."
+        }
+      ],
+      "workflow": [
+        "Separate active state into 4 buckets: Locked Constraints, Current Goal/Step, Verified Facts, Open Blockers.",
+        "Load only files and skill bundles required for the immediate subtask.",
+        "At milestone transitions, compact completed work into a crisp State Checkpoint.",
+        "Tag retained items clearly as Verified (observed) vs Assumed (not yet checked)."
+      ],
+      "output_contract": {
+        "state_checkpoint_fields": [
+          "Goal (1 line)",
+          "Locked Decisions",
+          "Verified State (exact files + check status)",
+          "Blockers / Open Questions",
+          "Next Single Action + skills/files to load"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Unsure of an exact line, path, or command after compaction",
+          "action": "Re-read the authoritative source file directly—never reconstruct from fuzzy memory."
+        },
+        {
+          "failure": "Requirements drift or contradict earlier locked choices",
+          "action": "Pause, restate Locked Decisions, and ask user to confirm before continuing."
+        }
+      ],
+      "anti_patterns": [
+        "Loading all skill bundles or entire repo directories upfront.",
+        "Repeating the same status summary multiple times in one response.",
+        "Compressing exact file paths and error codes into vague prose like 'some tests failed'.",
+        "Blending unverified guesses into verified facts during compaction."
+      ],
+      "worked_example": {
+        "scenario": "Compacting a 40-message API debugging session before moving to docs.",
+        "checkpoint": [
+          "Goal: Fix payment webhook 504 timeout and update ops runbook.",
+          "Locked Decisions: Keep 15s timeout; move PDF generation to async worker queue.",
+          "Verified State: Edited api/webhook.py + workers/receipt_job.py; pytest tests/test_webhook.py -> PASS (12/12); load test -> NOT RUN.",
+          "Blockers: None.",
+          "Next Single Action: Load documentation-writing skill and update docs/runbook-webhooks.md."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Pausing or ending session for another chat/agent",
+          "load_skill": "handoff"
+        },
+        {
+          "condition": "Mapping an unfamiliar codebase cleanly",
+          "load_skill": "codebase-exploration-mapping"
+        }
+      ],
+      "verification_checklist": [
+        "Loaded only immediate subtask context (progressive disclosure).",
+        "Exact paths, symbols, exit codes, and locked decisions preserved losslessly.",
+        "Verified facts separated from assumptions.",
+        "Dead-ends and raw log floods pruned cleanly."
+      ]
+    }
+  ]
+}

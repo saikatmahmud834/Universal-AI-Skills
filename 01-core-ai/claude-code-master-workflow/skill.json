@@ -1,0 +1,104 @@
+{
+  "id": "claude-code-master-workflow",
+  "name": "AI Coding Master Workflow",
+  "description": "End-to-end disciplined engineering loop (Explore -> Plan -> Execute -> Verify -> Review Diff -> Report) with safety gates and a 2-failure circuit breaker.",
+  "category": "01-core-ai",
+  "license": "MIT",
+  "when_to_use": [
+    "Executing any non-trivial coding task in Claude Code, Codex, Gemini CLI, Termux, or an IDE agent.",
+    "Coordinating codebase exploration, minimal patching, testing, and diff review."
+  ],
+  "when_not_to_use": [
+    "Pure conceptual Q&A with no repo inspection or file edits.",
+    "Non-coding writing, research, or media generation tasks."
+  ],
+  "purpose": "Guarantee surgical, verified code changes by enforcing read-before-edit, minimal diffs, truthful verification, and stopping blind retry loops.",
+  "decision_rules": [
+    {
+      "if": "Task touches 1 file with an obvious fix (<20 lines)",
+      "then": "Read file first, state a 2-line inline plan, patch minimally, and run targeted test."
+    },
+    {
+      "if": "Task spans 3+ files, modifies public APIs/schemas, or has ambiguity",
+      "then": "Explore first, present a concise plan with file list + verify commands, and confirm before editing."
+    },
+    {
+      "if": "Working tree already has unrelated dirty edits",
+      "then": "Record existing dirty files and never revert or overwrite unrelated user work."
+    },
+    {
+      "if": "The same error or test fails twice after attempted fixes",
+      "then": "Trip the 2-failure circuit breaker: stop editing, inspect root cause cleanly, and propose options."
+    },
+    {
+      "if": "No test runner or build tool exists in current environment",
+      "then": "Do static diff audit and report tests honestly as NOT RUN with exact commands for the user/CI."
+    }
+  ],
+  "workflow": [
+    "1. Explore: Read target files, callers, configs, and git status before assuming anything.",
+    "2. Plan: Define smallest viable diff, target files, risks, and exact verification commands.",
+    "3. Execute: Apply minimal, idiomatic edits matching surrounding code style; skip drive-by refactors.",
+    "4. Verify: Run targeted tests/linters first, then broader checks if needed; capture exact exit codes.",
+    "5. Review Diff: Inspect git diff line-by-line for unintended edits, debug logs, or missed edge cases.",
+    "6. Report: List modified files, honest verification status (PASS/FAIL/NOT RUN), and remaining risks."
+  ],
+  "output_contract": {
+    "final_report_fields": [
+      "Modified/created file paths with 1-line rationale",
+      "Exact commands run and truthful status (PASS / FAIL / NOT RUN / BLOCKED)",
+      "Known risks, assumptions, or deferred follow-ups"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Patch breaks an unrelated test",
+      "action": "Never weaken or delete the test; trace the regression to root cause or revert to clean state."
+    },
+    {
+      "failure": "Scope expands mid-edit",
+      "action": "Pause, isolate essential fix from extra cleanup, and get confirmation before touching extra modules."
+    }
+  ],
+  "anti_patterns": [
+    "Editing files before reading their current contents and callers.",
+    "Mocking away failing assertions or skipping checks to fake a green build.",
+    "Mixing formatting sweeps or unrelated refactors into a bugfix diff.",
+    "Running destructive git commands (reset --hard, push --force) without explicit user approval."
+  ],
+  "worked_example": {
+    "scenario": "Fix blank-date crash in InvoiceParser.kt.",
+    "trace": [
+      "Explore: Read InvoiceParser.kt + InvoiceParserTest.kt; git status clean.",
+      "Plan: Guard blank input returning Result.failure; add 2 unit tests; run targeted Gradle test.",
+      "Execute: 4-line guard + 2 tests.",
+      "Verify: ./gradlew :app:testDebugUnitTest --tests '*InvoiceParserTest*' -> PASS (5/5).",
+      "Diff Review: Only 2 files touched, zero debug leftovers."
+    ]
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Bug root cause is unclear or intermittent",
+      "load_skill": "root-cause-analysis"
+    },
+    {
+      "condition": "Need surgical fix in fragile legacy code",
+      "load_skill": "surgical-code-repair"
+    },
+    {
+      "condition": "Stopping mid-session to resume later",
+      "load_skill": "handoff"
+    },
+    {
+      "condition": "Before declaring task complete",
+      "load_skill": "verification"
+    }
+  ],
+  "verification_checklist": [
+    "All target files were read directly before editing.",
+    "Diff is minimal with zero unrelated edits or debug prints.",
+    "2-failure circuit breaker respected.",
+    "Report honestly distinguishes PASS, FAIL, and NOT RUN.",
+    "Destructive or external actions received explicit human confirmation."
+  ]
+}

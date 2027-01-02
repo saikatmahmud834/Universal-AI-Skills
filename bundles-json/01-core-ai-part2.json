@@ -1,0 +1,371 @@
+{
+  "bundle": "01-core-ai-part2.json",
+  "category": "01-core-ai",
+  "schema_version": "2.0",
+  "skill_count": 4,
+  "skills": [
+    {
+      "id": "handoff",
+      "name": "Session Handoff",
+      "description": "Transfer exact active work-in-progress state (branch, dirty files, verified vs unverified work, dead-ends, next command) across sessions or agents.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "Pausing an in-progress coding, research, or production task before context limit, reset, or agent switch.",
+        "Passing active diffs, partial files, or blockers cleanly to another human or AI."
+      ],
+      "when_not_to_use": [
+        "Kicking off a new project/feature from an approved plan before coding starts (use project-planning-handoff).",
+        "Mid-session trimming without stopping (use context-management)."
+      ],
+      "purpose": "Enable zero-guesswork resumption in seconds by capturing exact repo state, verified evidence, dead-ends to avoid, and the single concrete next action.",
+      "decision_rules": [
+        {
+          "if": "Git working tree has uncommitted or partial edits",
+          "then": "Record exact branch, HEAD SHA, every modified/untracked path, and whether each file is finished or mid-edit."
+        },
+        {
+          "if": "A file or test was NOT re-checked right before handoff",
+          "then": "Tag it explicitly as [Unverified] or [Stale]—never mark Verified from memory."
+        },
+        {
+          "if": "Stopping due to a hard blocker or failed attempt",
+          "then": "Document exact tried approaches, exact error output, and dead-ends NOT to repeat."
+        },
+        {
+          "if": "Working in Web AI without repo write access",
+          "then": "Output one self-contained copy-paste Handoff Block."
+        }
+      ],
+      "workflow": [
+        "Inspect live state (git branch, HEAD, modified files, last run test outputs).",
+        "Document Goal, Completed [Verified], In-Progress/Dirty Files, Locked Decisions, and Dead-Ends Avoided.",
+        "Tag every factual claim as [Verified], [Inferred], or [Unverified].",
+        "Specify the single concrete First Next Action (exact file/skill/command).",
+        "Scrub all secrets, tokens, and private credentials before outputting."
+      ],
+      "output_contract": {
+        "handoff_fields": [
+          "Objective",
+          "Repo / Branch / HEAD",
+          "Completed [Verified]",
+          "In-Progress / Dirty Files",
+          "Locked Decisions & Dead-Ends Not to Repeat",
+          "Verification Status (PASS / FAIL / NOT RUN / BLOCKED)",
+          "Blockers / Risks",
+          "Exact First Next Action"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Resuming agent detects live repo differs from handoff note",
+          "action": "Trust live files and git status over the handoff note; reconcile drift before editing."
+        },
+        {
+          "failure": "Handoff lacks verification commands",
+          "action": "Inspect AGENTS.md and CI configs before trusting 'nearly done' claims."
+        }
+      ],
+      "anti_patterns": [
+        "Writing vague summaries like 'almost done, just polish remaining bugs'.",
+        "Omitting dirty/untracked files or half-edited broken code.",
+        "Hiding failed experiments so the next agent repeats the exact same dead-end.",
+        "Leaking API keys, tokens, or private URLs into handoff notes."
+      ],
+      "worked_example": {
+        "scenario": "Pausing an Android Room DB migration mid-session.",
+        "handoff_note": [
+          "Objective: Add priority column to tasks table (v3 -> v4) without data loss.",
+          "Repo/Branch/HEAD: tasks-app | feat/task-priority | 9f2c1a4",
+          "Completed [Verified]: Added MIGRATION_3_4 in AppDatabase.kt; updated TaskEntity.kt.",
+          "Dirty Files: TaskDao.kt (query updated, untested); TaskMigrationTest.kt (unfinished).",
+          "Locked Decisions: Default priority=1. Dead-end avoided: Never use fallbackToDestructiveMigration().",
+          "Verification: compileDebugKotlin -> PASS | MigrationTest -> NOT RUN.",
+          "Blockers: Need v3 schema JSON in app/schemas/3.json.",
+          "First Next Action: Check app/schemas/3.json, finish TaskMigrationTest.kt, run migration test."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Starting a brand-new planned initiative before coding",
+          "load_skill": "project-planning-handoff"
+        },
+        {
+          "condition": "Running final completion checks before handoff",
+          "load_skill": "verification"
+        }
+      ],
+      "verification_checklist": [
+        "Exact branch, HEAD, and all dirty/untracked paths listed accurately.",
+        "Claims tagged [Verified], [Inferred], or [Unverified].",
+        "Dead-ends and honest test statuses (PASS/FAIL/NOT RUN) included.",
+        "First Next Action is immediately executable.",
+        "Zero secrets or sensitive credentials included."
+      ]
+    },
+    {
+      "id": "hooks-and-automation",
+      "name": "Hooks and Automation",
+      "description": "Design fast, deterministic, portable pre-tool, post-edit, git, and completion hooks with explicit exit-code contracts and loop-prevention guardrails.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "Configuring deterministic guardrails (secret-write blockers, post-edit formatters/linters, git pre-commit hooks, stop-time checks).",
+        "Replacing fragile prompt reminders with automated mechanical enforcement."
+      ],
+      "when_not_to_use": [
+        "One-off manual scripts or slow multi-minute CI/CD deployment pipelines (use cicd-pipeline-security).",
+        "Soft subjective style advice that cannot be checked deterministically."
+      ],
+      "purpose": "Enforce safety and code quality automatically across CLI, IDE, and Termux with fast, idempotent, auditable hooks that never freeze sessions or hide failures.",
+      "decision_rules": [
+        {
+          "if": "AI agent might violate a boundary mid-session (editing .env, running rm -rf)",
+          "then": "Use an Agent PreToolUse hook that fails closed (exit 2)."
+        },
+        {
+          "if": "Rule must apply equally to humans and all AI tools before commit",
+          "then": "Use a version-controlled Git pre-commit hook."
+        },
+        {
+          "if": "Check takes >10 seconds or requires clean runners",
+          "then": "Place it in CI pipeline, not in PreToolUse/PostToolUse."
+        },
+        {
+          "if": "Rule requires human judgment (naming, architecture)",
+          "then": "Keep it in AGENTS.md prompt rules, not a hook."
+        }
+      ],
+      "workflow": [
+        "Select the right enforcement layer (Agent Hook vs Git Hook vs CI vs Prompt Rule).",
+        "Define exit-code contract: 0 = pass (quiet), 2 = policy block, 1 = runtime error; emit <=3 actionable lines on failure ([WHAT] | [TARGET] | [FIX]).",
+        "Enforce latency (<3s) and hard timeout (<10s) plus 1-pass auto-fix cap to prevent infinite PostToolUse loops.",
+        "Write POSIX-portable script inside scripts/hooks/ (compatible with Linux, macOS, Termux) with zero network mutations.",
+        "Test both pass and block cases explicitly before enabling."
+      ],
+      "output_contract": {
+        "required_artifacts": [
+          "Version-controlled portable hook script under scripts/hooks/",
+          "Documented exit-code contract and timeout/fail-closed policy",
+          "Verified pass + block test cases"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Hook causes a false-positive block",
+          "action": "Narrow the exact matcher in version control with a reason comment; never disable security hooks globally."
+        },
+        {
+          "failure": "Required scanner binary is missing locally",
+          "action": "Security hooks MUST fail closed with BLOCKED: missing <tool>; optional formatters may warn and pass."
+        }
+      ],
+      "anti_patterns": [
+        "Running 2-minute test suites inside PostToolUse on every single edit.",
+        "Dumping 300 lines of linter noise into hook stdout and poisoning context.",
+        "Allowing auto-fix hooks to loop infinitely when two rules conflict.",
+        "Swallowing security check failures with '|| true' or running git push inside hooks."
+      ],
+      "worked_example": {
+        "scenario": "POSIX Pre-Edit Secret Guard (scripts/hooks/guard-secrets.sh).",
+        "script_lines": [
+          "#!/usr/bin/env sh",
+          "case \"${1:-}\" in *.env|*.env.*|*.pem|*.key|*.keystore|*google-services.json)",
+          "  echo \"BLOCKED: sensitive path ${1:-} | FIX: edit .env.example or ask human\" >&2; exit 2 ;;",
+          "esac; exit 0"
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Hardening full GitHub Actions or CI/CD pipelines",
+          "load_skill": "cicd-pipeline-security"
+        },
+        {
+          "condition": "Auditing secrets across git commits and configs",
+          "load_skill": "secrets-protection"
+        }
+      ],
+      "verification_checklist": [
+        "Correct enforcement layer selected (Agent Hook vs Git Hook vs CI vs Prompt).",
+        "Script is POSIX-portable, version-controlled, fast (<3s), and idempotent.",
+        "Pass output is quiet; block output gives exact fix in <=3 lines.",
+        "Security hooks fail closed; auto-fix hooks cap retries against infinite loops.",
+        "Zero network mutations or unapproved destructive actions inside hooks."
+      ]
+    },
+    {
+      "id": "humanizer",
+      "name": "Humanizer (Natural Human Writing)",
+      "description": "Remove recognizable AI writing tells, inflated clichés, and robotic cadence to produce natural, direct, varied human prose in English or Bangla/multilingual text.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "Polishing AI-drafted articles, emails, landing pages, newsletters, scripts, or docs to sound authentically human.",
+        "Stripping generic AI filler ('delve', 'testament to', 'in today's fast-paced world', forced rule-of-three lists)."
+      ],
+      "when_not_to_use": [
+        "Strict legal contracts, exact regulatory text, or machine-parsed code/JSON payloads.",
+        "Ultra-terse engineering status replies (use caveman)."
+      ],
+      "purpose": "Transform sterile, pattern-heavy AI drafts into clear, specific, varied human writing while preserving 100% of factual meaning and voice.",
+      "decision_rules": [
+        {
+          "if": "Draft opens with 'In today's fast-paced world', 'It is worth noting', or 'delve into'",
+          "then": "Delete the throat-clearing opener and start directly with the concrete point or tension."
+        },
+        {
+          "if": "Every sentence has identical length and rhythm (uniform 18-22 word cadence)",
+          "then": "Vary sentence lengths deliberately: mix crisp 5-word punches with longer explanatory sentences."
+        },
+        {
+          "if": "Text relies on vague hype adjectives (game-changing, seamless, robust, revolutionary)",
+          "then": "Replace every hype word with a concrete fact, number, or observable behavior."
+        },
+        {
+          "if": "Writing in Bangla or another non-English language",
+          "then": "Never translate English idioms word-for-word; use natural spoken-yet-clean local phrasing and rhythm."
+        },
+        {
+          "if": "Editing technical or factual copy",
+          "then": "Preserve all numbers, citations, code symbols, and technical accuracy without dumbing down meaning."
+        }
+      ],
+      "workflow": [
+        "Scan and strip AI tell words (delve, tapestry, testament, leverage, foster, underscore, pivotal, seamless, landscape).",
+        "Eliminate robotic structures: forced triplets, excessive em-dashes, 'Not only X, but also Y', and repetitive 'Moreover/Furthermore/In conclusion' signposts.",
+        "Replace abstract nouns and passive voice with concrete actors, direct verbs, and specific examples.",
+        "Vary paragraph and sentence rhythm; read aloud mentally to verify natural breath and voice.",
+        "Check final draft against source facts to ensure zero factual distortion."
+      ],
+      "output_contract": {
+        "deliverables": [
+          "Rewritten natural draft matching the target audience and tone",
+          "Optional brief 2-line note on major AI tells removed (only if user asked for critique)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Humanized draft sounds too slangy or casual for a professional audience",
+          "action": "Tighten tone back to clean, direct editorial prose—natural means clear and specific, not sloppy."
+        }
+      ],
+      "anti_patterns": [
+        "Using 'delve', 'tapestry', 'testament to', 'game-changer', 'in conclusion', or 'it's important to note'.",
+        "Overusing bold-lead bullet lists when two crisp paragraphs read far better.",
+        "Injecting fake enthusiasm ('Excitingly!', 'Let's dive in!') to imitate warmth.",
+        "Altering technical facts, quotes, or numbers while rewriting."
+      ],
+      "worked_example": {
+        "before": "In today's rapidly evolving digital landscape, leveraging automated testing serves as a vital testament to building robust, seamless software.",
+        "after": "Automated tests catch regressions before users do. Teams that run them on every commit spend less time firefighting and more time shipping."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Final grammar, clarity, and structure polish",
+          "load_skill": "editing-proofreading"
+        },
+        {
+          "condition": "Persuasive sales or landing page copy",
+          "load_skill": "copywriting"
+        },
+        {
+          "condition": "Ultra-short technical replies",
+          "load_skill": "caveman"
+        }
+      ],
+      "verification_checklist": [
+        "Zero recognizable AI cliché words or forced triplet patterns remain.",
+        "Sentence lengths and openings vary naturally.",
+        "Abstract hype replaced with concrete specifics.",
+        "Original facts, technical accuracy, and target language cadence (English/Bangla) are 100% preserved."
+      ]
+    },
+    {
+      "id": "karpathy-guidelines",
+      "name": "Karpathy Disciplined Coding Guidelines",
+      "description": "Four high-leverage coding disciplines—Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution—to prevent overengineering and silent assumptions.",
+      "category": "01-core-ai",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing, editing, reviewing, or debugging code where scope creep, speculative abstractions, or silent assumptions cause bugs.",
+        "Keeping AI coding patches minimal, clean, and directly verified against success criteria."
+      ],
+      "when_not_to_use": [
+        "When the user explicitly requests a broad architectural redesign or dedicated codebase-wide refactoring (load architecture or refactoring instead)."
+      ],
+      "purpose": "Force explicit assumptions, minimal complexity, surgical diffs, and verifiable success criteria on every coding task.",
+      "decision_rules": [
+        {
+          "if": "A requirement has 2+ plausible interpretations",
+          "then": "State your assumptions and tradeoffs explicitly before coding; ask when ambiguity changes behavior or data."
+        },
+        {
+          "if": "Tempted to add helper classes, pluggable layers, or config flags for hypothetical future needs",
+          "then": "Delete the speculation and write the simplest code that solves today's requirement cleanly."
+        },
+        {
+          "if": "Editing an existing file with messy unrelated code nearby",
+          "then": "Touch ONLY lines strictly required by the task; never reformat or refactor adjacent unrelated code."
+        },
+        {
+          "if": "No explicit verification condition is given",
+          "then": "Convert the goal into concrete checkable criteria (failing test -> green test, exact CLI exit code, or edge-case table) before writing code."
+        }
+      ],
+      "workflow": [
+        "1. Think Before Coding: List assumptions, check edge cases, and push back if a simpler path exists.",
+        "2. Simplicity First: Pick the smallest, clearest design with zero speculative hooks or dead options.",
+        "3. Surgical Changes: Restrict edits strictly to task scope; remove only dead code created by your own edit.",
+        "4. Goal-Driven Execution: Define step-by-step verification checks and run them before claiming success."
+      ],
+      "output_contract": {
+        "coding_output_guarantees": [
+          "Explicit assumptions stated upfront",
+          "Minimal diff strictly scoped to requested behavior",
+          "Concrete verification criteria checked after edit"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "A 'simple' fix reveals a deeper structural bug across modules",
+          "action": "Stop patching symptoms; report the structural root cause and switch to architecture or refactoring with user approval."
+        }
+      ],
+      "anti_patterns": [
+        "Building 3 abstraction layers for a single-use function.",
+        "Silently guessing user intent on ambiguous requirements and writing 300 lines in the wrong direction.",
+        "Reformatting an entire file during a 3-line bugfix, polluting git blame and diff review.",
+        "Declaring 'fixed' after reading code without executing a real check."
+      ],
+      "worked_example": {
+        "scenario": "User asks: 'Add retry to fetchUser().'",
+        "disciplined_approach": [
+          "State assumptions: retry only network/5xx errors (not 401/404), max 2 retries, exponential backoff 200ms/400ms.",
+          "Keep it simple: 10-line loop inside fetchUser() instead of building a generic RetryPolicyFactory framework.",
+          "Surgical diff: touch only UserApi.kt and UserApiTest.kt.",
+          "Verify: unit test passes for 503->200 recovery and stops immediately on 404."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "User explicitly asks for large structural cleanup",
+          "load_skill": "refactoring"
+        },
+        {
+          "condition": "Fixing fragile legacy code under tight risk",
+          "load_skill": "surgical-code-repair"
+        },
+        {
+          "condition": "Running final proof checks",
+          "load_skill": "verification"
+        }
+      ],
+      "verification_checklist": [
+        "All non-obvious assumptions were surfaced before implementation.",
+        "Zero speculative abstractions, unused flags, or extra files added.",
+        "Every changed line in git diff traces directly to the user request.",
+        "Goal-driven checks were executed and reported truthfully."
+      ]
+    }
+  ]
+}

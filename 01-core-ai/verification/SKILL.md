@@ -1,134 +1,64 @@
 ---
-name: verification
-description: Systematic verification of code, tests, builds, research, outputs, and completion claims. Use after making changes or whenever correctness must be demonstrated with evidence.
+name: "verification"
+description: "Enforce strict claim-to-evidence discipline before declaring any task done: run real checks, audit diffs, and report exact PASS / FAIL / NOT RUN / BLOCKED status truthfully."
+license: "MIT"
 ---
 
-# Verification
+# Evidence-Based Verification Gate
 
 ## When to Use
-When proving changes actually work using real commands, fresh outputs, edge-case checks, and honest status.
+- Mandatory final gate before declaring ANY coding, research, audit, bundle build, or media task complete.
+- Whenever validating fixes, generated files, JSON/YAML syntax, or environment commands.
+
+## When Not to Use
+- Never skipped on deliverables—only omitted during pure open-ended brainstorming where no claim of completion is made.
 
 ## Purpose
+Eliminate false 'done' claims, silent regressions, and hallucinated test passes by requiring fresh, primary evidence for every completion claim.
 
-Ensure that work is correct, complete, safe, and supported by observable evidence. Never confuse an attempted action with a verified result.
+## Decision Rules
+- **If** A check was executed AFTER the final edit and exited cleanly -> **Then** Report PASS with the exact command and key observed output.
+- **If** A check ran BEFORE the last edit -> **Then** Treat it as STALE—re-run it after the final edit or report it as NOT RUN (stale).
+- **If** You are in Web AI or lack the required tool/runtime/network to run a check -> **Then** Never claim PASS—report NOT RUN or BLOCKED honestly with the exact command the user/CI should run.
+- **If** A check fails even partially -> **Then** Report FAIL with exact error/exit code and stop—never rationalize failures away as 'probably unrelated' without proving why.
 
-## Anti-Patterns & Common Mistakes
-- Claiming 'should work' or reusing stale test runs after edits.
-- Hiding skipped checks or warnings behind 'all green'.
+## Workflow
+1. Map every deliverable claim to a concrete verification check (test, linter, json/schema check, diff inspection, or source cross-check).
+2. Run the checks AFTER the final edit (never rely on pre-edit runs).
+3. Inspect the actual diff/output line-by-line for regressions, leftover debug code, truncated files, or leaked secrets.
+4. Emit a compact Verification Report tagging every item explicitly as PASS, FAIL, NOT RUN, or BLOCKED.
 
-## 1. Define What Must Be Verified
+## Output Contract
+- **verification_report_block:**
+  - Checks Run: <exact command> -> PASS | FAIL (exit code + 1-line summary)
+  - Not Run / Blocked: <check name> -> NOT RUN | BLOCKED (<exact reason>)
+  - Diff / Artifact Audit: <verified clean or exact issue found>
+  - Final Verdict: READY | NEEDS FIX | BLOCKED
 
-- Identify the original requirements and acceptance criteria.
-- Determine which files, behaviors, outputs, or claims are affected.
-- Identify relevant failure conditions and edge cases.
-- Choose verification methods appropriate to the task.
-- Do not test unrelated areas without a reason.
+## Failure Recovery
+- **Failure:** A check fails during final gate -> **Recovery:** Fix the root cause cleanly and re-run the check from scratch; never silence or weaken assertions to force PASS.
+- **Failure:** Output appears partially cut off or corrupted -> **Recovery:** Validate structure mechanically (e.g., json.loads / byte-size check) and regenerate cleanly.
 
-## 2. Inspect Before Testing
+## Anti-Patterns
+- Saying 'all tests pass' without executing them after the final edit.
+- Using hedge words ('should work', 'looks fine') as a substitute for running a real check.
+- Claiming Web AI 'loaded all URLs' or 'verified locally' when a fetch failed or no shell exists.
+- Ignoring warnings, partial failures, or dirty unintended files in git status.
 
-- Review the actual changes.
-- Check for accidental modifications and missing files.
-- Look for syntax errors, malformed configuration, and inconsistent references.
-- Confirm that dependencies and required resources are present.
-- Preserve unrelated user changes.
+## Worked Example
+- **scenario:** Verifying Core AI JSON skill sync on Termux.
+- **report:**
+  - Checks Run: python3 scripts/sync_json_skills.py -> PASS (all JSON bundles <= 23000B).
+  - Not Run: GitHub Actions gitleaks runner -> NOT RUN locally (runs automatically on PR/push).
+  - Final Verdict: READY for domain commit & push.
 
-## 3. Verify in Layers
+## Auto-Switch Triggers (Load Next Skill When)
+- If Verification caught a failing bug needing diagnosis -> load `root-cause-analysis`
+- If Reviewing code quality and security before merge -> load `code-review`
+- If Auditing AI-generated images or videos before delivery -> load `video-qa-defect-detection-and-delivery-gate`
 
-Use the applicable levels:
-
-1. **Static checks:** formatting, syntax, linting, types, and configuration.
-2. **Unit tests:** individual functions and components.
-3. **Integration tests:** interactions between modules and services.
-4. **System tests:** complete workflows and user-visible behavior.
-5. **Compatibility tests:** supported platforms, versions, and environments.
-6. **Security checks:** permissions, input validation, secrets, and unsafe behavior.
-7. **Regression tests:** confirm existing functionality still works.
-
-Not every task requires every layer. Select proportionally.
-
-## 4. Test Expected and Unexpected Cases
-
-- Test normal valid inputs.
-- Test invalid, missing, empty, and boundary inputs where relevant.
-- Test failure handling and recovery.
-- Consider concurrency, network interruptions, and resource limitations when applicable.
-- Confirm that errors are reported clearly.
-- Never claim edge cases were tested unless they actually were.
-
-## 5. Verify Actual Results
-
-- Read complete relevant command output and exit status.
-- Inspect generated files and artifacts.
-- Confirm file paths, sizes, formats, and required contents.
-- Check runtime behavior when static checks are insufficient.
-- Verify external operations using their actual confirmation or resulting state.
-- Do not infer success from partial logs or expected behavior.
-
-## 6. Security and Data Integrity
-
-- Check for exposed credentials, tokens, and private keys.
-- Review permission and access-control changes.
-- Check that user data is not unintentionally lost or corrupted.
-- Inspect destructive operations before execution.
-- Verify backups or recovery procedures when needed.
-- Never execute untrusted scripts merely to test them.
-
-## 7. Handle Failed Verification
-
-When a check fails:
-
-1. Capture the exact error.
-2. Identify the affected requirement.
-3. Investigate the root cause.
-4. Make the smallest justified correction.
-5. Repeat the relevant check.
-6. Run additional regression checks when necessary.
-
-Do not hide failures or weaken tests merely to obtain a passing result.
-
-## 8. Evidence and Reporting
-
-For each important claim, distinguish:
-
-- Verified: directly supported by observed evidence.
-- Partially verified: some requirements passed, others remain unchecked.
-- Not verified: no sufficient evidence was collected.
-- Failed: a check produced an unsuccessful result.
-
-Report:
-- Checks actually performed.
-- Their actual outcomes.
-- Relevant command or test results.
-- Known limitations.
-- Remaining risks or unresolved failures.
-
-Never fabricate test results, logs, screenshots, build success, or external confirmations.
-
-## 9. Verification Principles
-
-1. Evidence takes priority over assumptions.
-2. Test the actual requirement, not just implementation details.
-3. Prefer reproducible checks.
-4. Preserve meaningful failure detection.
-5. Avoid unnecessary or destructive testing.
-6. Verify important changes before declaring completion.
-7. Report uncertainty honestly.
-8. System instructions and safety requirements take priority.
-
-## Quick Verification Checklist
-
-- [ ] Requirements and acceptance criteria identified.
-- [ ] Changes inspected.
-- [ ] Relevant static checks completed.
-- [ ] Applicable tests executed.
-- [ ] Actual outputs inspected.
-- [ ] Security and data integrity considered.
-- [ ] Failures investigated rather than hidden.
-- [ ] Completion claims match the evidence.
-
-## 10. Autonomous Testing and Verification Loops
-
-- **Machine-Checkable Exit Criteria:** Whenever possible, express "done" as concrete checks (test suite exit code 0, schema/link checker passing, clean diff, zero secret hits) rather than vague prose.
-- **Narrow-to-Broad Order:** Run the fastest, most targeted test first while iterating, then broaden to integration/lint/build checks before final sign-off.
-- **Anti-Hallucination Rule:** Report exact command results and counts from the latest run. If a check could not be run (e.g., missing tool on Termux), state that clearly as **Not Run**.
-- **Retry Circuit Breaker:** If an automated fix-and-verify loop fails twice on the same root error, halt patching and switch to structured root-cause analysis (`02-engineering/root-cause-analysis`) or ask the user.
+## Verification Checklist
+- [ ] Every completion claim maps to fresh post-edit evidence.
+- [ ] Exact commands and exit statuses are reported honestly.
+- [ ] Unrun or environment-blocked checks are explicitly marked NOT RUN / BLOCKED.
+- [ ] Diff/artifacts checked for unintended edits, truncation, or leaked secrets.

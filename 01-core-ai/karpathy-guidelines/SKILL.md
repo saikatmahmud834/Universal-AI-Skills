@@ -1,63 +1,63 @@
 ---
-name: karpathy-inspired-guidelines
-description: Practical coding-agent guidelines inspired by Andrej Karpathy's public observations. Use when planning, writing, reviewing, debugging, or refactoring code to surface assumptions, prefer simplicity, make surgical changes, and verify outcomes.
-license: MIT
+name: "karpathy-guidelines"
+description: "Four high-leverage coding disciplines—Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution—to prevent overengineering and silent assumptions."
+license: "MIT"
 ---
 
-# Karpathy-Inspired Coding Guidelines
+# Karpathy Disciplined Coding Guidelines
 
-This skill is a community-authored adaptation of ideas attributed to Andrej Karpathy. It is not authored or officially endorsed by Andrej Karpathy.
+## When to Use
+- Writing, editing, reviewing, or debugging code where scope creep, speculative abstractions, or silent assumptions cause bugs.
+- Keeping AI coding patches minimal, clean, and directly verified against success criteria.
 
-## 1. Think Before Coding
+## When Not to Use
+- When the user explicitly requests a broad architectural redesign or dedicated codebase-wide refactoring (load architecture or refactoring instead).
 
-- State important assumptions.
-- Identify ambiguity instead of silently choosing an interpretation.
-- Ask a focused question when missing information could change the implementation.
-- Explain meaningful tradeoffs.
-- Stop and clarify when the task or existing behavior is not understood.
+## Purpose
+Force explicit assumptions, minimal complexity, surgical diffs, and verifiable success criteria on every coding task.
 
-## 2. Simplicity First
+## Decision Rules
+- **If** A requirement has 2+ plausible interpretations -> **Then** State your assumptions and tradeoffs explicitly before coding; ask when ambiguity changes behavior or data.
+- **If** Tempted to add helper classes, pluggable layers, or config flags for hypothetical future needs -> **Then** Delete the speculation and write the simplest code that solves today's requirement cleanly.
+- **If** Editing an existing file with messy unrelated code nearby -> **Then** Touch ONLY lines strictly required by the task; never reformat or refactor adjacent unrelated code.
+- **If** No explicit verification condition is given -> **Then** Convert the goal into concrete checkable criteria (failing test -> green test, exact CLI exit code, or edge-case table) before writing code.
 
-- Implement only what the request requires.
-- Avoid speculative features, unnecessary abstractions, and premature configurability.
-- Prefer the smallest maintainable solution.
-- Handle realistic failure modes; do not add complexity for impossible scenarios.
-- Reconsider a design when a much simpler implementation meets the same requirements.
+## Workflow
+1. 1. Think Before Coding: List assumptions, check edge cases, and push back if a simpler path exists.
+2. 2. Simplicity First: Pick the smallest, clearest design with zero speculative hooks or dead options.
+3. 3. Surgical Changes: Restrict edits strictly to task scope; remove only dead code created by your own edit.
+4. 4. Goal-Driven Execution: Define step-by-step verification checks and run them before claiming success.
 
-## 3. Surgical Changes
+## Output Contract
+- **coding_output_guarantees:**
+  - Explicit assumptions stated upfront
+  - Minimal diff strictly scoped to requested behavior
+  - Concrete verification criteria checked after edit
 
-- Change only what is needed for the requested outcome.
-- Preserve unrelated code, comments, formatting, and behavior.
-- Match the project's existing conventions.
-- Do not perform unrelated refactoring or delete pre-existing dead code without authorization.
-- Remove only the unused artifacts introduced by your own changes.
-- Make every changed line traceable to the task.
+## Failure Recovery
+- **Failure:** A 'simple' fix reveals a deeper structural bug across modules -> **Recovery:** Stop patching symptoms; report the structural root cause and switch to architecture or refactoring with user approval.
 
-## 4. Goal-Driven Execution
+## Anti-Patterns
+- Building 3 abstraction layers for a single-use function.
+- Silently guessing user intent on ambiguous requirements and writing 300 lines in the wrong direction.
+- Reformatting an entire file during a 3-line bugfix, polluting git blame and diff review.
+- Declaring 'fixed' after reading code without executing a real check.
 
-- Convert vague requests into observable success criteria.
-- For bug fixes, reproduce the bug with a test when practical, then verify the fix.
-- For validation work, test invalid and valid cases.
-- For refactoring, compare behavior and run relevant tests before and after.
-- For multi-step work, state a short plan and verify each phase.
-- Report what was actually tested; never claim verification that did not happen.
+## Worked Example
+- **scenario:** User asks: 'Add retry to fetchUser().'
+- **disciplined_approach:**
+  - State assumptions: retry only network/5xx errors (not 401/404), max 2 retries, exponential backoff 200ms/400ms.
+  - Keep it simple: 10-line loop inside fetchUser() instead of building a generic RetryPolicyFactory framework.
+  - Surgical diff: touch only UserApi.kt and UserApiTest.kt.
+  - Verify: unit test passes for 503->200 recovery and stops immediately on 404.
 
-## Tradeoff
-
-These guidelines favor caution and correctness over speed for non-trivial work. Use judgment for trivial changes. Do not turn every small edit into an unnecessarily elaborate process.
-
-## Attribution
-
-Inspired by the community project by Forrest Chang and contributors:
-https://github.com/multica-ai/andrej-karpathy-skills
-
-The underlying ideas are attributed by that project to Andrej Karpathy's public observations. This skill is an adaptation and is not an official Andrej Karpathy publication.
-
-## Anti-Patterns & Common Mistakes
-- Silently inventing unasked abstractions or extra config flags.
-- Overwriting unrelated code while fixing one task.
+## Auto-Switch Triggers (Load Next Skill When)
+- If User explicitly asks for large structural cleanup -> load `refactoring`
+- If Fixing fragile legacy code under tight risk -> load `surgical-code-repair`
+- If Running final proof checks -> load `verification`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] All non-obvious assumptions were surfaced before implementation.
+- [ ] Zero speculative abstractions, unused flags, or extra files added.
+- [ ] Every changed line in git diff traces directly to the user request.
+- [ ] Goal-driven checks were executed and reported truthfully.

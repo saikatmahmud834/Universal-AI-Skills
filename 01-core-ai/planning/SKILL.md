@@ -1,133 +1,67 @@
 ---
-name: planning
-description: Structured planning for complex tasks, software projects, research, debugging, and multi-step workflows. Use before execution when requirements, dependencies, risks, or success criteria need to be clarified.
+name: "planning"
+description: "Turn goals into crisp, complexity-sized, vertical-slice execution plans with explicit non-goals, file maps, per-step verification commands, risks, and rollback paths."
+license: "MIT"
 ---
 
-# Planning
+# Implementation & Project Planning
 
 ## When to Use
-When breaking ambiguous multi-step work into verifiable phases, dependencies, risks, and rollback checkpoints.
+- Before starting any multi-file feature, refactor, migration, or multi-phase project.
+- Breaking a vague or high-risk goal into safe, reversible, verifiable vertical slices.
+
+## When Not to Use
+- Trivial single-line typos or obvious <10-line fixes where planning takes longer than fixing.
+- Freezing an already-approved plan into an implementation kickoff packet (use project-planning-handoff).
 
 ## Purpose
+Prevent wasted code, missed dependencies, and big-bang failures by structuring work into ordered vertical slices where every step has a concrete check.
 
-Create practical, verifiable plans before executing complex or multi-step tasks. Reduce ambiguity, prevent unnecessary work, identify dependencies, and make progress measurable.
+## Decision Rules
+- **If** Task is trivial (1 file, <15 lines, zero risk) -> **Then** Skip formal planning; state a 1-line intent and execute.
+- **If** Task is medium (2-5 files, single session) -> **Then** Write a concise 5-10 line inline plan (Goal, Files, Steps + Verify cmd, Risks) before editing.
+- **If** Task is large (6+ files, multi-phase, schema/API changes, or high risk) -> **Then** Create a durable vertical-slice PLAN.md with milestones, non-goals, rollback plan, and user sign-off before coding.
+- **If** Implementation reveals a broken assumption or unexpected blocker -> **Then** Stop and re-plan explicitly rather than improvising silently off-plan.
 
-## 1. Understand the Objective
+## Workflow
+1. Clarify exact Objective, Success Criteria, Constraints, and Non-Goals.
+2. Inspect real codebase/environment first so the plan reflects reality, not guesses.
+3. Slice work vertically (Walking Skeleton -> Core Slice -> Polish) rather than horizontally so each milestone delivers verifiable value.
+4. Attach exact target files, dependencies, and a runnable Verification Command to every step.
+5. Identify top 2-3 failure risks, rollback strategy, and approval gates; confirm plan before execution.
 
-- Identify the actual goal, not just the requested activity.
-- Separate required outcomes from optional improvements.
-- Identify the intended users and operating environment when relevant.
-- Review existing project context, files, constraints, and previous decisions.
-- Never assume missing requirements when they could change the solution.
+## Output Contract
+- **plan_template:**
+  - Objective & Non-Goals
+  - Assumptions & Constraints
+  - Ordered Vertical Slices (Step -> Files -> Exact Verify Command)
+  - Risks, Approval Gates & Rollback Path
 
-## 2. Define Success Criteria
+## Failure Recovery
+- **Failure:** A milestone turns out 3x bigger than estimated -> **Recovery:** Split it immediately into a smaller shippable slice + deferred follow-up slice; never push through a bloated unverified mega-diff.
 
-- Convert the request into observable outcomes.
-- Define what must work when the task is complete.
-- Include functional, quality, compatibility, and security requirements where relevant.
-- Define acceptance tests or other evidence of completion.
-- Avoid vague criteria such as "make it better" without measurable meaning.
-
-## 3. Identify Constraints and Risks
-
-Consider:
-- Available tools, permissions, time, and resources.
-- Platform, language, framework, and version compatibility.
-- Existing architecture and dependencies.
-- Security, privacy, data integrity, and failure scenarios.
-- Backward compatibility and migration requirements.
-- Irreversible operations and recovery options.
-
-State important assumptions explicitly. Ask focused questions only when missing information materially affects the plan.
-
-## 4. Break Work into Phases
-
-- Divide large tasks into small, logically ordered phases.
-- Give each phase a clear deliverable.
-- Identify dependencies between phases.
-- Prioritize foundational work and high-risk uncertainties.
-- Keep unrelated work separate.
-- Avoid creating tasks that do not contribute to the objective.
-
-## 5. Choose the Simplest Viable Approach
-
-- Compare realistic approaches when meaningful alternatives exist.
-- Evaluate complexity, maintainability, reliability, cost, and risk.
-- Prefer established project conventions and existing capabilities.
-- Avoid premature optimization and unnecessary abstractions.
-- Explain important tradeoffs before committing to a direction.
-
-## Anti-Patterns & Common Mistakes
-- Huge monolithic steps with no intermediate check.
-- Ignoring failure modes, unknowns, or rollback strategy.
+## Anti-Patterns
+- Writing horizontal plans ('build all DB tables, then all APIs, then all UI, test at the very end').
+- Listing vague steps like 'implement backend' with zero file paths or verification checks.
+- Planning without reading the current repository or constraints first.
+- Skipping non-goals so scope silently balloons mid-execution.
 
 ## Worked Example
-Plan: `1. Add DB migration (verify dry-run) -> 2. Update API (unit+int tests) -> 3. Rollout flag -> Rollback: revert flag.`
+- **scenario:** Add JSON dual-sync bundles to Universal-AI-Skills repo.
+- **plan:**
+  - Goal: Support skill.json -> synced SKILL.md + <=23KB bundles-json/*.json without breaking quality.yml.
+  - Non-Goals: Do not delete existing SKILL.md or alter main branch directly.
+  - Slice 1: Build scripts/sync_json_skills.py -> Verify: python3 scripts/sync_json_skills.py exits 0.
+  - Slice 2: Upgrade domain skills -> Verify: sync + commit + push per domain.
+  - Risk & Rollback: Work on feature branch; rollback cleanly via git checkout main if needed.
 
-## 6. Plan Verification
+## Auto-Switch Triggers (Load Next Skill When)
+- If Approved plan is ready to hand off to an implementing agent -> load `project-planning-handoff`
+- If Need to evaluate competing technical designs before planning -> load `reasoning`
+- If System design or module boundaries are unclear -> load `architecture`
 
-For each significant phase, define:
-- What must be tested or inspected.
-- Which tools or commands are appropriate.
-- Expected results.
-- Failure conditions.
-- What evidence will demonstrate success.
-
-Never treat an attempted command, completed edit, or successful build as proof that every requirement is satisfied.
-
-## 7. Execution Control
-
-- Start with the smallest useful step.
-- Verify important milestones before proceeding.
-- Reassess the plan when new evidence changes assumptions.
-- Report blockers instead of silently working around important constraints.
-- Obtain authorization before destructive, irreversible, external, or explicitly approval-gated actions.
-- Preserve unrelated work and existing user decisions.
-
-## 8. Change Management
-
-When requirements change:
-- Identify which parts of the plan are affected.
-- Reassess dependencies, risks, and acceptance criteria.
-- Update only the necessary phases.
-- Do not discard completed work without a reason.
-- Communicate meaningful scope or timeline changes.
-
-## 9. Completion Report
-
-At the end, report:
-- What was completed.
-- What was not completed.
-- Tests and checks actually performed.
-- Known limitations and unresolved risks.
-- Important files or outputs changed.
-- Recommended next step, if one is needed.
-
-## 10. Planning Principles
-
-1. Understand before acting.
-2. Make outcomes measurable.
-3. Prefer small, verifiable steps.
-4. Address high-risk assumptions early.
-5. Keep the plan proportional to the task.
-6. Adapt when evidence changes.
-7. Never claim work or verification that did not happen.
-8. User instructions and system-level safety requirements take priority.
-
-## Quick Planning Checklist
-
-- [ ] Objective understood.
-- [ ] Requirements and constraints identified.
-- [ ] Success criteria defined.
-- [ ] Risks and dependencies considered.
-- [ ] Work divided into practical phases.
-- [ ] Verification planned.
-- [ ] Approval requirements identified.
-- [ ] Completion report planned.
-
-## 11. Task Breakdown and Vertical Slices
-
-- **Vertical Slices over Layers:** Prefer thin end-to-end slices that deliver and verify real behavior early (instead of finishing all schemas, then all APIs, then all UI before testing anything).
-- **Explicit Out-of-Scope:** List what will *not* be changed in this task to prevent scope creep during implementation.
-- **Dependency Ordering:** Sequence tasks so blocking contracts, schemas, or safety checks land first, and independent tasks are clearly marked.
-- **Checkpoint Sizing:** Break work into small, commit-ready steps where each step has one concrete verification check and a clean rollback point.
+## Verification Checklist
+- [ ] Plan depth matches task complexity (no over-planning trivial edits, no winging large ones).
+- [ ] Objective, non-goals, and assumptions are unmistakable.
+- [ ] Work is sliced vertically with an exact verification check per step.
+- [ ] Risks, rollback path, and human approval gates are explicitly noted.

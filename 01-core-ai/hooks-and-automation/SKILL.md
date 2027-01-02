@@ -1,59 +1,66 @@
 ---
-name: hooks-and-automation
-description: Design safe, idempotent AI agent lifecycle hooks and repo automation guardrails that enforce quality, formatting, and security checks without hiding failures or locking workflows to one host tool.
+name: "hooks-and-automation"
+description: "Design fast, deterministic, portable pre-tool, post-edit, git, and completion hooks with explicit exit-code contracts and loop-prevention guardrails."
+license: "MIT"
 ---
 
 # Hooks and Automation
 
 ## When to Use
-When configuring deterministic pre/post hooks (lint, format, test, secret-scan) to enforce guardrails automatically.
+- Configuring deterministic guardrails (secret-write blockers, post-edit formatters/linters, git pre-commit hooks, stop-time checks).
+- Replacing fragile prompt reminders with automated mechanical enforcement.
+
+## When Not to Use
+- One-off manual scripts or slow multi-minute CI/CD deployment pipelines (use cicd-pipeline-security).
+- Soft subjective style advice that cannot be checked deterministically.
 
 ## Purpose
+Enforce safety and code quality automatically across CLI, IDE, and Termux with fast, idempotent, auditable hooks that never freeze sessions or hide failures.
 
-Use lightweight lifecycle hooks and deterministic automation to catch predictable mistakes (secret leaks, broken indexes, formatting drift, destructive commands) while keeping core repository policy independent of any single AI tool.
+## Decision Rules
+- **If** AI agent might violate a boundary mid-session (editing .env, running rm -rf) -> **Then** Use an Agent PreToolUse hook that fails closed (exit 2).
+- **If** Rule must apply equally to humans and all AI tools before commit -> **Then** Use a version-controlled Git pre-commit hook.
+- **If** Check takes >10 seconds or requires clean runners -> **Then** Place it in CI pipeline, not in PreToolUse/PostToolUse.
+- **If** Rule requires human judgment (naming, architecture) -> **Then** Keep it in AGENTS.md prompt rules, not a hook.
 
-## 1. Core Principles
+## Workflow
+1. Select the right enforcement layer (Agent Hook vs Git Hook vs CI vs Prompt Rule).
+2. Define exit-code contract: 0 = pass (quiet), 2 = policy block, 1 = runtime error; emit <=3 actionable lines on failure ([WHAT] | [TARGET] | [FIX]).
+3. Enforce latency (<3s) and hard timeout (<10s) plus 1-pass auto-fix cap to prevent infinite PostToolUse loops.
+4. Write POSIX-portable script inside scripts/hooks/ (compatible with Linux, macOS, Termux) with zero network mutations.
+5. Test both pass and block cases explicitly before enabling.
 
-- **Deterministic over probabilistic:** Use scripts/checks for rules that must always hold (linting, schema checks, secret scanning, index validation). Reserve prompts for judgment calls.
-- **Policy separate from adapter:** Write validation logic as standalone scripts or documented checks; wire them into agent hooks only as thin wrappers.
-- **Fail safe and visible:** Never swallow errors silently (`|| true` on security gates hides real failures). Print clear remediation steps when a check blocks an action.
-- **Idempotent and fast:** Hooks should run reliably every time, finish quickly, and leave no stray temporary files behind.
+## Output Contract
+- **required_artifacts:**
+  - Version-controlled portable hook script under scripts/hooks/
+  - Documented exit-code contract and timeout/fail-closed policy
+  - Verified pass + block test cases
 
-## 2. Common Lifecycle Points
+## Failure Recovery
+- **Failure:** Hook causes a false-positive block -> **Recovery:** Narrow the exact matcher in version control with a reason comment; never disable security hooks globally.
+- **Failure:** Required scanner binary is missing locally -> **Recovery:** Security hooks MUST fail closed with BLOCKED: missing <tool>; optional formatters may warn and pass.
 
-| Stage | Good Uses | Avoid |
-|---|---|---|
-| **Session Start** | Display repo status, active plan, or available check commands | Auto-updating packages, modifying user configs, network calls |
-| **Pre-Tool / Pre-Action** | Block dangerous commands, secret-file reads/writes, edits outside workspace | Fragile regexes that silently break safe commands |
-| **Post-Tool / Post-Edit** | Fast format/lint check on the edited file only | Full test suites on every single tiny edit |
-| **Stop / Pre-Commit** | Secret scan, link/index verification, relevant tests | Auto-pushing, rewriting history, destructive cleanup |
-
-## 3. Security Rules for Hooks
-
-- Inspect every hook script before enabling it; treat hooks as executable code with full user privileges.
-- Never allow hooks to modify global agent instructions, install software, exfiltrate environment variables, or send telemetry.
-- Validate and quote all file paths to prevent command injection from unusual filenames.
-- Provide an explicit, documented manual bypass only for reviewed edge cases—never normalize skipping security gates.
-
-## 4. Designing Portable Checks
-
-- Document manual equivalent commands in `AGENTS.md` / `README.md` so users without hook support can run the exact same checks.
-- Keep scripts small, dependency-free when possible (POSIX `sh` or standard-library Python), and compatible with Linux, macOS, Codespaces, and Termux.
-
-## 5. Agent-Specific Adapters (Optional)
-
-- **Claude Code hooks:** Wrap existing repo scripts inside thin `PreToolUse`, `PostToolUse`, or `Stop` hook entries; keep config reviewed in version control.
-- **Git hooks / CI:** Reuse the same check script in `.githooks/` or CI workflows so human and agent edits pass identical gates.
-- **Agents without hook support:** Run the documented verification checklist explicitly at session start and before finishing.
-
-## Anti-Patterns & Common Mistakes
-- Putting 5-minute full builds in pre-commit (devs bypass it).
-- Silent `|| true` hooks hiding real security failures.
+## Anti-Patterns
+- Running 2-minute test suites inside PostToolUse on every single edit.
+- Dumping 300 lines of linter noise into hook stdout and poisoning context.
+- Allowing auto-fix hooks to loop infinitely when two rules conflict.
+- Swallowing security check failures with '|| true' or running git push inside hooks.
 
 ## Worked Example
-Hook: `pre-commit` runs fast secret scan + staged lint; fails closed on block; slow E2E stays in CI.
+- **scenario:** POSIX Pre-Edit Secret Guard (scripts/hooks/guard-secrets.sh).
+- **script_lines:**
+  - #!/usr/bin/env sh
+  - case "${1:-}" in *.env|*.env.*|*.pem|*.key|*.keystore|*google-services.json)
+  -   echo "BLOCKED: sensitive path ${1:-} | FIX: edit .env.example or ask human" >&2; exit 2 ;;
+  - esac; exit 0
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Hardening full GitHub Actions or CI/CD pipelines -> load `cicd-pipeline-security`
+- If Auditing secrets across git commits and configs -> load `secrets-protection`
 
 ## Verification Checklist
-- [ ] Scope, assumptions, and constraints are stated clearly.
-- [ ] Changes or recommendations stay minimal, safe, and reversible.
-- [ ] Verification reports exact evidence and labels unverified checks honestly.
+- [ ] Correct enforcement layer selected (Agent Hook vs Git Hook vs CI vs Prompt).
+- [ ] Script is POSIX-portable, version-controlled, fast (<3s), and idempotent.
+- [ ] Pass output is quiet; block output gives exact fix in <=3 lines.
+- [ ] Security hooks fail closed; auto-fix hooks cap retries against infinite loops.
+- [ ] Zero network mutations or unapproved destructive actions inside hooks.

@@ -1,70 +1,69 @@
 ---
-name: ai-coding-project-setup
-description: Prepare any new or existing repository for reliable AI coding agent collaboration using AGENTS.md, thin tool adapters, verification commands, secret hygiene, and lightweight handoff structure.
+name: "ai-coding-project-setup"
+description: "Bootstrap or standardize a repository with a single source of truth (AGENTS.md), verified commands, safety boundaries, and thin tool adapters for all AI coding tools."
+license: "MIT"
 ---
 
 # AI Coding Project Setup
 
 ## When to Use
-When bootstrapping a repo with clean instructions (`CLAUDE.md`/`AGENTS.md`), ignore rules, test cmds, and conventions.
+- Bootstrapping a new repository for AI-assisted coding.
+- Standardizing an existing repo so Claude Code, Codex, Cursor, Gemini CLI, and Web AIs follow one rulebook.
+- Consolidating conflicting AI config files (.cursorrules, CLAUDE.md, copilot-instructions.md).
+
+## When Not to Use
+- One-off throwaway scripts with no repository.
+- Writing feature implementation plans (use planning or project-planning-handoff).
 
 ## Purpose
+Establish AGENTS.md as a lean, verified single source of truth so every AI starts accurately with zero guessed commands or context waste.
 
-Make a repository predictable, safe, and easy for any AI coding agent (and human collaborator) to understand, edit, and verify—without bloating the repo with tool-specific boilerplate or fragile setup scripts.
+## Decision Rules
+- **If** Multiple conflicting AI config files exist -> **Then** Merge shared rules into root AGENTS.md and reduce tool-specific files to <15-line pointers.
+- **If** Monorepo contains distinct tech stacks -> **Then** Keep global rules in root AGENTS.md and put stack commands in scoped subdir AGENTS.md files.
+- **If** AGENTS.md exceeds ~120 lines -> **Then** Move deep docs into docs/ and keep root AGENTS.md as a crisp index + command/boundary card.
+- **If** Developing on Termux or constrained hardware -> **Then** Document both fast lightweight checks and full CI commands to prevent OOM crashes.
 
-## 1. Establish a Single Source of Truth
+## Workflow
+1. Inspect real repo files (build.gradle, package.json, Makefile, .github/workflows/) before writing any command.
+2. Write root AGENTS.md with 5 concise blocks: Map, Verified Commands, Conventions, Approval Boundaries, Workflow.
+3. Add thin tool adapters pointing to AGENTS.md without duplicating rules.
+4. Audit .gitignore to exclude secrets (.env, *.pem, *.keystore), build caches, and local AI scratch files.
+5. Verify every command against real config files and explicitly tag unrun commands.
 
-Create a concise root `AGENTS.md` (aim for under 150–200 lines) containing:
-- **Project purpose** (2–3 sentences).
-- **Repository map** (top-level directories and what belongs where).
-- **Exact commands** to install, build, test, lint, and verify.
-- **Coding & commit conventions** (style, naming, branch policy).
-- **Security boundaries** (files never to touch, secrets policy, confirmation rules).
-- **Out-of-scope / known gotchas** (prevent repeated agent mistakes).
+## Output Contract
+- **required_artifacts:**
+  - Root AGENTS.md (40-120 lines, verified commands, do-not-touch boundaries)
+  - Thin tool adapters if needed
+  - Clean .gitignore protecting secrets and scratch files
 
-Keep instructions concrete and verifiable; move deep guides or specs into separate docs referenced by path instead of dumping everything into `AGENTS.md`.
+## Failure Recovery
+- **Failure:** Cannot execute build commands in current environment -> **Recovery:** Extract exact commands from CI/build configs and mark them [Extracted from CI - not locally run].
+- **Failure:** Legacy repo has no automated tests -> **Recovery:** Document reality honestly (no tests yet), add safest lint/compile check, and recommend a first smoke test.
 
-## 2. Add Thin Tool Adapters (Only If Needed)
-
-- If you use Claude Code, add a short `CLAUDE.md` that references `AGENTS.md` and lists only Claude-specific preferences.
-- Do not duplicate full rules across multiple tool files (`CLAUDE.md`, `.cursorrules`, etc.)—drift causes contradictory agent behavior.
-
-## 3. Baseline Security and Git Hygiene
-
-- Add or verify `.gitignore` blocks secrets and junk: `.env`, `.env.*`, `*.jks`, `*.keystore`, `*.pem`, `*.key`, `google-services.json`, `__pycache__/`, `node_modules/`, temp/editor files.
-- Ensure a clear root `LICENSE` exists before importing or publishing code.
-- Maintain a `SOURCES.md` (or sidecar `SOURCE.md` files) when reusing external code, skills, templates, or datasets.
-
-## Anti-Patterns & Common Mistakes
-- Writing bloated 500-line rule files nobody reads.
-- Listing unverified commands or committing local secret files.
+## Anti-Patterns
+- Copying 200-line rules across AGENTS.md, CLAUDE.md, and .cursorrules so they immediately drift.
+- Guessing build/test flags without reading actual build or CI configs.
+- Committing secrets, tokens, or personal absolute paths inside instruction files.
+- Writing generic textbook advice instead of repo-specific facts.
 
 ## Worked Example
-Setup: doc exact build/test/lint cmds, architecture map, prohibited edits, and `.env.example`—no stale copied rules.
+- **scenario:** Setting up AGENTS.md for a Kotlin Android repo used with Claude Code and Termux.
+- **artifact:**
+  - # AGENTS.md
+  - Map: app/src/main (code), app/src/test (JVM unit tests), docs/adr/ (decisions).
+  - Commands: Unit: ./gradlew :app:testDebugUnitTest | Lint: ./gradlew :app:lintDebug | Termux fast: ./gradlew :app:compileDebugKotlin --no-daemon
+  - Boundaries: Never modify *.keystore, local.properties, or DB migrations without approval.
+  - Workflow: Explore -> small plan -> minimal diff -> verify -> report PASS/FAIL/NOT RUN honestly.
 
-## 4. Verification and Quality Gates
+## Auto-Switch Triggers (Load Next Skill When)
+- If Need automated pre-edit secret guards or formatters -> load `hooks-and-automation`
+- If Need to audit repo secrets or git history hygiene -> load `git-repository-security`
+- If Ready to kick off first feature implementation -> load `project-planning-handoff`
 
-Provide at least one fast, reproducible verification path an agent can run without guessing:
-- Unit/smoke tests or schema/link validation.
-- Formatter/linter check.
-- Secret pattern check before commits.
-- Document which checks run on mobile/Termux vs desktop/CI if resource requirements differ.
-
-## 5. Lightweight Planning and Handoff Files
-
-For ongoing multi-session projects, maintain a clean workspace structure (for example `docs/` or root Markdown files):
-- Active task plan / milestone checklist
-- Architecture Decision Records (ADRs) for important technical choices
-- Current handoff note (what changed, what is verified, what is next, known blockers)
-
-Keep temporary scratch plans out of git history if they are purely ephemeral, or clearly mark their status.
-
-## 6. Setup Checklist
-
-- [ ] `AGENTS.md` created and concise
-- [ ] Repo map & exact verify commands tested once
-- [ ] `.gitignore` covers secrets & keystores
-- [ ] Root `LICENSE` verified
-- [ ] Thin adapter files point to `AGENTS.md` (no duplicated rulebooks)
-- [ ] Mobile/Termux & Codespaces compatibility noted
-- [ ] Clean initial commit verified with `git status`
+## Verification Checklist
+- [ ] Single source of truth exists in AGENTS.md with zero duplicate rule drift.
+- [ ] Every documented command matches real repo/CI config files.
+- [ ] Approval boundaries (migrations, deps, deletes, pushes) are explicit.
+- [ ] .gitignore excludes secrets, keystores, and local AI state files.
+- [ ] Root AGENTS.md stays lean (~40-120 lines).

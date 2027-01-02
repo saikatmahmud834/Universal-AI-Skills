@@ -1,9 +1,59 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 11,
-  "total_skills": 33,
+  "total_bundles": 15,
+  "total_skills": 47,
   "bundles": [
+    {
+      "bundle": "01-core-ai-part1.json",
+      "category": "01-core-ai",
+      "bytes": 19003,
+      "kb": 18.6,
+      "skills": [
+        "ai-coding-project-setup",
+        "caveman",
+        "claude-code-master-workflow",
+        "context-management"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part1.json"
+    },
+    {
+      "bundle": "01-core-ai-part2.json",
+      "category": "01-core-ai",
+      "bytes": 19102,
+      "kb": 18.7,
+      "skills": [
+        "handoff",
+        "hooks-and-automation",
+        "humanizer",
+        "karpathy-guidelines"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part2.json"
+    },
+    {
+      "bundle": "01-core-ai-part3.json",
+      "category": "01-core-ai",
+      "bytes": 20391,
+      "kb": 19.9,
+      "skills": [
+        "mcp-server-integration",
+        "multi-agent-orchestration",
+        "planning",
+        "project-planning-handoff"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part3.json"
+    },
+    {
+      "bundle": "01-core-ai-part4.json",
+      "category": "01-core-ai",
+      "bytes": 9715,
+      "kb": 9.5,
+      "skills": [
+        "reasoning",
+        "verification"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/01-core-ai-part4.json"
+    },
     {
       "bundle": "15-ai-image-video-part1.json",
       "category": "15-ai-image-video",
