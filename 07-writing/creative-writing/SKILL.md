@@ -1,47 +1,59 @@
 ---
-name: creative-writing
-description: Draft and revise original fiction, literary prose, narrative essays, and creative pieces faithful to the user's brief, voice, constraints, and emotional intent. Use for general creative writing tasks.
+name: "creative-writing"
+description: "Craft vivid, resonant fiction, short stories, essays, and creative prose using sensory specificity, subtext, distinct voice, varied sentence music, and show-don't-tell."
+license: "MIT"
 ---
 
-# Creative Writing
+# Literary & Creative Prose Craft
 
 ## When to Use
-- Writing short stories, flash fiction, narrative essays, reflective pieces, or creative prompts from scratch.
-- Revising creative drafts for originality, concrete imagery, pacing, voice consistency, and brief alignment.
+- Writing short fiction, literary scenes, reflective essays, monologues, or atmospheric prose in English or Bangla.
+- Elevating flat draft prose into vivid, emotionally grounded writing.
 
-**When Not to Use:** Deep craft diagnostics on specific fiction subsystems—route to `08-storytelling/` (`character-development`, `dialogue-writing`, `plot-development`, `worldbuilding`, `continuity-canon-management`) or screenplay formatting (`09-scriptwriting/`).
+## When Not to Use
+- Macro multi-act story plotting (use plot-development) or screenplay formatting (use screenplay-formatting).
 
-## 1. Anchor the Brief & Concept
-- Lock format, genre, audience, length, language, tone, and intended emotional effect.
-- Preserve every supplied character, setting, theme, and constraint—never silently overwrite author canon.
-- Define one central tension or creative idea before drafting; avoid cluttering short pieces with unnecessary subplots.
+## Purpose
+Make every sentence carry sensory truth, subtext, rhythm, and authentic voice—eliminating melodrama, cliché metaphors, and purple prose.
 
-## 2. Protect Originality & User Control
-- Craft original wording, imagery, and situations; never copy recognizable passages or imitate a living author's distinctive style.
-- Use broad genre conventions and high-level craft traits instead.
-- Ask before making major structural or lore changes to an existing manuscript.
+## Decision Rules
+- **If** Draft tells an emotion flatly ('He felt deeply sad') -> **Then** Show it through concrete physical behavior, sensory detail, or unspoken subtext ('He folded the hospital receipt four times until the ink smeared onto his thumb').
+- **If** Scene tension accelerates vs slows -> **Then** Modulate sentence length deliberately: crisp short beats speed panic/action; layered longer clauses create stillness and weight.
+- **If** Nouns carry two adjectives and verbs carry adverbs -> **Then** Cut weak modifiers and pick ONE exact concrete noun and ONE physical verb.
+- **If** Writing in Bangla or a specific cultural setting -> **Then** Ground imagery in authentic local texture, weather, cadence, and idiom—never awkward word-for-word Western translation.
 
-## 3. Craft Concrete Language, Voice & Structure
-- Adapt structure to format (e.g., setup -> progression -> turn -> resonance for narrative prose).
-- Favor concrete sensory detail over abstract modifiers; keep POV, tense, and voice consistent.
-- Give speakers distinct rhythm and purpose in dialogue—cut filler exposition.
+## Workflow
+1. 1. Lock POV, Tense, Emotional Core & Voice Register.
+2. 2. Open Immediately on concrete physical detail, action, or tension (zero throat-clearing).
+3. 3. Build Subtext & Contrast: Let characters want, hide, or misread rather than explain feelings.
+4. 4. Tune Rhythm & Cut Purple Prose: Strip clichés ('tears rolled down', 'tapestry of shadows').
+5. 5. Land Cleanly without lecturing the moral in the last line.
 
-## Example: Before vs. After (Abstract vs. Concrete Prose)
-- **Before (generic, abstract):** "The old market was very busy and noisy in the morning, making Arif feel nostalgic about his childhood days there."
-- **After (concrete detail + voice):** "Steam from the turmeric pots blurred the tin signs overhead. Arif stepped aside for a boy hauling wet sacks of ginger and caught the exact cedar-and-rain smell of his grandfather's stall."
+## Output Contract
+- **prose_guarantees:**
+  - Consistent POV, Tense & Authentic Voice
+  - Specific Sensory Imagery + Subtext
+  - Intentional Rhythm Matching Tension
 
-## Anti-Patterns & Common Mistakes
-- **Overwriting / purple prose:** Stacking ornate adjectives and cliches that bury clarity and emotion.
-- **Imitating living authors:** Copying signature cadence instead of building an original voice.
-- **Drift from the brief:** Ignoring requested length, tone, language, or supplied story facts.
-- **Exposition bloat:** Explaining theme, backstory, and feelings directly instead of letting details work.
+## Failure Recovery
+- **Failure:** Prose sounds stiff or AI-poetic ('symphony of whispered shadows') -> **Recovery:** Delete all abstract metaphors immediately and replace with plain concrete physical objects and grounded actions.
+
+## Anti-Patterns
+- Opening with cliché weather or mirror-description scenes.
+- Purple prose and AI metaphors ('etched into the fabric of time').
+- Over-explaining the theme/moral in the final paragraph or breaking POV.
+
+## Worked Example
+- **scenario:** Rewriting flat grief into Dhaka monsoon prose.
+- **before:** Rafiq felt lonely and missed his father in the heavy rain.
+- **after:** Monsoon water hammered the tin awning over the balcony. Rafiq set two teacups on the table before remembering, then slid the second one quietly back toward the wall.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Structuring causal multi-act plots -> load `plot-development`
+- If Sharpening spoken dialogue and subtext -> load `dialogue-writing`
 
 ## Verification Checklist
-- [ ] Draft fulfills requested format, genre, length, language, and emotional goal.
-- [ ] Supplied characters, facts, and author intent remain intact.
-- [ ] Language stays original, concrete, and free of recognizable imitation or cliche stacking.
-- [ ] POV, tense, voice, and pacing stay consistent from opening to final line.
-- [ ] Dialogue (if present) sounds natural and serves scene movement.
-
-## Core Rule
-Creativity should serve the user's brief while maintaining originality and narrative consistency.
+- [ ] POV, tense, and voice stay consistent throughout.
+- [ ] Emotions shown via concrete behavior/imagery rather than flat telling.
+- [ ] Zero AI cliché metaphors or overwritten purple prose.
+- [ ] Sentence rhythm shifts deliberately with tension and closes cleanly.

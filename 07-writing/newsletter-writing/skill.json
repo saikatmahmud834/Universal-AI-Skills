@@ -1,0 +1,78 @@
+{
+  "id": "newsletter-writing",
+  "name": "High-Retention Email Newsletter Writing",
+  "description": "Write engaging, mobile-scannable email newsletters with honest subject/preview synergy, one clear core takeaway, natural conversational voice, and a single focused CTA.",
+  "category": "07-writing",
+  "license": "MIT",
+  "when_to_use": [
+    "Drafting recurring creator, SaaS, educational, community, or curated email newsletters.",
+    "Improving open rates, read-throughs, replies, and clicks without spammy clickbait."
+  ],
+  "when_not_to_use": [
+    "1-to-1 workplace/client emails (use professional-email-writing) or full landing pages (use copywriting)."
+  ],
+  "purpose": "Build lasting subscriber trust and reading habit by delivering focused, skimmable value in a warm human voice.",
+  "decision_rules": [
+    {
+      "if": "Writing Subject Line + Preview Text",
+      "then": "Keep subject <=55 chars, make Preview Text EXTEND (never repeat) the subject, and avoid spam triggers (ALL CAPS, 'FREE!!!', fake 'Re:')."
+    },
+    {
+      "if": "Structuring an issue",
+      "then": "Anchor around ONE core takeaway—even curated digests need one unifying lens so readers remember something concrete."
+    },
+    {
+      "if": "Formatting for 60%+ mobile inbox readers",
+      "then": "Short 1-3 line paragraphs, generous whitespace, scannable subheads, and ONE unmistakable primary CTA."
+    },
+    {
+      "if": "Opening says 'Hope you're having a great week!' or 'Welcome to Issue #14!'",
+      "then": "Delete the filler intro—open on line 1 with a sharp story, surprising fact, or concrete tension."
+    }
+  ],
+  "workflow": [
+    "1. Lock Target Reader, 1 Core Takeaway, Format (essay/digest/tutorial) & 1 Primary CTA.",
+    "2. Draft 3 Subject + Preview Pairs (curiosity, direct-benefit, story/contrarian).",
+    "3. Open Cold with immediate tension or value.",
+    "4. Build Mobile-Scannable Body: Core insight -> concrete example -> actionable step -> single CTA + reply prompt.",
+    "5. Voice & Spam Check: Strip AI transitions, verify honest promise-to-body match."
+  ],
+  "output_contract": {
+    "newsletter_package": [
+      "3 Subject + Preview Pairs",
+      "Ready-to-Send Mobile-Scannable Body",
+      "Single Primary CTA + Optional P.S./Reply Prompt"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Issue crams 4 unrelated promos and 6 random links",
+      "action": "Promote #1 highest-value insight as Lead Story and tuck secondary items into a tight 3-bullet Quick Links footer."
+    }
+  ],
+  "anti_patterns": [
+    "Clickbait subjects that disappoint inside (kills long-term open rates).",
+    "Wasting top 5 lines on generic greetings or dense 8-line paragraphs.",
+    "Stuffing 5 competing CTAs into one email."
+  ],
+  "worked_example": {
+    "scenario": "Creator newsletter on Image-First AI video workflows.",
+    "preview": "Subject: Why 90% of AI videos fail in second 2 | Preview: Lock the still frame first—here is the 3-step fix. | Opening jumps straight into wasted-credit math and the 3-step keyframe method."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Stripping robotic tone for authentic personal voice",
+      "load_skill": "humanizer"
+    },
+    {
+      "condition": "Repurposing newsletter insights into social threads",
+      "load_skill": "social-media-writing"
+    }
+  ],
+  "verification_checklist": [
+    "Subject (<=55 chars) and Preview extend each other honestly without spam triggers.",
+    "Line 1 hooks immediately with zero pleasantry fluff.",
+    "Mobile-scannable paragraphs built around 1 core takeaway.",
+    "Single unmistakable primary CTA closes cleanly."
+  ]
+}

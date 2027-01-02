@@ -1,0 +1,80 @@
+{
+  "id": "ux-writing",
+  "name": "UX Writing & Product Interface Microcopy",
+  "description": "Write crystal-clear, helpful, accessible in-app microcopy—buttons, labels, empty states, error messages, onboarding, and destructive modals—built for zero user blame and localization.",
+  "category": "07-writing",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing or auditing in-app UI strings: buttons, labels, helper text, empty states, errors, tooltips, permissions, and confirmation modals.",
+    "Replacing confusing developer-jargon UI strings across Android, iOS, or web apps."
+  ],
+  "when_not_to_use": [
+    "Long marketing landing pages (use copywriting) or external help docs (use documentation-writing)."
+  ],
+  "purpose": "Eliminate user hesitation and accidental destructive clicks by making every screen self-explanatory, calm under errors, screen-reader accessible, and translation-safe (Bangla/English).",
+  "decision_rules": [
+    {
+      "if": "Writing a button or modal action",
+      "then": "Use specific Verb + Object labels ('Delete note', 'Export CSV', 'Keep editing')—NEVER vague 'OK / Cancel / Yes' on destructive actions."
+    },
+    {
+      "if": "Writing ANY error or validation message",
+      "then": "Apply the 3-Part Constructive Error Rule: (1) Plainly what happened, (2) Why (if useful), (3) Exact next step to fix—NEVER blame the user ('Invalid input!') or expose raw stack/SQL errors."
+    },
+    {
+      "if": "Writing an empty state (0 items, 0 results, offline)",
+      "then": "Explain why in 1 short line + give 1 clear primary action button ('Create your first note' / 'Clear filters')—never leave a dead-end 'No data found'."
+    },
+    {
+      "if": "Writing strings for mobile or multi-language localization (English <-> Bangla)",
+      "then": "Keep labels ultra-short (leave +30-40% expansion room), avoid idioms/puns, keep one consistent UI glossary, and provide clear screen-reader semantics."
+    }
+  ],
+  "workflow": [
+    "1. Map Exact User State (rushed, stuck on error, first-time) and UI space cap.",
+    "2. Cut Filler: Front-load action words ('Click here to save' -> 'Save').",
+    "3. Lock UI Glossary: One term everywhere (never mix 'Sign in / Log in' or 'Remove / Delete').",
+    "4. Harden Destructive & Error Flows: State consequence + specific verb button + calm recovery action.",
+    "5. Check Accessibility & Localization: Small-screen truncation, Bangla/English expansion, contentDescriptions."
+  ],
+  "output_contract": {
+    "microcopy_table": [
+      "UI Surface (Button | Modal | Error | Empty State)",
+      "Final String",
+      "Screen-Reader Hint",
+      "Localization/Truncation Note"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Backend only returns one generic error code with no detail",
+      "action": "Write calm honest recovery copy ('Couldn't sync right now. Check your connection and try again.') with a direct Retry button rather than inventing a specific false cause."
+    }
+  ],
+  "anti_patterns": [
+    "Destructive confirmation modals with vague '[Yes] [No]' or '[OK] [Cancel]' buttons.",
+    "Exposing raw exceptions ('ERR_SQLITE_CONSTRAINT_UNIQUE') or scolding users.",
+    "Cute jokes or sarcasm inside billing, error, or data-loss flows."
+  ],
+  "worked_example": {
+    "scenario": "Destructive delete modal in an Android Notes app.",
+    "before": "Warning! Are you sure you want to proceed? [Cancel] [OK]",
+    "after": "Delete this note? 'Project Ideas' will be permanently removed from this device and can't be undone. [Keep note] [Delete note]"
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Implementing accessible labels in Android Compose",
+      "load_skill": "jetpack-compose"
+    },
+    {
+      "condition": "Auditing WCAG contrast and screen-reader accessibility",
+      "load_skill": "accessibility-design"
+    }
+  ],
+  "verification_checklist": [
+    "Buttons use specific Verb + Object labels (zero ambiguous OK/Yes on destructive dialogs).",
+    "Errors explain what happened + exact recovery calmly with zero blame or raw jargon.",
+    "Empty states guide users to one clear primary action.",
+    "Glossary is consistent, concise, accessible, and safe for Bangla/English text expansion."
+  ]
+}

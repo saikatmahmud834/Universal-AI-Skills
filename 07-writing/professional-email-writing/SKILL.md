@@ -1,69 +1,58 @@
 ---
-name: professional-email-writing
-description: Draft clear, respectful, concise professional emails for business, workplace, customer support, collaboration, and formal communication.
+name: "professional-email-writing"
+description: "Write clear, concise, respectful workplace, client, outreach, and difficult-conversation emails with specific subject lines, upfront asks, timezones, and calm non-defensive tone."
+license: "MIT"
 ---
 
-# Professional Email Writing
+# Professional & Action-Oriented Email Writing
 
 ## When to Use
-When drafting concise inbox emails—requests, follow-ups, escalations, apologies, or updates.
+- Writing client updates, outreach, follow-ups, escalations, apologies, scheduling, or approval emails.
+- De-escalating tense threads into calm, solution-focused replies.
 
-## 1. Understand the Purpose
-Identify:
-- Recipient and relationship.
-- Main objective.
-- Required response or action.
-- Desired tone.
-- Relevant context and deadlines.
+## When Not to Use
+- Mass subscriber newsletters (use newsletter-writing) or multi-page memos (use business-writing).
 
-Do not invent recipient details or commitments.
+## Purpose
+Win fast, clear replies and professional trust by making every email effortless to scan, respectful, and unmistakable about the ask and deadline.
 
-## 2. Structure
-A professional email normally includes:
-- Relevant subject.
-- Appropriate greeting.
-- Brief context.
-- Main message.
-- Clear request or next step.
-- Appropriate closing.
+## Decision Rules
+- **If** Writing any email needing an action or reply -> **Then** Put exact purpose in Subject (`[Action Needed] Approve Q3 Budget by Thu 4 PM`) and state the ask in lines 1-2.
+- **If** Handling a delay, mistake, rejection, or tense conflict -> **Then** Own facts calmly without defensiveness or blame, offer a concrete fix immediately, and zero passive-aggressive jabs ('Per my last email...').
+- **If** Writing cold outreach or busy-exec follow-up -> **Then** Stay <=100-130 words with 1 specific personalization hook and 1 low-friction CTA ('Open to a 10-min call Thu?').
+- **If** Mentioning deadlines, meetings, or multiple owners -> **Then** Include explicit timezones (`2:00 PM BST / 08:00 UTC`), name exact owners, and double-check attachment mentions.
 
-## 3. Tone
-Adapt to the situation:
-- Formal for official communication.
-- Professional and friendly for colleagues.
-- Empathetic for complaints or sensitive issues.
-- Direct for operational requests.
-- Respectful for disagreement.
+## Workflow
+1. 1. Lock Recipient Relationship, Tone (warm/formal/firm) & Exact Outcome.
+2. 2. Craft Specific Subject (<=8 words conveying topic + action).
+3. 3. Open Cleanly & State Ask Upfront (skip 'I hope this email finds you well' filler).
+4. 4. Format for Easy Reply (2-4 short paragraphs or 3 crisp bullets; Yes/No or Option A/B).
+5. 5. Verify Names, Dates/Timezones, Attachments & Calm Tone.
 
-## 4. Clarity
-- Put the main purpose early.
-- Use short paragraphs.
-- Avoid unnecessary background.
-- Make requests specific.
-- Explain deadlines only when known.
-- Avoid ambiguous pronouns and references.
+## Output Contract
+- **email_package:**
+  - Specific Subject Line
+  - Ready-to-Send Concise Body (clear ask + owner + deadline)
+  - Optional Short Follow-Up Variant
 
-## 5. Accuracy
-- Preserve names, dates, amounts, and facts supplied by the user.
-- Use placeholders for essential unknown information.
-- Never claim that an action was completed when it was not.
-- Do not promise outcomes without authorization.
+## Failure Recovery
+- **Failure:** User's rough draft is angry or heated after a tough thread -> **Recovery:** Preserve the firm boundary and facts while stripping emotional heat and sarcasm so the recipient actually solves the problem.
 
-## 6. Sensitive Communication
-- Avoid unnecessary disclosure of private information.
-- Do not include passwords or secrets.
-- Be careful with accusations and legally sensitive claims.
-- Use neutral language when facts are disputed.
-
-## 7. Final Quality Verification Checklist
-Check recipient, subject, purpose, tone, facts, attachments mentioned, requested action, and spelling.
-
-## Core Rule
-A professional email should make the intended action clear while respecting the recipient.
-
-## Anti-Patterns & Common Mistakes
-- Burying the ask in paragraph 4 with no subject clue.
-- Passive-aggressive phrasing or omitting CC/attachment check.
+## Anti-Patterns
+- Vague subjects like 'Quick question', 'Update', or 'Hi'.
+- 500-word backstories burying the actual question at the bottom.
+- Passive-aggressive digs ('As I already mentioned twice...') or missing timezones.
 
 ## Worked Example
-Subject: 'Approval needed: Q2 design scope (by Thu)' -> 2-line context -> exact ask -> Owner & deadline.
+- **scenario:** Polite firm follow-up on overdue client launch approval.
+- **email:** Subject: Action needed by Wed 3 PM: Final sign-off for v2.4 launch | Body: Ready to push Thu morning pending your sign-off on attached copy. Reply 'Approved' or send edits by Wed 3:00 PM BST; otherwise we can cleanly shift to Monday.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Writing formal multi-section executive memos -> load `business-writing`
+- If Drafting full project/client proposals -> load `proposal-writing`
+
+## Verification Checklist
+- [ ] Subject line states specific topic and action/urgency.
+- [ ] Core ask, owner, and deadline (with timezone if relevant) are upfront.
+- [ ] Tone is calm, respectful, and free of passive-aggression or AI filler.
+- [ ] Concise enough to read and answer in 20 seconds on mobile.

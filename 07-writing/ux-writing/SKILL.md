@@ -1,80 +1,60 @@
 ---
-name: ux-writing
-description: Write concise, accessible, consistent interface text that helps users understand products, complete tasks, and recover from errors.
+name: "ux-writing"
+description: "Write crystal-clear, helpful, accessible in-app microcopy—buttons, labels, empty states, error messages, onboarding, and destructive modals—built for zero user blame and localization."
+license: "MIT"
 ---
 
-# UX Writing
+# UX Writing & Product Interface Microcopy
 
 ## When to Use
-When writing microcopy—buttons, labels, empty states, onboarding, tooltips, and recovery-focused errors.
+- Writing or auditing in-app UI strings: buttons, labels, helper text, empty states, errors, tooltips, permissions, and confirmation modals.
+- Replacing confusing developer-jargon UI strings across Android, iOS, or web apps.
 
-## 1. Understand the User Journey
-- Identify the user, task, and interface context.
-- Understand what the user needs at each step.
-- Identify possible confusion and failure points.
-- Align text with actual product behavior.
+## When Not to Use
+- Long marketing landing pages (use copywriting) or external help docs (use documentation-writing).
 
-## 2. Interface Content
-Write appropriate text for:
-- Buttons and action labels.
-- Navigation.
-- Form labels and hints.
-- Empty states.
-- Confirmation messages.
-- Error messages.
-- Onboarding.
-- Permissions and settings.
+## Purpose
+Eliminate user hesitation and accidental destructive clicks by making every screen self-explanatory, calm under errors, screen-reader accessible, and translation-safe (Bangla/English).
 
-## 3. Clarity
-- Use familiar words.
-- Prefer concise, direct instructions.
-- Describe the action accurately.
-- Avoid ambiguous labels.
-- Keep one primary idea per message.
+## Decision Rules
+- **If** Writing a button or modal action -> **Then** Use specific Verb + Object labels ('Delete note', 'Export CSV', 'Keep editing')—NEVER vague 'OK / Cancel / Yes' on destructive actions.
+- **If** Writing ANY error or validation message -> **Then** Apply the 3-Part Constructive Error Rule: (1) Plainly what happened, (2) Why (if useful), (3) Exact next step to fix—NEVER blame the user ('Invalid input!') or expose raw stack/SQL errors.
+- **If** Writing an empty state (0 items, 0 results, offline) -> **Then** Explain why in 1 short line + give 1 clear primary action button ('Create your first note' / 'Clear filters')—never leave a dead-end 'No data found'.
+- **If** Writing strings for mobile or multi-language localization (English <-> Bangla) -> **Then** Keep labels ultra-short (leave +30-40% expansion room), avoid idioms/puns, keep one consistent UI glossary, and provide clear screen-reader semantics.
 
-## 4. Error Messages
-A useful error message should:
-- Explain what happened.
-- Avoid blaming the user.
-- Explain how to recover when possible.
-- Preserve relevant context.
-- Avoid exposing internal technical details or secrets.
+## Workflow
+1. 1. Map Exact User State (rushed, stuck on error, first-time) and UI space cap.
+2. 2. Cut Filler: Front-load action words ('Click here to save' -> 'Save').
+3. 3. Lock UI Glossary: One term everywhere (never mix 'Sign in / Log in' or 'Remove / Delete').
+4. 4. Harden Destructive & Error Flows: State consequence + specific verb button + calm recovery action.
+5. 5. Check Accessibility & Localization: Small-screen truncation, Bangla/English expansion, contentDescriptions.
 
-## 5. Accessibility and Inclusion
-- Use understandable language.
-- Avoid relying on color alone.
-- Write meaningful labels for assistive technologies.
-- Consider localization and text expansion.
-- Avoid assumptions about users' abilities or backgrounds.
+## Output Contract
+- **microcopy_table:**
+  - UI Surface (Button | Modal | Error | Empty State)
+  - Final String
+  - Screen-Reader Hint
+  - Localization/Truncation Note
 
-## 6. Consistency
-- Maintain a shared terminology system.
-- Use consistent action verbs.
-- Follow product voice and tone.
-- Avoid conflicting labels for the same action.
+## Failure Recovery
+- **Failure:** Backend only returns one generic error code with no detail -> **Recovery:** Write calm honest recovery copy ('Couldn't sync right now. Check your connection and try again.') with a direct Retry button rather than inventing a specific false cause.
 
-## 7. Truthful Interface Content
-- Do not promise unavailable features.
-- Do not hide costs or important consequences.
-- Make destructive actions clear.
-- Explain permissions honestly.
-- Avoid manipulative dark patterns.
-
-## 8. Validation
-Review text in its actual interface context.
-Check readability, accessibility, localization, and behavior consistency.
-
-## Core Rule
-Every interface message should help users understand what is happening and what they can do next.
-
-## Anti-Patterns & Common Mistakes
-- Blaming the user ('Invalid input!') with no fix path.
-- Ambiguous buttons ('Submit'/'OK') instead of clear verbs ('Delete project').
+## Anti-Patterns
+- Destructive confirmation modals with vague '[Yes] [No]' or '[OK] [Cancel]' buttons.
+- Exposing raw exceptions ('ERR_SQLITE_CONSTRAINT_UNIQUE') or scolding users.
+- Cute jokes or sarcasm inside billing, error, or data-loss flows.
 
 ## Worked Example
-Before: 'Error 409.' After: 'That email already has an account. Sign in or reset your password.'
+- **scenario:** Destructive delete modal in an Android Notes app.
+- **before:** Warning! Are you sure you want to proceed? [Cancel] [OK]
+- **after:** Delete this note? 'Project Ideas' will be permanently removed from this device and can't be undone. [Keep note] [Delete note]
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Implementing accessible labels in Android Compose -> load `jetpack-compose`
+- If Auditing WCAG contrast and screen-reader accessibility -> load `accessibility-design`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Buttons use specific Verb + Object labels (zero ambiguous OK/Yes on destructive dialogs).
+- [ ] Errors explain what happened + exact recovery calmly with zero blame or raw jargon.
+- [ ] Empty states guide users to one clear primary action.
+- [ ] Glossary is consistent, concise, accessible, and safe for Bangla/English text expansion.

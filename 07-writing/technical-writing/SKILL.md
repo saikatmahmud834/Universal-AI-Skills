@@ -1,47 +1,61 @@
 ---
-name: technical-writing
-description: Explain complex systems, APIs, architectures, and executable procedures clearly without sacrificing technical precision. Use when writing technical guides, specs, runbooks, tutorials, or engineering explainers.
+name: "technical-writing"
+description: "Author unambiguous engineering specs, API references, RFCs, SDK guides, and JSON schemas using exact normative language, tested runnable examples, parameter/error tables, and pinned versions."
+license: "MIT"
 ---
 
-# Technical Writing
+# Precision Technical & API Specification Writing
 
 ## When to Use
-- Writing runbooks, engineering explainers, concept guides, configuration specs, or multi-step technical procedures.
-- Simplifying dense technical material while keeping commands, versions, units, and warnings exact.
+- Writing REST/GraphQL/CLI/SDK API references, RFCs, JSON schemas, migration guides, or system contracts.
+- Removing ambiguity from specs where vague prose causes implementation bugs.
 
-**When Not to Use:** Writing repo-verified READMEs/user docs directly from source inspection (pair with `documentation-writing`) or creating blank doc skeletons (use `14-templates/documentation-template`).
+## When Not to Use
+- Beginner onboarding tutorials or help-center guides (use documentation-writing).
+- Internal architectural decision records (use 02-engineering/documentation-and-adrs).
 
-## 1. Understand Audience & Accuracy First
-- Match vocabulary to the reader's background; classify the piece (instructional, explanatory, or analytical).
-- Verify claims against authoritative docs/code; preserve exact names, versions, commands, and units.
-- Never invent benchmarks, specs, or compatibility promises; separate facts from assumptions.
+## Purpose
+Deliver exact, testable, zero-ambiguity technical specs that engineers and machines can implement identically on the first try.
 
-## 2. Structure Clearly
-Use: **Title & Purpose -> Scope & Prerequisites -> Main Explanation -> Procedures / Examples -> Limitations & Warnings -> References & Next Steps.**
-- Introduce concepts before depending on them; define acronyms on first use.
-- Use diagrams for flows/relationships and tables for real comparisons (labeling units and conditions).
+## Decision Rules
+- **If** Specifying mandatory vs optional rules -> **Then** Use explicit normative terms (MUST / MUST NOT / SHOULD / MAY) and exact data types, units, encodings (UTF-8, ISO-8601 UTC, bytes vs KB), bounds, and defaults.
+- **If** Documenting an API endpoint, CLI command, or schema -> **Then** Include ALL 5 elements: (1) Signature/Schema, (2) Parameter Table (Name | Type | Req | Default | Bounds), (3) Minimal runnable Request/Cmd, (4) Exact Success Output, (5) Error Codes & Failure Modes table.
+- **If** Writing code or CLI examples -> **Then** Verify every flag and field against real source or `--help`—never invent undocumented flags.
+- **If** Documenting breaking changes -> **Then** Pin exact version (`Since v2.0`, `Deprecated in v2.1`) with explicit Before -> After migration diffs.
 
-## 3. Write Executable Instructions
-- Order steps chronologically and name the required environment/shell.
-- Show expected output so readers can verify success immediately.
-- Warn explicitly before destructive or irreversible commands; mark placeholders vs. real credentials.
+## Workflow
+1. 1. Inspect Ground Truth (source code, schemas, CLI parsers, RFCs).
+2. 2. Pin Versions, Units, Encodings, Auth Preconditions & Non-Goals.
+3. 3. Author Precision Reference Tables, Error Contracts & Minimal Runnable Examples.
+4. 4. Replace vague words ('fast', 'large', 'handles properly') with measurable specs ('<=23,000 UTF-8 bytes', 'exits 2').
+5. 5. Syntactically validate every JSON/YAML/CLI example against code.
 
-## Example: Before vs. After (Technical Procedure)
-- **Before (vague):** "Configure the database migration properly and restart the service."
-- **After (reproducible + verifiable):** Staging PostgreSQL 16. *Warning: brief lock on `orders`; run during maintenance window.* Run `cp .env.example .env` (fill `DB_URL` placeholder; never commit real credentials), then `npm run migrate:up`. Expected output: `Applied 20260105_add_order_idx in <2s`.
+## Output Contract
+- **tech_spec:**
+  - Version, Units & Auth Preconditions
+  - Schema/Signature + Parameter Table
+  - Verified Minimal Request & Success Example
+  - Error Codes & Edge Cases Table
+  - Migration/Compatibility Notes
 
-## Anti-Patterns & Common Mistakes
-- **Curse of knowledge:** Skipping prerequisites, environment assumptions, or acronym definitions.
-- **Unverifiable steps:** Giving commands without expected output or failure clues.
-- **Invented specs/placeholders:** Passing guessed flags or version numbers off as verified behavior.
-- **Buried destructive warnings:** Placing a data-loss caveat *after* the dangerous command block.
+## Failure Recovery
+- **Failure:** Source code is unavailable to verify an exact API field or CLI flag -> **Recovery:** Document known contract cleanly and mark unverified fields `[VERIFY AGAINST SOURCE]` rather than guessing.
+
+## Anti-Patterns
+- Vague prose ('returns an error if invalid') instead of exact HTTP/exit code and JSON error shape.
+- Omitting units, timezones, nullability, defaults, or byte caps.
+- Broken pseudo-code examples with invented flags or missing error handling.
+
+## Worked Example
+- **scenario:** Specifying the `skill.json` contract for `sync_json_skills.py`.
+- **spec:** UTF-8 RFC-8259 JSON; bundle MUST NOT exceed 23,000 UTF-8 bytes; 16 required keys; missing key, duplicate `id`, or oversized bundle MUST raise ValueError and exit non-zero (fail-closed).
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Researching exact upstream SDK/CLI versions first -> load `technical-research`
+- If Testing documented API contracts and error envelopes -> load `api-testing`
 
 ## Verification Checklist
-- [ ] Audience level, prerequisites, OS/runtime versions, and scope are stated up front.
-- [ ] Commands appear in executable order with expected output and clear placeholders.
-- [ ] Destructive operations show warnings *before* the command.
-- [ ] Acronyms are defined on first use; tables/diagrams match the prose exactly.
-- [ ] Zero invented specs, benchmarks, or real secrets appear anywhere.
-
-## Core Rule
-Technical writing must be understandable without sacrificing technical accuracy.
+- [ ] Exact types, units, defaults, versions, and error contracts specified unambiguously.
+- [ ] All code/CLI/JSON snippets verified against source or tagged `[VERIFY]`.
+- [ ] Normative wording separates mandatory from optional behavior.
+- [ ] Zero marketing fluff or vague hand-waving.

@@ -1,76 +1,59 @@
 ---
-name: social-media-writing
-description: Create platform-appropriate social media content that communicates clearly, engages audiences, and maintains factual and brand integrity.
+name: "social-media-writing"
+description: "Write thumb-stopping, platform-native posts, threads, carousels, and captions tailored to X, LinkedIn, Facebook, Instagram, and YouTube Community with sharp hooks and authentic voice."
+license: "MIT"
 ---
 
-# Social Media Writing
+# Platform-Native Social Media Writing
 
 ## When to Use
-When writing platform-fit posts, threads, captions, and hooks tailored to audience and length limits.
+- Writing posts, threads, carousels, launch updates, or captions for X, LinkedIn, Facebook, Instagram, or YouTube Community.
+- Repurposing videos, blogs, or newsletters into native high-engagement formats.
 
-## 1. Define the Objective
-Identify:
-- Platform.
-- Target audience.
-- Content purpose.
-- Desired audience action.
-- Brand voice.
-- Relevant restrictions.
+## When Not to Use
+- Full YouTube/Shorts video scripts and visual pacing (use hook-retention-and-emotional-pacing).
 
-## 2. Platform Adaptation
-Adapt format and length for each platform.
-Consider:
-- Audience expectations.
-- Character limits.
-- Visual context.
-- Link behavior.
-- Accessibility features.
-- Platform-specific rules.
+## Purpose
+Earn genuine attention, saves, and replies by matching each platform's native rhythm and opening strong—zero cringe engagement-bait or corporate fluff.
 
-Do not assume one format works everywhere.
+## Decision Rules
+- **If** Adapting one core idea across platforms -> **Then** Rewrite natively per platform: X = tight 1-liner or numbered thread; LinkedIn = grounded insight + clean spacing (zero fake humblebrag); Facebook/Bangla = warm conversational story + clear punchline; Instagram = visual-pairing caption + saveable bullets.
+- **If** Writing lines 1-2 (above 'See more' fold) -> **Then** Earn the click honestly via specificity, contrast, real result, or relatable mistake—cut 'I'm excited to share...' openers.
+- **If** Adding hashtags, emojis, or CTAs -> **Then** Keep hashtags minimal (0-3 on X/LinkedIn/FB; 3-5 niche on IG), avoid emoji clutter, close with 1 genuine question or takeaway—never beg 'Like & Share!'.
+- **If** Writing in Bangla or bilingual feeds -> **Then** Use natural everyday spoken-editorial Bangla rhythm with crisp mobile line breaks.
 
-## 3. Content Development
-- Start with a relevant opening.
-- Communicate one primary message.
-- Provide useful context or evidence.
-- Use a clear call to action when appropriate.
-- Avoid unnecessary filler.
+## Workflow
+1. 1. Lock Platform, Audience, 1 Takeaway & Goal (saves/replies/clicks/trust).
+2. 2. Draft 3 Above-the-Fold Hooks (contrarian, concrete result, relatable pain).
+3. 3. Shape Mobile Rhythm: Short crisp lines, concrete proof in middle, zero fluff.
+4. 4. Close with 1 memorable punch + genuine conversation prompt or single link.
+5. 5. Strip AI clichés, cringe LinkedIn bro-etry, and fake urgency.
 
-## 4. Engagement
-- Encourage genuine discussion.
-- Use questions only when relevant.
-- Respond respectfully to criticism.
-- Avoid fake engagement and artificial controversy.
-- Never impersonate real customers.
+## Output Contract
+- **social_pack:**
+  - Platform & Goal
+  - 3 Hook Options
+  - Ready-to-Post Mobile Copy
+  - Optional Visual/Carousel Outline
 
-## 5. Accuracy and Trust
-- Verify factual claims.
-- Label opinions clearly.
-- Disclose sponsorships or material relationships.
-- Do not fabricate testimonials or statistics.
-- Correct published mistakes transparently.
+## Failure Recovery
+- **Failure:** Post tries to cram an entire 2,000-word article into one crowded caption -> **Recovery:** Isolate ONE sharp insight for this post and split the rest into a 5-slide carousel or follow-up posts.
 
-## 6. Accessibility
-- Provide meaningful image descriptions.
-- Use readable formatting.
-- Avoid excessive emoji and hashtag use.
-- Ensure important information is not conveyed through visuals alone.
-
-## 7. Safety and Reputation
-- Avoid harassment and discriminatory language.
-- Respect privacy and copyright.
-- Check sensitive claims before publication.
-- Avoid posting confidential information.
-
-## 8. Review
-Check platform fit, factual accuracy, tone, clarity, accessibility, and requested action.
-
-## Core Rule
-Create content that earns attention through relevance and value rather than deception or manipulation.
-
-## Anti-Patterns & Common Mistakes
-- Posting identical walls of text across every platform.
-- Fabricated viral stats or engagement-bait lies.
+## Anti-Patterns
+- Cringe 1-line LinkedIn bro-etry ('I fired my best client yesterday...').
+- 20 irrelevant hashtags or 15 fire/rocket emojis.
+- Cross-posting the exact same robotic block across X, LinkedIn, FB, and IG.
 
 ## Worked Example
-Hook: 'Most slow SQL dashboards share 1 mistake:' -> 3 punchy lines -> concrete tip -> optional calm CTA.
+- **scenario:** LinkedIn/FB post on why <=23KB JSON bundles beat bloated 50KB prompt files.
+- **post:** Most people think their AI prompt is weak. Half the time, the AI never even read the bottom of your file. When we audited 162 skills, 50KB files were getting silently clipped—so the AI skipped verification checklists. Our fix: strict <=23KB JSON bundles + auto-switch triggers. Same AI, dramatically sharper output.
+
+## Auto-Switch Triggers (Load Next Skill When)
+- If Stripping AI tells for natural personal voice -> load `humanizer`
+- If Turning hooks into short vertical videos -> load `hook-retention-and-emotional-pacing`
+
+## Verification Checklist
+- [ ] Natively adapted to exact platform and mobile viewport.
+- [ ] Lines 1-2 hook honestly above the fold with zero filler.
+- [ ] One crisp takeaway; zero hashtag/emoji spam or engagement-bait.
+- [ ] Sounds authentically human.

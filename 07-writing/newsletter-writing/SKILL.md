@@ -1,79 +1,58 @@
 ---
-name: newsletter-writing
-description: Create useful, readable email newsletters with clear editorial purpose, accurate information, audience relevance, and ethical subscription practices.
+name: "newsletter-writing"
+description: "Write engaging, mobile-scannable email newsletters with honest subject/preview synergy, one clear core takeaway, natural conversational voice, and a single focused CTA."
+license: "MIT"
 ---
 
-# Newsletter Writing
+# High-Retention Email Newsletter Writing
 
 ## When to Use
-When crafting scannable recurring emails with a clear hook, insight, story, and single next action.
+- Drafting recurring creator, SaaS, educational, community, or curated email newsletters.
+- Improving open rates, read-throughs, replies, and clicks without spammy clickbait.
 
-## 1. Define the Newsletter
-- Identify audience and subject.
-- Establish the publication purpose.
-- Determine frequency and expected length.
-- Define the desired reader action.
-- Respect subscriber expectations.
+## When Not to Use
+- 1-to-1 workplace/client emails (use professional-email-writing) or full landing pages (use copywriting).
 
-## 2. Plan Content
-- Select relevant topics.
-- Prioritize useful and timely information.
-- Verify facts and links.
-- Distinguish editorial content from promotion.
-- Avoid adding content solely to increase length.
+## Purpose
+Build lasting subscriber trust and reading habit by delivering focused, skimmable value in a warm human voice.
 
-## 3. Subject and Preview
-- Write a specific, honest subject line.
-- Use preview text that complements the subject.
-- Avoid deceptive urgency and misleading promises.
-- Do not use fake reply or forward indicators.
+## Decision Rules
+- **If** Writing Subject Line + Preview Text -> **Then** Keep subject <=55 chars, make Preview Text EXTEND (never repeat) the subject, and avoid spam triggers (ALL CAPS, 'FREE!!!', fake 'Re:').
+- **If** Structuring an issue -> **Then** Anchor around ONE core takeaway—even curated digests need one unifying lens so readers remember something concrete.
+- **If** Formatting for 60%+ mobile inbox readers -> **Then** Short 1-3 line paragraphs, generous whitespace, scannable subheads, and ONE unmistakable primary CTA.
+- **If** Opening says 'Hope you're having a great week!' or 'Welcome to Issue #14!' -> **Then** Delete the filler intro—open on line 1 with a sharp story, surprising fact, or concrete tension.
 
-## 4. Newsletter Structure
-A useful structure may include:
-- Subject line.
-- Opening.
-- Main story or update.
-- Supporting sections.
-- Useful links or resources.
-- Clear call to action.
-- Appropriate closing.
+## Workflow
+1. 1. Lock Target Reader, 1 Core Takeaway, Format (essay/digest/tutorial) & 1 Primary CTA.
+2. 2. Draft 3 Subject + Preview Pairs (curiosity, direct-benefit, story/contrarian).
+3. 3. Open Cold with immediate tension or value.
+4. 4. Build Mobile-Scannable Body: Core insight -> concrete example -> actionable step -> single CTA + reply prompt.
+5. 5. Voice & Spam Check: Strip AI transitions, verify honest promise-to-body match.
 
-## 5. Readability
-- Use short paragraphs.
-- Add descriptive headings.
-- Put important information early.
-- Use clear links.
-- Keep mobile reading in mind.
+## Output Contract
+- **newsletter_package:**
+  - 3 Subject + Preview Pairs
+  - Ready-to-Send Mobile-Scannable Body
+  - Single Primary CTA + Optional P.S./Reply Prompt
 
-## 6. Personalization and Privacy
-- Use subscriber data only with proper authorization.
-- Avoid revealing one subscriber's information to another.
-- Do not infer sensitive attributes unnecessarily.
-- Respect consent and communication preferences.
+## Failure Recovery
+- **Failure:** Issue crams 4 unrelated promos and 6 random links -> **Recovery:** Promote #1 highest-value insight as Lead Story and tuck secondary items into a tight 3-bullet Quick Links footer.
 
-## 7. Compliance
-- Follow applicable email marketing laws.
-- Identify the sender accurately.
-- Include required unsubscribe mechanisms.
-- Respect unsubscribe requests.
-- Do not use purchased or unlawfully obtained mailing lists.
-
-## Anti-Patterns & Common Mistakes
-- Clickbait subjects unsupported by the email body.
-- Cramming 6 unrelated promotions into one edition.
+## Anti-Patterns
+- Clickbait subjects that disappoint inside (kills long-term open rates).
+- Wasting top 5 lines on generic greetings or dense 8-line paragraphs.
+- Stuffing 5 competing CTAs into one email.
 
 ## Worked Example
-Subject: '3 regex bugs that broke prod' -> 1-line hook -> 3 concise takeaways -> 1 clear reply/read CTA.
+- **scenario:** Creator newsletter on Image-First AI video workflows.
+- **preview:** Subject: Why 90% of AI videos fail in second 2 | Preview: Lock the still frame first—here is the 3-step fix. | Opening jumps straight into wasted-credit math and the 3-step keyframe method.
 
-## 8. Quality Assurance
-- Test links and rendering.
-- Check mobile and desktop layouts.
-- Verify sender details and recipient targeting.
-- Review factual claims and spelling.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Stripping robotic tone for authentic personal voice -> load `humanizer`
+- If Repurposing newsletter insights into social threads -> load `social-media-writing`
 
-## 9. Measurement
-Use relevant metrics such as delivery, clicks, conversions, and unsubscribes.
-Interpret metrics carefully; opens can be affected by privacy features.
-
-## Core Rule
-A good newsletter respects the reader's inbox and consistently delivers the value it promises.
+## Verification Checklist
+- [ ] Subject (<=55 chars) and Preview extend each other honestly without spam triggers.
+- [ ] Line 1 hooks immediately with zero pleasantry fluff.
+- [ ] Mobile-scannable paragraphs built around 1 core takeaway.
+- [ ] Single unmistakable primary CTA closes cleanly.

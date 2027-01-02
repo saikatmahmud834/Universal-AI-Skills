@@ -1,0 +1,78 @@
+{
+  "id": "editing-proofreading",
+  "name": "Multi-Pass Editing & Precision Proofreading",
+  "description": "Elevate drafts via 4 disciplined passes—Structural Clarity, Line/Flow, Copyedit Consistency, and Final Proofread—preserving author voice and facts with a concise change summary.",
+  "category": "07-writing",
+  "license": "MIT",
+  "when_to_use": [
+    "Polishing articles, emails, reports, resumes, scripts, or docs (English or Bangla) before sending/publishing.",
+    "Fixing grammar, punctuation, redundancy, clarity, or consistency without erasing author voice."
+  ],
+  "when_not_to_use": [
+    "Drafting a brand-new document from zero notes."
+  ],
+  "purpose": "Catch structural gaps, wordiness, consistency slips, and subtle typos systematically while keeping 100% of original facts, numbers, and voice intact.",
+  "decision_rules": [
+    {
+      "if": "User requests 'light proofread' vs 'deep edit'",
+      "then": "Light = fix ONLY spelling, grammar, punctuation, broken links (keep phrasing); Deep = also tighten structure, transitions, rhythm, and cut fluff."
+    },
+    {
+      "if": "Editing technical, quoted, legal, or numerical copy",
+      "then": "NEVER alter numbers, direct quotes, code identifiers, or factual claims while smoothing grammar—flag suspected factual slips separately."
+    },
+    {
+      "if": "Checking consistency across sections",
+      "then": "Unify US/UK spelling, date/number formats, heading parallelism, and terminology (don't swap terms randomly)."
+    },
+    {
+      "if": "Returning the edited text",
+      "then": "Provide the clean ready-to-use final text PLUS a short 3-5 bullet log of key improvements and flagged ambiguities."
+    }
+  ],
+  "workflow": [
+    "1. Pass 1 (Structure): Opening clarity, logical flow, transitions, audience fit.",
+    "2. Pass 2 (Line Edit): Cut filler, untangle nested clauses, sharpen verbs, vary cadence.",
+    "3. Pass 3 (Copyedit): Standardize terminology, tense, capitalization, list parallelism.",
+    "4. Pass 4 (Proofread): Typos, homophones, duplicated words, Markdown/links, Bangla spelling/juktakkhor.",
+    "5. Fact & Voice Check: Confirm zero meaning drift or voice flattening."
+  ],
+  "output_contract": {
+    "editing_deliverables": [
+      "Clean Ready-to-Publish Draft",
+      "Brief Log of Substantive Edits & Flagged Ambiguities"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Original sentence is genuinely ambiguous with 2 opposite meanings",
+      "action": "Choose the best context-supported phrasing in the clean draft AND explicitly tag `[AMBIGUITY CHECK]` for author confirmation."
+    }
+  ],
+  "anti_patterns": [
+    "Flattening a distinctive human voice into bland corporate/AI prose.",
+    "Silently altering numbers, dates, quotes, or technical terms.",
+    "Doing an unrequested heavy rewrite when asked for light proofreading."
+  ],
+  "worked_example": {
+    "scenario": "Line-editing a bloated status sentence.",
+    "before": "In order to be able to successfully complete the migration of the database in a timely manner, our team is currently in the process of testing all of the scripts.",
+    "after": "Our team is testing the database migration scripts to finish on schedule. (-54% words, active voice, zero meaning lost.)"
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Specifically stripping recognizable AI clichés",
+      "load_skill": "humanizer"
+    },
+    {
+      "condition": "Verifying questionable statistics spotted in a draft",
+      "load_skill": "fact-checking"
+    }
+  ],
+  "verification_checklist": [
+    "Edit scope matched request (Light Proofread vs Deep Edit).",
+    "Zero typos, punctuation flaws, or terminology inconsistencies remain.",
+    "Original facts, quotes, numbers, code, and author voice preserved.",
+    "Any ambiguity or suspected factual slip flagged explicitly."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "business-writing",
+  "name": "Executive Business Writing (BLUF)",
+  "description": "Write crisp, decision-ready memos, briefs, executive summaries, and status updates using Bottom Line Up Front (BLUF), plain concrete verbs, and explicit owners/deadlines.",
+  "category": "07-writing",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing executive memos, decision briefs, stakeholder updates, SOPs, or project status reports.",
+    "Turning messy technical/analytical details into scannable business communication."
+  ],
+  "when_not_to_use": [
+    "Persuasive ad/landing copy (use copywriting) or short 1-to-1 emails (use professional-email-writing)."
+  ],
+  "purpose": "Respect busy decision-makers' time by putting the verdict, status, or ask in the first 2 sentences backed by tight jargon-free evidence.",
+  "decision_rules": [
+    {
+      "if": "Writing any business memo, update, or brief",
+      "then": "Lead with BLUF: put the exact decision needed, status (GREEN/YELLOW/RED), or headline outcome in the opening 2 sentences BEFORE backstory."
+    },
+    {
+      "if": "Draft contains corporate buzzwords ('synergy', 'leverage', 'circle back', 'paradigm shift')",
+      "then": "Replace every buzzword with plain concrete verbs, numbers, and named owners."
+    },
+    {
+      "if": "Requesting budget or approval",
+      "then": "Lead with recommended option, show 1-2 realistic alternatives with cost/risk tradeoffs, and specify exact decision deadline."
+    },
+    {
+      "if": "Document exceeds 250 words",
+      "then": "Use bold scannable headings, tight bullets (<=2 lines), and compact tables for 20-second executive scanning."
+    }
+  ],
+  "workflow": [
+    "1. Lock Audience & Ask (who decides, what exact action/approval is needed).",
+    "2. Lead with 2-3 sentence BLUF Executive Summary.",
+    "3. Support tightly: Context -> Key Evidence/Options -> Risks/Mitigations -> Next Steps (Owner + Date).",
+    "4. Cut 25% fluff, passive voice, and corporate jargon.",
+    "5. Verify all metrics, dates, and commitments honestly."
+  ],
+  "output_contract": {
+    "memo_structure": [
+      "BLUF Executive Summary (outcome + exact ask)",
+      "Key Evidence / Options Tradeoffs",
+      "Risks & Mitigations",
+      "Action Items (Owner | Deliverable | Exact Date)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Key metrics or dates are missing from user notes",
+      "action": "Insert explicit `[INSERT METRIC / DATE]` placeholders instead of fabricating business numbers."
+    }
+  ],
+  "anti_patterns": [
+    "Burying the actual ask or bad news in paragraph 5.",
+    "Hiding delays behind vague optimism instead of clear YELLOW/RED status + recovery plan.",
+    "Ending without named owners or decision deadlines."
+  ],
+  "worked_example": {
+    "scenario": "Delayed mobile release executive update.",
+    "bluf": "Status: YELLOW — Android v2.4 shifts 3 days (Oct 14 -> Oct 17) to fix a staging Room migration crash. Zero customer impact. Decision needed: approve Oct 17 rollout by 5 PM today (Owner: Release Lead)."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Writing client/project proposals and pricing tiers",
+      "load_skill": "proposal-writing"
+    },
+    {
+      "condition": "Writing long analytical/audit reports",
+      "load_skill": "report-writing"
+    }
+  ],
+  "verification_checklist": [
+    "Bottom line, status, or explicit ask appears in sentences 1-3 (BLUF).",
+    "Zero corporate buzzwords, filler, or invented metrics remain.",
+    "Scannable in 20 seconds with clear headings and tight bullets.",
+    "Every action item carries an explicit owner and deadline."
+  ]
+}

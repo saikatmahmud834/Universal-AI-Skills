@@ -1,0 +1,79 @@
+{
+  "id": "resume-cover-letter",
+  "name": "ATS-Clean Resume & Tailored Cover Letters",
+  "description": "Craft ATS-readable, impact-focused resumes and tailored 3-paragraph cover letters using truthful XYZ accomplishment bullets—zero fabricated metrics or buzzword soup.",
+  "category": "07-writing",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing, tailoring, or upgrading resumes/CVs, LinkedIn bios, or job-specific cover letters.",
+    "Converting flat duty lists ('responsible for...') into concrete accomplishment bullets."
+  ],
+  "when_not_to_use": [
+    "Long academic CV publication lists (pair with academic-writing) or client bids (use proposal-writing)."
+  ],
+  "purpose": "Pass both automated ATS parsers and 7-second human recruiter scans with truthful, role-aligned proof of impact.",
+  "decision_rules": [
+    {
+      "if": "Rewriting a flat duty bullet ('Worked on Android app')",
+      "then": "Use XYZ Formula: Accomplished [X] as measured by [Y] by doing [Z]—ONLY with real candidate numbers; insert `[INSERT METRIC]` slots when missing rather than EVER inventing numbers."
+    },
+    {
+      "if": "Formatting for ATS compatibility",
+      "then": "Use clean single-column layout, standard headings (Experience, Projects, Skills, Education), plain dates/bullets, and zero complex tables, text boxes, or star-rating bars."
+    },
+    {
+      "if": "Tailoring to a Job Description (JD)",
+      "then": "Mirror truthful JD keywords naturally in Skills and Experience—NEVER claim unpossessed tools or inflated years."
+    },
+    {
+      "if": "Writing a cover letter",
+      "then": "Cap at <=250-300 words (3 tight paragraphs): (1) Role + value hook, (2) 2 concrete relevant proofs matching JD pains, (3) Why this specific team + clean close."
+    }
+  ],
+  "workflow": [
+    "1. Parse Target JD: Extract top 5 required skills, core problems, and seniority.",
+    "2. Audit Real Facts: Separate verified achievements from missing metrics (`[INSERT METRIC]`).",
+    "3. Craft Impact Bullets: Lead with strong action verbs (Built, Reduced, Automated, Audited), front-load top 3-5 relevant bullets per role.",
+    "4. Optimize Length & ATS Cleanliness: 1 page for <7-10y exp (2 max senior), grouped Skills.",
+    "5. Draft Tailored Cover Letter connecting 2 specific wins to the employer's pain."
+  ],
+  "output_contract": {
+    "career_kit": [
+      "ATS-Clean Tailored Resume (Truthful XYZ + [INSERT METRIC] prompts)",
+      "JD Keyword Match & Honest Gap Check",
+      "3-Paragraph Tailored Cover Letter (<=300 words)"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Candidate is a fresh grad or career switcher with minimal paid roles",
+      "action": "Elevate real shipped Projects, GitHub repos, open-source PRs, and measurable outcomes right above/beside Education using full XYZ rigor."
+    }
+  ],
+  "anti_patterns": [
+    "Fabricating percentages ('increased sales 47%') the candidate cannot defend in interviews.",
+    "Generic Objective clichés ('Seeking a dynamic role to leverage my passion').",
+    "2-column Canva templates, skill-progress bars, or copy-paste cover letters repeating the resume."
+  ],
+  "worked_example": {
+    "scenario": "Upgrading a weak Android resume bullet.",
+    "before": "Responsible for fixing bugs and working on Jetpack Compose screens.",
+    "after": "Migrated 4 core screens to stateless Jetpack Compose with stable LazyColumn keys and indexed Room migrations, cutting p95 scroll frame time from [INSERT BEFORE ms] to [INSERT AFTER ms] with zero migration crashes."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Removing AI clichés from cover letters and LinkedIn bios",
+      "load_skill": "humanizer"
+    },
+    {
+      "condition": "Final typo and date-consistency proofread",
+      "load_skill": "editing-proofreading"
+    }
+  ],
+  "verification_checklist": [
+    "Zero fabricated metrics, fake employers, or unpossessed skills.",
+    "Bullets use action-verb + concrete outcome (XYZ) with zero fluff.",
+    "Single-column ATS-clean layout with consistent dates.",
+    "Cover letter <=300 words tying 2 real wins directly to target role."
+  ]
+}

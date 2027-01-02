@@ -1,0 +1,79 @@
+{
+  "id": "creative-writing",
+  "name": "Literary & Creative Prose Craft",
+  "description": "Craft vivid, resonant fiction, short stories, essays, and creative prose using sensory specificity, subtext, distinct voice, varied sentence music, and show-don't-tell.",
+  "category": "07-writing",
+  "license": "MIT",
+  "when_to_use": [
+    "Writing short fiction, literary scenes, reflective essays, monologues, or atmospheric prose in English or Bangla.",
+    "Elevating flat draft prose into vivid, emotionally grounded writing."
+  ],
+  "when_not_to_use": [
+    "Macro multi-act story plotting (use plot-development) or screenplay formatting (use screenplay-formatting)."
+  ],
+  "purpose": "Make every sentence carry sensory truth, subtext, rhythm, and authentic voice—eliminating melodrama, cliché metaphors, and purple prose.",
+  "decision_rules": [
+    {
+      "if": "Draft tells an emotion flatly ('He felt deeply sad')",
+      "then": "Show it through concrete physical behavior, sensory detail, or unspoken subtext ('He folded the hospital receipt four times until the ink smeared onto his thumb')."
+    },
+    {
+      "if": "Scene tension accelerates vs slows",
+      "then": "Modulate sentence length deliberately: crisp short beats speed panic/action; layered longer clauses create stillness and weight."
+    },
+    {
+      "if": "Nouns carry two adjectives and verbs carry adverbs",
+      "then": "Cut weak modifiers and pick ONE exact concrete noun and ONE physical verb."
+    },
+    {
+      "if": "Writing in Bangla or a specific cultural setting",
+      "then": "Ground imagery in authentic local texture, weather, cadence, and idiom—never awkward word-for-word Western translation."
+    }
+  ],
+  "workflow": [
+    "1. Lock POV, Tense, Emotional Core & Voice Register.",
+    "2. Open Immediately on concrete physical detail, action, or tension (zero throat-clearing).",
+    "3. Build Subtext & Contrast: Let characters want, hide, or misread rather than explain feelings.",
+    "4. Tune Rhythm & Cut Purple Prose: Strip clichés ('tears rolled down', 'tapestry of shadows').",
+    "5. Land Cleanly without lecturing the moral in the last line."
+  ],
+  "output_contract": {
+    "prose_guarantees": [
+      "Consistent POV, Tense & Authentic Voice",
+      "Specific Sensory Imagery + Subtext",
+      "Intentional Rhythm Matching Tension"
+    ]
+  },
+  "failure_recovery": [
+    {
+      "failure": "Prose sounds stiff or AI-poetic ('symphony of whispered shadows')",
+      "action": "Delete all abstract metaphors immediately and replace with plain concrete physical objects and grounded actions."
+    }
+  ],
+  "anti_patterns": [
+    "Opening with cliché weather or mirror-description scenes.",
+    "Purple prose and AI metaphors ('etched into the fabric of time').",
+    "Over-explaining the theme/moral in the final paragraph or breaking POV."
+  ],
+  "worked_example": {
+    "scenario": "Rewriting flat grief into Dhaka monsoon prose.",
+    "before": "Rafiq felt lonely and missed his father in the heavy rain.",
+    "after": "Monsoon water hammered the tin awning over the balcony. Rafiq set two teacups on the table before remembering, then slid the second one quietly back toward the wall."
+  },
+  "auto_switch_triggers": [
+    {
+      "condition": "Structuring causal multi-act plots",
+      "load_skill": "plot-development"
+    },
+    {
+      "condition": "Sharpening spoken dialogue and subtext",
+      "load_skill": "dialogue-writing"
+    }
+  ],
+  "verification_checklist": [
+    "POV, tense, and voice stay consistent throughout.",
+    "Emotions shown via concrete behavior/imagery rather than flat telling.",
+    "Zero AI cliché metaphors or overwritten purple prose.",
+    "Sentence rhythm shifts deliberately with tension and closes cleanly."
+  ]
+}

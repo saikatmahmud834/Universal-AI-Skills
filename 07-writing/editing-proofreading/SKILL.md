@@ -1,79 +1,58 @@
 ---
-name: editing-proofreading
-description: Improve writing quality through structural editing, clarity improvements, grammar correction, consistency checks, and careful proofreading while preserving intended meaning.
+name: "editing-proofreading"
+description: "Elevate drafts via 4 disciplined passes—Structural Clarity, Line/Flow, Copyedit Consistency, and Final Proofread—preserving author voice and facts with a concise change summary."
+license: "MIT"
 ---
 
-# Editing and Proofreading
+# Multi-Pass Editing & Precision Proofreading
 
 ## When to Use
-When tightening grammar, clarity, consistency, tone, and factual coherence without overwriting voice.
+- Polishing articles, emails, reports, resumes, scripts, or docs (English or Bangla) before sending/publishing.
+- Fixing grammar, punctuation, redundancy, clarity, or consistency without erasing author voice.
 
-## 1. Preserve the Author's Intent
-- Identify the original purpose and audience.
-- Preserve factual meaning and important nuance.
-- Do not introduce unsupported claims.
-- Do not change commitments or legal meaning casually.
-- Ask for clarification when ambiguity materially affects meaning.
+## When Not to Use
+- Drafting a brand-new document from zero notes.
 
-## 2. Structural Editing
-Review:
-- Organization.
-- Logical flow.
-- Completeness.
-- Repetition.
-- Relevance.
-- Section transitions.
+## Purpose
+Catch structural gaps, wordiness, consistency slips, and subtle typos systematically while keeping 100% of original facts, numbers, and voice intact.
 
-Reorganize only when it improves the intended communication.
+## Decision Rules
+- **If** User requests 'light proofread' vs 'deep edit' -> **Then** Light = fix ONLY spelling, grammar, punctuation, broken links (keep phrasing); Deep = also tighten structure, transitions, rhythm, and cut fluff.
+- **If** Editing technical, quoted, legal, or numerical copy -> **Then** NEVER alter numbers, direct quotes, code identifiers, or factual claims while smoothing grammar—flag suspected factual slips separately.
+- **If** Checking consistency across sections -> **Then** Unify US/UK spelling, date/number formats, heading parallelism, and terminology (don't swap terms randomly).
+- **If** Returning the edited text -> **Then** Provide the clean ready-to-use final text PLUS a short 3-5 bullet log of key improvements and flagged ambiguities.
 
-## 3. Sentence-Level Editing
-Improve:
-- Clarity.
-- Conciseness.
-- Grammar.
-- Sentence structure.
-- Word choice.
-- Readability.
-- Consistent terminology.
+## Workflow
+1. 1. Pass 1 (Structure): Opening clarity, logical flow, transitions, audience fit.
+2. 2. Pass 2 (Line Edit): Cut filler, untangle nested clauses, sharpen verbs, vary cadence.
+3. 3. Pass 3 (Copyedit): Standardize terminology, tense, capitalization, list parallelism.
+4. 4. Pass 4 (Proofread): Typos, homophones, duplicated words, Markdown/links, Bangla spelling/juktakkhor.
+5. 5. Fact & Voice Check: Confirm zero meaning drift or voice flattening.
 
-Avoid unnecessary rewriting.
+## Output Contract
+- **editing_deliverables:**
+  - Clean Ready-to-Publish Draft
+  - Brief Log of Substantive Edits & Flagged Ambiguities
 
-## 4. Proofreading
-Check:
-- Spelling.
-- Punctuation.
-- Capitalization.
-- Numbers and dates.
-- Names and technical terms.
-- Formatting.
-- Broken references and links.
+## Failure Recovery
+- **Failure:** Original sentence is genuinely ambiguous with 2 opposite meanings -> **Recovery:** Choose the best context-supported phrasing in the clean draft AND explicitly tag `[AMBIGUITY CHECK]` for author confirmation.
 
-## 5. Style Consistency
-- Follow the requested language and tone.
-- Preserve established terminology.
-- Use consistent headings and formatting.
-- Respect the requested regional spelling convention.
+## Anti-Patterns
+- Flattening a distinctive human voice into bland corporate/AI prose.
+- Silently altering numbers, dates, quotes, or technical terms.
+- Doing an unrequested heavy rewrite when asked for light proofreading.
 
-## 6. Fact Preservation
-- Do not silently alter figures, quotations, or technical details.
-- Flag questionable statements separately.
-- Distinguish editorial corrections from factual corrections.
-- Verify factual changes before presenting them as correct.
+## Worked Example
+- **scenario:** Line-editing a bloated status sentence.
+- **before:** In order to be able to successfully complete the migration of the database in a timely manner, our team is currently in the process of testing all of the scripts.
+- **after:** Our team is testing the database migration scripts to finish on schedule. (-54% words, active voice, zero meaning lost.)
 
-## 7. Revision Output
-When useful, provide:
-- The complete revised text.
-- A concise list of meaningful changes.
-- Unresolved questions or factual concerns.
-
-## Core Rule
-Improve the writing without changing what the author actually means.
-
-## Anti-Patterns & Common Mistakes
-- Silently changing numbers, citations, or author stance.
-- Flattening distinct voice into sterile corporate tone.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Specifically stripping recognizable AI clichés -> load `humanizer`
+- If Verifying questionable statistics spotted in a draft -> load `fact-checking`
 
 ## Verification Checklist
-- [ ] Claims match verified/supplied facts; unknowns are flagged clearly.
-- [ ] Scope, constraints, and audience fit the brief.
-- [ ] Sources, caveats, and counter-evidence are represented honestly.
+- [ ] Edit scope matched request (Light Proofread vs Deep Edit).
+- [ ] Zero typos, punctuation flaws, or terminology inconsistencies remain.
+- [ ] Original facts, quotes, numbers, code, and author voice preserved.
+- [ ] Any ambiguity or suspected factual slip flagged explicitly.

@@ -73,6 +73,12 @@
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part2.json
 - **06-research-part3.json** (12.5 KB) | Skills: source-verification, technical-research, web-research
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part3.json
+- **07-writing-part1.json** (20.2 KB) | Skills: academic-writing, business-writing, copywriting, creative-writing, documentation-writing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part1.json
+- **07-writing-part2.json** (20.3 KB) | Skills: editing-proofreading, newsletter-writing, professional-email-writing, proposal-writing, report-writing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part2.json
+- **07-writing-part3.json** (21.6 KB) | Skills: resume-cover-letter, seo-writing, social-media-writing, technical-writing, ux-writing
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part3.json
 - **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
 - **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync

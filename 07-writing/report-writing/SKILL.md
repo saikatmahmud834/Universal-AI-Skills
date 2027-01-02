@@ -1,71 +1,60 @@
 ---
-name: report-writing
-description: Create structured, evidence-based reports with clear objectives, methodology, findings, analysis, conclusions, and actionable recommendations.
+name: "report-writing"
+description: "Structure evidence-backed analytical, audit, research, and operational reports with standalone executive summaries, transparent methodology, scannable tables, honest caveats, and prioritized recommendations."
+license: "MIT"
 ---
 
-# Report Writing
+# Analytical & Executive Report Writing
 
 ## When to Use
-When structuring formal analytical, audit, status, or research reports with exec summary and findings.
+- Turning research, audits, data analyses, or postmortems into formal shareable reports.
+- Writing reports read by both busy executives and technical specialists.
 
-## 1. Define the Report
-- Identify the report's purpose and audience.
-- Define scope and reporting period.
-- Establish the questions it must answer.
-- Determine required format and level of detail.
+## When Not to Use
+- 1-paragraph updates (use business-writing) or journal papers (use academic-writing).
 
-## 2. Collect Evidence
-- Use relevant and reliable sources.
-- Record dates, methods, and source references.
-- Distinguish measured results from estimates.
-- Identify missing or conflicting information.
+## Purpose
+Present complex evidence transparently so executives grasp the verdict in 60 seconds while specialists can verify every number, source, and limitation.
 
-## 3. Structure
-Use an appropriate structure:
-1. Title.
-2. Executive summary.
-3. Background and objectives.
-4. Scope and methodology.
-5. Findings.
-6. Analysis.
-7. Conclusions.
-8. Recommendations.
-9. References and appendices.
+## Decision Rules
+- **If** Report exceeds 2 pages -> **Then** Place a standalone 1-page Executive Summary FIRST (Context, Top 3 Findings, Verdict, Prioritized Actions)—must make complete sense on its own.
+- **If** Presenting numerical comparisons or audit findings -> **Then** Use clean structured tables and takeaway callouts instead of burying figures in 10-line prose blocks.
+- **If** Data has gaps, sample bias, or unchecked scope -> **Then** State exact date window, methodology, and Limitations transparently—never hide uncertainty.
+- **If** Writing recommendations -> **Then** Rank by Priority (P0/P1/P2) with impact, effort, owner role, and concrete verification metric.
 
-Adapt the structure to the report type.
+## Workflow
+1. 1. Lock Audience, Report Type, Scope & Exact Date Window.
+2. 2. Group Raw Evidence into 3-5 themes ordered highest-to-lowest impact.
+3. 3. Draft Body: Methodology & Caveats -> Thematic Findings (tables + inline citations) -> Prioritized Recommendations.
+4. 4. Write Standalone Executive Summary Last (Place First).
+5. 5. Cross-Check all table totals, units, dates, and body-to-summary parity.
 
-## 4. Findings
-- Present evidence accurately.
-- Use tables and charts where useful.
-- Label units and time periods.
-- Avoid changing the meaning of source data.
-- Include important negative or inconclusive findings.
+## Output Contract
+- **report_blueprint:**
+  - Title, Scope & Date Window
+  - Standalone Executive Summary
+  - Methodology & Explicit Limitations
+  - Evidence Tables & Takeaways
+  - Prioritized Recommendations (P0/P1/P2 | Owner | Verify Metric)
 
-## 5. Analysis
-- Explain what the findings mean.
-- Identify patterns and limitations.
-- Separate correlation from causation.
-- Consider alternative explanations.
-- Avoid conclusions unsupported by evidence.
+## Failure Recovery
+- **Failure:** Source data has missing periods or conflicting numbers -> **Recovery:** Present verified figures cleanly, isolate gaps/conflicts in a transparent Data Caveats table, and list follow-up checks.
 
-## 6. Recommendations
-- Connect recommendations to findings.
-- Explain benefits, costs, and risks.
-- Identify prerequisites and dependencies.
-- Distinguish required actions from optional improvements.
-
-## Anti-Patterns & Common Mistakes
-- Mixing unverified guesses inside confirmed findings.
-- Dumping raw tables with zero synthesis or recommendation.
+## Anti-Patterns
+- Hiding the core verdict until page 12 ('mystery novel report').
+- Dumping raw data tables with zero 'so what?' takeaway.
+- Ending with vague recommendations lacking priority, owner, or verify metric.
 
 ## Worked Example
-Exec block: headline verdict -> 3 ranked findings with evidence -> priority recs -> explicit limitations.
+- **scenario:** Q4 Mobile App Crash & Retention Audit.
+- **exec_summary:** Verdict: Two preventable bugs (Room migration crash + Compose jank) caused 68% of Q4 1-star reviews. P0 Fix (2d): tested Migration + LazyColumn keys -> projected crash-free sessions 97.1% -> >99.5%. Scope: Android Oct-Dec logs; iOS excluded.
 
-## 7. Quality Review
-Verify calculations, citations, references, dates, terminology, and consistency between summary and detailed findings.
+## Auto-Switch Triggers (Load Next Skill When)
+- If Conducting the deep investigation prior to report writing -> load `deep-research`
+- If Auditing every statistic and claim before publishing -> load `fact-checking`
 
-## 8. Transparency
-Disclose methodology limitations, unavailable evidence, assumptions, and uncertainty.
-
-## Core Rule
-A report must allow its reader to trace conclusions back to evidence.
+## Verification Checklist
+- [ ] Executive Summary stands alone with clear verdict, top findings, and actions.
+- [ ] Every figure carries units, time windows, and verified source attribution.
+- [ ] Methodology, scope exclusions, and data limitations are transparent.
+- [ ] Recommendations are prioritized with impact, owner, and verification criteria.

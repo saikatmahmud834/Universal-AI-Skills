@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
   "max_bundle_bytes": 23000,
-  "total_bundles": 29,
-  "total_skills": 105,
+  "total_bundles": 32,
+  "total_skills": 120,
   "bundles": [
     {
       "bundle": "01-core-ai-part1.json",
@@ -237,6 +237,48 @@
         "web-research"
       ],
       "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/06-research-part3.json"
+    },
+    {
+      "bundle": "07-writing-part1.json",
+      "category": "07-writing",
+      "bytes": 20693,
+      "kb": 20.2,
+      "skills": [
+        "academic-writing",
+        "business-writing",
+        "copywriting",
+        "creative-writing",
+        "documentation-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part1.json"
+    },
+    {
+      "bundle": "07-writing-part2.json",
+      "category": "07-writing",
+      "bytes": 20748,
+      "kb": 20.3,
+      "skills": [
+        "editing-proofreading",
+        "newsletter-writing",
+        "professional-email-writing",
+        "proposal-writing",
+        "report-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part2.json"
+    },
+    {
+      "bundle": "07-writing-part3.json",
+      "category": "07-writing",
+      "bytes": 22105,
+      "kb": 21.6,
+      "skills": [
+        "resume-cover-letter",
+        "seo-writing",
+        "social-media-writing",
+        "technical-writing",
+        "ux-writing"
+      ],
+      "url": "https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/07-writing-part3.json"
     },
     {
       "bundle": "15-ai-image-video-part1.json",
