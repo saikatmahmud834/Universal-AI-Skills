@@ -1,0 +1,271 @@
+{
+  "bundle": "15-ai-image-video-part1.json",
+  "category": "15-ai-image-video",
+  "schema_version": "2.0",
+  "skill_count": 3,
+  "skills": [
+    {
+      "id": "ai-image-prompt-engineering",
+      "name": "Master AI Image Prompt Compiler",
+      "description": "Compile vague image ideas into studio-grade, model-aware AI image prompts using a deterministic 8-slot visual architecture (Framing, Subject Micro-Details, Action, Wardrobe, Depth Layers, Optics, Motivated Lighting, Style Lock) with zero buzzword bloat.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Writing high-precision still-image prompts for photorealistic portraits, cinematic video keyframes, product photography, YouTube thumbnails, historical scenes, or illustrations.",
+        "Fixing generic, cluttered, plastic-looking, or off-subject AI image generations."
+      ],
+      "when_not_to_use": [
+        "Writing temporal motion/camera-movement prompts for AI video clips (use cinematic-video-prompt-compiler).",
+        "Repairing a single broken hand or typo inside an already-great image (use image-editing-inpainting-upscaling-and-restoration)."
+      ],
+      "purpose": "Turn any simple idea into a crystal-clear, physically coherent image blueprint that modern diffusion and multimodal image models execute accurately on the first or second render.",
+      "decision_rules": [
+        {
+          "if": "Compiling ANY still-image prompt",
+          "then": "Fill the 8-Slot Visual Compiler in exact priority order: (1) Medium & Shot Size/Aspect Ratio, (2) Subject Identity + Micro-Details, (3) Specific Pose/Expression/Action, (4) Wardrobe & Material Texture, (5) Foreground/Midground/Background Spatial Layers, (6) Camera Lens/Aperture/Depth, (7) Motivated Light Direction & Atmosphere, (8) Color Palette, Style Lock & Constraints."
+        },
+        {
+          "if": "Targeting modern natural-language image models (Flux, GPT-Image, Imagen, Midjourney v6+, Seedream, Ideogram)",
+          "then": "Write clear, concrete descriptive sentences—STRIP outdated buzzword spam ('8k, ultra HD, masterpiece, trending on artstation, unreal engine, hyperrealistic') which causes synthetic over-sharpening."
+        },
+        {
+          "if": "Targeting tag/weight-based local models (SDXL, Pony, ComfyUI checkpoints)",
+          "then": "Front-load core subject + lighting in concise comma-separated tags, cap prompt weights cleanly (<=1.25), and pair with a targeted negative prompt."
+        },
+        {
+          "if": "Prompt requires exact visible text, signs, or typography inside the image",
+          "then": "Wrap exact short copy in double quotes with explicit placement, font weight, material, and contrast, and keep text <=5 words."
+        },
+        {
+          "if": "User asks for 4 different characters doing 4 simultaneous actions in one frame",
+          "then": "Simplify to 1-2 clear focal subjects with non-overlapping silhouettes to prevent anatomy merging and prompt bleed."
+        }
+      ],
+      "workflow": [
+        "1. Lock Intent & Canvas: Confirm standalone image vs video keyframe, aspect ratio (16:9 / 9:16 / 1:1 / 4:5), model dialect, and style lock.",
+        "2. Anchor Subject & Micro-Details: Specify exact age, authentic cultural/era features, posture, and tangible textures (linen weave, weathered wood, rain droplets).",
+        "3. Build 3-Plane Depth: Describe Foreground anchor -> Midground hero subject -> Background environment + depth-of-field separation.",
+        "4. Specify Optics & Motivated Lighting: Pair exact focal length/aperture with a physically logical light source and cohesive 2-3 color palette.",
+        "5. Run Conflict & Negative Sweep: Remove contradictory terms ('bright sunny midnight') and attach targeted negative constraints strictly if supported."
+      ],
+      "output_contract": {
+        "compiled_image_pack": [
+          "Target Aspect Ratio, Medium & Model Dialect",
+          "Primary Compiled Prompt (ready to paste, 60-140 crisp words)",
+          "Optional Negative Prompt / Exclusion Constraints (if model supports)",
+          "Quick Variation Knobs (tighter framing, alternate lighting mood)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Model ignores a critical detail or bleeds colors between objects",
+          "action": "Shorten prompt by 30%, front-load the ignored subject in sentence 1, separate spatial regions explicitly ('on the left..., in the background...'), and remove conflicting color adjectives."
+        }
+      ],
+      "anti_patterns": [
+        "Dumping buzzword soup ('8k, octane render, trending on artstation, ultra detailed, photorealistic masterpiece').",
+        "Writing contradictory optics ('24mm ultra-wide extreme macro bokeh') or lighting ('pitch black bright daylight').",
+        "Describing invisible inner thoughts instead of visible facial/body cues.",
+        "Using negative phrasing inside positive-only natural-language prompts ('no hat, no crowd' often draws hats and crowds)."
+      ],
+      "worked_example": {
+        "scenario": "Compiling a photorealistic 16:9 keyframe of an 18th-century Dhaka muslin weaver.",
+        "prompt": "Cinematic 16:9 medium close-up film still of an elderly 65-year-old Bengali master weaver sitting at a handcrafted bamboo pit-loom inside a sunlit clay-walled workshop in 18th-century Sonargaon. Weathered hands with fine wrinkles carefully guide gossamer translucent white cotton muslin thread. Wearing a faded off-white handspun cotton dhoti and kurta with natural fabric creases. Warm late-afternoon sunlight streams through a narrow slatted wooden window on the left, illuminating floating cotton dust motes and casting soft Rembrandt shadows across the textured mud wall. Shot on 50mm cinema prime at f/2.0, shallow depth of field, subtle 35mm film grain, muted earthy ochre and warm ivory palette, authentic documentary realism."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Eliminating plastic AI skin and dialing in exact lenses and studio lighting",
+          "load_skill": "photorealism-optics-and-studio-lighting"
+        },
+        {
+          "condition": "Locking repeatable character identity sheets across shots",
+          "load_skill": "character-sheet-and-visual-identity-lock"
+        },
+        {
+          "condition": "Auditing generated image for anatomy, physics, or realism flaws",
+          "load_skill": "image-quality-audit-and-regeneration-recovery"
+        }
+      ],
+      "verification_checklist": [
+        "All 8 prompt slots are coherent with zero contradictory optics or lighting.",
+        "Zero outdated buzzword spam pollutes modern natural-language prompts.",
+        "Concrete tangible textures and visible cues replace abstract emotional adjectives.",
+        "Aspect ratio, depth layers, and exact quoted text (if any) are unambiguous."
+      ]
+    },
+    {
+      "id": "character-sheet-and-visual-identity-lock",
+      "name": "Character Turnaround Sheets & Visual Identity Lock",
+      "description": "Guarantee rock-solid face, hair, costume, prop, and location consistency across dozens of AI images and video keyframes using immutable Character Token Blocks, neutral multi-angle turnaround sheets, and reference-anchor workflows.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Creating recurring protagonists, hosts, mascots, products, or locations that MUST look identical across multiple AI images, storyboards, or video shots.",
+        "Building master Character Reference Plates, Expression Sheets, and Environment Anchor Plates before launching I2V generation."
+      ],
+      "when_not_to_use": [
+        "Developing internal character psychology, backstory, and plot arcs first (use 08-storytelling/character-development)."
+      ],
+      "purpose": "Eliminate AI identity drift (changing faces, shifting clothes, morphing hairstyles/props) by locking visual identity BEFORE rendering scene shots.",
+      "decision_rules": [
+        {
+          "if": "A character appears in >=2 images or video shots",
+          "then": "BUILD MASTER IDENTITY PACK FIRST before scene shots: (1) Immutable CHAR_ID Text Token Block (exact age, face geometry, brow/eye/nose/skin tone, specific hairstyle, 1-2 memorable anchors), (2) Clean Neutral Turnaround Reference Sheet, (3) Key Expression Sheet."
+        },
+        {
+          "if": "Generating a Master Turnaround Sheet (Front / 3-Quarter / Side / Back) for reference locking (IP-Adapter, Kontext, Omni-Ref, FaceID, LoRA, I2V)",
+          "then": "Use flat even studio lighting, plain neutral mid-gray #808080 background, neutral expression, unobstructed clothing, and zero dramatic colored tinting."
+        },
+        {
+          "if": "Giving a character memorable visual continuity hooks",
+          "then": "Lock 2-3 unmistakable, easy-for-AI-to-hold VISUAL ANCHORS (distinct scarf/jacket color, silhouette hairstyle, round brass glasses, subtle scar)—avoid tiny intricate micro-plaid patterns that flicker across renders."
+        },
+        {
+          "if": "Same character enters a new shot with different lighting, pose, or emotion",
+          "then": "Keep verbatim CHAR_ID Token Block + Master Reference Image LOCKED and modify ONLY Pose, Expression, Environment, and Lighting slots."
+        }
+      ],
+      "workflow": [
+        "1. Author Immutable CHAR_ID Token Block: Crisp 35-55 word physical & wardrobe descriptor using concrete geometry.",
+        "2. Generate Hero Portrait Anchor: Crisp neutral front-3/4 portrait under clean even light; pass Image QA strictly.",
+        "3. Build Turnaround & Expression Sheets: Generate matching Front / 3-Quarter / Side / Back turnaround + 4 core expressions on neutral gray using Hero Portrait reference.",
+        "4. Lock Hero Props & Location Plates: Generate 1 wide + 1 reverse establishing plate per recurring location plus isolated prop plates.",
+        "5. Register in Master Visual Bible with deterministic IDs (assets/CHAR_01_turnaround_v1.png)."
+      ],
+      "output_contract": {
+        "identity_lock_pack": [
+          "Immutable CHAR_ID Text Token Block (verbatim reuse string)",
+          "Master Turnaround Sheet Prompt (Front / 3-Quarter / Side / Back on neutral gray)",
+          "Expression Sheet Prompt (4 core emotions)",
+          "Recurring Prop & Environment Anchor Plate Prompts + Asset Naming Map"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Character face drifts slightly on distant wide shots or side profiles",
+          "action": "Anchor wide shots to Full-Body Turnaround Sheet for silhouette/wardrobe lock, use Face-Reference/Inpaint with Hero Portrait on medium/close-ups, and avoid unreferenced back-to-front reveals."
+        }
+      ],
+      "anti_patterns": [
+        "Re-describing the character with shifting synonyms across prompts ('green coat' vs 'olive parka').",
+        "Using a heavily neon-lit shadowed shot as primary reference plate (causes color bleed into daylight scenes).",
+        "Putting tiny intricate patterns or complex jewelry text on recurring characters.",
+        "Skipping master turnaround plates and hoping text alone keeps a face identical across 20 shots."
+      ],
+      "worked_example": {
+        "scenario": "Immutable CHAR_01 Token Block + Turnaround Prompt for an investigative journalist.",
+        "pack": [
+          "CHAR_01_TOKEN: '30-year-old Bangladeshi woman with warm medium-brown skin, oval face, defined dark eyebrows, expressive dark brown eyes, shoulder-length wavy black hair tied loosely back with a few stray strands, small silver stud earrings, wearing a crisp dark terracotta cotton kurta under a tailored charcoal linen blazer and carrying a worn tan leather satchel.'",
+          "Turnaround Prompt: 'Character model turnaround sheet showing three full-body views (front view, three-quarter view, side profile) of [CHAR_01_TOKEN], relaxed neutral posture, neutral expression, flat even soft studio lighting, seamless neutral mid-gray background, sharp photographic focus, identical clothing across all three views, 16:9.'"
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Registering locked character/prop/location plates into full video continuity bible",
+          "load_skill": "visual-bible-and-continuity-lock"
+        },
+        {
+          "condition": "Animating locked still keyframes into motion cleanly via I2V",
+          "load_skill": "image-to-video-and-keyframe-animation"
+        },
+        {
+          "condition": "Repairing minor face or wardrobe drift via surgical inpainting",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
+        }
+      ],
+      "verification_checklist": [
+        "Character traits and wardrobe are locked in one verbatim reusable Token Block.",
+        "Master turnaround sheet uses flat neutral lighting on neutral gray background.",
+        "2-3 clear visual anchors exist without flicker-prone micro-patterns.",
+        "Recurring props and location plates carry deterministic asset IDs."
+      ]
+    },
+    {
+      "id": "cinematic-camera-movement-and-blocking",
+      "name": "Cinematic Camera Movement, Blocking & Axis Continuity",
+      "description": "Direct purposeful camera movement, 3D spatial blocking, parallax depth, eyeline matches, and 180-degree axis rules tailored for both real cinematography and stable, morph-free AI video generation.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Choosing exact camera movements, lens dynamics, and character/subject spatial blocking for every shot in a storyboard or AI video prompt.",
+        "Fixing dizzy, erratic, disorienting, or static-boring AI video camera behavior."
+      ],
+      "when_not_to_use": [
+        "Static single-frame still optics with zero movement (use photorealism-optics-and-studio-lighting)."
+      ],
+      "purpose": "Make every camera movement serve an unmistakable emotional purpose while obeying spatial continuity (180-degree rule, eyelines) and staying within AI video models' clean motion physics.",
+      "decision_rules": [
+        {
+          "if": "Specifying camera motion inside a 4-to-5 second AI video shot",
+          "then": "Enforce the **One-Motivated-Move Rule**: pick ONLY ONE clean camera motion per clip (e.g., slow dolly push-in OR smooth lateral truck left OR locked tripod)—NEVER stack 3 simultaneous moves ('zoom in while orbiting 360 and tilting up with handheld shake'), which triggers warping and melted backgrounds."
+        },
+        {
+          "if": "Matching camera move to exact emotional subtext",
+          "then": "Use deliberate film grammar: Slow Push-In = rising intimacy/realization/dread; Slow Pull-Back = isolation/scale reveal; Lateral Tracking = momentum/journey with strong foreground parallax; Locked Static Tripod = observational tension/comedy/quiet power; Subtle Handheld = documentary urgency; Slow Tilt/Crane Up = awe/reveal."
+        },
+        {
+          "if": "Cutting between two characters in dialogue or a chase across consecutive shots",
+          "then": "Enforce the **180-Degree Axis & Eyeline Match**: keep Character A consistently looking left-to-right and Character B right-to-left across reverse angles, and keep movement direction consistent (left->right) across cuts unless a visible neutral bridge shot resets the axis."
+        },
+        {
+          "if": "Creating dramatic cinematic depth during lateral or dolly movement",
+          "then": "Place a clear FOREGROUND element (doorframe, misty leaves, railing, shoulder silhouette) closer to the lens so genuine 3D parallax sells real physical camera movement."
+        }
+      ],
+      "workflow": [
+        "1. Assign Emotional Motivation: State WHY the camera moves (or deliberately stays still) on each shot.",
+        "2. Lock Spatial Blocking & Axis: Sketch subject positions, facing direction (L->R / R->L), eyeline height, and foreground/background depth planes.",
+        "3. Pick 1 Clean Camera Trajectory + Speed: Specify direction, speed ('very slow', 'steady medium'), and lens stability ('smooth gimbal/dolly' vs 'subtle handheld micro-sway').",
+        "4. Check Cross-Cut Continuity: Verify incoming and outgoing motion directions, eyelines, and focal-length transitions feel seamless across cuts.",
+        "5. Translate to Prompt-Safe Language: Convert technical direction into concrete motion phrases AI video generators interpret accurately."
+      ],
+      "output_contract": {
+        "camera_blocking_spec": [
+          "Shot ID & Emotional Intent of Motion",
+          "Exact Single Camera Move + Speed + Stability Cue",
+          "Spatial Blocking & 180-Degree Screen Direction (`L->R` / `R->L` / Center)",
+          "Foreground Parallax Anchor & Eyeline Continuity Note"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "AI video model ignores subtle dolly move or hallucinates wild spinning camera orbits",
+          "action": "Switch to explicit camera-control sliders/parameters if supported, simplify prompt motion to 'locked tripod with subtle subject motion' (or use First-Frame + Last-Frame zoomed keyframe interpolation for rock-solid push-ins)."
+        }
+      ],
+      "anti_patterns": [
+        "Stacking pan + tilt + orbit + zoom inside one 4-second clip.",
+        "Crossing the 180-degree line randomly so characters appear to look the same direction instead of at each other.",
+        "Using frantic unmotivated drone orbits on quiet intimate emotional scenes.",
+        "Prompting ambiguous camera terms ('cool dynamic cinematic camera movement') that cause random AI swooping."
+      ],
+      "worked_example": {
+        "scenario": "2-shot dialogue reverse cut obeying 180-degree axis and foreground parallax.",
+        "shots": [
+          "S03-SH01 (4s): Medium close-up over Character B's blurred right shoulder (foreground parallax); Character A positioned left-third facing screen-right; very slow smooth dolly push-in on A's face as she hesitates.",
+          "S03-SH02 (4s): Matching reverse MCU over Character A's blurred left shoulder; Character B positioned right-third facing screen-left; locked static tripod holding B's cold stare."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Compiling camera moves into full temporal video prompts",
+          "load_skill": "cinematic-video-prompt-compiler"
+        },
+        {
+          "condition": "Controlling complex action and avoiding AI motion-physics glitches",
+          "load_skill": "motion-action-and-physics-control"
+        },
+        {
+          "condition": "Laying out full scene shot progression",
+          "load_skill": "cinematic-storyboarding-and-shot-list"
+        }
+      ],
+      "verification_checklist": [
+        "Each 4-5s shot uses at most ONE clear, emotionally motivated camera movement.",
+        "Screen direction (180-degree axis) and eyelines hold cleanly across cuts.",
+        "Foreground/midground/background depth layers support real parallax where camera moves.",
+        "Camera instructions use unambiguous concrete phrasing (no vague 'epic dynamic camera')."
+      ]
+    }
+  ]
+}

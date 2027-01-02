@@ -1,0 +1,271 @@
+{
+  "bundle": "15-ai-image-video-part2.json",
+  "category": "15-ai-image-video",
+  "schema_version": "2.0",
+  "skill_count": 3,
+  "skills": [
+    {
+      "id": "cinematic-lighting-color-and-atmosphere",
+      "name": "Cinematic Lighting, Color Scripts & Atmospheric Depth",
+      "description": "Design scene-by-scene film color scripts, physically motivated flicker-free lighting, and living atmospheric depth (mist, dust motes, rain, practical glow) that make AI video sequences feel like theatrical cinema.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Planning the lighting mood, color palette progression (Color Script), and living atmospheric cues across scenes of an AI video or short film.",
+        "Preventing lighting jumps, exposure flickering, or sterile flat CGI atmosphere between consecutive video shots."
+      ],
+      "when_not_to_use": [
+        "Post-production LUT/color-matching adjustments across already-rendered clips (use cinematic-color-grading-and-shot-matching)."
+      ],
+      "purpose": "Use light, shadow contrast, color evolution, and subtle air texture to steer viewer emotion unconsciously while locking physical light stability across every shot of a scene.",
+      "decision_rules": [
+        {
+          "if": "Designing color across a full short film, documentary, or YouTube story",
+          "then": "Build a 3-to-4 beat **Color Script** mapping emotional shifts (e.g., Act 1: warm amber nostalgia -> Act 2: desaturated cool slate tension -> Climax: stark high-contrast chiaroscuro + single practical warm accent -> Resolution: soft natural dawn gold)—never stay monotonously one tint OR shift colors chaotically."
+        },
+        {
+          "if": "Preventing AI video exposure flicker and lighting jumps during motion",
+          "then": "Lock ONE stable motivated light direction and exposure per scene (`consistent steady warm tungsten overhead practical key, stable exposure, zero lighting flicker`)—AVOID rapid strobing lights, lightning flashes, or wild neon shifts unless intentionally isolated to a 1-2s cut."
+        },
+        {
+          "if": "Making static or slow AI video shots feel genuinely alive and theatrical",
+          "then": "Layer subtle **Living Atmosphere** (slowly drifting dust motes in a sunbeam, gentle rising tea steam, fine rain streaks catching backlight, subtle curtain/foliage breeze)—atmospheric micro-motion sells realism 10x better than exaggerated character gestures."
+        },
+        {
+          "if": "Balancing light contrast for dark/night scenes in AI video",
+          "then": "Always anchor dark scenes with at least ONE motivated practical highlight (lantern, streetlamp, monitor glow, moonlit wet reflection) so shadow detail stays rich instead of crushing into muddy noisy black."
+        }
+      ],
+      "workflow": [
+        "1. Author Project Color Script: Lock dominant + accent color palettes for each Act/Chapter matching the emotional arc.",
+        "2. Lock Per-Scene Lighting Rig: Define Key Direction, Hard/Soft Quality, Shadow Contrast Ratio (Low-Key moody vs High-Key clean), Practical Sources, and Exposure Stability.",
+        "3. Add Living Atmospheric Cues: Assign 1-2 subtle physical air/weather textures matching the environment (dust, mist, rain, heat shimmer, embers).",
+        "4. Sync with Visual Bible: Record exact lighting/atmosphere strings per Scene inside `visual-bible-and-continuity-lock` so Keyframe Images and Video Prompts inherit identical look.",
+        "5. Pre-Check Post-Grade Compatibility: Leave clean highlight/shadow headroom (avoid baked extreme oversaturation or crushed blacks so post color-matching works cleanly)."
+      ],
+      "output_contract": {
+        "color_lighting_script": [
+          "Act-by-Act Color Script (Emotional Beat | Dominant Hue | Accent | Contrast Ratio)",
+          "Per-Scene Motivated Lighting Lock (Key Side | Practical Sources | Exposure Stability Cue)",
+          "Living Atmosphere Layer (1-2 Subtle Micro-Motion Cues per Scene)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Rendered AI video clip pumps brightness/flickers mid-shot when camera pans across a window",
+          "action": "Anchor prompt with 'locked manual exposure, steady consistent lighting throughout clip', reduce camera pan angle away from direct glare, or stabilize mild exposure flicker in post grading."
+        }
+      ],
+      "anti_patterns": [
+        "Applying cliché hyper-saturated cyan-and-orange neon lighting to every genre including grounded documentaries.",
+        "Crushing night scenes into pitch-black darkness with zero motivated rim or practical separation.",
+        "Changing sun direction or daylight-to-night mood accidentally between two shots of the same 30-second scene.",
+        "Overdoing thick artificial fog until faces turn washed-out and gray."
+      ],
+      "worked_example": {
+        "scenario": "3-Act Color & Atmosphere Script for a 3-minute historical documentary.",
+        "script": [
+          "Act 1 (Golden Heritage): Warm sunlit ivory & golden ochre; directional late-afternoon slatted-window key; drifting cotton dust motes.",
+          "Act 2 (Colonial Decline): Muted cool monsoon slate & wet charcoal; overcast diffused gray sky + lone warm oil-lantern practical; fine diagonal rain mist.",
+          "Act 3 (Modern Revival): Crisp natural morning daylight with clean terracotta & warm white balance; soft open-courtyard bounce."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Matching color and exposure across rendered clips in post-production",
+          "load_skill": "cinematic-color-grading-and-shot-matching"
+        },
+        {
+          "condition": "Locking per-scene lighting inside the Master Visual Bible",
+          "load_skill": "visual-bible-and-continuity-lock"
+        },
+        {
+          "condition": "Compiling lighting and atmosphere into still keyframes first",
+          "load_skill": "photorealism-optics-and-studio-lighting"
+        }
+      ],
+      "verification_checklist": [
+        "Project Color Script evolves intentionally with the story's emotional arc.",
+        "Every scene locks consistent motivated light direction, contrast, and steady exposure.",
+        "Subtle living atmospheric elements add natural realism without washing out faces.",
+        "Highlights and shadows preserve clean headroom for post-production color matching."
+      ]
+    },
+    {
+      "id": "image-composition-framing-and-style-direction",
+      "name": "Image Composition, Aspect Framing & Visual Style Direction",
+      "description": "Direct intentional frame geometry, aspect-ratio-native compositions (16:9, 9:16, 1:1, 4:5), purposeful negative space for thumbnails/posters, and era/genre-accurate art direction with zero visual drift.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Composing cinema keyframes, YouTube thumbnails, vertical Shorts/Reels stills, posters, illustrations, historical scenes, or stylized 2D/3D art.",
+        "Locking a cohesive visual art style across an entire series of images or an AI video project."
+      ],
+      "when_not_to_use": [
+        "Camera motion trajectories over time (use cinematic-camera-movement-and-blocking) or localized hand/face repair (use image-editing-inpainting-upscaling-and-restoration)."
+      ],
+      "purpose": "Ensure every generated image has gallery-grade visual flow, clean subject separation, platform-safe framing, and rock-solid artistic style consistency.",
+      "decision_rules": [
+        {
+          "if": "Target is a YouTube Thumbnail, Poster, or Banner needing overlaid text",
+          "then": "Compose for NEGATIVE SPACE upfront ('subject on right third facing left, clean dark uncluttered negative space across upper-left third for typography, bottom-right clear for timestamp')."
+        },
+        {
+          "if": "Generating vertical 9:16 stills for Shorts/Reels vs horizontal 16:9 cinema",
+          "then": "Compose NATIVELY for exact aspect ratio: 9:16 uses vertical depth and keeps bottom 22% + right 15% free of faces/text for UI overlays; 16:9 uses horizontal leading lines and clean rule-of-thirds headroom."
+        },
+        {
+          "if": "Directing a Historical, Period, or Cultural scene (e.g., 18th-century Bengal, 1940s Dhaka)",
+          "then": "Specify period-accurate materials, architecture, clothing cuts, and light sources (oil lamps/daylight)—explicitly forbid modern anachronisms (wristwatches, plastic bottles, LED bulbs, concrete utility poles)."
+        },
+        {
+          "if": "Locking a consistent visual style across 10-30 images in one project",
+          "then": "Define ONE immutable STYLE_LOCK phrase (Medium + Palette + Texture + Light Rule, <=25 words) and append it verbatim to every prompt without swapping synonyms."
+        }
+      ],
+      "workflow": [
+        "1. Lock Aspect Ratio & Safe Zones: Confirm 16:9 / 9:16 / 1:1 / 4:5 and reserve clean zones for UI overlays or text.",
+        "2. Choose Deliberate Composition Geometry: Rule of Thirds, Centered Symmetry, Leading Lines, Foreground Depth Framing, Low/High/Dutch angle.",
+        "3. Enforce Figure-Ground Separation: Separate subject via luminance contrast, color contrast, rim light, or optical blur.",
+        "4. Lock Art Style & Era Rules: Pick exact aesthetic + period authenticity guardrails.",
+        "5. Run 1-Second Squint Test: Confirm the eye hits the focal hero immediately and reads the mood effortlessly."
+      ],
+      "output_contract": {
+        "art_direction_block": [
+          "Aspect Ratio, Safe Zones & Negative-Space Placement",
+          "Composition Geometry & Camera Angle Rationale",
+          "Immutable STYLE_LOCK Phrase (verbatim reuse string)",
+          "Period / Cultural Authenticity & Anachronism Guardrails"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Subject blends confusingly into a cluttered background",
+          "action": "Add rim-light separation, lower background contrast/saturation ('softly blurred muted background'), and simplify background elements to 1-2 clean planes."
+        }
+      ],
+      "anti_patterns": [
+        "Defaulting to flat centered passport-photo framing on every image.",
+        "Generating a tight 16:9 landscape and brutally chopping faces to force 9:16.",
+        "Swapping style adjectives randomly mid-project ('oil painting' -> '3D render' -> 'concept art').",
+        "Letting modern LED signs, plastic cups, or watches sneak into historical scenes."
+      ],
+      "worked_example": {
+        "scenario": "Immutable STYLE_LOCK + Composition for a 9:16 animated historical Reels series.",
+        "spec": "9:16 vertical, subject in upper-middle 55%, darker quiet bottom 25% for Bangla captions. Low-angle framed through misty bamboo archways toward an antique wooden boat. STYLE_LOCK: 'hand-painted watercolor and fine ink linework animation still, warm sepia-gold highlights and deep river indigo shadows, visible cold-press paper grain, gentle poetic realism'."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Adding detailed thumbnail/poster typography layout rules",
+          "load_skill": "graphic-design"
+        },
+        {
+          "condition": "Compiling complete 8-slot image generation prompts",
+          "load_skill": "ai-image-prompt-engineering"
+        },
+        {
+          "condition": "Locking repeatable character/environment sheets across shots",
+          "load_skill": "character-sheet-and-visual-identity-lock"
+        }
+      ],
+      "verification_checklist": [
+        "Composition is engineered natively for the target aspect ratio and safe zones.",
+        "Intentional framing geometry and figure-ground contrast direct the eye in <1 second.",
+        "One concise immutable STYLE_LOCK phrase enforces series-wide consistency.",
+        "Historical/cultural scenes include explicit era-accuracy and anti-anachronism cues."
+      ]
+    },
+    {
+      "id": "image-editing-inpainting-upscaling-and-restoration",
+      "name": "Precision Image Inpainting, Outpainting & 4K Upscaling",
+      "description": "Salvage and perfect 90%-great AI images surgically without losing composition—fixing broken hands/eyes/text via feathered inpainting, expanding 16:9 <-> 9:16 via outpainting, matching relighting, and clean 4K upscaling.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Fixing localized flaws (6 fingers, warped eyes, extra limb, garbled sign text, unwanted prop) inside an otherwise great generated image.",
+        "Extending aspect ratio (16:9 <-> 9:16 outpainting), swapping backgrounds cleanly, or upscaling stills to 2K/4K for thumbnails, print, or I2V keyframes."
+      ],
+      "when_not_to_use": [
+        "When >50% of the image has broken composition, wrong angle, or wrong lighting (regenerate cleanly via ai-image-prompt-engineering)."
+      ],
+      "purpose": "Save 80% of generation credits and keep winning compositions via surgical local fixes, seamless framing extensions, and detail-preserving upscaling.",
+      "decision_rules": [
+        {
+          "if": "An image has great lighting, framing, and identity EXCEPT 1-2 localized flaws",
+          "then": "NEVER re-roll the whole image blindly—apply SURGICAL INPAINTING masking the defect + 15-20% feathered border so skin/light/grain blends seamlessly."
+        },
+        {
+          "if": "Choosing denoising/edit strength for Inpainting",
+          "then": "Minor texture/eye polish = low-medium (0.30-0.45); deformed fingers, prop swap, or object removal = medium-high (0.60-0.80) with a local prompt describing ONLY the masked area + matching light/grain."
+        },
+        {
+          "if": "Fixing garbled text on a thumbnail, poster, or clean sign (especially Bangla)",
+          "then": "Inpaint the surface CLEAN/BLANK first and overlay razor-sharp vector typography in Figma/Canva/Photoshop/Pillow."
+        },
+        {
+          "if": "Outpainting 16:9 <-> 9:16 or expanding framing",
+          "then": "Expand in moderate steps (<=35-45% canvas extension per pass) preserving horizon line, perspective, and light direction."
+        },
+        {
+          "if": "Upscaling a finished hero image or keyframe to 2K/4K",
+          "then": "Use low creative denoise (<=0.20-0.30) so locked faces never morph into strangers and edges avoid over-sharpened halos."
+        }
+      ],
+      "workflow": [
+        "1. Triage Edit vs Regenerate: Confirm core framing/identity is >=80% strong.",
+        "2. Isolate & Mask Cleanly: Cover defect + 15-20% context (include cast shadows when removing/adding objects!).",
+        "3. Prompt Locally with Global Cohesion: Describe ONLY the target replacement echoing original light direction, color temperature, depth blur, and grain.",
+        "4. Fix Text & Relighting Separately: Clean blank-inpaint + vector text overlay for razor-sharp typography.",
+        "5. Final Clean Upscale & 100% Zoom Check: Upscale at low drift, inspect eyes/hands/edges at 100% zoom, save _APPROVED master plate."
+      ],
+      "output_contract": {
+        "image_repair_plan": [
+          "Edit vs Regenerate Verdict",
+          "Exact Mask Regions & Feather/Strength Guidance",
+          "Targeted Local Inpaint/Outpaint Prompts (matching light + grain)",
+          "Upscale & Post-Overlay Plan + 100% Zoom Verification"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Inpainting a mangled hand fails twice due to awkward overlapping fingers",
+          "action": "Simplify the pose inside the mask (relaxed flat hand or simple prop grip) OR crop tighter above the wrist if composition improves."
+        }
+      ],
+      "anti_patterns": [
+        "Re-rolling an entire prompt 15 times because one finger glitched on a brilliant shot.",
+        "Masking an object tightly while leaving its cast shadow floating behind on the floor.",
+        "Pasting the full 120-word scene prompt into a tiny hand-inpaint box (spawns mini faces inside the hand!).",
+        "Cranking upscaler creative denoise to 0.70 and morphing the locked protagonist's face."
+      ],
+      "worked_example": {
+        "scenario": "Repairing a 95%-perfect historical weaver keyframe with 6 fingers and a stray modern bottle.",
+        "steps": [
+          "Pass 1: Mask bottle + cast shadow + 20% clay floor -> Local prompt: 'plain sun-dried mud floor with scattered cotton fibers, soft warm shadow, matching 35mm grain' (0.75).",
+          "Pass 2: Mask left hand + thread -> Local prompt: 'weathered elderly Bengali left hand with natural five fingers gently pinching fine white thread, warm left sunlight, shallow DOF' (0.65).",
+          "Pass 3: Clean 2x upscale at denoise 0.20 -> verify 5 fingers & face at 100% zoom."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Running the full 7-point defect check before and after repair",
+          "load_skill": "image-quality-audit-and-regeneration-recovery"
+        },
+        {
+          "condition": "Adding crisp vector typography on blank-inpainted thumbnails",
+          "load_skill": "graphic-design"
+        },
+        {
+          "condition": "Animating the perfected upscaled still into video",
+          "load_skill": "image-to-video-and-keyframe-animation"
+        }
+      ],
+      "verification_checklist": [
+        "Inpaint/outpaint masks include sufficient feathered context and associated shadows.",
+        "Local prompts match global light direction, color temp, blur, and grain.",
+        "Critical text (especially Bangla) is verified crisp or overlaid as vector.",
+        "Upscaled 2K/4K output checked at 100% zoom with zero face drift or seam lines."
+      ]
+    }
+  ]
+}
