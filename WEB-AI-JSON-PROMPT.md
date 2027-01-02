@@ -11,13 +11,15 @@
 6. **Header:** `[Active Skills: ... | Switched/Added: ... | Unreadable: None বা URL]`।
 
 ## Live JSON Skill Bundles (<= 23 KB each)
-- **15-ai-image-video-part1.json** (18.3 KB) | Skills: ai-image-prompt-engineering, ai-video-director-orchestrator, av-script-narration-and-fact-citation-bridge
+- **15-ai-image-video-part1.json** (18.6 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-video-director-orchestrator
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
-- **15-ai-image-video-part2.json** (18.5 KB) | Skills: character-sheet-and-visual-identity-lock, cinematic-camera-movement-and-blocking, cinematic-lighting-color-and-atmosphere
+- **15-ai-image-video-part2.json** (17.6 KB) | Skills: av-script-narration-and-fact-citation-bridge, character-sheet-and-visual-identity-lock, cinematic-camera-movement-and-blocking
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part2.json
-- **15-ai-image-video-part3.json** (21.8 KB) | Skills: cinematic-storyboarding-and-shot-list, hook-retention-and-emotional-pacing, image-composition-framing-and-style-direction, image-editing-inpainting-upscaling-and-restoration
+- **15-ai-image-video-part3.json** (22.1 KB) | Skills: cinematic-lighting-color-and-atmosphere, cinematic-storyboarding-and-shot-list, cinematic-video-prompt-compiler, hook-retention-and-emotional-pacing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part3.json
-- **15-ai-image-video-part4.json** (21.8 KB) | Skills: image-quality-audit-and-regeneration-recovery, photorealism-optics-and-studio-lighting, video-concept-and-format-packaging, video-project-and-shot-budgeting
+- **15-ai-image-video-part4.json** (21.8 KB) | Skills: image-composition-framing-and-style-direction, image-editing-inpainting-upscaling-and-restoration, image-quality-audit-and-regeneration-recovery, image-to-video-and-keyframe-animation
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part4.json
-- **15-ai-image-video-part5.json** (5.9 KB) | Skills: visual-bible-and-continuity-lock
+- **15-ai-image-video-part5.json** (21.7 KB) | Skills: motion-action-and-physics-control, photorealism-optics-and-studio-lighting, text-to-video-and-multi-shot-continuity, video-concept-and-format-packaging
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part5.json
+- **15-ai-image-video-part6.json** (10.7 KB) | Skills: video-project-and-shot-budgeting, visual-bible-and-continuity-lock
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part6.json

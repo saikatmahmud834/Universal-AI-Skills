@@ -2,96 +2,345 @@
   "bundle": "15-ai-image-video-part5.json",
   "category": "15-ai-image-video",
   "schema_version": "2.0",
-  "skill_count": 1,
+  "skill_count": 4,
   "skills": [
     {
-      "id": "visual-bible-and-continuity-lock",
-      "name": "Master Visual Bible & Shot-to-Shot Continuity Lock",
-      "description": "Maintain a single-source Visual Production Bible locking Character IDs, Wardrobe, Location Plates, Hero Props, Color/Style Lock, asset folder structure, and shot-to-shot continuity across an entire AI video project.",
+      "id": "motion-action-and-physics-control",
+      "name": "Motion Trajectory, Action & AI Physics Control",
+      "description": "Direct believable weight, speed, camera/subject motion paths, and physical interactions while preventing classic AI physics glitches (moonwalking feet, rubber limbs, backward liquid/smoke, melted hands).",
       "category": "15-ai-image-video",
       "license": "MIT",
       "when_to_use": [
-        "Before generating scene keyframes or video clips for any multi-shot AI video, series, documentary, or animated short.",
-        "Auditing a video project to eliminate wardrobe shifts, flipped lighting direction, morphing props, or chaotic asset files."
+        "Directing action shots, walking/running, water/fire/cloth physics, motion-brush region control, or slow-motion beats in AI video.",
+        "Diagnosing and fixing unnatural floaty speed, sliding feet, morphing hands, or broken gravity."
       ],
       "when_not_to_use": [
-        "Tracking narrative story plot-holes and character secrets (use 08-storytelling/continuity-canon-management).",
-        "Generating initial neutral turnaround sheets themselves (use character-sheet-and-visual-identity-lock)."
+        "Static 4K stills with digital FFmpeg Ken-Burns pan/zoom (use video-assembly-and-ffmpeg-rendering)."
       ],
-      "purpose": "Make every shot look filmed on the exact same set with identical cast, wardrobe, props, and color science—zero unapproved visual drift.",
+      "purpose": "Make AI video movement obey real physical mass, momentum, and anatomical limits—steering clear of uncanny physics traps through smart framing and motion control.",
       "decision_rules": [
         {
-          "if": "Starting visual production on any multi-shot project (Reference Lock Rule)",
-          "then": "Freeze the Master Visual Bible BEFORE Shot 1 renders: every Character (CHAR_01), Outfit (OUT_01A), Location (LOC_01), Prop (PROP_01), and STYLE_LOCK gets a permanent ID + approved reference image—no prompt may mutate a locked attribute without a Bible Revision."
+          "if": "Directing walking, running, or full-body action",
+          "then": "Use Strategic Framing Masking when footwork glitches: frame knee-up or waist-up with steady tracking parallax (hides sliding feet!), keep pacing deliberate, and keep limbs uncrossed against clean backgrounds."
         },
         {
-          "if": "Transitioning between consecutive shots inside the same scene",
-          "then": "Verify the 6-Point Shot Continuity Contract: (1) Key-Light Direction (L vs R), (2) Screen Direction & 180-Degree Line, (3) Wardrobe/Wet/Damage State, (4) Prop Hand & Position, (5) Background Weather/Geography, (6) Lens Grain & Color Temp."
+          "if": "Shot involves AI-hostile physics (pouring liquid into small cup, rapid typing, hand-to-hand grappling, juggling)",
+          "then": "Break into SAFE CINEMA INSERTS: (1) dramatic backlit silhouette, (2) macro detail holding steady prop, (3) reaction face + impact SFX."
         },
         {
-          "if": "Organizing generated assets across PC, Termux, or cloud",
-          "then": "Enforce deterministic naming (01_bible/, 02_keyframes/S01_SH01_v2_APPROVED.png, 03_clips/S01_SH01_i2v_v1.mp4, 04_audio/, 05_exports/) so FFmpeg/editors never grab rejected drafts."
+          "if": "Using Motion Brush / Regional Control",
+          "then": "Isolate ONLY 1-2 active motion regions (sail/river ripples, hair/lantern sway) and leave solid architecture unbrushed/locked so walls and horizons never wobble like jelly."
         },
         {
-          "if": "Character changes outfit, gets rain-soaked, or suffers damage mid-story",
-          "then": "Register a new explicit sub-state (OUT_01B_RAIN_SOAKED) with exact Scene/Shot trigger point."
+          "if": "Prompting Slow Motion vs Real-Time speed",
+          "then": "Specify exact shutter/physics cues ('120fps smooth slow motion, heavy water droplets suspended in air, crisp edges')—never mix 'fast frantic dash' with 'slow motion'."
         }
       ],
       "workflow": [
-        "1. Lock Global Look: Define verbatim STYLE_LOCK, Master Color Palette, Lens/Grain Baseline, and Aspect Ratio(s).",
-        "2. Register Entity Plates: Catalog every CHAR_ID, OUT_ID, LOC_ID, and PROP_ID linking verbatim text tokens to approved reference PNGs.",
-        "3. Map Scene Continuity States: Record Time of Day, Weather, Key-Light Side, Active Wardrobe IDs, and Prop positions per scene.",
-        "4. Initialize Clean Project Tree: Create 01_bible/, 02_keyframes/, 03_clips/, 04_audio/, 05_exports/ + asset manifest.",
-        "5. Enforce Pre-Generation Check: Every keyframe and video prompt pulls verbatim tokens + plate IDs strictly from the Bible."
+        "1. Audit Physics Risk: Flag high-risk elements upfront (feet, intersecting hands, pouring water, fire/smoke, vehicle wheels, dense crowds).",
+        "2. Choose Safe Framing & Trajectory: Protect fragile anatomy, lock static structural zones, specify clear directional vectors.",
+        "3. Specify Weight & Material Physics: Describe real momentum, fabric/hair drag, splash gravity, and firm contact points.",
+        "4. Apply Motion Controls (if supported): Map Motion Brush masks or Camera Trajectory paths cleanly.",
+        "5. Inspect Playback: Watch at 1x speed for floaty timing, backward smoke/water, extra limbs, or wheel reversal."
       ],
       "output_contract": {
-        "visual_bible_schema": [
-          "Global STYLE_LOCK, Palette, Aspect Ratio & Film/Grain Spec",
-          "Entity Registry (ID | Verbatim Prompt Token | Approved Reference File Path)",
-          "Scene Continuity Table (Scene | Time/Weather | Key-Light Side | Active CHAR/OUT/PROP IDs)",
-          "Deterministic Asset Folder & _APPROVED Naming Standard"
+        "motion_control_spec": [
+          "Physics Risk Audit & Framing Safeguard",
+          "Motion Brush Regions / Trajectory Vectors (Active Zones vs Locked Static Zones)",
+          "Speed, Weight & Physics Prompt Cues",
+          "Playback Glitch Checklist (Feet | Hands | Gravity | Background Stability)"
         ]
       },
       "failure_recovery": [
         {
-          "failure": "Shot 9 shifted jacket color or flipped light direction from left to right",
-          "action": "Reject at QA Gate; regenerate anchored directly to LOC_ID + CHAR_ID plate (or flip horizontally ONLY if zero asymmetric text/scars exist and axis stays valid)."
+          "failure": "Fast running or fighting clip turns into rubber-limb soup after 2 tries",
+          "action": "Replace continuous action with two crisp 2.5s high-impact cuts (wind-up -> silhouette impact + dust burst + punchy SFX) which looks MORE cinematic and never breaks anatomy."
         }
       ],
       "anti_patterns": [
-        "Writing fresh improvised character/room descriptions in every shot prompt.",
-        "Saving 40 files named final_clip2_new_REAL.mp4 in one flat Downloads folder.",
-        "Letting rain, injuries, or dusk lighting vanish randomly in the next shot.",
-        "Mixing photorealistic 35mm clips with glossy 3D Pixar-like clips unintentionally."
+        "Asking for 'fast martial arts backflip with 5 attackers in full-body wide shot' in one 5s clip.",
+        "Brushing Motion Control across buildings and horizons (causes jelly-warping walls).",
+        "Leaving hands waving rapidly in front of patterned shirts or faces.",
+        "Confusing chaotic fast motion with cinematic energy."
       ],
       "worked_example": {
-        "scenario": "Visual Bible header for 2-min short 'THE LAST SEAT'.",
-        "bible": [
-          "STYLE_LOCK: '35mm Kodak Vision3 500T film still, warm tungsten train interior vs cool indigo night window reflections, candid realism, subtle film grain'.",
-          "CHAR_01 (Nurse): 01_bible/CHAR_01_turnaround_APPROVED.png | OUT_01A: faded teal scrub top under wrinkled beige cardigan.",
-          "PROP_01: hand-folded white notebook-paper origami crane (01_bible/PROP_01_bird.png).",
-          "Scene 01 Continuity: Train moves L->R; warm overhead key; Nurse wears scarf until S01-SH11 when she wraps it around Boy."
+        "scenario": "Controlling a stormy wooden ferry scene without rubber-wall warping.",
+        "control": "Locked Static Mask: horizon & distant shore lights. Motion Brush 1 (River): directional chop flowing R->L. Motion Brush 2 (Boat + Lantern): gentle heavy pitch matching wave weight + swinging brass lantern. Boatman framed chest-up gripping heavy oar cleanly -> zero sliding-feet glitch."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Selecting clean single camera moves and 180-degree blocking",
+          "load_skill": "cinematic-camera-movement-and-blocking"
+        },
+        {
+          "condition": "Compiling motion cues into final video prompts",
+          "load_skill": "cinematic-video-prompt-compiler"
+        },
+        {
+          "condition": "Switching model or fallback after physics failures",
+          "load_skill": "video-generation-failure-recovery"
+        }
+      ],
+      "verification_checklist": [
+        "High-risk physics (feet, intersecting hands, pouring, combat) mitigated by framing or inserts.",
+        "Solid architecture/horizons remain locked while only target zones carry motion.",
+        "Prompt specifies natural physical weight, momentum, and coherent speed cues.",
+        "Playback inspected for sliding feet, jelly walls, backward smoke/wheels, or morphing limbs."
+      ]
+    },
+    {
+      "id": "photorealism-optics-and-studio-lighting",
+      "name": "Photorealism, Camera Optics & Studio Lighting Mastery",
+      "description": "Eliminate the synthetic 'plastic/waxy AI look' completely by engineering true-to-life camera optics, focal-length perspective, physical lighting setups, natural micro-imperfections, and authentic film/sensor texture.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Generating indistinguishable-from-real photographs, human portraits, documentary stills, architectural photography, or commercial product shots.",
+        "Fixing overly smooth airbrushed faces, neon/teal-orange AI clichés, or flat shadowless lighting."
+      ],
+      "when_not_to_use": [
+        "Stylized 2D anime, flat vector art, or cel-shaded illustrations (use image-composition-framing-and-style-direction)."
+      ],
+      "purpose": "Make every photorealistic AI image look captured through real glass optics under physically plausible light—complete with believable skin texture, real shadow falloff, and authentic material response.",
+      "decision_rules": [
+        {
+          "if": "Generated portraits look waxy, airbrushed, overly symmetrical, or AI-glossy",
+          "then": "Inject NATURAL MICRO-IMPERFECTIONS explicitly: natural skin pores, fine laugh lines, subtle skin-tone variation, stray flyaway hairs, realistic eye catchlights matching light source, candid micro-expression, and subtle film/ISO grain—delete 'flawless, perfect skin, beauty lighting'."
+        },
+        {
+          "if": "Selecting focal length and aperture for visual psychology",
+          "then": "Match real optics: 24mm f/4-f/8 = sweeping architectural depth; 35mm f/2.0 = grounded cinema/street documentary; 50mm f/1.8 = human-eye candid; 85mm f/1.4-f/2.0 = flattering portrait compression + creamy bokeh; 100mm macro = crisp fabric/product detail."
+        },
+        {
+          "if": "Designing physically believable lighting",
+          "then": "Always name ONE primary MOTIVATED Light Source + Direction + Quality (Hard vs Soft) + Shadow Falloff + Rim/Practical accent—never vague 'epic cinematic lighting'."
+        },
+        {
+          "if": "Shooting reflective products (glass, metal, watches) or wet night streets",
+          "then": "Specify exact specular reflections (softbox gradient strips on brushed metal, wet asphalt streetlight reflections, grounded contact shadows)."
+        }
+      ],
+      "workflow": [
+        "1. Pick Authentic Capture Medium: Candid 35mm film still, editorial medium-format portrait, gritty photojournalism, or clean studio commercial rig.",
+        "2. Lock Lens & Exposure Physics: Exact focal length (24/35/50/85/100mm), aperture depth-of-field, and shutter cue.",
+        "3. Engineer Motivated Light Setup: Rembrandt, Split, Chiaroscuro, Soft Window Overcast, Golden-Hour Backlight, Practical Tungsten+Cool Night, or Studio Key+Rim.",
+        "4. Add Authentic Surface & Imperfection Cues: Pores, fabric weave, minor dust/wear, grounded contact shadows, natural color balance.",
+        "5. Verify Optical Coherence: Confirm eye catchlights, shadow angles, and depth-of-field falloff obey one real camera."
+      ],
+      "output_contract": {
+        "optics_lighting_block": [
+          "Camera & Lens Spec (Focal Length | Aperture | Medium/Film Stock)",
+          "Motivated Lighting Blueprint (Key Direction & Quality | Shadow Falloff | Rim/Practical)",
+          "Anti-Plastic Micro-Texture Cues (Skin/Material/Environment Imperfections)",
+          "Color-Temperature & Contrast Calibration"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Image still exhibits artificial HDR glow or doll-like eyes",
+          "action": "Switch lighting cue to 'overcast diffused natural daylight, unretouched editorial documentary photograph, natural muted Kodak Portra 400 tonal curve, candid off-camera gaze'."
+        }
+      ],
+      "anti_patterns": [
+        "Writing 'hyperrealistic, ultra detailed, 8k HDR, symmetrical perfect face' (guarantees waxy plastic skin).",
+        "Using vague 'cinematic volumetric lighting' on every prompt so everything turns into foggy purple sci-fi.",
+        "Forgetting grounded contact shadows so subjects/products look pasted onto the background.",
+        "Mixing incompatible optical physics (24mm wide perspective with extreme 200mm telephoto bokeh)."
+      ],
+      "worked_example": {
+        "scenario": "Turning a synthetic AI portrait prompt into candid documentary photorealism.",
+        "before": "Photorealistic 8k masterpiece portrait of a young South Asian man in Dhaka, perfect skin, epic cinematic lighting, bokeh.",
+        "after": "Unretouched candid 35mm documentary portrait of a 28-year-old Bangladeshi architect standing under a shaded brick veranda in Dhaka during overcast monsoon afternoon light. Natural skin texture with subtle pores, light stubble, and stray damp hair; wrinkled navy cotton shirt. Soft directional courtyard daylight from camera-right creates gentle facial modeling and natural eye catchlights. 85mm prime at f/2.0, Kodak Portra 400 subtle grain, candid off-camera glance."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Assembling the full 8-slot still-image prompt",
+          "load_skill": "ai-image-prompt-engineering"
+        },
+        {
+          "condition": "Setting framing geometry, negative space, and artistic style",
+          "load_skill": "image-composition-framing-and-style-direction"
+        },
+        {
+          "condition": "Translating still lighting moods into multi-shot film atmosphere",
+          "load_skill": "cinematic-lighting-color-and-atmosphere"
+        }
+      ],
+      "verification_checklist": [
+        "Focal length, aperture depth-of-field, and capture medium are optically consistent.",
+        "Primary light source has physical motivation, direction, quality, and matching shadows.",
+        "Natural micro-imperfections eliminate the waxy/plastic AI look.",
+        "Zero synthetic HDR/oversaturated buzzwords contaminate the prompt."
+      ]
+    },
+    {
+      "id": "text-to-video-and-multi-shot-continuity",
+      "name": "Text-to-Video (T2V) & Multi-Shot Chaining Continuity",
+      "description": "Select T2V vs I2V intentionally, chain continuous shots beyond 5s via FFmpeg last-frame extraction and cleanup without generational blur decay, and coordinate multi-shot native sequences.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Generating pure atmospheric/nature/abstract B-roll via Text-to-Video (T2V) or extending an action cleanly across 2+ chained clips.",
+        "Orchestrating native multi-shot video models while preventing color shift, softening, and continuity breaks."
+      ],
+      "when_not_to_use": [
+        "Character-centric hero scenes where locked faces/wardrobe are required (use image-to-video-and-keyframe-animation first)."
+      ],
+      "purpose": "Avoid generational mush when extending clips and choose the right generation strategy (T2V vs I2V vs Multi-Shot) per shot for crisp continuity.",
+      "decision_rules": [
+        {
+          "if": "Deciding between T2V and Image-First I2V for a shot",
+          "then": "Use T2V ONLY for pure environment/weather/abstract shots with zero locked recurring characters; default to Image-First I2V for ANY shot containing a Visual Bible character, hero prop, or exact architecture."
+        },
+        {
+          "if": "Extending a clip past 5s via Last-Frame Extraction chaining",
+          "then": "NEVER feed a blurry/smeared final frame straight into I2V—extract the sharpest clean frame from the last 0.5s (ffmpeg -sseof -0.4 -i clip1.mp4 -frames:v 1), inspect/clean any warp first, THEN chain Clip 2; cap chains at 2-3 hops max before cutting to a fresh angle."
+        },
+        {
+          "if": "Using a native Multi-Shot video generator",
+          "then": "Separate shots cleanly with explicit timestamps ([0s-2.5s] Wide... [2.5s-5s] Cut to CU...), limit to 2-3 related angles in one location, and anchor shared Bible tokens."
+        },
+        {
+          "if": "Chained Clip 2 shows brightness/color shift at splice frame",
+          "then": "Match exposure/grade in post (cinematic-color-grading-and-shot-matching) or hide unavoidable seams behind a rhythmic action cut."
+        }
+      ],
+      "workflow": [
+        "1. Route Strategy: Tag each shot T2V (unanchored B-roll) | Native Multi-Shot | Last-Frame I2V Chain.",
+        "2. Anchor T2V Prompts: Include all 6 prompt slots (framing, Bible subject/env, single motion, 0-5s beat, lighting/style lock, stability cues).",
+        "3. Execute Clean Frame-Chaining: Extract sharp tail frame via FFmpeg -> repair/sharpen if softened -> animate Clip 2 preserving exact camera direction vector.",
+        "4. Audit Seam Frame: Scrub across Clip1->Clip2 join at 100% zoom for luminance pop, direction reversal, or blur."
+      ],
+      "output_contract": {
+        "multi_shot_plan": [
+          "Strategy Choice (T2V | Multi-Shot | Last-Frame Chain) + Rationale",
+          "FFmpeg Last-Frame Extraction & Pre-Chain Cleanup Command",
+          "Compiled Shot Prompts with continuous motion vector & seam audit"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "3-hop chained sequence looks muddy/soft by Hop 3",
+          "action": "Cut cleanly at Hop 1 or Hop 2 to a fresh camera angle (insert/reverse CU) generated from a crisp untouched 4K keyframe instead of chaining endlessly."
+        }
+      ],
+      "anti_patterns": [
+        "Using T2V for recurring protagonist scenes and wondering why faces change every clip.",
+        "Chaining 6 sequential last-frame generations until pixels turn to watercolor mush.",
+        "Extracting a motion-blurred tail frame to start the next I2V shot.",
+        "Reversing camera pan direction abruptly across a continuous splice."
+      ],
+      "worked_example": {
+        "scenario": "Clean 8-second continuous river-boat tracking extension (2-hop FFmpeg chain).",
+        "commands": [
+          "1. Generate 4.5s Clip 1 (I2V from 4K boat keyframe): steady right-to-left riverbank pan.",
+          "2. Extract sharp tail frame: ffmpeg -sseof -0.25 -i S01_SH01_v1.mp4 -frames:v 1 -q:v 2 S01_SH01_tail.png.",
+          "3. Audit tail frame -> generate 4.5s Clip 2 I2V continuing the exact right-to-left speed -> cut cleanly at overlap."
         ]
       },
       "auto_switch_triggers": [
         {
-          "condition": "Generating neutral character turnarounds and prop plates",
-          "load_skill": "character-sheet-and-visual-identity-lock"
+          "condition": "Fixing tail-frame softness before chaining",
+          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
         },
         {
-          "condition": "Tracking plot timeline, secrets, and narrative canon",
-          "load_skill": "continuity-canon-management"
+          "condition": "Matching color shift across chained splices",
+          "load_skill": "cinematic-color-grading-and-shot-matching"
         },
         {
-          "condition": "Checking continuity breaks during final video QA",
-          "load_skill": "video-qa-defect-detection-and-delivery-gate"
+          "condition": "Choosing editorial J/L cuts over forced continuous chaining",
+          "load_skill": "ai-video-editing-and-pacing"
         }
       ],
       "verification_checklist": [
-        "Global STYLE_LOCK, palette, and lens/grain baseline are frozen verbatim.",
-        "Every recurring character, outfit state, location, and prop has an ID and locked plate.",
-        "Scene table locks lighting side, weather, and wardrobe/prop transitions.",
-        "Deterministic folder and _APPROVED naming prevent asset mix-ups."
+        "T2V is reserved for shots without locked recurring protagonist identity.",
+        "Last-frame chains extract sharp clean frames and cap at 2-3 hops.",
+        "Camera motion direction and lighting stay continuous across splices.",
+        "Native multi-shot prompts use clear timestamped cuts in one coherent scene."
+      ]
+    },
+    {
+      "id": "video-concept-and-format-packaging",
+      "name": "AI-Feasible Video Concept & Format Packaging",
+      "description": "Transform raw topics into high-impact, AI-feasible video concepts (Documentary, Explainer, Cinematic Short, Faceless YouTube, Vertical Series) engineered to play to AI visual strengths and dodge AI failure traps.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Turning a rough idea, topic, or client brief into a sharp, clickable video concept BEFORE scripting or spending generation credits.",
+        "Selecting format and redesigning AI-hostile scenes proactively."
+      ],
+      "when_not_to_use": [
+        "Writing full 120-page Hollywood spec features (use screenwriting-fundamentals)."
+      ],
+      "purpose": "Prevent wasted credits on concepts AI models render poorly—reshaping every idea into an iconic visual concept that shines with modern AI tools.",
+      "decision_rules": [
+        {
+          "if": "Concept depends on AI-HOSTILE visuals (30-person melee crowds, intricate interlocking fingers, readable moving newspaper paragraphs, 45s continuous single takes)",
+          "then": "REDESIGN upfront: swap huge brawls for dramatic 1-on-1 silhouettes + scale wides; swap moving text for crisp post Motion Graphics; pace in punchy 3-5s cuts."
+        },
+        {
+          "if": "Packaging for YouTube Long-Form + Shorts/Reels dual delivery",
+          "then": "Confirm (1) High-CTR Title + Thumbnail visual pre-test FIRST, (2) a standalone 45-60s 'golden core' slice that cuts cleanly into a Short, and (3) a consistent repeatable aesthetic."
+        },
+        {
+          "if": "Choosing visual medium for the topic",
+          "then": "History/Mystery/Sci-Fi -> 35mm Photoreal Cinema or Painterly Documentary; Abstract Science/Tech -> Stylized 3D Isometric + Clean Motion Graphics; Fables/Folklore -> Painterly 2D Anime/Watercolor (ultra-consistent, zero uncanny valley!)."
+        },
+        {
+          "if": "Testing concept viability before scripting",
+          "then": "Run the Title+Thumbnail+Hook Pre-Test: if you cannot write a compelling 1-line Title, 3-element Thumbnail visual, and 3-second Opening Hook now, sharpen the concept BEFORE drafting scenes."
+        }
+      ],
+      "workflow": [
+        "1. Define Audience & Curiosity Angle: Lock who watches, why they click (Title+Thumbnail check), and emotional/intellectual payoff.",
+        "2. Select Format & Visual Style: Pick optimal format and AI-friendly aesthetic lane.",
+        "3. Run AI Feasibility Audit: Redesign AI-hostile traps into cinema-grade workarounds.",
+        "4. Lock Dual-Format Potential: Define 16:9 Master spine + standalone 9:16 Short slice.",
+        "5. Output 1-Page Concept Sheet ready for Shot Budgeting and Scriptwriting."
+      ],
+      "output_contract": {
+        "concept_package": [
+          "3 Working Title Options + 1-Line Thumbnail Visual Concept",
+          "Format, Target Runtime (16:9 & 9:16 Slice) & Visual Aesthetic Direction",
+          "Core Premise, Opening Hook Spark & Payoff",
+          "AI Feasibility Audit (Avoided Failure Traps + Cinema Workarounds)"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Topic is dry/abstract with zero inherent visual drama (e.g., 'How SQL indexes work')",
+          "action": "Anchor it in a vivid physical visual metaphor (gigantic glowing library searching 10M books vs instant laser B-tree path) paired with clean post diagrams."
+        }
+      ],
+      "anti_patterns": [
+        "Scripting a 10-minute video before testing whether anyone would click the Title + Thumbnail.",
+        "Demanding complex 20-hand physics or tiny legible moving screens from AI video generators.",
+        "Using generic neon cyberpunk visuals for grounded historical documentaries.",
+        "Packing an entire encyclopedia ('All of World History in 3 Minutes') into one unfocused video."
+      ],
+      "worked_example": {
+        "scenario": "Packaging 'The Vanished Secret of Dhaka Muslin' for AI Documentary.",
+        "package": "Title: 'The Forgotten Bangladeshi Fabric Worth More Than Gold' | Thumbnail: Translucent white cloth glowing through a gold ring + 'LOST FOREVER?'. Format: 4-min 16:9 + 55s 9:16 Ring-Test Short. Feasibility Redesign: silhouette colonial ships in fog + macro loom/thread I2V + animated trade maps in post."
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Engineering the 0-3s hook and full retention curve",
+          "load_skill": "hook-retention-and-emotional-pacing"
+        },
+        {
+          "condition": "Calculating shot budget and hybrid I2V/Still split",
+          "load_skill": "video-project-and-shot-budgeting"
+        },
+        {
+          "condition": "Applying core storytelling spine or short-film structure",
+          "load_skill": "storytelling-fundamentals"
+        }
+      ],
+      "verification_checklist": [
+        "Concept passes the Title + Thumbnail + 3-Second Hook pre-test.",
+        "Visual style fits audience trust and AI model strengths.",
+        "AI-hostile traps were redesigned proactively into feasible workarounds.",
+        "Dual-format 16:9 + 9:16 reuse is built in from day 1."
       ]
     }
   ]
