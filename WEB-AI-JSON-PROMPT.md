@@ -11,19 +11,25 @@
 6. **Header:** `[Active Skills: ... | Switched/Added: ... | Unreadable: None বা URL]`।
 
 ## Live JSON Skill Bundles (<= 23 KB each)
-- **15-ai-image-video-part1.json** (18.6 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-video-director-orchestrator
+- **15-ai-image-video-part1.json** (19.5 KB) | Skills: ai-image-and-video-model-adapter, ai-image-prompt-engineering, ai-media-copyright-license-and-disclosure
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part1.json
-- **15-ai-image-video-part2.json** (17.3 KB) | Skills: ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync, av-script-narration-and-fact-citation-bridge
+- **15-ai-image-video-part2.json** (18.2 KB) | Skills: ai-video-director-orchestrator, ai-video-editing-and-pacing, ai-voiceover-dialogue-and-lipsync
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part2.json
-- **15-ai-image-video-part3.json** (17.9 KB) | Skills: character-sheet-and-visual-identity-lock, cinematic-camera-movement-and-blocking, cinematic-color-grading-and-shot-matching
+- **15-ai-image-video-part3.json** (17.6 KB) | Skills: av-script-narration-and-fact-citation-bridge, character-sheet-and-visual-identity-lock, cinematic-camera-movement-and-blocking
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part3.json
-- **15-ai-image-video-part4.json** (17.6 KB) | Skills: cinematic-lighting-color-and-atmosphere, cinematic-sound-design-and-foley, cinematic-storyboarding-and-shot-list
+- **15-ai-image-video-part4.json** (17.9 KB) | Skills: cinematic-color-grading-and-shot-matching, cinematic-lighting-color-and-atmosphere, cinematic-sound-design-and-foley
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part4.json
-- **15-ai-image-video-part5.json** (21.7 KB) | Skills: cinematic-video-prompt-compiler, hook-retention-and-emotional-pacing, image-composition-framing-and-style-direction, image-editing-inpainting-upscaling-and-restoration
+- **15-ai-image-video-part5.json** (21.3 KB) | Skills: cinematic-storyboarding-and-shot-list, cinematic-video-prompt-compiler, hook-retention-and-emotional-pacing, image-composition-framing-and-style-direction
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part5.json
-- **15-ai-image-video-part6.json** (21.9 KB) | Skills: image-quality-audit-and-regeneration-recovery, image-to-video-and-keyframe-animation, motion-action-and-physics-control, motion-graphics-vfx-and-upscaling
+- **15-ai-image-video-part6.json** (21.6 KB) | Skills: image-editing-inpainting-upscaling-and-restoration, image-quality-audit-and-regeneration-recovery, image-to-video-and-keyframe-animation, motion-action-and-physics-control
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part6.json
-- **15-ai-image-video-part7.json** (17.6 KB) | Skills: music-scoring-and-audio-mixing, photorealism-optics-and-studio-lighting, text-to-video-and-multi-shot-continuity
+- **15-ai-image-video-part7.json** (18.3 KB) | Skills: motion-graphics-vfx-and-upscaling, multi-format-mastering-and-reframing, music-scoring-and-audio-mixing
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part7.json
-- **15-ai-image-video-part8.json** (22.3 KB) | Skills: video-assembly-and-ffmpeg-rendering, video-concept-and-format-packaging, video-project-and-shot-budgeting, visual-bible-and-continuity-lock
+- **15-ai-image-video-part8.json** (17.4 KB) | Skills: photorealism-optics-and-studio-lighting, subtitles-captions-and-localization, text-to-video-and-multi-shot-continuity
   https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part8.json
+- **15-ai-image-video-part9.json** (18.3 KB) | Skills: video-assembly-and-ffmpeg-rendering, video-concept-and-format-packaging, video-generation-failure-recovery
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part9.json
+- **15-ai-image-video-part10.json** (17.9 KB) | Skills: video-project-and-shot-budgeting, video-qa-defect-detection-and-delivery-gate, video-thumbnail-title-and-metadata
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part10.json
+- **15-ai-image-video-part11.json** (5.9 KB) | Skills: visual-bible-and-continuity-lock
+  https://raw.githubusercontent.com/saikatmahmud834/Universal-AI-Skills/main/bundles-json/15-ai-image-video-part11.json

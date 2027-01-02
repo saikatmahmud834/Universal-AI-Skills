@@ -5,6 +5,172 @@
   "skill_count": 3,
   "skills": [
     {
+      "id": "motion-graphics-vfx-and-upscaling",
+      "name": "Motion Graphics, Clean VFX Polish & Video Upscaling",
+      "description": "Elevate AI videos with crisp typography callouts, animated maps/lower thirds, flicker repair, subtle optical overlays, clean frame interpolation, and artifact-free 1080p/4K upscaling.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Adding title cards, documentary lower thirds, animated maps, data callouts, kinetic highlights, or clean Bangla/English on-screen text over video.",
+        "Repairing AI clip flicker, low 720p resolution, or choppy 16fps output via interpolation and upscaling."
+      ],
+      "when_not_to_use": [
+        "Full dialogue subtitle/SRT captioning pipelines (use subtitles-captions-and-localization)."
+      ],
+      "purpose": "Add broadcast-grade polish and clear visual storytelling overlays—handling crisp text, data, and resolution upgrades cleanly in post instead of forcing AI video models to hallucinate them.",
+      "decision_rules": [
+        {
+          "if": "A documentary, explainer, or ad needs readable dates, names, locations, stats, or maps on screen",
+          "then": "NEVER ask an AI video generator to bake readable text/maps inside raw video—generate a clean uncluttered AI background plate and render razor-sharp vector Motion Graphics / Lower Thirds in post (FFmpeg `drawtext`/Pillow/CapCut/Resolve/Remotion)."
+        },
+        {
+          "if": "Designing Lower Thirds, Title Cards, or Data Callouts",
+          "then": "Follow strict Broadcast Polish: max 2 lines of text, readable high contrast (>=4.5:1 via subtle dark scrim if over bright video), smooth 0.25-0.4s ease-out entry/exit, consistent brand fonts (Noto Sans Bengali for crisp Bangla), and strict safe-margin inset (>=8% from edges, clear of Shorts UI!)."
+        },
+        {
+          "if": "Upgrading a choppy 16fps or soft 720p local/free AI video clip",
+          "then": "Apply gentle motion-compensated interpolation (RIFE -> 24fps, NEVER push 24fps cinema to soap-opera 60fps unless game/sports!) and restrained 2x upscaling (Real-ESRGAN / Topaz / Lanczos + light unsharp) WITHOUT over-sharpening halos or waxy faces."
+        },
+        {
+          "if": "Adding atmospheric VFX overlays (film dust, light leaks, subtle rain, vignette)",
+          "then": "Keep blend opacity restrained (10-25% Screen/Overlay) strictly matching scene lighting—heavy cheesy overlays scream amateur."
+        }
+      ],
+      "workflow": [
+        "1. Map Graphic Beats: Pull exact timestamps, text strings, locations, and data points directly from the locked AV Script.",
+        "2. Design Cohesive Graphic Kit: Lock 1 Title Card style, 1 Lower-Third template, and 1 Callout/Highlight style matching the project's brand/color script.",
+        "3. Fix Technical Clip Flaws First: Apply deflicker, clean 24fps interpolation (for 16fps local clips), and 2x upscaling BEFORE burning in crisp vector graphics so text stays razor sharp.",
+        "4. Animate with Restraint: Smooth ease-out entries (250-400ms), sufficient reading hold time (`word_count / 2.5 + 1.2s` minimum!), clean exits.",
+        "5. Safe-Zone & Bangla Glyph Check: Verify zero clipped edges, crisp Bangla juktakkhor rendering (use HarfBuzz/libass/Pillow-raqm/Resolve—watch for broken Bangla shaping in raw FFmpeg drawtext!), and clean mobile legibility."
+      ],
+      "output_contract": {
+        "vfx_mograph_pack": [
+          "Graphic Cue Sheet (Timecode | Element Type | Exact Text | Safe-Zone Placement | Hold Duration)",
+          "Upscale / Deflicker / FPS Interpolation Pipeline Spec",
+          "Bangla/Unicode Text-Shaping & Legibility Verification Note"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Raw FFmpeg `drawtext` breaks Bangla complex script/juktakkhor shaping",
+          "action": "Render crisp transparent PNG text/lower-third cards using HTML/CSS headless browser, Pillow+HarfBuzz/raqm, or Figma/Canva, then composite cleanly with FFmpeg `overlay` filter—guarantees 100% flawless Bangla typography!"
+        }
+      ],
+      "anti_patterns": [
+        "Using raw unshaped FFmpeg `drawtext` on Bangla script without verifying juktakkhor rendering.",
+        "Over-upscaling soft faces until eyes look glassy/alien and edges glow with white sharpen halos.",
+        "Flashing data callouts for 0.8 seconds—far too fast for humans to read.",
+        "Covering faces or Shorts right-side buttons with cluttered bouncing text graphics."
+      ],
+      "worked_example": {
+        "scenario": "Compositing a crisp transparent Bangla/English Lower-Third PNG cleanly over 1080p video via FFmpeg with smooth fade.",
+        "command": "ffmpeg -y -i scene01.mp4 -loop 1 -i lower_third_sonargaon.png -filter_complex \"[1:v]format=rgba,fade=t=in:st=1.0:d=0.35:alpha=1,fade=t=out:st=4.5:d=0.35:alpha=1[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -crf 17 -c:a copy scene01_gfx.mp4"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Applying brand typography and color rules to graphic overlays",
+          "load_skill": "brand-identity"
+        },
+        {
+          "condition": "Handling full dialogue subtitles and burned-in Shorts captions",
+          "load_skill": "subtitles-captions-and-localization"
+        },
+        {
+          "condition": "Checking safe zones across 16:9 and 9:16 exports",
+          "load_skill": "multi-format-mastering-and-reframing"
+        }
+      ],
+      "verification_checklist": [
+        "All readable text, dates, and maps are crisp post-production overlays (not blurry AI video text).",
+        "Graphics stay strictly inside safe zones with >=4.5:1 contrast and enough hold time to read.",
+        "Bangla/complex Unicode glyphs verified shaped cleanly (PNG overlay fallback used if drawtext breaks).",
+        "Upscaling and interpolation add sharpness cleanly without waxy faces or soap-opera stutter."
+      ]
+    },
+    {
+      "id": "multi-format-mastering-and-reframing",
+      "name": "One-Project Multi-Format Mastering (16:9 YouTube + 9:16 Shorts)",
+      "description": "Deliver both YouTube 16:9 landscape masters and vertical 9:16 Shorts/Reels/TikTok cuts cleanly from one production using subject-tracked reframing, platform safe zones, standalone Short re-hooks, and compliant export specs.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Producing BOTH a 16:9 YouTube video and 1-3 companion 9:16 Shorts/Reels from the same project without shooting/generating everything twice.",
+        "Reframing widescreen footage to vertical cleanly without chopping off faces, text, or key props."
+      ],
+      "when_not_to_use": [
+        "Standalone single-format static thumbnail/poster design (use graphic-design or video-thumbnail-title-and-metadata)."
+      ],
+      "purpose": "Multiply distribution reach cleanly from one single production pipeline while ensuring the 9:16 vertical version feels purposefully crafted—never like a lazy chopped center-crop.",
+      "decision_rules": [
+        {
+          "if": "Cropping a 16:9 shot into 9:16 vertical (`1080x1920`)",
+          "then": "NEVER apply one blind static center-crop across the whole video (slices off off-center faces and text!)—track the active subject's horizontal X-center per shot (dynamic pan/crop), use split-screen / blurred-backdrop + clean framed inset ONLY for wide maps/diagrams, or regenerate critical 9:16 hero hook shots natively."
+        },
+        {
+          "if": "Checking 9:16 Vertical Platform Safe Zones (YouTube Shorts / Instagram Reels / TikTok)",
+          "then": "Keep ALL faces, key visual subjects, and burned-in text strictly inside the **Safe Core**: clear top **12-14%** (status/tabs), bottom **22-25%** (caption/channel/audio bar), and right **15%** (like/comment/share icons)."
+        },
+        {
+          "if": "Cutting a 35-to-58 second Short/Reel from a longer 16:9 YouTube video",
+          "then": "RE-EDIT for standalone vertical impact: open with a brand-new 0-2.5s visual+audio hook (do NOT start mid-sentence from minute 2:14!), tighten pacing 25% faster, close with a crisp self-contained payoff or seamless loop, and optionally point viewers to the full video via pinned link."
+        },
+        {
+          "if": "Exporting Platform-Compliant Masters",
+          "then": "YouTube 16:9: `1920x1080` (or `3840x2160` 4K), 24/30fps, H.264 High `yuv420p` CRF 16-18, `+faststart`, AAC 192k 48kHz `-14 LUFS`. Shorts/Reels 9:16: `1080x1920`, <=59s (or platform current cap), identical crisp codec & loudness."
+        }
+      ],
+      "workflow": [
+        "1. Lock 16:9 Master First (or Shoot/Generate Center-Safe): Finalize the 16:9 YouTube master cleanly before extracting companion vertical cuts.",
+        "2. Select Golden Vertical Slice(s): Pick the 1-3 highest-tension, self-contained 35-58s stories/reveals that work standalone for cold Shorts viewers.",
+        "3. Reframe Shot-by-Shot: Apply per-shot subject-centered X-crop (or native 9:16 keyframe/I2V for hook shot) + clean inset framing for wide maps/charts.",
+        "4. Re-Pace & Add Safe-Zone Captions: Tighten dead air by 20-30%, add punchy 0-2.5s visual hook, apply safe-zone `.ass` captions clearing bottom 25% and right 15%.",
+        "5. Export & Inspect Both Masters: Verify exact dimensions (`1920x1080` and `1080x1920`), safe-zone overlay check, loudness `-14 LUFS`, and playback smoothness."
+      ],
+      "output_contract": {
+        "multi_format_delivery_pack": [
+          "16:9 YouTube Master Spec (`1920x1080` / `4K`, soft `.srt`, full runtime)",
+          "9:16 Short/Reel Reframe Table (`Shot ID | Subject Crop X-Offset | Safe-Zone Check | Standalone Hook`)",
+          "Executable FFmpeg Per-Shot Reframe & Export Commands"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "A wide 16:9 two-person dialogue shot cannot fit both speakers simultaneously in 9:16",
+          "action": "Cut dynamically between Speaker A (left crop) and Speaker B (right crop) on spoken turns—turns a flat wide shot into an energetic vertical edit!"
+        }
+      ],
+      "anti_patterns": [
+        "Running one blind centered `crop=ih*9/16:ih` across an entire 16:9 film and slicing speakers' heads in half.",
+        "Posting a random 45-second middle clip with zero opening hook and an abrupt cut-off ending.",
+        "Letting burned-in captions or lower thirds sit directly under the Reels/Shorts right-side icons or bottom caption bar.",
+        "Stretching or letterboxing 16:9 with huge ugly black bars on a vertical 9:16 Short."
+      ],
+      "worked_example": {
+        "scenario": "FFmpeg subject-tracked crop from 1920x1080 (subject centered at x=620) to 1080x1920 vertical Short.",
+        "command": "ffmpeg -y -i shot_16x9.mp4 -vf \"crop=608:1080:316:0,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p\" -c:v libx264 -crf 17 -movflags +faststart -c:a aac -b:a 192k -ar 48000 shot_9x16.mp4"
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Styling safe-zone burned-in captions for the 9:16 vertical export",
+          "load_skill": "subtitles-captions-and-localization"
+        },
+        {
+          "condition": "Packaging high-CTR thumbnail, title, and metadata for YouTube",
+          "load_skill": "video-thumbnail-title-and-metadata"
+        },
+        {
+          "condition": "Running final delivery QA across both 16:9 and 9:16 masters",
+          "load_skill": "video-qa-defect-detection-and-delivery-gate"
+        }
+      ],
+      "verification_checklist": [
+        "Every 9:16 shot tracks active subject framing cleanly (zero sliced heads or off-frame action).",
+        "All faces, graphics, and captions clear top 14%, bottom 25%, and right 15% vertical UI overlays.",
+        "Short/Reel cut opens with a standalone 0-2.5s hook and closes cleanly.",
+        "Both 16:9 and 9:16 masters pass codec (`h264 yuv420p +faststart`), 48kHz, and `-14 LUFS` checks."
+      ]
+    },
+    {
       "id": "music-scoring-and-audio-mixing",
       "name": "Music Scoring, Auto-Ducking & -14 LUFS Broadcast Audio Mixing",
       "description": "Score videos with emotionally aligned licensed/AI music and mix Voice, SFX, Ambience, and Music to clean broadcast standards (-14 LUFS, -1 dBTP) using EQ voice-pocket carving, smooth sidechain ducking, and reproducible FFmpeg loudnorm pipelines.",
@@ -86,177 +252,6 @@
         "Voice remains 100% intelligible via smooth ducking and subtle vocal-band EQ space.",
         "Final stereo master hits -14 LUFS (+-1 LU), True Peak <= -1.0 dBTP, 48kHz.",
         "Zero harsh music cuts, clipping distortion, or jarring pumping artifacts remain."
-      ]
-    },
-    {
-      "id": "photorealism-optics-and-studio-lighting",
-      "name": "Photorealism, Camera Optics & Studio Lighting Mastery",
-      "description": "Eliminate the synthetic 'plastic/waxy AI look' completely by engineering true-to-life camera optics, focal-length perspective, physical lighting setups, natural micro-imperfections, and authentic film/sensor texture.",
-      "category": "15-ai-image-video",
-      "license": "MIT",
-      "when_to_use": [
-        "Generating indistinguishable-from-real photographs, human portraits, documentary stills, architectural photography, or commercial product shots.",
-        "Fixing overly smooth airbrushed faces, neon/teal-orange AI clichés, or flat shadowless lighting."
-      ],
-      "when_not_to_use": [
-        "Stylized 2D anime, flat vector art, or cel-shaded illustrations (use image-composition-framing-and-style-direction)."
-      ],
-      "purpose": "Make every photorealistic AI image look captured through real glass optics under physically plausible light—complete with believable skin texture, real shadow falloff, and authentic material response.",
-      "decision_rules": [
-        {
-          "if": "Generated portraits look waxy, airbrushed, overly symmetrical, or AI-glossy",
-          "then": "Inject NATURAL MICRO-IMPERFECTIONS explicitly: natural skin pores, fine laugh lines, subtle skin-tone variation, stray flyaway hairs, realistic eye catchlights matching light source, candid micro-expression, and subtle film/ISO grain—delete 'flawless, perfect skin, beauty lighting'."
-        },
-        {
-          "if": "Selecting focal length and aperture for visual psychology",
-          "then": "Match real optics: 24mm f/4-f/8 = sweeping architectural depth; 35mm f/2.0 = grounded cinema/street documentary; 50mm f/1.8 = human-eye candid; 85mm f/1.4-f/2.0 = flattering portrait compression + creamy bokeh; 100mm macro = crisp fabric/product detail."
-        },
-        {
-          "if": "Designing physically believable lighting",
-          "then": "Always name ONE primary MOTIVATED Light Source + Direction + Quality (Hard vs Soft) + Shadow Falloff + Rim/Practical accent—never vague 'epic cinematic lighting'."
-        },
-        {
-          "if": "Shooting reflective products (glass, metal, watches) or wet night streets",
-          "then": "Specify exact specular reflections (softbox gradient strips on brushed metal, wet asphalt streetlight reflections, grounded contact shadows)."
-        }
-      ],
-      "workflow": [
-        "1. Pick Authentic Capture Medium: Candid 35mm film still, editorial medium-format portrait, gritty photojournalism, or clean studio commercial rig.",
-        "2. Lock Lens & Exposure Physics: Exact focal length (24/35/50/85/100mm), aperture depth-of-field, and shutter cue.",
-        "3. Engineer Motivated Light Setup: Rembrandt, Split, Chiaroscuro, Soft Window Overcast, Golden-Hour Backlight, Practical Tungsten+Cool Night, or Studio Key+Rim.",
-        "4. Add Authentic Surface & Imperfection Cues: Pores, fabric weave, minor dust/wear, grounded contact shadows, natural color balance.",
-        "5. Verify Optical Coherence: Confirm eye catchlights, shadow angles, and depth-of-field falloff obey one real camera."
-      ],
-      "output_contract": {
-        "optics_lighting_block": [
-          "Camera & Lens Spec (Focal Length | Aperture | Medium/Film Stock)",
-          "Motivated Lighting Blueprint (Key Direction & Quality | Shadow Falloff | Rim/Practical)",
-          "Anti-Plastic Micro-Texture Cues (Skin/Material/Environment Imperfections)",
-          "Color-Temperature & Contrast Calibration"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "Image still exhibits artificial HDR glow or doll-like eyes",
-          "action": "Switch lighting cue to 'overcast diffused natural daylight, unretouched editorial documentary photograph, natural muted Kodak Portra 400 tonal curve, candid off-camera gaze'."
-        }
-      ],
-      "anti_patterns": [
-        "Writing 'hyperrealistic, ultra detailed, 8k HDR, symmetrical perfect face' (guarantees waxy plastic skin).",
-        "Using vague 'cinematic volumetric lighting' on every prompt so everything turns into foggy purple sci-fi.",
-        "Forgetting grounded contact shadows so subjects/products look pasted onto the background.",
-        "Mixing incompatible optical physics (24mm wide perspective with extreme 200mm telephoto bokeh)."
-      ],
-      "worked_example": {
-        "scenario": "Turning a synthetic AI portrait prompt into candid documentary photorealism.",
-        "before": "Photorealistic 8k masterpiece portrait of a young South Asian man in Dhaka, perfect skin, epic cinematic lighting, bokeh.",
-        "after": "Unretouched candid 35mm documentary portrait of a 28-year-old Bangladeshi architect standing under a shaded brick veranda in Dhaka during overcast monsoon afternoon light. Natural skin texture with subtle pores, light stubble, and stray damp hair; wrinkled navy cotton shirt. Soft directional courtyard daylight from camera-right creates gentle facial modeling and natural eye catchlights. 85mm prime at f/2.0, Kodak Portra 400 subtle grain, candid off-camera glance."
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Assembling the full 8-slot still-image prompt",
-          "load_skill": "ai-image-prompt-engineering"
-        },
-        {
-          "condition": "Setting framing geometry, negative space, and artistic style",
-          "load_skill": "image-composition-framing-and-style-direction"
-        },
-        {
-          "condition": "Translating still lighting moods into multi-shot film atmosphere",
-          "load_skill": "cinematic-lighting-color-and-atmosphere"
-        }
-      ],
-      "verification_checklist": [
-        "Focal length, aperture depth-of-field, and capture medium are optically consistent.",
-        "Primary light source has physical motivation, direction, quality, and matching shadows.",
-        "Natural micro-imperfections eliminate the waxy/plastic AI look.",
-        "Zero synthetic HDR/oversaturated buzzwords contaminate the prompt."
-      ]
-    },
-    {
-      "id": "text-to-video-and-multi-shot-continuity",
-      "name": "Text-to-Video (T2V) & Multi-Shot Chaining Continuity",
-      "description": "Select T2V vs I2V intentionally, chain continuous shots beyond 5s via FFmpeg last-frame extraction and cleanup without generational blur decay, and coordinate multi-shot native sequences.",
-      "category": "15-ai-image-video",
-      "license": "MIT",
-      "when_to_use": [
-        "Generating pure atmospheric/nature/abstract B-roll via Text-to-Video (T2V) or extending an action cleanly across 2+ chained clips.",
-        "Orchestrating native multi-shot video models while preventing color shift, softening, and continuity breaks."
-      ],
-      "when_not_to_use": [
-        "Character-centric hero scenes where locked faces/wardrobe are required (use image-to-video-and-keyframe-animation first)."
-      ],
-      "purpose": "Avoid generational mush when extending clips and choose the right generation strategy (T2V vs I2V vs Multi-Shot) per shot for crisp continuity.",
-      "decision_rules": [
-        {
-          "if": "Deciding between T2V and Image-First I2V for a shot",
-          "then": "Use T2V ONLY for pure environment/weather/abstract shots with zero locked recurring characters; default to Image-First I2V for ANY shot containing a Visual Bible character, hero prop, or exact architecture."
-        },
-        {
-          "if": "Extending a clip past 5s via Last-Frame Extraction chaining",
-          "then": "NEVER feed a blurry/smeared final frame straight into I2V—extract the sharpest clean frame from the last 0.5s (ffmpeg -sseof -0.4 -i clip1.mp4 -frames:v 1), inspect/clean any warp first, THEN chain Clip 2; cap chains at 2-3 hops max before cutting to a fresh angle."
-        },
-        {
-          "if": "Using a native Multi-Shot video generator",
-          "then": "Separate shots cleanly with explicit timestamps ([0s-2.5s] Wide... [2.5s-5s] Cut to CU...), limit to 2-3 related angles in one location, and anchor shared Bible tokens."
-        },
-        {
-          "if": "Chained Clip 2 shows brightness/color shift at splice frame",
-          "then": "Match exposure/grade in post (cinematic-color-grading-and-shot-matching) or hide unavoidable seams behind a rhythmic action cut."
-        }
-      ],
-      "workflow": [
-        "1. Route Strategy: Tag each shot T2V (unanchored B-roll) | Native Multi-Shot | Last-Frame I2V Chain.",
-        "2. Anchor T2V Prompts: Include all 6 prompt slots (framing, Bible subject/env, single motion, 0-5s beat, lighting/style lock, stability cues).",
-        "3. Execute Clean Frame-Chaining: Extract sharp tail frame via FFmpeg -> repair/sharpen if softened -> animate Clip 2 preserving exact camera direction vector.",
-        "4. Audit Seam Frame: Scrub across Clip1->Clip2 join at 100% zoom for luminance pop, direction reversal, or blur."
-      ],
-      "output_contract": {
-        "multi_shot_plan": [
-          "Strategy Choice (T2V | Multi-Shot | Last-Frame Chain) + Rationale",
-          "FFmpeg Last-Frame Extraction & Pre-Chain Cleanup Command",
-          "Compiled Shot Prompts with continuous motion vector & seam audit"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "3-hop chained sequence looks muddy/soft by Hop 3",
-          "action": "Cut cleanly at Hop 1 or Hop 2 to a fresh camera angle (insert/reverse CU) generated from a crisp untouched 4K keyframe instead of chaining endlessly."
-        }
-      ],
-      "anti_patterns": [
-        "Using T2V for recurring protagonist scenes and wondering why faces change every clip.",
-        "Chaining 6 sequential last-frame generations until pixels turn to watercolor mush.",
-        "Extracting a motion-blurred tail frame to start the next I2V shot.",
-        "Reversing camera pan direction abruptly across a continuous splice."
-      ],
-      "worked_example": {
-        "scenario": "Clean 8-second continuous river-boat tracking extension (2-hop FFmpeg chain).",
-        "commands": [
-          "1. Generate 4.5s Clip 1 (I2V from 4K boat keyframe): steady right-to-left riverbank pan.",
-          "2. Extract sharp tail frame: ffmpeg -sseof -0.25 -i S01_SH01_v1.mp4 -frames:v 1 -q:v 2 S01_SH01_tail.png.",
-          "3. Audit tail frame -> generate 4.5s Clip 2 I2V continuing the exact right-to-left speed -> cut cleanly at overlap."
-        ]
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Fixing tail-frame softness before chaining",
-          "load_skill": "image-editing-inpainting-upscaling-and-restoration"
-        },
-        {
-          "condition": "Matching color shift across chained splices",
-          "load_skill": "cinematic-color-grading-and-shot-matching"
-        },
-        {
-          "condition": "Choosing editorial J/L cuts over forced continuous chaining",
-          "load_skill": "ai-video-editing-and-pacing"
-        }
-      ],
-      "verification_checklist": [
-        "T2V is reserved for shots without locked recurring protagonist identity.",
-        "Last-frame chains extract sharp clean frames and cap at 2-3 hops.",
-        "Camera motion direction and lighting stay continuous across splices.",
-        "Native multi-shot prompts use clear timestamped cuts in one coherent scene."
       ]
     }
   ]

@@ -5,6 +5,98 @@
   "skill_count": 4,
   "skills": [
     {
+      "id": "image-editing-inpainting-upscaling-and-restoration",
+      "name": "Precision Image Inpainting, Outpainting & 4K Upscaling",
+      "description": "Salvage and perfect 90%-great AI images surgically without losing composition—fixing broken hands/eyes/text via feathered inpainting, expanding 16:9 <-> 9:16 via outpainting, matching relighting, and clean 4K upscaling.",
+      "category": "15-ai-image-video",
+      "license": "MIT",
+      "when_to_use": [
+        "Fixing localized flaws (6 fingers, warped eyes, extra limb, garbled sign text, unwanted prop) inside an otherwise great generated image.",
+        "Extending aspect ratio (16:9 <-> 9:16 outpainting), swapping backgrounds cleanly, or upscaling stills to 2K/4K for thumbnails, print, or I2V keyframes."
+      ],
+      "when_not_to_use": [
+        "When >50% of the image has broken composition, wrong angle, or wrong lighting (regenerate cleanly via ai-image-prompt-engineering)."
+      ],
+      "purpose": "Save 80% of generation credits and keep winning compositions via surgical local fixes, seamless framing extensions, and detail-preserving upscaling.",
+      "decision_rules": [
+        {
+          "if": "An image has great lighting, framing, and identity EXCEPT 1-2 localized flaws",
+          "then": "NEVER re-roll the whole image blindly—apply SURGICAL INPAINTING masking the defect + 15-20% feathered border so skin/light/grain blends seamlessly."
+        },
+        {
+          "if": "Choosing denoising/edit strength for Inpainting",
+          "then": "Minor texture/eye polish = low-medium (0.30-0.45); deformed fingers, prop swap, or object removal = medium-high (0.60-0.80) with a local prompt describing ONLY the masked area + matching light/grain."
+        },
+        {
+          "if": "Fixing garbled text on a thumbnail, poster, or clean sign (especially Bangla)",
+          "then": "Inpaint the surface CLEAN/BLANK first and overlay razor-sharp vector typography in Figma/Canva/Photoshop/Pillow."
+        },
+        {
+          "if": "Outpainting 16:9 <-> 9:16 or expanding framing",
+          "then": "Expand in moderate steps (<=35-45% canvas extension per pass) preserving horizon line, perspective, and light direction."
+        },
+        {
+          "if": "Upscaling a finished hero image or keyframe to 2K/4K",
+          "then": "Use low creative denoise (<=0.20-0.30) so locked faces never morph into strangers and edges avoid over-sharpened halos."
+        }
+      ],
+      "workflow": [
+        "1. Triage Edit vs Regenerate: Confirm core framing/identity is >=80% strong.",
+        "2. Isolate & Mask Cleanly: Cover defect + 15-20% context (include cast shadows when removing/adding objects!).",
+        "3. Prompt Locally with Global Cohesion: Describe ONLY the target replacement echoing original light direction, color temperature, depth blur, and grain.",
+        "4. Fix Text & Relighting Separately: Clean blank-inpaint + vector text overlay for razor-sharp typography.",
+        "5. Final Clean Upscale & 100% Zoom Check: Upscale at low drift, inspect eyes/hands/edges at 100% zoom, save _APPROVED master plate."
+      ],
+      "output_contract": {
+        "image_repair_plan": [
+          "Edit vs Regenerate Verdict",
+          "Exact Mask Regions & Feather/Strength Guidance",
+          "Targeted Local Inpaint/Outpaint Prompts (matching light + grain)",
+          "Upscale & Post-Overlay Plan + 100% Zoom Verification"
+        ]
+      },
+      "failure_recovery": [
+        {
+          "failure": "Inpainting a mangled hand fails twice due to awkward overlapping fingers",
+          "action": "Simplify the pose inside the mask (relaxed flat hand or simple prop grip) OR crop tighter above the wrist if composition improves."
+        }
+      ],
+      "anti_patterns": [
+        "Re-rolling an entire prompt 15 times because one finger glitched on a brilliant shot.",
+        "Masking an object tightly while leaving its cast shadow floating behind on the floor.",
+        "Pasting the full 120-word scene prompt into a tiny hand-inpaint box (spawns mini faces inside the hand!).",
+        "Cranking upscaler creative denoise to 0.70 and morphing the locked protagonist's face."
+      ],
+      "worked_example": {
+        "scenario": "Repairing a 95%-perfect historical weaver keyframe with 6 fingers and a stray modern bottle.",
+        "steps": [
+          "Pass 1: Mask bottle + cast shadow + 20% clay floor -> Local prompt: 'plain sun-dried mud floor with scattered cotton fibers, soft warm shadow, matching 35mm grain' (0.75).",
+          "Pass 2: Mask left hand + thread -> Local prompt: 'weathered elderly Bengali left hand with natural five fingers gently pinching fine white thread, warm left sunlight, shallow DOF' (0.65).",
+          "Pass 3: Clean 2x upscale at denoise 0.20 -> verify 5 fingers & face at 100% zoom."
+        ]
+      },
+      "auto_switch_triggers": [
+        {
+          "condition": "Running the full 7-point defect check before and after repair",
+          "load_skill": "image-quality-audit-and-regeneration-recovery"
+        },
+        {
+          "condition": "Adding crisp vector typography on blank-inpainted thumbnails",
+          "load_skill": "graphic-design"
+        },
+        {
+          "condition": "Animating the perfected upscaled still into video",
+          "load_skill": "image-to-video-and-keyframe-animation"
+        }
+      ],
+      "verification_checklist": [
+        "Inpaint/outpaint masks include sufficient feathered context and associated shadows.",
+        "Local prompts match global light direction, color temp, blur, and grain.",
+        "Critical text (especially Bangla) is verified crisp or overlaid as vector.",
+        "Upscaled 2K/4K output checked at 100% zoom with zero face drift or seam lines."
+      ]
+    },
+    {
       "id": "image-quality-audit-and-regeneration-recovery",
       "name": "Image Quality Audit Gate & Retry Recovery Matrix",
       "description": "Enforce a strict 7-point visual QA gate before approving any AI image or video keyframe—detecting anatomy, physics, realism, text, background, and identity defects and routing failures through a 3-strike root-cause retry matrix.",
@@ -257,89 +349,6 @@
         "Solid architecture/horizons remain locked while only target zones carry motion.",
         "Prompt specifies natural physical weight, momentum, and coherent speed cues.",
         "Playback inspected for sliding feet, jelly walls, backward smoke/wheels, or morphing limbs."
-      ]
-    },
-    {
-      "id": "motion-graphics-vfx-and-upscaling",
-      "name": "Motion Graphics, Clean VFX Polish & Video Upscaling",
-      "description": "Elevate AI videos with crisp typography callouts, animated maps/lower thirds, flicker repair, subtle optical overlays, clean frame interpolation, and artifact-free 1080p/4K upscaling.",
-      "category": "15-ai-image-video",
-      "license": "MIT",
-      "when_to_use": [
-        "Adding title cards, documentary lower thirds, animated maps, data callouts, kinetic highlights, or clean Bangla/English on-screen text over video.",
-        "Repairing AI clip flicker, low 720p resolution, or choppy 16fps output via interpolation and upscaling."
-      ],
-      "when_not_to_use": [
-        "Full dialogue subtitle/SRT captioning pipelines (use subtitles-captions-and-localization)."
-      ],
-      "purpose": "Add broadcast-grade polish and clear visual storytelling overlays—handling crisp text, data, and resolution upgrades cleanly in post instead of forcing AI video models to hallucinate them.",
-      "decision_rules": [
-        {
-          "if": "A documentary, explainer, or ad needs readable dates, names, locations, stats, or maps on screen",
-          "then": "NEVER ask an AI video generator to bake readable text/maps inside raw video—generate a clean uncluttered AI background plate and render razor-sharp vector Motion Graphics / Lower Thirds in post (FFmpeg `drawtext`/Pillow/CapCut/Resolve/Remotion)."
-        },
-        {
-          "if": "Designing Lower Thirds, Title Cards, or Data Callouts",
-          "then": "Follow strict Broadcast Polish: max 2 lines of text, readable high contrast (>=4.5:1 via subtle dark scrim if over bright video), smooth 0.25-0.4s ease-out entry/exit, consistent brand fonts (Noto Sans Bengali for crisp Bangla), and strict safe-margin inset (>=8% from edges, clear of Shorts UI!)."
-        },
-        {
-          "if": "Upgrading a choppy 16fps or soft 720p local/free AI video clip",
-          "then": "Apply gentle motion-compensated interpolation (RIFE -> 24fps, NEVER push 24fps cinema to soap-opera 60fps unless game/sports!) and restrained 2x upscaling (Real-ESRGAN / Topaz / Lanczos + light unsharp) WITHOUT over-sharpening halos or waxy faces."
-        },
-        {
-          "if": "Adding atmospheric VFX overlays (film dust, light leaks, subtle rain, vignette)",
-          "then": "Keep blend opacity restrained (10-25% Screen/Overlay) strictly matching scene lighting—heavy cheesy overlays scream amateur."
-        }
-      ],
-      "workflow": [
-        "1. Map Graphic Beats: Pull exact timestamps, text strings, locations, and data points directly from the locked AV Script.",
-        "2. Design Cohesive Graphic Kit: Lock 1 Title Card style, 1 Lower-Third template, and 1 Callout/Highlight style matching the project's brand/color script.",
-        "3. Fix Technical Clip Flaws First: Apply deflicker, clean 24fps interpolation (for 16fps local clips), and 2x upscaling BEFORE burning in crisp vector graphics so text stays razor sharp.",
-        "4. Animate with Restraint: Smooth ease-out entries (250-400ms), sufficient reading hold time (`word_count / 2.5 + 1.2s` minimum!), clean exits.",
-        "5. Safe-Zone & Bangla Glyph Check: Verify zero clipped edges, crisp Bangla juktakkhor rendering (use HarfBuzz/libass/Pillow-raqm/Resolve—watch for broken Bangla shaping in raw FFmpeg drawtext!), and clean mobile legibility."
-      ],
-      "output_contract": {
-        "vfx_mograph_pack": [
-          "Graphic Cue Sheet (Timecode | Element Type | Exact Text | Safe-Zone Placement | Hold Duration)",
-          "Upscale / Deflicker / FPS Interpolation Pipeline Spec",
-          "Bangla/Unicode Text-Shaping & Legibility Verification Note"
-        ]
-      },
-      "failure_recovery": [
-        {
-          "failure": "Raw FFmpeg `drawtext` breaks Bangla complex script/juktakkhor shaping",
-          "action": "Render crisp transparent PNG text/lower-third cards using HTML/CSS headless browser, Pillow+HarfBuzz/raqm, or Figma/Canva, then composite cleanly with FFmpeg `overlay` filter—guarantees 100% flawless Bangla typography!"
-        }
-      ],
-      "anti_patterns": [
-        "Using raw unshaped FFmpeg `drawtext` on Bangla script without verifying juktakkhor rendering.",
-        "Over-upscaling soft faces until eyes look glassy/alien and edges glow with white sharpen halos.",
-        "Flashing data callouts for 0.8 seconds—far too fast for humans to read.",
-        "Covering faces or Shorts right-side buttons with cluttered bouncing text graphics."
-      ],
-      "worked_example": {
-        "scenario": "Compositing a crisp transparent Bangla/English Lower-Third PNG cleanly over 1080p video via FFmpeg with smooth fade.",
-        "command": "ffmpeg -y -i scene01.mp4 -loop 1 -i lower_third_sonargaon.png -filter_complex \"[1:v]format=rgba,fade=t=in:st=1.0:d=0.35:alpha=1,fade=t=out:st=4.5:d=0.35:alpha=1[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -crf 17 -c:a copy scene01_gfx.mp4"
-      },
-      "auto_switch_triggers": [
-        {
-          "condition": "Applying brand typography and color rules to graphic overlays",
-          "load_skill": "brand-identity"
-        },
-        {
-          "condition": "Handling full dialogue subtitles and burned-in Shorts captions",
-          "load_skill": "subtitles-captions-and-localization"
-        },
-        {
-          "condition": "Checking safe zones across 16:9 and 9:16 exports",
-          "load_skill": "multi-format-mastering-and-reframing"
-        }
-      ],
-      "verification_checklist": [
-        "All readable text, dates, and maps are crisp post-production overlays (not blurry AI video text).",
-        "Graphics stay strictly inside safe zones with >=4.5:1 contrast and enough hold time to read.",
-        "Bangla/complex Unicode glyphs verified shaped cleanly (PNG overlay fallback used if drawtext breaks).",
-        "Upscaling and interpolation add sharpness cleanly without waxy faces or soap-opera stutter."
       ]
     }
   ]
